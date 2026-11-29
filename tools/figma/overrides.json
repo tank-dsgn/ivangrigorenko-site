@@ -334,6 +334,15 @@
   "imageSwaps": [
     {
       "pages": [
+        "vv-ru",
+        "vv-en"
+      ],
+      "from": "4ce064518e1ee90c12e650cfbd11812b408dca08",
+      "src": "/images/vv-figma-3.webp",
+      "aspect": "2000 / 1143"
+    },
+    {
+      "pages": [
         "pot-ru"
       ],
       "from": "503bfd92bd993609cc9ec983a993b694283294ce",

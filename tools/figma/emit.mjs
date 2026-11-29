@@ -1251,6 +1251,8 @@ export function createEmitter({
     // fills it completely
     const swap = fill && imageSwaps.find((r) => fill.src.includes(r.from));
     if (swap) {
+      // the design file's image would still load under the new one
+      for (const k of ["backgroundImage", "backgroundSize", "backgroundPosition", "backgroundRepeat"]) delete style[k];
       style.position = style.position || "relative";
       style.overflow = "hidden";
       style.aspectRatio = swap.aspect;

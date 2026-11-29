@@ -1,5 +1,5 @@
-// Секция «Figma » — сгенерировано из Figma.
-// Перегенерировать: node tools/figma/generate.mjs vv-ru --sections
+// Section "Figma " — generated from Figma.
+// To regenerate: node tools/figma/generate.mjs vv-ru --sections
 
 export default function Figma() {
   return (
@@ -13,7 +13,9 @@ export default function Figma() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Это единое рабочее пространство: токены, стили, компоненты и документация структурированы по уровням и связаны между собой для удобной навигации и поддержки`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f1f0f9", borderRadius: "12px" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "3444 / 1970", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4ce064518e1ee90c12e650cfbd11812b408dca08.webp)", borderRadius: "8px", boxShadow: "0 2px 8px 0 rgba(14, 12, 46, 0.2)" }} />
+            <div style={{ alignSelf: "stretch", aspectRatio: "2000 / 1143", borderRadius: "8px", boxShadow: "0 2px 8px 0 rgba(14, 12, 46, 0.2)", position: "relative", overflow: "hidden" }}>
+              <img src="/images/vv-figma-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+            </div>
           </div>
         </div>
         <span style={{ position: "absolute", left: "-19.47%", right: "-19.59%", top: "-0.19px", height: "528px", flexShrink: 0 }}>
@@ -30,7 +32,9 @@ export default function Figma() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Это единое рабочее пространство: токены, стили, компоненты и документация структурированы по уровням и связаны между собой для удобной навигации и поддержки`}</p>
           </div>
           <div style={{ width: "720px", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f1f0f9", borderRadius: "16px" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "3444 / 1970", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4ce064518e1ee90c12e650cfbd11812b408dca08.webp)", borderRadius: "12px", boxShadow: "0 2px 8px 0 rgba(14, 12, 46, 0.2)" }} />
+            <div style={{ alignSelf: "stretch", aspectRatio: "2000 / 1143", borderRadius: "12px", boxShadow: "0 2px 8px 0 rgba(14, 12, 46, 0.2)", position: "relative", overflow: "hidden" }}>
+              <img src="/images/vv-figma-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+            </div>
           </div>
         </div>
         <span style={{ position: "absolute", left: "-19.47%", right: "-7.25%", top: "-468.16px", height: "1208.77px", flexShrink: 0 }}>
@@ -50,7 +54,9 @@ export default function Figma() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Это единое рабочее пространство: токены, стили, компоненты и документация структурированы по уровням и связаны между собой для удобной навигации и поддержки`}</p>
           </div>
           <div data-lightbox="" role="button" tabIndex={0} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "24px 24px 24px 24px", background: "#f1f0f9", borderRadius: "16px", cursor: "zoom-in" }}>
-            <div style={{ width: "899.05px", height: "514.26px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4ce064518e1ee90c12e650cfbd11812b408dca08.webp)", borderRadius: "8px", boxShadow: "0 2px 8px 0 rgba(14, 12, 46, 0.2)" }} />
+            <div style={{ width: "899.05px", height: "514.26px", flexShrink: 0, borderRadius: "8px", boxShadow: "0 2px 8px 0 rgba(14, 12, 46, 0.2)", position: "relative", overflow: "hidden", aspectRatio: "2000 / 1143" }}>
+              <img src="/images/vv-figma-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+            </div>
           </div>
         </div>
       </div>
