@@ -30,9 +30,55 @@ export function scrollToTop() {
 export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
+
+    // A trackpad flick goes on sending wheel events for a second or so after the
+    // fingers lift. Click a case card during that glide and the case opened
+    // part-way down instead of at the top (2026-12-01): Next.js put the new page
+    // at the top, and a few milliseconds later this page's Lenis, still alive
+    // and still fed by the glide, scrolled it back to where it was.
+    // - leaving: once a link to another page is clicked, this page takes no
+    //   more scrolling, so nothing undoes the jump to the top;
+    // - tail: on a fresh page, a wheel stream that is already running is the
+    //   old gesture; it is swallowed until the events pause.
+    const GAP = 120;
+    let last = performance.now();
+    let tail = true;
+    let leaving = false;
+    const swallow = (event: Event) => {
+      if (event.cancelable) event.preventDefault();
+      return false;
+    };
+    const virtualScroll = ({ event }: { event: WheelEvent | TouchEvent }) => {
+      if (event.type !== "wheel") return true;
+      if (leaving) return swallow(event);
+      if (!tail) return true;
+      const now = performance.now();
+      const gap = now - last;
+      last = now;
+      if (gap <= GAP) return swallow(event);
+      tail = false;
+      return true;
+    };
+
+    const lenis = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true, virtualScroll });
+
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.target === "_blank") return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      leaving = true;
+      lenis.scrollTo(window.scrollY, { immediate: true, force: true }); // stop the glide already under way
+      // should the page somehow stay, give the wheel back
+      setTimeout(() => (leaving = false), 2000);
+    };
+    // capture: runs before next/link handles the click and starts the navigation
+    document.addEventListener("click", onClick, true);
+
     instance = lenis;
     return () => {
+      document.removeEventListener("click", onClick, true);
       lenis.destroy();
       if (instance === lenis) instance = null;
     };
