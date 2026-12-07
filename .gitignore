@@ -15,7 +15,7 @@ tools/verify/.snap
 *.mov
 *.mp4
 # but the site's own video is
-!public/video/*.mp4
+!public/video/**/*.mp4
 
 # Storybook build
 storybook-static
