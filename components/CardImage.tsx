@@ -24,12 +24,8 @@ export type CardImageData = {
 export default function CardImage({ image, trailer }: { image: CardImageData; trailer?: Trailer }) {
   if (trailer) {
     // The trailer's poster takes the still image's place, and the clip plays
-    // over it. The clips are cut to 1.37 (VV to 1.75), while the windows run
-    // from 1.07 to 1.67 across the sizes, so filling the window cut off the
-    // edges of the content (2026-12-07). Now the clip fits the window whole,
-    // and the room left above and below or at the sides is filled with the
-    // picture's own outer rows stretched to the window's edge (CardTrailer).
-    // No hover zoom: the clip itself moves.
+    // over it, both filling the window (CardTrailer). No hover zoom: the clip
+    // itself moves.
     return <CardTrailer src={trailer.video} poster={trailer.poster} />;
   }
 
