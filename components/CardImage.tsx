@@ -11,15 +11,6 @@ export type CardImageData = {
   hover?: { translate?: string; scale?: string };
 };
 
-/** width / height of the image box from the design file, when it says */
-const boxAspect = (style: CSSProperties) => {
-  const r = String(style.aspectRatio ?? "").split("/").map(Number);
-  if (r.length === 2 && r[0] && r[1]) return r[0] / r[1];
-  const w = parseFloat(String(style.width ?? ""));
-  const h = parseFloat(String(style.height ?? ""));
-  return w && h ? w / h : undefined;
-};
-
 /**
  * The image inside a card window, shared by the project card and the "See also" card.
  *
@@ -32,26 +23,14 @@ const boxAspect = (style: CSSProperties) => {
  */
 export default function CardImage({ image, trailer }: { image: CardImageData; trailer?: Trailer }) {
   if (trailer) {
-    // The trailer's poster takes the still image's place. Where the design
-    // file framed the image in the clip's own proportions, the clip keeps that
-    // framing; elsewhere it fills the window from the centre. No hover zoom:
-    // the clip itself moves.
-    const a = boxAspect(image.style);
-    const same = a !== undefined && Math.abs(a - trailer.aspect) < 0.02;
-    return (
-      <div className={same ? undefined : "absolute inset-0"} style={same ? image.style : undefined}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={trailer.poster}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full max-w-none object-cover"
-        />
-        <CardTrailer src={trailer.video} />
-      </div>
-    );
+    // The trailer's poster takes the still image's place, and the clip plays
+    // over it. The clips are cut to 1.37 (VV to 1.75), while the windows run
+    // from 1.07 to 1.67 across the sizes, so filling the window cut off the
+    // edges of the content (2026-12-07). Now the clip fits the window whole,
+    // and the room left above and below or at the sides is filled with the
+    // picture's own outer rows stretched to the window's edge (CardTrailer).
+    // No hover zoom: the clip itself moves.
+    return <CardTrailer src={trailer.video} poster={trailer.poster} />;
   }
 
   return CardImageStill({ image });
