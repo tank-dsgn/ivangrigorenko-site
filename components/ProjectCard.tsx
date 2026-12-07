@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import CardImage, { type CardImageData } from "@/components/CardImage";
+import { trailerFor } from "@/lib/trailers";
 
 export type ProjectCardSize = "mobile" | "tablet" | "desktop";
 
@@ -42,7 +43,7 @@ export default function ProjectCard({
   description: string;
   image: ProjectCardImage;
 }) {
-  const picture = <CardImage image={image} />;
+  const picture = <CardImage image={image} trailer={trailerFor(href)} />;
 
   // pre-line: a line break typed into the text by hand is kept
   const tagsText = "text-muted w-min min-w-full self-stretch font-normal whitespace-pre-line uppercase";
