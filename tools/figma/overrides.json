@@ -360,10 +360,13 @@
       "alt": "Pot app flow diagram"
     }
   ],
-  "_nodeSwaps": "Картинка вместо целого узла: узел, выгруженный картинкой (hash), или рамка с ребёнком, залитым картинкой (childImage), становится одной <img> своего размера. Картинка в пропорциях узла, скругление углов запечено. Силуэт в кейсе Mikulich — кадр из трейлера (Animation/mikulich/_frames-final/f00440.png), 08.12.",
+  "_nodeSwaps": "Картинка вместо целого узла: узел, выгруженный картинкой (hash), или рамка с ребёнком, залитым картинкой (childImage), становится одной <img> своего размера. Картинка в пропорциях узла, скругление углов запечено. Силуэт в кейсе Mikulich — кадр из трейлера (Animation/mikulich/_frames-final/f00440.png), 08.12. Инициалы DM на фото доктора — нарисованы той же кистью, что контур силуэта (Animation/mikulich/dm-line/dm_line.py), 08.12; width — ширина рамки, у каждой ширины своя картинка.",
   "nodeSwaps": [
     { "pages": ["mikulich-ru", "mikulich-en"], "hash": "a5640a8720b977ac615098802fc5db17e559c651", "src": "/images/mikulich-silhouette-desktop.webp" },
     { "pages": ["mikulich-ru", "mikulich-en"], "hash": "98d1886f28c4d7b25e7621866ce25763debab98d", "src": "/images/mikulich-silhouette-tablet.webp" },
+    { "pages": ["mikulich-ru", "mikulich-en"], "childImage": "429b5956c6f667c888d0c118319dec5ee70715e4", "width": 440, "src": "/images/mikulich-initials-desktop.webp" },
+    { "pages": ["mikulich-ru", "mikulich-en"], "childImage": "429b5956c6f667c888d0c118319dec5ee70715e4", "width": 325, "src": "/images/mikulich-initials-tablet.webp" },
+    { "pages": ["mikulich-ru", "mikulich-en"], "childImage": "429b5956c6f667c888d0c118319dec5ee70715e4", "width": 335, "src": "/images/mikulich-initials-mobile.webp" },
     { "pages": ["mikulich-ru", "mikulich-en"], "childImage": "c25f0d397b15b15cf387317d772b84f3d8eb6ee4", "src": "/images/mikulich-silhouette-mobile.webp" }
   ],
   "videos": {

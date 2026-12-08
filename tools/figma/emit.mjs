@@ -1135,13 +1135,17 @@ export function createEmitter({
 
     // A hand-made picture in place of a whole node (overrides.json →
     // nodeSwaps): a node exported as an image (`hash`), or a frame holding a
-    // child filled with the given image (`childImage`), becomes one <img> of
+    // child filled with the given image (`childImage`, optionally only at frame
+    // width `width`), becomes one <img> of
     // the node's own size. The picture has the node's proportions, its corner
     // radius baked in.
     const nodeSwap = nodeSwaps.find(
       (r) =>
         (r.hash && node.hash === r.hash) ||
-        (r.childImage && (node.children || []).some((c) => (c.fills || []).some((f) => f.imageRef === r.childImage)))
+        (r.childImage &&
+          // `width`: the same frame at another breakpoint gets its own picture
+          (!r.width || Math.round(node.size?.x ?? 0) === r.width) &&
+          (node.children || []).some((c) => (c.fills || []).some((f) => f.imageRef === r.childImage)))
     );
     const asset = nodeSwap ? { src: nodeSwap.src, width: node.size?.x, height: node.size?.y } : nodeAsset(node, assets);
     if (asset) {
