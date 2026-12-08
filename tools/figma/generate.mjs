@@ -313,6 +313,7 @@ async function main() {
     hoverWords: (overrides.hoverWords || []).filter((r) => r.pages.includes(slug)),
     frameStyles: (overrides.frameStyles || []).filter((r) => r.pages.includes(slug)),
     imageSwaps: (overrides.imageSwaps || []).filter((r) => r.pages.includes(slug)),
+    nodeSwaps: (overrides.nodeSwaps || []).filter((r) => r.pages.includes(slug)),
     videos: overrides.videos || {},
     hrefs: overrides.hrefs || {},
     assets,

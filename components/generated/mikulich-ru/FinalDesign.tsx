@@ -1,5 +1,5 @@
-// Секция «Final Design» — сгенерировано из Figma.
-// Перегенерировать: node tools/figma/generate.mjs mikulich-ru --sections
+// Section "Final Design" — generated from Figma.
+// To regenerate: node tools/figma/generate.mjs mikulich-ru --sections
 
 export default function FinalDesign() {
   return (

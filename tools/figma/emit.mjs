@@ -87,6 +87,7 @@ export function createEmitter({
   hoverWords = [],
   frameStyles = [],
   imageSwaps = [],
+  nodeSwaps = [],
   videos = {},
   hrefs = {},
   resolveVariant = () => null,
@@ -1132,10 +1133,19 @@ export function createEmitter({
     }
     const swapAttr = attrs;
 
-    // An image, or an SVG generated out of Figma, becomes its own <img> tag
-    const asset = nodeAsset(node, assets);
+    // A hand-made picture in place of a whole node (overrides.json →
+    // nodeSwaps): a node exported as an image (`hash`), or a frame holding a
+    // child filled with the given image (`childImage`), becomes one <img> of
+    // the node's own size. The picture has the node's proportions, its corner
+    // radius baked in.
+    const nodeSwap = nodeSwaps.find(
+      (r) =>
+        (r.hash && node.hash === r.hash) ||
+        (r.childImage && (node.children || []).some((c) => (c.fills || []).some((f) => f.imageRef === r.childImage)))
+    );
+    const asset = nodeSwap ? { src: nodeSwap.src, width: node.size?.x, height: node.size?.y } : nodeAsset(node, assets);
     if (asset) {
-      asset.src = resolve(asset.src.replace("/a/", ""));
+      if (!nodeSwap) asset.src = resolve(asset.src.replace("/a/", ""));
       usedAssets.add(asset.src);
       // the node's own opacity is already baked into the image; the group's opacity remains
       const assetOpacity = node.groupOpacity != null && node.groupOpacity !== 1 ? node.groupOpacity : null;

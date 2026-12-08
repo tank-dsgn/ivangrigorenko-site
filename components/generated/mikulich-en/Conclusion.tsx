@@ -1,5 +1,5 @@
-// Секция «Conclusion» — сгенерировано из Figma.
-// Перегенерировать: node tools/figma/generate.mjs mikulich-en --sections
+// Section "Conclusion" — generated from Figma.
+// To regenerate: node tools/figma/generate.mjs mikulich-en --sections
 
 export default function Conclusion() {
   return (

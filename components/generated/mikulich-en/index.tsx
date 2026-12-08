@@ -1,4 +1,4 @@
-// Порядок секций страницы mikulich-en. Сгенерировано.
+// The order of the sections on mikulich-en. Generated.
 
 import Hero from "./Hero";
 import Overview from "./Overview";

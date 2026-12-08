@@ -1,5 +1,5 @@
-// Секция «Style» — сгенерировано из Figma.
-// Перегенерировать: node tools/figma/generate.mjs mikulich-ru --sections
+// Section "Style" — generated from Figma.
+// To regenerate: node tools/figma/generate.mjs mikulich-ru --sections
 
 export default function Style() {
   return (

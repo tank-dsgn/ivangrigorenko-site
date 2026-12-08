@@ -1,5 +1,5 @@
-// Секция «Research» — сгенерировано из Figma.
-// Перегенерировать: node tools/figma/generate.mjs mikulich-ru --sections
+// Section "Research" — generated from Figma.
+// To regenerate: node tools/figma/generate.mjs mikulich-ru --sections
 
 export default function Research() {
   return (
