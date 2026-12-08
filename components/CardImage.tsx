@@ -26,7 +26,7 @@ export default function CardImage({ image, trailer }: { image: CardImageData; tr
     // The trailer's poster takes the still image's place, and the clip plays
     // over it, both filling the window (CardTrailer). No hover zoom: the clip
     // itself moves.
-    return <CardTrailer src={trailer.video} poster={trailer.poster} />;
+    return <CardTrailer cuts={trailer.cuts} first={trailer.first} />;
   }
 
   return CardImageStill({ image });

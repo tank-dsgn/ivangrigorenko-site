@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { TrailerCut } from "@/lib/trailers";
 
 /**
  * The trailer in a card window: its poster, and the clip playing over it
@@ -15,15 +16,35 @@ import { useEffect, useRef } from "react";
  * crosses the middle of the screen, and stops, back on the poster, once the
  * next card takes its place.
  *
- * The poster and the clip fill the window from the centre. A window of other
- * proportions than the clip's crops its edges; fitting the clip whole and
- * filling the room left over with its blurred edge colour was tried and
- * turned down by Ivan (2026-12-07): no fields around the clip.
+ * Each clip comes in two cuts, wide and square (lib/trailers.ts). The card
+ * measures its window and plays the cut whose proportions are closest, so the
+ * crop at the edges stays small; the poster and the clip fill the window from
+ * the centre. Fitting the clip whole and filling the room left over with its
+ * blurred edge colour was tried and turned down by Ivan (2026-12-07): no
+ * fields around the clip (2026-12-08).
  *
  * Off when the visitor asks for reduced motion: then only the poster.
  */
-export default function CardTrailer({ src, poster }: { src: string; poster: string }) {
+export default function CardTrailer({ cuts, first }: { cuts: TrailerCut[]; first: number }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [i, setI] = useState(first);
+
+  // the cut closest to the window's proportions
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const pick = () => {
+      const { width, height } = el.getBoundingClientRect();
+      if (!width || !height) return;
+      const off = (c: TrailerCut) => Math.abs(Math.log(width / height / c.aspect));
+      setI(cuts.reduce((b, c, k) => (off(c) < off(cuts[b]) ? k : b), 0));
+    };
+    pick();
+    const watch = new ResizeObserver(pick);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [cuts]);
 
   useEffect(() => {
     const video = ref.current;
@@ -80,10 +101,10 @@ export default function CardTrailer({ src, poster }: { src: string; poster: stri
   }, []);
 
   return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div ref={box} className="pointer-events-none absolute inset-0" aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={poster}
+        src={cuts[i].poster}
         alt=""
         loading="lazy"
         decoding="async"
@@ -91,7 +112,7 @@ export default function CardTrailer({ src, poster }: { src: string; poster: stri
       />
       <video
         ref={ref}
-        src={src}
+        src={cuts[i].video}
         muted
         loop
         playsInline
