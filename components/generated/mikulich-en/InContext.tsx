@@ -16,7 +16,9 @@ export default function InContext() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Business Cards`}</p>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden" }}>
-                <div style={{ alignSelf: "stretch", aspectRatio: "335 / 176.57", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/147770bf9dde2b1358d8698976cf1c156e11ca30.webp)" }} />
+                <div style={{ alignSelf: "stretch", aspectRatio: "1920 / 1012", position: "relative", overflow: "hidden" }}>
+                  <img src="/images/mikulich-business-cards.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+                </div>
               </div>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
@@ -43,7 +45,9 @@ export default function InContext() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Business Cards`}</p>
               <div style={{ alignSelf: "stretch", aspectRatio: "720 / 380", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "16px", overflow: "hidden" }}>
-                <div style={{ alignSelf: "stretch", aspectRatio: "335 / 176.57", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/147770bf9dde2b1358d8698976cf1c156e11ca30.webp)" }} />
+                <div style={{ alignSelf: "stretch", aspectRatio: "1920 / 1012", position: "relative", overflow: "hidden" }}>
+                  <img src="/images/mikulich-business-cards.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+                </div>
               </div>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
@@ -70,7 +74,9 @@ export default function InContext() {
             <div style={{ alignSelf: "stretch", height: "575px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Business Cards`}</p>
               <div data-lightbox="" role="button" tabIndex={0} style={{ alignSelf: "stretch", height: "541px", flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "24px", overflow: "hidden", cursor: "zoom-in" }}>
-                <div style={{ width: "1035.89px", height: "546px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/147770bf9dde2b1358d8698976cf1c156e11ca30.webp)" }} />
+                <div style={{ width: "1035.89px", height: "546px", flexShrink: 0, position: "relative", overflow: "hidden", aspectRatio: "1920 / 1012" }}>
+                  <img src="/images/mikulich-business-cards.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+                </div>
                 <div style={{ flex: "1 0 0px", minHeight: "1px", alignSelf: "stretch", height: "1px", flexShrink: 0, background: "#7893a8", borderRadius: "24px" }} />
               </div>
             </div>

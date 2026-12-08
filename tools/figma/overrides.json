@@ -334,6 +334,15 @@
   "imageSwaps": [
     {
       "pages": [
+        "mikulich-ru",
+        "mikulich-en"
+      ],
+      "from": "147770bf9dde2b1358d8698976cf1c156e11ca30",
+      "src": "/images/mikulich-business-cards.webp",
+      "aspect": "1920 / 1012"
+    },
+    {
+      "pages": [
         "vv-ru",
         "vv-en"
       ],
