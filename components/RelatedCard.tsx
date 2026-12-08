@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import CardImage, { type CardImageData } from "@/components/CardImage";
-import { trailerFor } from "@/lib/trailers";
 
 export type RelatedCardSize = "mobile" | "tablet" | "desktop";
 
@@ -43,7 +42,7 @@ export default function RelatedCard({
           className={`${window_} ease-figma group-hover:shadow-thumb-hover h-[283px] w-[304px] rounded-3xl transition-[translate,box-shadow] duration-300 group-hover:-translate-y-1.5`}
           style={frame}
         >
-          <CardImage image={image} trailer={trailerFor(href, true)} />
+          <CardImage image={image} />
         </div>
         <p
           className={`${text} ease-figma group-hover:text-accent text-[14px] leading-5 transition-[translate,color,font-weight] duration-300 group-hover:-translate-y-1.5 group-hover:font-semibold`}
@@ -60,7 +59,7 @@ export default function RelatedCard({
         className={`${window_} h-[280px] self-stretch ${size === "tablet" ? "rounded-2xl" : "rounded-xl"}`}
         style={frame}
       >
-        <CardImage image={image} trailer={trailerFor(href, true)} />
+        <CardImage image={image} />
       </div>
       <p className={`${text} text-[12px] leading-4`}>{label}</p>
     </Link>

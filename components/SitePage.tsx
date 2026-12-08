@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import KeepPlace from "@/components/KeepPlace";
 import Lightbox from "@/components/Lightbox";
 import ScrollEffects from "@/components/ScrollEffects";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -42,6 +43,7 @@ export default function SitePage({
       <main className="pt-14 xl:pt-20">{children}</main>
       {hasFooter && <Footer lang={lang} />}
       <SmoothScroll />
+      <KeepPlace />
       <ScrollEffects />
       <StateGroups />
       <Lightbox />

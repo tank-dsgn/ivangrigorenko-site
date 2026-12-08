@@ -8,6 +8,7 @@ import { findPage, menuHref } from "@/lib/pages";
 import MenuToggle from "@/components/MenuToggle";
 import Logo from "@/components/Logo";
 import { scrollToTop } from "@/components/SmoothScroll";
+import { savePlace } from "@/components/KeepPlace";
 
 const linkBase =
   "px-3 py-2 text-[16px] leading-6 font-semibold transition-colors duration-200 ease-figma";
@@ -41,7 +42,7 @@ export default function Header({
   const langSwitch =
     lang === "ru" ? (
       <>
-        <Link href={altHref} className="text-muted hover:text-accent ease-figma px-1 py-2 text-[16px] leading-6 font-semibold transition-colors duration-200">
+        <Link href={altHref} scroll={false} onClick={() => savePlace(altHref)} className="text-muted hover:text-accent ease-figma px-1 py-2 text-[16px] leading-6 font-semibold transition-colors duration-200">
           EN
         </Link>
         <span className="text-muted px-1 text-[16px] leading-6 font-semibold">/</span>
@@ -51,7 +52,7 @@ export default function Header({
       <>
         <span className="text-accent px-1 py-2 text-[16px] leading-6 font-semibold">EN</span>
         <span className="text-muted px-1 text-[16px] leading-6 font-semibold">/</span>
-        <Link href={altHref} className="text-muted hover:text-accent ease-figma px-1 py-2 text-[16px] leading-6 font-semibold transition-colors duration-200">
+        <Link href={altHref} scroll={false} onClick={() => savePlace(altHref)} className="text-muted hover:text-accent ease-figma px-1 py-2 text-[16px] leading-6 font-semibold transition-colors duration-200">
           RU
         </Link>
       </>
@@ -87,7 +88,7 @@ export default function Header({
 
       <div className="hidden items-center xl:flex">{langSwitch}</div>
 
-      <MenuToggle href={menu} label={s.menuOpen} open={false} className="xl:hidden" />
+      <MenuToggle href={menu} label={s.menuOpen} open={false} className="xl:hidden" onOpen={() => savePlace(altHref)} />
     </header>
   );
 }

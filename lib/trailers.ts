@@ -7,10 +7,15 @@
  * Every clip comes in two cuts, each composed for its own window, so nothing
  * that matters is cropped away (2026-12-07):
  * - wide, 1096×800 (1.37): the home page cards, 548×400 on a desktop;
- * - square, 640×598 (1.07): the "See also" cards, 304×283. Composed anew,
- *   not cropped from the wide one: the whole screen with more of the
- *   background above and below (Animation/site/square).
+ * - square, 640×598 (1.07): composed anew, not cropped from the wide one: the
+ *   whole screen with more of the background above and below
+ *   (Animation/site/square). Plays in the home page cards at about 1024 wide,
+ *   where the window is 384×320.
  * The card plays the cut closest to its window's proportions (CardTrailer).
+ *
+ * Home page only. The "See also" cards had them too, and Ivan sent them back
+ * to the still images (2026-12-08): in those small windows the clips sit
+ * poorly.
  */
 export type TrailerCut = {
   video: string;
@@ -32,11 +37,8 @@ const cuts = (project: string): TrailerCut[] => [
 
 const projects = ["eazychange", "autotor", "pot", "ostral", "vv", "mikulich"];
 
-/**
- * The trailer of the case a card leads to: "/pot-ru" → pot. `square`: the
- * card's window is near-square ("See also"), so it starts on the square cut.
- */
-export const trailerFor = (href: string, square = false): Trailer | undefined => {
+/** The trailer of the case a card leads to: "/pot-ru" → pot */
+export const trailerFor = (href: string): Trailer | undefined => {
   const project = href.replace(/^\//, "").replace(/-(ru|en)$/, "");
-  return projects.includes(project) ? { cuts: cuts(project), first: square ? 1 : 0 } : undefined;
+  return projects.includes(project) ? { cuts: cuts(project), first: 0 } : undefined;
 };

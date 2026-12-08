@@ -16,13 +16,27 @@ const MS = 200;
  * The bars are 20×2 at a 7px pitch, as in the design file's burger; the cross
  * they form is about 14×14, also as in the design file.
  */
-export default function MenuToggle({ href, label, open, className = "" }: { href: string; label: string; open: boolean; className?: string }) {
+export default function MenuToggle({
+  href,
+  label,
+  open,
+  className = "",
+  onOpen,
+}: {
+  href: string;
+  label: string;
+  open: boolean;
+  className?: string;
+  /** runs as the burger is pressed, before the menu screen opens */
+  onOpen?: () => void;
+}) {
   const router = useRouter();
   const [shown, setShown] = useState(open);
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    onOpen?.();
     setShown(!open);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.setTimeout(() => router.push(href), reduce ? 0 : MS);

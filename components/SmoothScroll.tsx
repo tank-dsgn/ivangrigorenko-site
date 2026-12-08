@@ -27,6 +27,12 @@ export function scrollToTop() {
   else window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/** Jump to a spot at once, telling Lenis too, so the next wheel step starts from there (KeepPlace) */
+export function jumpTo(y: number) {
+  if (instance) instance.scrollTo(y, { immediate: true, force: true });
+  else window.scrollTo({ top: y, behavior: "instant" });
+}
+
 export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
