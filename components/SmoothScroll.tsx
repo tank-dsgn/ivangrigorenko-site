@@ -27,6 +27,26 @@ export function scrollToTop() {
   else window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/** Glide to a spot with the page's own motion (the scroll proto rolls Final screens to the next group).
+ *  lock: the wheel does nothing until the glide ends */
+export function glideTo(y: number, duration = 0.9, lock = false) {
+  // ease-out: picks the motion up at speed and settles, so it reads as the scroll carrying on
+  if (instance) instance.scrollTo(y, { duration, lock, easing: (t) => 1 - Math.pow(1 - t, 3) });
+  else window.scrollTo({ top: y, behavior: "smooth" });
+}
+
+/** Where the page is heading: Lenis's target, or the plain scroll without it */
+export function scrollTarget() {
+  return instance ? instance.targetScroll : window.scrollY;
+}
+
+type WheelData = { deltaX: number; deltaY: number; event: WheelEvent | TouchEvent };
+let wheelFilter: ((d: WheelData) => boolean) | null = null;
+/** A page may tame the wheel (the scroll proto): change d.deltaY, or return false to drop the step */
+export function setWheelFilter(f: ((d: WheelData) => boolean) | null) {
+  wheelFilter = f;
+}
+
 /** Jump to a spot at once, telling Lenis too, so the next wheel step starts from there (KeepPlace) */
 export function jumpTo(y: number) {
   if (instance) instance.scrollTo(y, { immediate: true, force: true });
@@ -54,16 +74,18 @@ export default function SmoothScroll() {
       if (event.cancelable) event.preventDefault();
       return false;
     };
-    const virtualScroll = ({ event }: { event: WheelEvent | TouchEvent }) => {
+    const filtered = (data: WheelData) => (!wheelFilter || wheelFilter(data) ? true : swallow(data.event));
+    const virtualScroll = (data: WheelData) => {
+      const { event } = data;
       if (event.type !== "wheel") return true;
       if (leaving) return swallow(event);
-      if (!tail) return true;
+      if (!tail) return filtered(data);
       const now = performance.now();
       const gap = now - last;
       last = now;
       if (gap <= GAP) return swallow(event);
       tail = false;
-      return true;
+      return filtered(data);
     };
 
     const lenis = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true, virtualScroll });
