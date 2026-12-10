@@ -252,9 +252,15 @@ export default function ScrollStory() {
       const after = document.createElement("div");
       after.style.height = i && !narrow ? `${HOLD}px` : "0";
       sec.after(after); afterOf.set(sec, after); cleanups.push(() => after.remove());
-      const h = sec.offsetHeight;
       sec.style.position = "sticky";
-      sec.style.top = `${Math.min(HEAD, vh() - h)}px`;       // длинная — прилипает, когда дошла до низа
+      // длинная — прилипает, когда дошла до низа. Высота меняется, когда догружаются картинки
+      // и когда сцены добавляют запас прокрутки (Final screens) — место прилипания следует за ней,
+      // иначе секция встаёт раньше, чем доиграла
+      const fitTop = () => { sec.style.top = `${Math.min(HEAD, vh() - sec.offsetHeight)}px`; };
+      fitTop();
+      const ro = new ResizeObserver(fitTop); ro.observe(sec);
+      addEventListener("resize", fitTop);
+      cleanups.push(() => { ro.disconnect(); removeEventListener("resize", fitTop); });
       sec.style.zIndex = String(i + 1);
       if (i) { sec.style.background = pageBg(sec); sec.style.boxShadow = "0 -20px 40px -20px rgba(13,18,46,.22)"; }
       const dim = document.createElement("div");
@@ -297,6 +303,17 @@ export default function ScrollStory() {
         if (!sec) continue;
         sec.querySelectorAll(".ss-text, .ss-head").forEach((e) => e.classList.remove("ss-text", "ss-head"));
         sec.style.willChange = "transform";
+        // место полосы, пока она не доехала, — фон секции над ней (Design System), а не то,
+        // что стоит в стопке под страницей (иначе сквозь щель видна последняя группа Final screens)
+        const prev = sections[sections.indexOf(sec) - 1];
+        if (side > 0 && prev) {
+          const slot = document.createElement("div");
+          Object.assign(slot.style, { position: "absolute", left: "0", right: "0", top: "100%", background: pageBg(prev), pointerEvents: "none" });
+          const fit = () => { slot.style.height = `${sec.offsetHeight}px`; };
+          fit(); prev.appendChild(slot);
+          const ro = new ResizeObserver(fit); ro.observe(sec);
+          cleanups.push(() => { ro.disconnect(); slot.remove(); });
+        }
         let cur = -1, target = 0, last = 0, loop = 0;
         const paint = () => { sec.style.translate = `${side * (1 - io(cur)) * 100}% 0`; };
         const step = (now: number) => {
