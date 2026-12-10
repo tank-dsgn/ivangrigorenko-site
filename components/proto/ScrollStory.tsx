@@ -67,6 +67,7 @@ export default function ScrollStory() {
       "see also": "смотрите также", personas: "персоны", "information architecture": "информационная архитектура",
       "logo design": "разработка логотипа", renaming: "смена названия", "final screens": "финальные экраны",
       "design system": "дизайн система", "problem statement": "описание задачи", conclusion: "заключение",
+      research: "исследование", "paper prototypes": "бумажные прототипы",
     };
     const startsAs = (x: HTMLElement, name: string) => {
       const t = (x.innerText || "").trim().toLowerCase();
@@ -124,6 +125,8 @@ export default function ScrollStory() {
     // edge — своя граница (позиция прокрутки), если ждать надо не следующую секцию
     type Wait = { sec: HTMLElement; ready: () => boolean; finish: () => void; edge?: () => number };
     const waits: Wait[] = [];
+    // то же при прокрутке вверх: страница встаёт на edge и ждёт, пока сцена отыграет назад
+    const upWaits: { ready: () => boolean; finish: () => void; edge: () => number }[] = [];
     const waitEdge = (w: Wait) => {
       if (w.edge) return w.edge();
       const next = sections[sections.indexOf(w.sec) + 1];
@@ -135,6 +138,15 @@ export default function ScrollStory() {
     // ── скорость колеса, как у oryzo: медленно — один к одному, быстро и средне — одинаково.
     // У колеса есть «запас» шагов, он пополняется с постоянной скоростью; резкий взмах
     // не уносит страницу дальше, чем средний.
+    // Иван, 10.12: медленное колесо — только там, где посреди экрана сцена по скроллу.
+    // В секциях без анимации прокрутка как на всём сайте (главная): без ограничителя.
+    // Прилипшие секции формально «в экране», даже когда их накрыли, — поэтому смотрим,
+    // что реально видно в точке посреди экрана
+    const slowEls: HTMLElement[] = [sections[0], sections[1], find("problem statement"), find("logo design"), find("renaming"), find("conclusion")].filter((x): x is HTMLElement => !!x);
+    const slowHere = (dir: number) => (dir > 0 ? [0.5, 0.85] : [0.15, 0.5]).some((k) => {
+      const hit = document.elementFromPoint(innerWidth / 2, vh() * k);
+      return !!hit && slowEls.some((e) => e.contains(hit));
+    });
     if (desktop) {
       const RATE = 3.2, CAP = 260;   // пикселей в миллисекунду; запас на один рывок
       let bucket = CAP, lastEvt = 0, tail = false;
@@ -146,10 +158,12 @@ export default function ScrollStory() {
         if (now < gateUntil) { tail = true; return false; }
         if (tail) { if (gap < 160) return false; tail = false; }
         bucket = Math.min(CAP, bucket + gap * RATE);
-        const m = Math.min(Math.abs(d.deltaY), bucket);
-        bucket -= m;
-        if (m < 0.5) return false;
-        d.deltaY = Math.sign(d.deltaY) * m;
+        if (slowHere(Math.sign(d.deltaY))) {
+          const m = Math.min(Math.abs(d.deltaY), bucket);
+          bucket -= m;
+          if (m < 0.5) return false;
+          d.deltaY = Math.sign(d.deltaY) * m;
+        }
         if (d.deltaY > 0) for (const w of waits) {
           const yb = waitEdge(w);
           const tgt = scrollTarget();
@@ -158,6 +172,15 @@ export default function ScrollStory() {
           const room = yb - tgt;
           if (room < 0.5) return false;
           d.deltaY = room;
+        }
+        if (d.deltaY < 0) for (const w of upWaits) {
+          const yb = w.edge();
+          const tgt = scrollTarget();
+          if (scrollY < yb - 4 || tgt + d.deltaY >= yb || w.ready()) continue;
+          w.finish();                                      // дошли до края сверху вниз по ленте — сцена играет назад
+          const room = tgt - yb;
+          if (room < 0.5) return false;
+          d.deltaY = -room;
         }
         return true;
       });
@@ -172,24 +195,20 @@ export default function ScrollStory() {
         hist.push([now, scrollY]);
         while (hist.length && now - hist[0][0] > 250) hist.shift();
       };
-      const speed = () => (hist.length < 2 ? 0 : Math.abs(hist[hist.length - 1][1] - hist[0][1]) / Math.max(1, hist[hist.length - 1][0] - hist[0][0]));
       const settle = () => {
-        // Overview застрял между шапкой и низом экрана — герой наполовину: докатываем всегда,
-        // даже после лёгкого полуоборота колеса, чтобы логотип с подписью доехали до конца
-        const ov = stackSecs.length ? sections[1] : undefined, ot = ov ? secTop(ov) : 0;
-        const heroMid = !!ov && ot > HEAD + 6 && ot < vh() - 6;
         if (performance.now() < gliding || performance.now() < gateUntil + 300) return;
-        if (!heroMid && speed() < 0.35) return;     // < 350 px/с — человек целится сам
+        // любое движение колеса доводит до места в свою сторону — даже один слабый щелчок
+        // (раньше при скорости ниже 350 px/с не доводило, и приходилось докручивать; Иван, 10.12)
         for (const f of snaps) {
           const t = f(scrollY, dir);
           if (t !== null && Math.abs(t - scrollY) > 4) {
             if (blocked(t)) return;   // докатывание не перескакивает через ожидание
-            const d = Math.abs(t - scrollY), dur = Math.min(1.4, 0.7 + d / 1400);
+            const d = Math.abs(t - scrollY), dur = Math.min(0.85, 0.4 + d / 2200);   // быстрее, чем было (0,7–1,4 с)
             gliding = performance.now() + dur * 1000 + 150; glideTo(t, dur); return;
           }
         }
       };
-      const onWheel = () => { clearTimeout(idle); idle = window.setTimeout(settle, 110); };
+      const onWheel = () => { clearTimeout(idle); idle = window.setTimeout(settle, 90); };
       addEventListener("scroll", onScrollSample, { passive: true });
       addEventListener("wheel", onWheel, { passive: true });
       cleanups.push(() => { removeEventListener("scroll", onScrollSample); removeEventListener("wheel", onWheel); clearTimeout(idle); });
@@ -213,11 +232,26 @@ export default function ScrollStory() {
     const dsIdx = sections.findIndex((x) => startsAs(x, "design system"));
     const stackSecs = desktop && dsIdx > 0 ? sections.slice(0, dsIdx + 1) : [];
     const HEAD = 80, HOLD = Math.round(vh() * 0.3);
+    // Иван, 10.12 (запись 20:33): у этих секций эффекты по прокрутке убраны — обычная прокрутка,
+    // без прилипания, без наезда на соседей, без появлений текста и картинок. Секция прилипает
+    // и её накрывает следующая только там, где обе соседки с эффектом (Логотип → Смена названия →
+    // Финальные экраны); Описание задачи и Заключение по-прежнему въезжают сбоку
+    const plain = (x?: HTMLElement) => !!x && ["research", "information architecture", "paper prototypes", "design system"].some((n) => startsAs(x, n));
+    const keep = (i: number) => !!sections[i] && !plain(sections[i]) && i < stackSecs.length;
     // тёмная полоса и секция перед ней идут обычным потоком, без прилипания: полоса появляется
     // строго под своей секцией (Overview, Design System), следом идёт следующая
     const isBand = (x?: HTMLElement) => !!x && ["problem statement", "conclusion"].some((n) => startsAs(x, n));
     const inFlow = (i: number) => i > 0 && (isBand(sections[i]) || isBand(sections[i + 1]));
     stackSecs.forEach((sec, i) => {
+      if (i > 0 && (!keep(i) || !keep(i + 1))) {
+        // обычный поток: секция просто едет вместе со страницей
+        const after = document.createElement("div"); after.style.height = "0";
+        sec.after(after); afterOf.set(sec, after); cleanups.push(() => after.remove());
+        sec.style.position = "relative"; sec.style.zIndex = String(i + 1); sec.style.background = pageBg(sec);
+        // наезжает на прилипшую (Финальные экраны на Смену названия) — тень по верхнему краю, как было
+        if (sections[i - 1].style.position === "sticky") sec.style.boxShadow = "0 -20px 40px -20px rgba(13,18,46,.22)";
+        return;
+      }
       if (inFlow(i)) {
         const after = document.createElement("div"); after.style.height = "0";
         sec.after(after); afterOf.set(sec, after); cleanups.push(() => after.remove());
@@ -262,7 +296,10 @@ export default function ScrollStory() {
       addEventListener("resize", fitTop);
       cleanups.push(() => { ro.disconnect(); removeEventListener("resize", fitTop); });
       sec.style.zIndex = String(i + 1);
-      if (i) { sec.style.background = pageBg(sec); sec.style.boxShadow = "0 -20px 40px -20px rgba(13,18,46,.22)"; }
+      // тень по верхнему краю — только когда секция наезжает на прилипшую предыдущую.
+      // Разработка логотипа идёт после простых секций и ни на что не наезжает — без тени (Иван, 10.12)
+      const coversPrev = i > 0 && sections[i - 1].style.position === "sticky";
+      if (i) { sec.style.background = pageBg(sec); if (coversPrev) sec.style.boxShadow = "0 -20px 40px -20px rgba(13,18,46,.22)"; }
       const dim = document.createElement("div");
       Object.assign(dim.style, { position: "absolute", inset: "0", background: "#0d122e", opacity: "0", pointerEvents: "none", zIndex: "40" });
       sec.appendChild(dim);
@@ -336,7 +373,9 @@ export default function ScrollStory() {
     // ── 0в. Problem statement и Conclusion — блоки-остановки: проскочить нельзя.
     // Подъехали к блоку (вниз или вверх) — страница сама мягко доводит его до середины
     // экрана и держит, пока он въезжает и сеть отыгрывает. Потом колесо снова работает.
-    if (stackSecs.length) {
+    // Иван, 10.12: «каждый scroll должен работать» — остановки, которые держали колесо, сняты
+    const GATES = false as boolean;
+    if (stackSecs.length && GATES) {
       for (const name of ["problem statement", "conclusion"]) {
         const sec = find(name);
         if (!sec) continue;
@@ -426,7 +465,9 @@ export default function ScrollStory() {
     const personas = find("personas");
     const flowLabel = personas && [...personas.querySelectorAll("p")].find((p) => /core user flow|основной поток/i.test(p.innerText));
     const flowRow = flowLabel?.nextElementSibling?.firstElementChild as HTMLElement | undefined;
-    if (flowRow) {
+    // Иван, 10.12: анимацию основного потока убрать совсем (потом, возможно, — горизонтальная прокрутка)
+    const FLOW_CAMERA = false;
+    if (flowRow && FLOW_CAMERA) {
       // общее появление текста (CSS-анимация) перебило бы своё — снимаем его внутри ряда
       flowRow.querySelectorAll(".ss-text, .ss-media").forEach((e) => e.classList.remove("ss-text", "ss-media"));
       // Двигается камера, а не карточки. Блок — один предмет: камера наезжает на начало
@@ -630,30 +671,42 @@ export default function ScrollStory() {
           showIcon(icon2, p, 0.5);
           showWord(word2, p, 0.57, 0.03);
         };
-        // сглаживание по времени: рывок колеса не перескакивает через буквы
-        // логотип попал в поле зрения — цепочка идёт сама, ровным темпом, до конца.
-        // Ушёл ниже экрана (прокрутили назад) — всё прячется к следующему разу
-        const PLAY = 2.6;   // секунд на всю цепочку
-        let cur = 0, last = 0, loop = 0, playing = false, endAt = 0;
+        // сглаживание по времени: рывок колеса не перескакивает через буквы.
+        // Логотип поднялся в поле зрения — цепочка идёт вперёд сама, ровным темпом.
+        // Прокрутили вверх и логотип опустился обратно — цепочка так же разбирается назад
+        // (Иван, 10.12: раньше при прокрутке вверх всё пропадало разом). Темп — 1,7 с вместо 2,6
+        const PLAY = 1.7;   // секунд на всю цепочку
+        let cur = 0, last = 0, loop = 0, want = 0, endAt = 0;
         const step = (now: number) => {
           const dt = Math.min(0.1, (now - last) / 1000); last = now;
-          cur = Math.min(1, cur + dt / PLAY);
+          cur = clamp(cur + Math.sign(want - cur) * dt / PLAY);
           if (cur >= 1 && !endAt) endAt = performance.now();
+          if (cur < 1) endAt = 0;
           paint(cur);
-          loop = cur < 1 ? requestAnimationFrame(step) : 0;
+          loop = cur !== want ? requestAnimationFrame(step) : 0;
         };
-        const start = () => { if (playing) return; playing = true; last = performance.now(); loop = requestAnimationFrame(step); };
+        const go = (w: number) => {
+          want = w;
+          if (cur !== want && !loop) { last = performance.now(); loop = requestAnimationFrame(step); }
+        };
+        // по направлению прокрутки: вниз — собирается, вверх — разбирается, пока логотип
+        // на экране и его не закрыла следующая секция. Секция прилипает, поэтому логотип
+        // стоит на месте и до нижнего края не доходит — ждать края нельзя (Иван, 10.12)
+        const nextSec = sections[sections.indexOf(ren!) + 1];
+        let lastY = scrollY, upAcc = 0;
         const upd = () => {
-          const r = svg.getBoundingClientRect();
-          if (r.top >= vh()) {
-            if (playing || cur) { playing = false; cancelAnimationFrame(loop); loop = 0; cur = 0; endAt = 0; paint(0); }
-            return;
-          }
-          if (r.top < vh() - r.height * 0.6) start();
+          const r = svg.getBoundingClientRect(), dy = scrollY - lastY; lastY = scrollY;
+          if (dy < 0) upAcc -= dy; else if (dy > 0) upAcc = 0;
+          const covered = !!nextSec && nextSec.getBoundingClientRect().top < r.bottom;
+          const inView = r.top < vh() - r.height * 0.6 && r.bottom > HEAD;
+          if (r.top >= vh() - r.height * 0.6) { if (dy < 0) go(0); return; }   // ушёл вниз — к следующему разу пусто
+          if (!inView || covered) return;
+          if (dy > 0 || (dy === 0 && cur === 0 && want === 0)) go(1);   // dy 0 — открыли страницу на этом месте
+          else if (upAcc > 24) go(0);
         };
         paint(0);
         onScroll.push(upd);
-        if (desktop) waits.push({ sec: ren!, ready: () => endAt > 0 && performance.now() - endAt > 400, finish: start });
+        void endAt;   // ожидания (страница не пускала дальше, пока логотип не доиграл) сняты — Иван, 10.12
         cleanups.push(() => cancelAnimationFrame(loop));
         req();
       })();
@@ -672,6 +725,11 @@ export default function ScrollStory() {
       let bg = "#fff";
       for (let e: HTMLElement | null = box; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== "rgba(0, 0, 0, 0)") { bg = c; break; } }
       const stack = kids;                           // вступление-обложка, экраны и Terms of Use — все одинаково
+      // Иван, 10.12 (вечер): группы экранов после обложки — без анимации, обычная прокрутка:
+      // не прилипают, не накрывают друг друга, не гаснут, без доводки и без появлений.
+      // Обложка «Финальные экраны» со своим превращением в ноутбук остаётся
+      const GROUPS = false as boolean;
+      if (!GROUPS) stack.slice(1).forEach((k) => k.querySelectorAll(".ss-text, .ss-head, .ss-media").forEach((e) => e.classList.remove("ss-text", "ss-head", "ss-media")));
       // каждая группа стоит так, чтобы её содержимое (подпись + экраны) было по центру
       // видимой части под шапкой; белые поля группы уходят под шапку
       const measure = (k: HTMLElement) => {
@@ -711,6 +769,7 @@ export default function ScrollStory() {
       const exts: HTMLElement[] = [], shades: HTMLElement[] = [];
       const SHADOW = "0 -24px 48px -24px rgba(13,18,46,.18)";
       const place = (i: number) => {
+        if (!GROUPS) return;
         const k = stack[i], up = Math.max(0, stick[i] - 80);
         k.style.top = `${stick[i]}px`;
         if (exts[i]) exts[i].style.height = `${up}px`;
@@ -727,7 +786,7 @@ export default function ScrollStory() {
       const t1 = window.setTimeout(remeasure, 800), t2 = window.setTimeout(remeasure, 2500);
       document.fonts?.ready.then(() => { if (!dead) remeasure(); });
       cleanups.push(() => { box.removeEventListener("load", remeasure, true); removeEventListener("resize", onResize); clearTimeout(rz); clearTimeout(t1); clearTimeout(t2); });
-      stack.forEach((k, i) => {
+      if (GROUPS) stack.forEach((k, i) => {
         k.style.position = "sticky"; k.style.top = `${stick[i]}px`; k.style.zIndex = String(i + 1);
         k.style.background = bg;
         const e = document.createElement("div");
@@ -739,7 +798,8 @@ export default function ScrollStory() {
       const GAP = Math.round(vh() * 0.4);    // время рассмотреть экран
       const SPAN = Math.max(...stack.map((k) => k.offsetHeight)) + GAP;
       const marks = stack.map((k, i) => {
-        if (i < stack.length - 1) k.style.marginBottom = `${SPAN - k.offsetHeight}px`;
+        if (!GROUPS) { /* без запаса прокрутки */ }
+        else if (i < stack.length - 1) k.style.marginBottom = `${SPAN - k.offsetHeight}px`;
         else {
           // у последней отступ схлопнулся бы с родителем и прилипать было бы негде — ставим распорку
           const tail = document.createElement("div"); tail.style.height = `${SPAN - k.offsetHeight}px`;
@@ -748,14 +808,14 @@ export default function ScrollStory() {
         const m = document.createElement("div"); m.style.height = "0"; k.before(m); cleanups.push(() => m.remove());
         return m;
       });
-      stack.forEach((k, i) => {
+      if (GROUPS) stack.forEach((k, i) => {
         const d = document.createElement("div");
         Object.assign(d.style, { position: "absolute", left: "0", right: "0", top: "0", bottom: "0", background: "#0d122e", opacity: "0", pointerEvents: "none", zIndex: "40" });
         k.appendChild(d); cleanups.push(() => d.remove()); shades[i] = d;
       });
       stack.forEach((_, i) => place(i));
       // докатывание между группами — в сторону движения
-      snaps.unshift((y, dir) => {
+      if (GROUPS) snaps.unshift((y, dir) => {
         const ys = marks.map((m, i) => m.getBoundingClientRect().top + scrollY - stick[i]);
         if (y < ys[0] - 2 || y > ys[ys.length - 1] + 2) return null;
         if (ys.some((t) => Math.abs(t - y) < 6)) return null;
@@ -763,7 +823,7 @@ export default function ScrollStory() {
         if (dir < 0) k = Math.max(0, k - 1);
         return ys[k];
       });
-      onScroll.push(() => {
+      if (GROUPS) onScroll.push(() => {
         stack.forEach((k, i) => {
           const next = stack[i + 1];
           if (!next) return;   // Terms of Use — последняя, её накрывает следующая секция
@@ -783,6 +843,7 @@ export default function ScrollStory() {
       // (он того же цвета), ноутбук уменьшается до обычного, текст темнеет, проявляется
       // надпись EAZYCHANGE — и дальше наезжают группы экранов
       const cover = stack[0];
+      slowEls.push(cover);   // обложка «Финальные экраны» — сцена; группы после неё — обычная прокрутка
       const imgs = [...cover.querySelectorAll<HTMLImageElement>("img")].sort((x, y) => y.offsetWidth * y.offsetHeight - x.offsetWidth * x.offsetHeight);
       const lap = imgs[0]?.parentElement, mark = imgs[1];
       const texts = [...cover.querySelectorAll<HTMLElement>("p")];
@@ -794,6 +855,8 @@ export default function ScrollStory() {
         // фон затемнён для контраста текста
         Object.assign(dark.style, { position: "absolute", inset: "0", background: "linear-gradient(rgba(4,6,26,.5), rgba(4,6,26,.5)), url(/proto/eazychange/final-cover-bg.webp) center / cover no-repeat #0a0b2c", pointerEvents: "none", zIndex: "0" });
         cover.prepend(dark); cleanups.push(() => dark.remove());
+        // тёмный слой держится за обложку; без прилипания ей нужна своя система координат
+        if (!GROUPS) { cover.style.position = "relative"; cleanups.push(() => { cover.style.position = ""; }); }
         // та же надпись EAZYCHANGE на тёмном фоне — в варианте логотипа для тёмного (как в Renaming):
         // тёмно-синие буквы становятся светлыми. Живёт внутри тёмного слоя и сжимается вместе с ним
         const markDark = mark ? (document.createElement("img") as HTMLImageElement) : null;
@@ -824,7 +887,7 @@ export default function ScrollStory() {
         // целиком (0,9 с), остановиться посередине нельзя. Первая группа начинает наезжать
         // после 0,6 экрана — и не раньше, чем превращение доиграло и прошла пауза
         const EXTRA = Math.max(0, Math.round(vh() * 0.6 - SPAN + (vh() - stick[1])));
-        cover.style.marginBottom = `${SPAN - cover.offsetHeight + EXTRA}px`;
+        if (GROUPS) cover.style.marginBottom = `${SPAN - cover.offsetHeight + EXTRA}px`;
         // крупный ноутбук растёт вниз от верхнего края — зазор под текстом один и тот же в обоих состояниях
         lap.style.transformOrigin = "50% 0%";
         coverPaint = (c: number) => {
@@ -866,12 +929,26 @@ export default function ScrollStory() {
         onScroll.push(() => {
           // d — сколько прокручено с момента, как обложка встала на место
           const d = stick[0] - marks[0].getBoundingClientRect().top;
-          if (d > vh() * 0.12) go(1);
-          else if (d < vh() * 0.02) go(0);
+          if (GROUPS) {
+            if (d > vh() * 0.12) go(1);
+            else if (d < vh() * 0.02) go(0);
+          } else {
+            // без групп страница сама встаёт на обложке и ждёт превращения (ниже, waits);
+            // проскочили место (полоса прокрутки, клавиши) — играет сразу; вернулись выше — назад
+            if (d > vh() * 0.02) go(1);
+            else if (d < -vh() * 0.15) go(0);
+          }
           if (!cl) coverPaint!(io(cv));   // обложку может уменьшать уход под группу — перерисовать края
         });
         // пауза на обложку: первая группа не наезжает, пока превращение не доиграло и не прошла секунда
-        waits.push({
+        // Иван, 10.12 (вечер): только здесь страница держит колесо — обложка встала по центру,
+        // фон сжимается в экран ноутбука (0,9 с), и сразу дальше прокрутка снова работает
+        const coverEdge = () => Math.round(scrollY + marks[0].getBoundingClientRect().top - stick[0]);
+        if (!GROUPS) waits.push({ sec: fin, ready: () => doneAt > 0, finish: () => go(1), edge: coverEdge });
+        // вверх — зеркально: обложка встаёт на то же место, экран ноутбука разворачивается в фон,
+        // и только потом страница едет выше (Иван, 10.12)
+        if (!GROUPS) upWaits.push({ ready: () => cv === 0 && want === 0, finish: () => go(0), edge: coverEdge });
+        if (GROUPS) waits.push({
           sec: fin, ready: () => doneAt > 0 && performance.now() - doneAt > PAUSE, finish: () => go(1),
           edge: () => scrollY + marks[1].getBoundingClientRect().top - vh(),
         });
@@ -1034,6 +1111,9 @@ export default function ScrollStory() {
       onScroll.push(upd);
       cleanups.push(() => cancelAnimationFrame(loop));
     }
+
+    // простые секции — без появлений текста и картинок (и без раскрытия карты IA)
+    sections.filter((x) => plain(x)).forEach((x) => x.querySelectorAll(".ss-text, .ss-head, .ss-media, .ss-block").forEach((e) => e.classList.remove("ss-text", "ss-head", "ss-media", "ss-block")));
 
     req();
     return () => { cleanups.forEach((f) => f()); style.remove(); bar.remove(); };
