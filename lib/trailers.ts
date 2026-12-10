@@ -42,3 +42,10 @@ export const trailerFor = (href: string): Trailer | undefined => {
   const project = href.replace(/^\//, "").replace(/-(ru|en)$/, "");
   return projects.includes(project) ? { cuts: cuts(project), first: 0 } : undefined;
 };
+
+/** The ground colour of each case cover, sampled from its edges (2026-12-10): the card's
+ *  picture turns into it on the way into the case (CardMotion), so the cover rises out of it */
+const grounds: Record<string, string> = {
+  eazychange: "#080d34", autotor: "#428d81", pot: "#2b3f22", ostral: "#402a12", vv: "#312b64", mikulich: "#1e2a2e",
+};
+export const groundFor = (href: string) => grounds[href.replace(/^\//, "").replace(/-(ru|en)$/, "")] ?? "#0d122e";

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import CardImage, { type CardImageData } from "@/components/CardImage";
+import CardMotion from "@/components/CardMotion";
 import { trailerFor } from "@/lib/trailers";
 
 export type ProjectCardSize = "mobile" | "tablet" | "desktop";
@@ -97,19 +98,32 @@ export default function ProjectCard({
     // a transform and needs no space in the layout for it.
     <Link href={href} className="press-soft group flex h-[400px] w-[920px] shrink-0 flex-col items-start">
       <div className="shadow-card ease-figma group-hover:shadow-card-hover flex h-[400px] shrink-0 flex-row items-center justify-between self-stretch overflow-hidden rounded-3xl bg-white transition-[translate,box-shadow] duration-300 group-hover:-translate-y-1.5">
-        <div className="relative h-[400px] w-[548px] shrink-0 overflow-hidden" style={image.frame}>
-          {picture}
+        <div data-card-window className="relative h-[400px] w-[548px] shrink-0 overflow-hidden" style={image.frame}>
+          <CardImage image={image} trailer={trailerFor(href)} scrollPlay />
         </div>
         <div className="flex h-[400px] w-[372px] shrink-0 flex-col items-start justify-between overflow-hidden p-6">
           <div className="flex flex-col items-start gap-3 self-stretch">
-            <p className={`${tagsText} text-[14px] leading-5`}>{tags}</p>
+            <p data-card-tags className={`${tagsText} text-[14px] leading-5`}>{tags}</p>
             <div className="flex flex-col items-start gap-4 self-stretch">
-              <p className={`${titleText} text-[30px] leading-9`}>{title}</p>
-              <p className={`${descriptionText} text-[18px] leading-7`}>{description}</p>
+              <p data-card-title className={`${titleText} text-[30px] leading-9`}>{title}</p>
+              <p data-card-desc className={`${descriptionText} text-[18px] leading-7`}>{description}</p>
             </div>
           </div>
+          {/* hover only: an arrow and a label under the text, on its left edge, say the card
+              opens (2026-12-10). The label follows the page language: "-ru" links are Russian. */}
+          <span
+            aria-hidden="true"
+            className="text-accent ease-figma flex -translate-x-2 items-center gap-2 self-start text-[16px] leading-6 font-semibold opacity-0 transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+            {href.endsWith("-ru") ? "Смотреть проект" : "View project"}
+          </span>
         </div>
       </div>
+      <CardMotion href={href} />
     </Link>
   );
 }

@@ -25,7 +25,7 @@ import type { TrailerCut } from "@/lib/trailers";
  *
  * Off when the visitor asks for reduced motion: then only the poster.
  */
-export default function CardTrailer({ cuts, first }: { cuts: TrailerCut[]; first: number }) {
+export default function CardTrailer({ cuts, first, scrollPlay = false }: { cuts: TrailerCut[]; first: number; scrollPlay?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(first);
@@ -46,6 +46,10 @@ export default function CardTrailer({ cuts, first }: { cuts: TrailerCut[]; first
     return () => watch.disconnect();
   }, [cuts]);
 
+  // scrollPlay (the home page cards, desktop; 2026-12-10, Ivan's request after lusion.co):
+  // the card crossing the middle of the screen plays its clip once, back on the poster at
+  // the end (the first frame is the last). Scroll away and back — it plays again. The
+  // cursor on the card keeps it looping, as before.
   useEffect(() => {
     const video = ref.current;
     const card = video?.closest("a");
@@ -66,6 +70,23 @@ export default function CardTrailer({ cuts, first }: { cuts: TrailerCut[]; first
     video.addEventListener("playing", show);
 
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let hovered = false;
+      const once = () => { if (!hovered) stop(); };
+      video.addEventListener("ended", once);
+      const enter = () => {
+        hovered = true;
+        video.loop = true;
+        if (video.paused) start();   // already playing from the scroll — carry on, no restart
+      };
+      const leave = () => { hovered = false; stop(); };
+      const band = scrollPlay
+        ? new IntersectionObserver(([e]) => {
+            if (hovered) return;
+            if (e.isIntersecting) { video.loop = false; start(); }
+            else stop();
+          }, { rootMargin: "-45% 0px -45% 0px" })
+        : null;
+      band?.observe(card);
       // load ahead once the card is close to the screen
       const near = new IntersectionObserver(
         ([e]) => {
@@ -76,13 +97,15 @@ export default function CardTrailer({ cuts, first }: { cuts: TrailerCut[]; first
         { rootMargin: "200px 0px" },
       );
       near.observe(card);
-      card.addEventListener("mouseenter", start);
-      card.addEventListener("mouseleave", stop);
+      card.addEventListener("mouseenter", enter);
+      card.addEventListener("mouseleave", leave);
       return () => {
         near.disconnect();
-        card.removeEventListener("mouseenter", start);
-        card.removeEventListener("mouseleave", stop);
+        band?.disconnect();
+        card.removeEventListener("mouseenter", enter);
+        card.removeEventListener("mouseleave", leave);
         video.removeEventListener("playing", show);
+        video.removeEventListener("ended", once);
       };
     }
 
@@ -98,7 +121,7 @@ export default function CardTrailer({ cuts, first }: { cuts: TrailerCut[]; first
       seen.disconnect();
       video.removeEventListener("playing", show);
     };
-  }, []);
+  }, [scrollPlay]);
 
   return (
     <div ref={box} className="pointer-events-none absolute inset-0" aria-hidden="true">
