@@ -1,3 +1,4 @@
+import CaseHistoryMotion from "@/components/CaseHistoryMotion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import KeepPlace from "@/components/KeepPlace";
@@ -47,6 +48,7 @@ export default function SitePage({
       <ScrollEffects />
       <StateGroups />
       <Lightbox />
+      <CaseHistoryMotion />
     </>
   );
 }

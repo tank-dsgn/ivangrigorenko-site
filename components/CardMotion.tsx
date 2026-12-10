@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { groundFor } from "@/lib/trailers";
+import { isCase, motionOk, openFromCard, rememberHomeY } from "@/lib/caseMotion";
 
 /**
  * The home page project card on desktop comes alive, after lusion.co
@@ -13,9 +13,8 @@ import { groundFor } from "@/lib/trailers";
  *   The title stands still: its letter roll (after lusion.co) was taken off at
  *   Ivan's word, 10.12 — the last version is in scratchpad/lusion/bak/CardMotion.v4.tsx. Scroll the card out of the window and back — it plays
  *   again. (The clip plays once at the same time: CardTrailer, scrollPlay.)
- * - Click: the card's picture grows into the case cover under the header and
- *   the case opens behind it, so the visitor dives into the picture instead of
- *   the page switching at once.
+ * - Click: the case opens out of the card's picture (lib/caseMotion); browser
+ *   Back folds it back in (CaseHistoryMotion).
  *
  * The arrow that shows on hover is plain CSS in ProjectCard.
  * Off when the visitor asks for reduced motion.
@@ -82,78 +81,32 @@ export default function CardMotion({ href }: { href: string }) {
     const win = card.querySelector<HTMLElement>("[data-card-window]");
     const onClick = (ev: MouseEvent) => {
       if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || !win) return;
+      if (!motionOk() || !isCase(href)) return;   // old browsers, or a case without the flight yet: the link just opens it
       ev.preventDefault();
-      const r = win.getBoundingClientRect();
-      // the frame on screen right now: the clip if it plays, otherwise the poster or the still
-      let src = "";
-      const video = win.querySelector("video");
-      if (video && "on" in video.dataset && video.readyState >= 2) {
-        const c = document.createElement("canvas");
-        c.width = video.videoWidth; c.height = video.videoHeight;
-        try { c.getContext("2d")!.drawImage(video, 0, 0); src = c.toDataURL("image/jpeg", 0.9); } catch { src = ""; }
-      }
-      if (!src) src = win.querySelector("img")?.currentSrc || "";
-      const still = !src ? win.querySelector<HTMLElement>("[style*='background-image']") : null;
-      const head = document.querySelector("header");
-      const ground = groundFor(href);
-      const top = head ? head.getBoundingClientRect().bottom : 0;
-
-      const pic = document.createElement("div");
-      Object.assign(pic.style, {
-        position: "fixed", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`,
-        overflow: "hidden", borderRadius: "24px 0 0 24px", zIndex: "49", pointerEvents: "none",
-        background: still ? getComputedStyle(still).backgroundImage + " center / cover no-repeat" : ground,
-        boxShadow: "0 24px 60px -24px rgba(13,18,46,.35)", willChange: "left, top, width, height, transform",
-      });
-      if (src) {
-        const img = document.createElement("img");
-        img.src = src; img.alt = "";
-        Object.assign(img.style, { width: "100%", height: "100%", objectFit: "cover", display: "block" });
-        pic.appendChild(img);
-      }
-      // on the way the picture turns into the cover's ground — no second logo, no white
-      const wash = document.createElement("div");
-      Object.assign(wash.style, { position: "absolute", inset: "0", background: ground, opacity: "0" });
-      pic.appendChild(wash);
-      document.body.append(pic);
-      card.style.visibility = "hidden";
-
-      // the flight: lifts off, tilts a touch in the air, lands square on the cover
-      const DUR = 950, EASE = "cubic-bezier(.65,0,.2,1)";
-      const flat = "perspective(1600px) rotateX(0deg) rotateY(0deg)";
-      const grow = pic.animate(
-        [
-          { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: "24px 0 0 24px", transform: flat },
-          { offset: 0.5, transform: "perspective(1600px) rotateX(4deg) rotateY(-5deg)" },
-          { left: "0px", top: `${top}px`, width: `${innerWidth}px`, height: `${innerHeight - top}px`, borderRadius: "0px", transform: flat, boxShadow: "0 0 0 0 rgba(13,18,46,0)" },
-        ],
-        { duration: DUR, easing: EASE, fill: "forwards" },
-      );
-      wash.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1, offset: 0.9 }, { opacity: 1 }], { duration: DUR, easing: "ease-in-out", fill: "forwards" });
+      rememberHomeY();   // Back returns here (CaseHistoryMotion)
       const from = location.pathname;
-      router.push(href);
-      // the case is open under the ground — the ground lifts off its cover
-      const arrived = new Promise<void>((res) => {
-        const t0 = performance.now();
-        const check = () => (location.pathname !== from || performance.now() - t0 > 4000 ? res() : setTimeout(check, 30));
-        check();
-      });
-      Promise.all([grow.finished, arrived]).then(() => {
-        setTimeout(() => {
-          const fade = pic.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 550, easing: "ease-out", fill: "forwards" });
-          fade.finished.then(() => pic.remove());
-        }, 150);
-      });
+      // the case is shown as soon as it is in place: no waiting for its pictures
+      openFromCard(win, () =>
+        new Promise<void>((res) => {
+          router.push(href);
+          const t0 = performance.now();
+          const check = () => (location.pathname === from && performance.now() - t0 < 5000 ? void setTimeout(check, 4) : res());
+          check();
+        }),
+      );
     };
+    // the case is fetched as soon as the pointer is on the card, so the click answers at once
+    const warm = () => router.prefetch(href);
+    card.addEventListener("pointerenter", warm, { once: true });
     card.addEventListener("click", onClick);
 
     return () => {
       seen.disconnect();
       cancelAnimationFrame(raf);
       card.removeEventListener("click", onClick);
+      card.removeEventListener("pointerenter", warm);
       tags.textContent = tagsText; tags.style.position = ""; tags.removeAttribute("aria-label");
       Object.assign(desc.style, { opacity: "", transform: "", transition: "" });
-      card.style.visibility = "";
     };
   }, [href, router]);
 

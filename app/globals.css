@@ -222,3 +222,14 @@ body {
     display: none;
   }
 }
+
+/* Home card → case (CardMotion): the browser's own cross-fade is off, the script
+   draws the move; the header is its own layer and stays put. */
+html.card-dive header { view-transition-name: site-header; }
+html.card-dive::view-transition-group(root),
+html.card-dive::view-transition-old(root),
+html.card-dive::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Back: the case (the old page) folds into its card above the home page */
+html.card-back::view-transition-old(root) { z-index: 1; }
+html.card-dive::view-transition-old(site-header),
+html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
