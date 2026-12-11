@@ -20,6 +20,7 @@
  *     проигрывается сама, когда полоса встала; при прокрутке вверх — обратно.
  * Всё отключается при prefers-reduced-motion.
  */
+import { mountFlowStage } from "@/lib/eazychange/flowStage";
 import { useEffect } from "react";
 import { glideTo, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
 
@@ -467,6 +468,11 @@ export default function ScrollStory() {
     const flowRow = flowLabel?.nextElementSibling?.firstElementChild as HTMLElement | undefined;
     // Иван, 10.12: анимацию основного потока убрать совсем (потом, возможно, — горизонтальная прокрутка)
     const FLOW_CAMERA = false;
+    // Иван, 11.12: вместо горизонтального ряда — таймлайн с iPhone на скролле (вариант 2 из Figma)
+    if (flowLabel && flowRow && desktop) {
+      flowLabel.nextElementSibling!.querySelectorAll(".ss-text, .ss-media").forEach((e) => e.classList.remove("ss-text", "ss-media"));
+      mountFlowStage(flowLabel, flowLabel.nextElementSibling as HTMLElement, { head: 80, onScroll, snaps, cleanups, slowEls });
+    }
     if (flowRow && FLOW_CAMERA) {
       // общее появление текста (CSS-анимация) перебило бы своё — снимаем его внутри ряда
       flowRow.querySelectorAll(".ss-text, .ss-media").forEach((e) => e.classList.remove("ss-text", "ss-media"));
