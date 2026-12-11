@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { holdPage } from "@/components/SmoothScroll";
 
 /**
  * Click to enlarge a diagram or a screen, as on the original site.
@@ -234,6 +235,14 @@ export default function Lightbox() {
       setFading(false);
     }, 120);
   }, []);
+
+  // the page behind stays still while the view is open (Ivan, 2026-12-11)
+  const isOpen = !!open;
+  useEffect(() => {
+    if (!isOpen) return;
+    holdPage(true);
+    return () => holdPage(false);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!open) return;

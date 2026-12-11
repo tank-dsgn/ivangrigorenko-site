@@ -47,6 +47,15 @@ export function setWheelFilter(f: ((d: WheelData) => boolean) | null) {
   wheelFilter = f;
 }
 
+/** Hold the page still while something sits over it (the full-screen view, Lightbox):
+ *  Lenis stops taking the wheel, and the page's own scroll is off, so the keys
+ *  (space, Page Down, arrows) do not move it either. Ivan, 2026-12-11 */
+export function holdPage(on: boolean) {
+  const html = document.documentElement;
+  if (on) { instance?.stop(); html.style.overflow = "hidden"; }
+  else { html.style.overflow = ""; instance?.start(); }
+}
+
 /** Jump to a spot at once, telling Lenis too, so the next wheel step starts from there (KeepPlace) */
 export function jumpTo(y: number) {
   if (instance) instance.scrollTo(y, { immediate: true, force: true });
