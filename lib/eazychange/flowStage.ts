@@ -22,7 +22,8 @@ const GAP = 28;     // пилюля → пунктир и стрелка → т�
 const SHIFT = 0;    // было 8: активная пилюля выезжала к линии, и у неактивных отступ до пунктира становился 36 вместо 28
 const CAP_TOP = 24, BOX_TOP = CAP_TOP + 20 + 8, PAD = 32;   // подпись, карточка под ней, отступ внутри
 const W = 960 - PAD * 2;                                     // ширина содержимого карточки
-const CARD_L = 16;                                           // пилюли от левого края содержимого
+const CARD_L = 0;   // Иван, 12.12: пилюли с левого края содержимого, как фото персоны выше (отступ карточки 32)
+const CW = 316;     // ширина пилюли: правый край остаётся на месте
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -105,15 +106,15 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
     const r = el("div", { position: "absolute", left: "0", width: `${W}px`, height: "0" }, inner);
     // карточка: подпись над пилюлей
     // ось строки проходит через центр пилюли: подпись 20 + 8 сверху, пилюля 76 (−38…+38)
-    const cardBox = el("div", { position: "absolute", left: `${CARD_L}px`, width: "300px", top: "-66px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }, r);
+    const cardBox = el("div", { position: "absolute", left: `${CARD_L}px`, width: `${CW}px`, top: "-66px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }, r);
     const t = el("p", { margin: "0", fontSize: "14px", lineHeight: "20px", color: "#64748b", whiteSpace: "nowrap", transition: "none" }, cardBox, s.title);
-    const pill = el("div", { position: "relative", width: "300px", height: "76px", borderRadius: "38px" }, cardBox);
+    const pill = el("div", { position: "relative", width: `${CW}px`, height: "76px", borderRadius: "38px" }, cardBox);
     const base = el("div", { position: "absolute", inset: "0", borderRadius: "38px", background: "#f8fafc", boxShadow: "0 0 0 1px #e2e8f0 inset" }, pill);
     const on = el("div", { position: "absolute", inset: "0", borderRadius: "38px", background: "rgba(72,174,255,.09)", boxShadow: `0 0 0 1.5px ${BLUE} inset, 0 18px 40px -22px rgba(0,82,254,.45)`, opacity: "0" }, pill);
     el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 28px", textAlign: "center", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#0f172a" }, pill, s.act);
     // пунктир карточка → номер → телефон
     // Иван, 11.12: отступ от пилюли до пунктира и от стрелки до телефона одинаковый, GAP
-    const lineL = el("div", { position: "absolute", left: `${CARD_L + 300 + SHIFT + GAP}px`, width: `${AX - 22 - (CARD_L + 300 + SHIFT + GAP)}px`, top: "-1px", height: "2px", color: "#cbd5e1", backgroundImage: dots }, r);
+    const lineL = el("div", { position: "absolute", left: `${CARD_L + CW + SHIFT + GAP}px`, width: `${AX - 22 - (CARD_L + CW + SHIFT + GAP)}px`, top: "-1px", height: "2px", color: "#cbd5e1", backgroundImage: dots }, r);
     const lineLOn = el("div", { position: "absolute", inset: "0", color: BLUE, backgroundImage: dots, transformOrigin: "0 50%", transform: "scaleX(0)" }, lineL);
     const lineR = el("div", { position: "absolute", left: `${AX + 22}px`, top: "-1px", height: "2px", color: BLUE, backgroundImage: dots, transformOrigin: "0 50%", transform: "scaleX(0)" }, r);
     // наконечник — SVG 8×12 с осью ровно на y=0 (центр пунктира); рамка с поворотом из-за border-box уезжала на 1 px вверх
