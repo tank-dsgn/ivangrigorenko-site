@@ -1,0 +1,743 @@
+"use client";
+
+/*
+ * ПРОБА (локально, 11.12.2026, по просьбе Ивана): сценарий страницы VV Foundations.
+ * Работает поверх сгенерированной разметки — ничего в ней не переставляет, только
+ * навешивает стили, пару canvas и анимации. Только десктоп (от 1280), не при
+ * prefers-reduced-motion. Движение взято из трейлера карточки VV (Animation/vv).
+ *
+ *  1. Герой: кит оживает, как в начале трейлера; надпись загорается неоновой вывеской,
+ *     подпись поднимается из маски. Один скролл вниз — герой уезжает вверх (надписи гаснут),
+ *     Обзор доезжает до шапки. Скролл вверх от Обзора — обратно к герою.
+ *  2. Описание задачи (слева) и Заключение (справа) выезжают сбоку; пока выезжают, на полосе
+ *     рисуются линии кита, потом кит дышит. Текст не трогаем. Колесо над полосой медленнее.
+ *  3. Сцены: Архитектура токенов, Применение токенов, Библиотека иконок. Секция встаёт под
+ *     шапкой и стоит, пока прокрутка идёт по её «комнате»; анимация — функция от места в
+ *     комнате, поэтому играет и вперёд, и назад. Один жест колесом проводит всю сцену:
+ *     страница сама доезжает до конца комнаты (или до начала — вверх), как Final screens
+ *     в EazyChange. Следующая секция наезжает на вставшую.
+ * Остальные секции — обычная прокрутка.
+ */
+import { useEffect } from "react";
+import { glideTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
+import { makeWhale, type Box } from "@/lib/vv/whale";
+
+const HEAD = 80;
+const cl = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const eOut = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3));
+const back = (x: number) => { if (x <= 0) return 0; if (x >= 1) return 1; const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const sm = (a: number, b: number, x: number) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const rnd = (i: number) => { const s = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+const sine = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+const NAMES: Record<string, string[]> = {
+  problem: ["описание задачи", "problem statement"],
+  arch: ["архитектура токенов", "vv foundations token architecture"],
+  usage: ["применение токенов", "token usage"],
+  icons: ["библиотека иконок", "icon library"],
+  conclusion: ["заключение", "conclusion"],
+};
+
+// до запуска сценария надпись героя не показываем, иначе она мелькнёт и погаснет перед
+// неоновым зажиганием. Если скрипт не запустится, надпись появится сама через 2,5 с
+const PRE = `@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  @keyframes vvs-show { to { opacity: 1; } }
+  html:not(.vvs) main > .figma-page:nth-child(3) p { opacity: 0; animation: vvs-show .3s 2.5s forwards; }
+}`;
+
+/** a line of text rising out of its own mask: k 0 — hidden below, 1 — in place */
+const maskIn = (el: HTMLElement | null | undefined, k: number) => {
+  if (!el) return;
+  const e = eOut(k);
+  el.style.clipPath = e >= 1 ? "" : `inset(-20% -5% ${(100 * (1 - e)).toFixed(1)}% -5%)`;
+  el.style.translate = e >= 1 ? "" : `0 ${(28 * (1 - e)).toFixed(1)}px`;
+};
+
+export default function VVStory() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (innerWidth < 1280) return;
+    const cleanups: (() => void)[] = [];
+    let dead = false;
+    cleanups.push(() => { dead = true; });
+    document.documentElement.classList.add("vvs");
+    cleanups.push(() => document.documentElement.classList.remove("vvs"));
+
+    const sections = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
+    const find = (key: string) => sections.find((s) => { const t = (s.innerText || "").trim().toLowerCase(); return NAMES[key].some((n) => t.startsWith(n)); });
+    const vh = () => innerHeight;
+    const top = (el: Element) => el.getBoundingClientRect().top;
+    const pageTop = (el: Element) => el.getBoundingClientRect().top + scrollY;
+    const hero = sections[0], overview = sections[1];
+    const problem = find("problem"), arch = find("arch"), usage = find("usage"), icons = find("icons"), conclusion = find("conclusion");
+    if (!hero || !overview) return;
+    const restore: [HTMLElement, string][] = [];
+    const setStyle = (el: HTMLElement, css: Partial<CSSStyleDeclaration>) => { restore.push([el, el.getAttribute("style") || ""]); Object.assign(el.style, css); };
+    cleanups.push(() => restore.reverse().forEach(([el, s]) => el.setAttribute("style", s)));
+    const pageBg = (e: HTMLElement) => { const r = e.firstElementChild as HTMLElement | null; const c = r ? getComputedStyle(r).backgroundColor : ""; return c && c !== "rgba(0, 0, 0, 0)" ? c : "#fff"; };
+    const added = (el: Element) => { cleanups.push(() => el.remove()); return el; };
+
+    // ── общий цикл ───────────────────────────────────────────────────────
+    const onFrame: ((now: number) => boolean)[] = [];   // вернула true — нужен следующий кадр
+    let raf = 0;
+    const tick = (now: number) => {
+      raf = 0;
+      let more = false;
+      for (const f of onFrame) if (f(now)) more = true;
+      if (more && !dead) raf = requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(tick); };
+    addEventListener("scroll", kick, { passive: true });
+    addEventListener("resize", kick, { passive: true });
+    cleanups.push(() => { removeEventListener("scroll", kick); removeEventListener("resize", kick); cancelAnimationFrame(raf); });
+
+    // все секции после героя едут поверх тех, что встали
+    const mainEl = hero.parentElement!;
+    setStyle(mainEl, { overflowX: "clip" });           // уехавшие за край полосы не дают горизонтальной прокрутки
+    sections.forEach((s, i) => setStyle(s, { position: "relative", zIndex: String(i + 1), background: pageBg(s) }));
+
+    // ── 1. Герой ─────────────────────────────────────────────────────────
+    const heroRoot = hero.firstElementChild as HTMLElement;
+    const whaleSpan = [...heroRoot.querySelectorAll<HTMLElement>("span")].find((s) => s.querySelector("svg image"));
+    const ps = [...heroRoot.querySelectorAll<HTMLElement>("p")];
+    const titleBox = ps[0]?.parentElement as HTMLElement | undefined;     // VV + Foundations
+    const subtitle = ps.find((p) => p.parentElement !== titleBox);
+    const heroText = titleBox?.parentElement as HTMLElement | undefined;
+    const letters: HTMLElement[] = [];
+    if (titleBox) {
+      ps.filter((p) => p.parentElement === titleBox).forEach((p) => {
+        const txt = p.textContent || ""; const orig = p.innerHTML;
+        p.textContent = "";
+        [...txt].forEach((ch) => { const s = document.createElement("span"); s.textContent = ch; s.style.display = "inline-block"; s.style.opacity = "0"; p.appendChild(s); letters.push(s); });
+        cleanups.push(() => { p.innerHTML = orig; });
+      });
+    }
+    if (subtitle) setStyle(subtitle, { clipPath: "inset(0 0 100% 0)", translate: "0 24px" });
+    if (heroText) setStyle(heroText, {});
+    let whale: ReturnType<typeof makeWhale> | null = null;
+    if (whaleSpan) {
+      const wcv = document.createElement("canvas");
+      // холст проявляется поверх неподвижной картинки кита, потом картинку прячем
+      Object.assign(wcv.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", pointerEvents: "none", opacity: "0", transition: "opacity .35s ease-out" });
+      (heroRoot.firstElementChild as HTMLElement).after(added(wcv));
+      requestAnimationFrame(() => { wcv.style.opacity = "1"; });
+      whale = makeWhale(wcv);
+      const fit = () => {
+        const r = heroRoot.getBoundingClientRect(), b = whaleSpan.getBoundingClientRect();
+        whale!.size(r.width, r.height, { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height });
+      };
+      fit();
+      const ro = new ResizeObserver(fit); ro.observe(heroRoot); cleanups.push(() => ro.disconnect());
+      const hideAt = window.setTimeout(() => setStyle(whaleSpan, { visibility: "hidden" }), 400);
+      cleanups.push(() => clearTimeout(hideAt));
+    }
+    let t0 = performance.now();
+    // вернулись к герою — вступление играет заново, как в трейлере: кит вздрагивает, надпись загорается
+    let heroAway = false;
+    const replayHero = () => {
+      if (!heroAway) return;
+      heroAway = false; t0 = performance.now() + 250;
+      letters.forEach((l) => { l.style.opacity = "0"; l.style.textShadow = ""; });
+      if (subtitle) { subtitle.style.clipPath = "inset(0 0 100% 0)"; subtitle.style.translate = "0 24px"; }
+      kick();
+    };
+    const NEON: [number, number][] = [[0, 0], [0.06, 1], [0.1, 0.08], [0.17, 0.7], [0.21, 0.04], [0.3, 1], [0.36, 0.35], [0.42, 1], [0.55, 0.75], [0.6, 1]];
+    onFrame.push((now) => {
+      const t = (now - t0) / 1000;
+      const visible = hero.getBoundingClientRect().bottom > HEAD + 2;
+      if (scrollY > hero.offsetHeight * 0.6) heroAway = true;
+      else if (heroAway && scrollY < hero.offsetHeight * 0.45) replayHero();   // вернулись к герою любым путём (кнопка «наверх» тоже)
+      // Иван, 12.12 (видео 14.52): кит играет только вступление и замирает — без постоянного «дыхания»
+      // и волн света. Время после вступления плавно тормозит до остановки, без рывка
+      const tw = t < 2.2 ? t : 2.2 + 1.2 * (1 - Math.exp(-(t - 2.2) / 1.2));
+      if (whale && visible && t < 9) whale.paint(tw);
+      // надпись: неоновая вывеска, буквы зажигаются сами, с неровными вспышками и ореолом
+      const x = t + 0.25, glowEnd = 1 - sm(1.12, 1.45, x);
+      if (x < 2) letters.forEach((s, i) => {
+        const t1 = 0.8 + rnd(i) * 0.22, dur = 0.3 + rnd(i + 41) * 0.12, u = (x - t1) / dur;
+        let o = 0; if (u >= 1) o = 1; else if (u >= 0) for (const [tt, vv] of NEON) if (u >= tt) o = vv;
+        const g = o * (0.55 + 0.45 * (u > 0 && u < 1 ? 1 : glowEnd)) * Math.max(glowEnd, u < 1 ? 1 : 0);
+        s.style.opacity = o.toFixed(3);
+        s.style.textShadow = g > 0.01 ? `0 0 ${6 * g}px rgba(255,255,255,${0.9 * g}), 0 0 ${18 * g}px rgba(157,180,255,${0.8 * g}), 0 0 ${42 * g}px rgba(55,109,249,${0.75 * g})` : "";
+      });
+      if (titleBox && x < 2) {
+        const gq = Math.floor(x * 30), active = x > 0.8 && x < 1.15;
+        const jit = active && rnd(gq) > 0.6 ? (rnd(gq + 7) - 0.5) * 6 : 0, ca = active && rnd(gq + 3) > 0.7;
+        titleBox.style.translate = jit ? `${jit.toFixed(1)}px 0` : "";
+        titleBox.style.filter = ca ? "drop-shadow(2px 0 0 rgba(255,60,120,.55)) drop-shadow(-2px 0 0 rgba(60,180,255,.55))" : "";
+      }
+      if (subtitle && t < 2.2) { const k = eOut(cl((t - 1.35) / 0.6)); subtitle.style.clipPath = `inset(0 0 ${(100 * (1 - k)).toFixed(1)}% 0)`; subtitle.style.translate = `0 ${(24 * (1 - k)).toFixed(1)}px`; }
+      // герой уезжает вверх, надпись и подпись плавно гаснут чуть быстрее него
+      if (heroText) {
+        const y = Math.max(0, scrollY), k = cl(y / (hero.offsetHeight * 0.55));
+        heroText.style.translate = `0 ${(-y * 0.35).toFixed(1)}px`;
+        heroText.style.opacity = String(1 - io(k));
+      }
+      return visible && t < 9;   // кит играет вступление и замирает; дальше кадры не нужны
+    });
+    const heroEnd = () => pageTop(overview) - HEAD;
+
+    // ── 2. Полосы въезжают сбоку, на них рисуются линии кита ────────────
+    const bands: HTMLElement[] = [];
+    const stops: HTMLElement[] = [];      // секции, которые доезжают до шапки, если колесо остановилось на полпути
+    const slowEls: HTMLElement[] = [];    // над ними колесо медленнее, как в EazyChange
+    for (const [sec, side] of [[problem, -1], [conclusion, 1]] as const) {
+      if (!sec) continue;
+      bands.push(sec);
+      const prev = sections[sections.indexOf(sec) - 1];
+      // место полосы, пока она не доехала, — фон секции над ней
+      if (prev) {
+        const slot = document.createElement("div");
+        // обе полосы въезжают по тёмному — заезд почти не заметен (Иван, 11.12: «на белом сильно заметно»)
+        void pageBg;
+        Object.assign(slot.style, { position: "absolute", left: "0", right: "0", top: "100%", background: "#1f0e3f", pointerEvents: "none" });
+        const fit = () => { slot.style.height = `${sec.offsetHeight}px`; };
+        fit(); prev.appendChild(added(slot));
+        const ro = new ResizeObserver(fit); ro.observe(sec); cleanups.push(() => ro.disconnect());
+      }
+      setStyle(sec, { willChange: "transform" });
+      const root = sec.firstElementChild as HTMLElement;
+      const text = root.firstElementChild as HTMLElement;
+      setStyle(text, { position: "relative", zIndex: "2" });
+      // как в EazyChange: полоса идёт обычной прокруткой и выезжает сбоку по мере появления —
+      // без прилипания и без доводки (Иван, 11.12: «шесть скроллов, коряво»)
+      slowEls.push(sec);
+      // фон чуть темнее — линии кита не бросаются в глаза
+      const shade = document.createElement("div");
+      Object.assign(shade.style, { position: "absolute", inset: "0", background: "rgba(8,3,26,.28)", pointerEvents: "none", zIndex: "1" });
+      root.prepend(added(shade));
+      const cv = document.createElement("canvas");
+      // холст над затемнением: фон темнее, а свет по струнам — яркий; текст всё равно выше
+      Object.assign(cv.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", pointerEvents: "none", zIndex: "1" });
+      if (side < 0) cv.style.transform = "scaleX(-1)";
+      shade.after(added(cv));
+      // Заключение продолжает тёмную тему иконок над ним: сверху тот же цвет (#1f0e3f),
+      // ниже плавно переходит в свой фон — без шва (Иван, 11.12)
+      if (side > 0) {
+        const join = document.createElement("div");
+        Object.assign(join.style, { position: "absolute", left: "0", right: "0", top: "0", height: "70%", pointerEvents: "none", zIndex: "1",
+          background: "linear-gradient(#1f0e3f 0%, rgba(31,14,63,.85) 30%, rgba(31,14,63,0) 100%)" });
+        cv.after(added(join));
+      }
+      const w = makeWhale(cv);
+      const fit = () => {
+        const W = root.offsetWidth, H = root.offsetHeight, s = W / 1440;
+        // кит героя, сдвинутый так, чтобы тело проходило через полосу; на Заключении — зеркально
+        // Иван, 11.12: кит Заключения — «то, что надо»; на Описании задачи тот же кит, зеркально
+        const b: Box = { x: W + 1185 * s, y: -1310 - 210, w: -2784 * s, h: 2985 };
+        w.size(W, H, b);
+      };
+      fit();
+      const ro = new ResizeObserver(fit); ro.observe(root); cleanups.push(() => ro.disconnect());
+      let cur = -1, last = 0, drawn = -1;
+      onFrame.push((now) => {
+        // 0 — верх полосы у нижнего края окна, 1 — поднялась до 40 % высоты окна
+        const target = cl((vh() - top(sec)) / (vh() * 0.6));
+        if (cur < 0) cur = target;
+        const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
+        cur += (target - cur) * (1 - Math.exp(-dt / 0.22));
+        if (Math.abs(target - cur) < 0.001) cur = target;
+        sec.style.translate = `${side * (1 - io(cur)) * 100}% 0`;
+        // линии кита рисуются, пока полоса выезжает, и стираются, когда уезжает обратно; потом стоят
+        const rv = cl((cur - 0.15) / 0.85);
+        // по струнам бежит свет — «связи играют», пока полоса проходит через экран: от появления
+        // снизу до ухода под шапку; вперёд при скролле вниз, назад при скролле вверх
+        const r = sec.getBoundingClientRect();
+        const pass = cl((vh() - r.top) / (vh() - HEAD + r.height));
+        const key = cur * 1000 + pass;
+        if (r.bottom > HEAD && r.top < vh() && Math.abs(key - drawn) > 0.002) {
+          drawn = key;
+          // волна в 1,7 раза быстрее прохода полосы — успевает за прокруткой (Иван, 11.12)
+          const q = cl(pass * 1.7);
+          w.paint(4, { reveal: rv, touch: false, alpha: 0.42, wave: 0.1 + q * 0.9, waveGain: 4.5 * Math.sin(Math.PI * q) });
+        }
+        return cur !== target;
+      });
+    }
+
+    // ── 3. Сцены, как Final screens в EazyChange: секция доезжает до шапки, страница встаёт,
+    // сцена играет сама (по времени) и только потом пускает дальше. Вверх — так же: страница
+    // встаёт на том же месте, сцена играет назад, потом едет выше ──
+    type Scene = { sec: HTMLElement; cv: number; want: number; lead: number; scrub?: boolean; hold?: boolean; stick?: { wrap: HTMLElement; extra: () => number }; dirty?: boolean; mid?: number; midAt?: number; midGest?: number; span?: number; go: (w: number) => void; redraw: () => void };
+    const scenes: Scene[] = [];
+    // высокая секция встаёт, когда её низ дошёл до низа окна, но заголовок остаётся виден
+    const stickOf = (sec: HTMLElement) => Math.round(cl(vh() - sec.offsetHeight, HEAD - 90, HEAD));
+    const edgeOf = (sec: HTMLElement) => Math.round(pageTop(sec) - stickOf(sec));
+    // lead — какая часть сцены играет по скроллу, пока секция подъезжает к шапке (заголовок, начало
+    // появления), чтобы на подъезде не было пустого экрана; остальное доигрывает, когда встала
+    const addScene = (sec: HTMLElement | undefined, play: number, draw: (p: number) => void, lead = 0.15) => {
+      if (!sec) return null;
+      let loop = 0, last = 0;
+      const sc: Scene = {
+        sec, cv: 0, want: 0, lead,
+        go: (w) => { sc.want = w; if (sc.cv !== w && !loop) { last = performance.now(); loop = requestAnimationFrame(step); } },
+        redraw: () => draw(sc.cv),
+      };
+      const step = (now: number) => {
+        const dt = Math.min(0.1, (now - last) / 1000); last = now;
+        if (sc.hold) {   // сцена под колесом: догоняет его мягко, без постоянной скорости — медленный скролл ведёт её точно
+          // Иван, 12.12: резкий скролл не проматывает сцену мгновенно — у неё предел скорости
+          // (вся сцена не быстрее ~2.2 с), медленный скролл по-прежнему ведёт её точно
+          const dv = (sc.want - sc.cv) * (1 - Math.exp(-dt / 0.14)), vmax = dt / 2.2;
+          sc.cv += Math.max(-vmax, Math.min(vmax, dv));
+          if (Math.abs(sc.cv - sc.want) < 0.0015) sc.cv = sc.want;
+        } else {
+          sc.cv = cl(sc.cv + Math.sign(sc.want - sc.cv) * dt / play * (sc.want < sc.cv ? 1.6 : 1));   // назад — быстрее
+          if (Math.abs(sc.cv - sc.want) < 0.004) sc.cv = sc.want;
+        }
+        if (sc.mid !== undefined) sc.midAt = sc.cv === sc.mid ? sc.midAt || now : 0;   // когда встала на середине
+        // секция за краем экрана — не рисуем (кнопка «вверх» пролетает мимо всех сцен — без лагов, Иван 12.12);
+        // дорисуем, когда покажется
+        const r = sc.sec.getBoundingClientRect();
+        if (r.bottom < -50 || r.top > innerHeight + 50) sc.dirty = true; else { sc.dirty = false; draw(sc.cv); }
+        loop = sc.cv === sc.want ? 0 : requestAnimationFrame(step);
+      };
+      cleanups.push(() => cancelAnimationFrame(loop));
+      if (scrollY >= edgeOf(sec) - 2) sc.cv = sc.want = 1;     // открыли страницу ниже сцены — она уже сыграна
+      draw(sc.cv);
+      scenes.push(sc); stops.push(sec); slowEls.push(sec);
+      return sc;
+    };
+    // ── «Липкая сцена» (Иван, 12.12; как на oryzo.ai) ───────────────────────────
+    // Удержание длиной секции, а не перехватом колеса: секция стоит под шапкой (sticky), под ней
+    // страница честно едет ещё `screens` экранов; сколько проехал — столько сыграла сцена.
+    // Колесо никто не держит, назад отматывается само, клавиши и полоса прокрутки — так же.
+    // Внахлёст: следующая секция наезжает поверх сыгранной сцены, пока та ещё стоит
+    const pinScene = (sc: Scene, screens: number, over = 0.55) => {
+      const sec = sc.sec, wrap = document.createElement("div"), next = sections[sections.indexOf(sec) + 1] ?? null;
+      sec.before(wrap); wrap.appendChild(sec); wrap.dataset.pin = "1";
+      if (sec.style.marginTop) { wrap.style.marginTop = sec.style.marginTop; sec.style.marginTop = ""; }   // наезд предыдущей — на обёртку
+      cleanups.push(() => { wrap.before(sec); wrap.remove(); });
+      const extra = () => Math.round(vh() * screens), ov = () => Math.round(vh() * over);
+      const size = () => {
+        sec.style.top = `${stickOf(sec)}px`;
+        wrap.style.height = `${sec.offsetHeight + extra() + ov()}px`;
+        const nt = next && (next.parentElement?.dataset.pin ? next.parentElement : next);
+        if (nt) nt.style.marginTop = `${-ov()}px`;
+      };
+      setStyle(sec, { position: "sticky" });
+      if (next) setStyle(next, { position: "relative", zIndex: String((Number(getComputedStyle(sec).zIndex) || 0) + 1) });
+      size(); addEventListener("resize", size); cleanups.push(() => removeEventListener("resize", size));
+      sc.hold = false; sc.stick = { wrap, extra };
+      const si = stops.indexOf(sec); if (si >= 0) stops.splice(si, 1);
+      const li = slowEls.indexOf(sec); if (li >= 0) slowEls.splice(li, 1);
+    };
+    // сцена по скроллу доигрывает, когда секция встала (высокая — когда её низ дошёл до низа окна)
+    const scrubEnd = (sec: HTMLElement) => Math.min(HEAD, vh() - sec.offsetHeight);
+    let prevY = scrollY, wheelDir = 1, exitBusy = 0;
+    // вверх: сцена разобралась целиком (и текст, и фон) — секция сама уезжает вниз, к предыдущей
+    let exitRaf = 0;
+    const exitUp = (sc: Scene) => {
+      cancelAnimationFrame(exitRaf);
+      const tick = () => {
+        if (wheelDir > 0 || sc.want !== 0) return;
+        if (sc.cv === 0) { exitBusy = performance.now() + 700; glideTo(edgeOf(sc.sec) - (vh() - stickOf(sc.sec)), 0.6, false); return; }
+        exitRaf = requestAnimationFrame(tick);
+      };
+      exitRaf = requestAnimationFrame(tick);
+    };
+    cleanups.push(() => cancelAnimationFrame(exitRaf));
+    onFrame.push(() => {
+      const down = scrollY > prevY + 0.5; prevY = scrollY;
+      for (const sc of scenes) {
+        const t = top(sc.sec), st = stickOf(sc.sec);
+        if (sc.dirty && t < vh() + 50 && t + sc.sec.offsetHeight > -50) { sc.dirty = false; sc.redraw(); }
+        // доехала до шапки сверху вниз или её проскочили — играет. На самом месте при движении
+        // вверх не трогаем: там колесо проигрывает её назад
+        // Иван, 11.12: как Final screens в EazyChange, но без задержек — секция поднялась больше чем
+        // на половину экрана, и сцена играет вся сразу: текст, фон, картинка вместе; к моменту, когда
+        // она встаёт под шапку, всё уже на месте. Назад — только когда секция ушла почти за низ экрана
+        // (запас, чтобы мелкое движение тачпада не откатывало сцену)
+        void down; void st;
+        if (sc.stick) {   // прогресс = доля проеханной лишней высоты; сглаживает сам скролл (Lenis)
+          const wt = top(sc.stick.wrap), sk = stickOf(sc.sec);
+          const w = wt > sk ? sc.lead * cl((vh() * 0.85 - wt) / (vh() * 0.85 - sk)) : sc.lead + (1 - sc.lead) * cl((sk - wt) / sc.stick.extra());
+          if (Math.abs(w - sc.cv) > 1e-4) { sc.cv = sc.want = w; sc.redraw(); }
+          continue;
+        }
+        if (sc.hold) {   // встала под шапкой при движении вниз — играет; ушла ниже места — назад (колесо — ниже)
+          // на подъезде по скроллу уже идут текст и фон (первая часть сцены, lead) — пустого фона нет;
+          // встала — сразу вкатывается 3D (Иван, 11.12)
+          // Иван, 12.12 (видео): сцена под контролем колеса. На подъезде её начало (текст, фон) идёт
+          // по положению секции; встала под шапкой — дальше её ведёт колесо (см. фильтр колеса ниже)
+          const tg = t - (scrollTarget() - scrollY);       // где секция будет, когда страница доедет
+          if (tg < st - 80) sc.go(1);                      // проскочили (клавиши, полоса прокрутки) — сыграна
+          // Иван, 12.12 (видео 10.47): текст и картинка — одна линия времени. Секция подъезжает — сцена
+          // идёт ровно по скроллу (текст, следом уже начинается картинка), встала — дальше тем же темпом
+          // её ведёт колесо. Без пауз между текстом и картинкой
+          else if (tg > st + 2) sc.go(sc.lead * cl((vh() * 0.85 - t) / (vh() * 0.85 - st)));
+          continue;
+        }
+        if (sc.scrub) { const e = scrubEnd(sc.sec); sc.go(io(cl((vh() * 0.85 - t) / (vh() * 0.85 - e)))); continue; }   // по скроллу, сглажено временем
+        if (t < vh() * 0.55) sc.go(1);
+        else if (t > vh() * 0.9) sc.go(0);
+      }
+      return false;
+    });
+
+    // ── 3а. Архитектура токенов — 3D-пирамида ────────────────────────────
+    if (arch) {
+      const raw = [...arch.querySelectorAll<HTMLElement>("p")].find((p) => p.textContent?.trim() === "Raw value");
+      const box = raw?.parentElement?.parentElement?.parentElement as HTMLElement | undefined;    // 757 × 366
+      const root = arch.firstElementChild as HTMLElement;
+      if (raw && box) {
+        const picSpan = box.firstElementChild as HTMLElement;
+        const groups = [...box.children].filter((c) => c.tagName === "DIV") as HTMLElement[];    // Raw, Primitive, Semantic
+        const arrow = box.lastElementChild as HTMLElement;
+        const col = [...root.children].find((c) => c.contains(box)) as HTMLElement;
+        const textBlock = col.firstElementChild as HTMLElement;
+        const [title, desc] = [...textBlock.querySelectorAll<HTMLElement>("p")];
+        [title, desc].forEach((e) => e && setStyle(e, {}));
+        // линии кита на фоне — 62 отдельных контура; по ним проходит волна света
+        // фон оживает одним мягким пятном света, которое проходит по линиям кита за сцену.
+        // Раньше мигали сами 62 контура — каждый на всю секцию, видеокарта не успевала (Иван, 11.12: лаги)
+        const glow = document.createElement("div");
+        Object.assign(glow.style, { position: "absolute", left: "0", top: "0", width: "70%", height: "120%", pointerEvents: "none", willChange: "transform, opacity", opacity: "0",
+          background: "radial-gradient(closest-side, rgba(167,139,250,.22), rgba(124,77,255,.08) 55%, rgba(124,77,255,0))" });
+        col.before(added(glow));
+        const gl = document.createElement("canvas"), ov = document.createElement("canvas");
+        for (const c of [gl, ov]) { Object.assign(c.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", pointerEvents: "none" }); col.before(added(c)); }
+        setStyle(picSpan, { visibility: "hidden" });
+        setStyle(arrow, { visibility: "hidden" });
+        const parts = groups.map((g) => {
+          setStyle(g, {});
+          const chipP = g.querySelector<HTMLElement>("div > div > p")!, nameP = [...g.querySelectorAll<HTMLElement>("p")].find((p) => p !== chipP)!, line = g.querySelector<HTMLElement>(":scope > span")!;
+          const code = chipP.textContent || "";
+          cleanups.push(() => { chipP.textContent = code; });
+          return { g, chip: chipP.parentElement as HTMLElement, chipP, nameP, line, code };
+        });
+        type Pyr = { fit: (w: number, h: number, b: { x: number; y: number; w: number; h: number }) => void; paint: (s: number) => void; marks: () => { right: [number, number][]; apex: [number, number]; left: [number, number] }; dispose: () => void };
+        let pyr: Pyr | null = null;
+        let LAND = [0, 0, 0], END = 3;
+        const octx = ov.getContext("2d")!;
+        const dash = (x0: number, y0: number, x1: number, y1: number, k: number) => {
+          if (k <= 0) return;
+          octx.save(); octx.setLineDash([6, 7]); octx.strokeStyle = "rgba(214,206,255,.75)"; octx.lineWidth = 1.4;
+          octx.beginPath(); octx.moveTo(x0, y0); octx.lineTo(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k); octx.stroke(); octx.restore();
+        };
+        // как обложка Final screens в EazyChange (Иван, 11.12): заголовок и текст уже на месте, пока
+        // секция подъезжает; встала под шапкой — пирамида строится сама, вверх — назад
+        // Иван, 11.12 (видео last): секция докатывается под шапку целиком, и сцена играет по порядку —
+        // текст, потом оживает фон, потом вылетает 3D с подписями. Пока играет, колесо почти стоит
+        // (крошечный сдвиг есть, но дальше секции не пускает); вверх — то же назад
+        const room = addScene(arch, 2.4, (p) => {
+          // Иван, 12.12 (видео 10.47): текст и пирамида — одна линия, пирамида идёт следом за текстом
+          // ещё на подъезде, без пустой паузы между ними
+          maskIn(title, p / 0.1);
+          maskIn(desc, (p - 0.04) / 0.12);
+          const kb = cl((p - 0.08) / 0.3);
+          glow.style.opacity = String(0.9 * Math.sin((Math.PI / 2) * kb));   // фон оживает и остаётся живым
+          glow.style.transform = `translate(${(-30 + 60 * kb + 35 * p).toFixed(2)}%, ${(-15 + 10 * kb).toFixed(2)}%)`;
+          if (!pyr) return;
+          const s = Math.pow(cl((p - 0.15) / 0.85), 1.4) * END;   // плиты и подписи растянуты на весь путь, камера доводится в конце
+          pyr.paint(s);
+          parts.forEach((pt, i) => {
+            const u = s - LAND[2 - i] - 0.02;
+            pt.line.style.clipPath = `inset(-4px ${(100 * (1 - eOut(cl(u / 0.45)))).toFixed(1)}% -4px 0)`;
+            const nm = eOut(cl((u - 0.12) / 0.3));
+            pt.nameP.style.opacity = String(nm); pt.nameP.style.translate = `0 ${(16 * (1 - nm)).toFixed(1)}px`;
+            pt.chip.style.opacity = String(cl((u - 0.05) / 0.12));
+            pt.chipP.textContent = pt.code.slice(0, Math.round(pt.code.length * cl((u - 0.05) / 0.35))) || " ";
+          });
+          // пунктирная стрелка слева: от вершины вдоль левой грани вниз
+          const kk = ov.width / (ov.getBoundingClientRect().width || 1);
+          octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, ov.width, ov.height); octx.setTransform(kk, 0, 0, kk, 0, 0);
+          if (s > 0) {
+            const mk = pyr.marks(), ka = sm(LAND[0], LAND[2] + 0.5, s), off = 44;
+            const ax0 = mk.apex[0] - off * 0.55, ay0 = mk.apex[1], ax1 = mk.left[0] - off, ay1 = mk.left[1] + 6;
+            dash(ax0, ay0, ax1, ay1, ka);
+            if (ka > 0.97) {
+              const ang = Math.atan2(ay1 - ay0, ax1 - ax0);
+              octx.save(); octx.strokeStyle = "rgba(214,206,255,.75)"; octx.lineWidth = 1.4; octx.beginPath();
+              octx.moveTo(ax1 - 11 * Math.cos(ang - 0.45), ay1 - 11 * Math.sin(ang - 0.45)); octx.lineTo(ax1, ay1); octx.lineTo(ax1 - 11 * Math.cos(ang + 0.45), ay1 - 11 * Math.sin(ang + 0.45)); octx.stroke(); octx.restore();
+            }
+          }
+        }, 0.3);
+        // Иван, 12.12 — проба «как на oryzo»: удержание длиной секции, а не перехватом колеса.
+        // Секция стоит под шапкой (sticky), под ней страница честно едет ещё ~1,8 экрана; сколько из
+        // них проехал — столько сыграла пирамида. Колесо никто не держит, назад отматывается само.
+        // Внахлёст: следующая секция наезжает поверх собранной пирамиды, пока та ещё стоит
+        if (room) pinScene(room, 3);
+        import("@/lib/vv/pyramid").then((m) => {
+          if (dead) return;
+          LAND = m.LAND; END = m.END;
+          pyr = m.makePyramid(gl);
+          cleanups.push(() => pyr?.dispose());
+          const fit = () => {
+            // холсты — только над пирамидой (и стрелкой слева от неё), а не на всю секцию:
+            // так видеокарте в разы меньше работы на каждом кадре
+            const R = root.getBoundingClientRect(), b = picSpan.getBoundingClientRect();
+            const top0 = Math.round(textBlock.getBoundingClientRect().bottom - R.top + 12);
+            const L = Math.max(0, Math.round(b.left - R.left - 160)), Rt = Math.min(Math.round(R.width), Math.round(b.right - R.left + 40));
+            const H = Math.round(Math.min(R.height, b.bottom - R.top + 30)) - top0;
+            for (const c of [gl, ov]) Object.assign(c.style, { left: `${L}px`, top: `${top0}px`, width: `${Rt - L}px`, height: `${H}px` });
+            const r = { left: R.left + L, top: R.top + top0, width: Rt - L, height: H };
+            pyr!.fit(r.width, r.height, { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height });
+            const kk = Math.min(devicePixelRatio || 1, 2); ov.width = Math.round(r.width * kk); ov.height = Math.round(r.height * kk);
+            // подписи: пунктир каждой выходит ровно из правого угла своего слоя
+            pyr!.paint(END);
+            const mk = pyr!.marks(), bb = box.getBoundingClientRect();
+            parts.forEach((pt, i) => {
+              const [cx, cy] = mk.right[2 - i];
+              pt.g.style.translate = "";
+              const gr = pt.g.getBoundingClientRect();
+              pt.g.style.width = `${Math.max(120, bb.right - (cx + r.left) - 10)}px`;
+              pt.g.style.translate = `0 ${(cy + r.top - gr.bottom).toFixed(1)}px`;
+            });
+            room?.redraw();
+          };
+          fit();
+          const ro = new ResizeObserver(fit); ro.observe(root); cleanups.push(() => ro.disconnect());
+        });
+      }
+    }
+
+    // ── 3б. Применение токенов — как в конце сцены 3 трейлера: карточка всплывает (сначала тень,
+    // потом сама), интерфейс внутри проступает по строкам, выноски каскадом: пунктир тянется
+    // от элемента, плашку «выталкивает» к краю. Без лишних эффектов (Иван, 11.12) ──
+    if (usage) {
+      const card = [...usage.querySelectorAll<HTMLElement>("div")].find((d) => d.style.width === "450px");
+      const box = card?.parentElement as HTMLElement | undefined;
+      const textBlock = box?.previousElementSibling as HTMLElement | undefined;
+      if (card && box) {
+        const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p")] : [];
+        [title, desc].forEach((e) => e && setStyle(e, {}));
+        const inner = [...card.children] as HTMLElement[];
+        inner.forEach((e) => setStyle(e, {}));
+        const calls = ([...box.children] as HTMLElement[]).filter((c) => c !== card).sort((a, b) => a.offsetTop - b.offsetTop);
+        setStyle(card, {});
+        const shadow0 = card.style.boxShadow;   // своя тень карточки из макета — без неё форма теряет вид
+        const parts = calls.map((c) => {
+          setStyle(c, {});
+          const line = c.querySelector<HTMLElement>(":scope > span")!, chip = c.querySelector<HTMLElement>(":scope > div")!;
+          const lineFirst = c.firstElementChild === line;        // пунктир слева от плашки — элемент слева от неё
+          setStyle(line, {}); setStyle(chip, {});
+          return { line, chip, lineFirst };
+        });
+        // как обложка Final screens в EazyChange (Иван, 11.12): секция подъезжает готовой — заголовок,
+        // текст и форма на месте; встала под шапкой — выноски каскадом за ~1 с, вверх — назад
+        // Иван, 11.12 (вечер): как Архитектура — по скроллу в обе стороны, всё вместе: заголовок,
+        // всплытие карточки, строки формы, выноски каскадом; колесо здесь вдвое медленнее
+        // Иван, 12.12: та же логика, что у Архитектуры — на подъезде по скроллу выходят текст и
+        // всплывает карточка; первый скролл докатывает секцию, сцена играет целиком, колесо ждёт;
+        // вверх — назад целиком и секция уезжает
+        const uroom = addScene(usage, 2.0, (p) => {
+          maskIn(title, p / 0.2);
+          maskIn(desc, (p - 0.06) / 0.2);
+          const up = eOut(cl((p - 0.1) / 0.25)), ca = cl((p - 0.1) / 0.15);
+          card.style.opacity = String(ca);
+          card.style.translate = up >= 1 ? "" : `0 ${(46 * (1 - up)).toFixed(1)}px`;
+          card.style.boxShadow = up >= 1 ? shadow0 : `0 ${(30 - 16 * up).toFixed(1)}px 44px rgba(15,23,42,${(0.13 * ca).toFixed(3)})${shadow0 ? ", " + shadow0 : ""}`;
+          inner.forEach((e, j) => { const k = cl((p - 0.22 - j * 0.03) / 0.12); e.style.opacity = String(k); e.style.translate = k >= 1 ? "" : `0 ${(14 * (1 - eOut(k))).toFixed(1)}px`; });
+          const n = parts.length;
+          parts.forEach((pt, i) => {
+            const t1 = 0.42 + (i * 0.4) / n, kl = eOut(cl((p - t1) / 0.14)), kp = cl((p - t1 - 0.08) / 0.09), e = eOut(kp);
+            const hide = (100 * (1 - kl)).toFixed(1);
+            pt.line.style.clipPath = kl >= 1 ? "" : pt.lineFirst ? `inset(-4px ${hide}% -4px 0)` : `inset(-4px 0 -4px ${hide}%)`;
+            pt.chip.style.opacity = String(cl(kp * 1.6));
+            pt.chip.style.scale = kp >= 1 ? "" : String(0.9 + 0.1 * e);
+            pt.chip.style.translate = kp >= 1 ? "" : `${((1 - e) * 14 * (pt.lineFirst ? -1 : 1)).toFixed(1)}px 0`;
+          });
+        }, 0);
+        if (uroom) { uroom.lead = 0.35; pinScene(uroom, 3); }
+      }
+    }
+
+    // ── 3в. Библиотека иконок — набор разворачивается из шара, потом расходится тёмная тема ──
+    if (icons) {
+      const frame = [...icons.querySelectorAll<HTMLElement>("div")].find((d) => d.style.width === "882px");
+      const pic = frame?.firstElementChild as HTMLElement | undefined;
+      const vignette = pic?.nextElementSibling as HTMLElement | undefined;
+      const textBlock = frame?.previousElementSibling as HTMLElement | undefined;
+      const url = pic && /url\(["']?([^"')]+)/.exec(pic.style.backgroundImage)?.[1];
+      if (frame && pic && url) {
+        const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p")] : [];
+        [title, desc].forEach((e) => e && setStyle(e, {}));
+        if (vignette) setStyle(vignette, {});
+        setStyle(pic, {});
+        const cv = document.createElement("canvas");
+        Object.assign(cv.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", pointerEvents: "none" });
+        Object.assign(cv.style, { zIndex: "2" });
+        icons.firstElementChild!.appendChild(added(cv));   // на всю секцию: разлёт из сферы идёт по всей секции, не в рамке
+        const im = new Image(); im.src = url;
+        // тёмная тема расходится кругом из центра набора на всю секцию
+        const sroot = icons.firstElementChild as HTMLElement;
+        const ground = document.createElement("div");
+        Object.assign(ground.style, { position: "absolute", inset: "0", background: "#1f0e3f", pointerEvents: "none", maskImage: "radial-gradient(circle, #000 0px, transparent 0px)", zIndex: "0" });
+        setStyle(sroot, { position: "relative" });
+        sroot.prepend(added(ground));
+        if (textBlock) setStyle(textBlock, { position: "relative", zIndex: "1" });
+        setStyle(frame, { position: "relative", zIndex: "1" });
+        const tc = [title, desc].map((e) => (e ? getComputedStyle(e).color : ""));
+        const toLight = (e: HTMLElement | undefined, from: string, to: [number, number, number], k: number) => {
+          if (!e) return; const m = from.match(/[\d.]+/g)!.map(Number);
+          e.style.color = k <= 0 ? "" : `rgb(${m.slice(0, 3).map((v, i) => Math.round(v + (to[i] - v) * k)).join(",")})`;
+        };
+        type Box = { x: number; y: number; w: number; h: number };
+        type Sph = { size: (w: number, h: number, p: Box, b?: Box) => void; paint: (t: number, o?: { reach?: number; feather?: number; dark?: boolean }) => void };
+        let sphere: Sph | null = null, END = 1.4;
+        const room = addScene(icons, 2.2, (p) => {
+          // Иван, 12.12: светлый набор без эффекта — секция подъезжает уже готовой (текст и иконки на месте);
+          // по пути под шапкой играет только тёмная тема
+          maskIn(title, 1);
+          maskIn(desc, 1);
+          if (!sphere) { pic.style.visibility = ""; return; }
+          // светлая тема и тёмная — одно и то же движение (Иван, 11.12): набор выходит из купола,
+          // фронт света расходится из центра; у тёмной вместе с фронтом идёт фиолетовый фон секции
+          const tl = END, td = cl((p - 0.25) / 0.622) * END, kd = td / END;   // запас до тёмной такой же, как после неё (Иван, 12.12)
+          const flat = tl >= END && td <= 0;
+          pic.style.visibility = flat ? "" : "hidden";      // развернулся — снова сама картинка, она резче
+          if (td > 0) pic.style.visibility = "";            // под тёмным фронтом остаётся светлый набор
+          // светлая фаза — холст под рамкой: белая виньетка набора лежит поверх и в движении, и в покое,
+          // поэтому в конце не «щёлкает» с резкого набора на смягчённый (Иван, 12.12: рывок в светлой);
+          // тёмная — холст над рамкой, тёмный фон закрывает светлый набор
+          cv.style.zIndex = td > 0 ? "2" : "0";
+          const sr = sroot.getBoundingClientRect(), pr = pic.getBoundingClientRect();
+          const cx = pr.left + pr.width / 2 - sr.left, cy = pr.top + pr.height / 2 - sr.top;
+          // мягкий край фронта (Иван, 12.12): без резкой границы белого и тёмного; FE — ширина перехода
+          const FE = 560, R = Math.hypot(Math.max(cx, sr.width - cx), Math.max(cy, sr.height - cy)) + FE;
+          const rv = (td <= 0.05 ? 0 : 1 - Math.pow(1 - Math.min(1, (td - 0.05) / 0.95), 3)) * R;   // тот же фронт, что в paint
+          frame.style.borderRadius = kd > 0 ? "0" : "";   // без скругления рамки на тёмном не видно её края
+          const r0 = Math.max(0, rv - FE), gm = `radial-gradient(circle at ${cx.toFixed(1)}px ${cy.toFixed(1)}px, ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => { const u = i / 10, e = u * u * (3 - 2 * u); return `rgba(0,0,0,${(1 - e).toFixed(3)}) ${(r0 + (rv - r0) * u).toFixed(1)}px`; }).join(", ")})`;
+          ground.style.maskImage = gm; ground.style.setProperty("-webkit-mask-image", gm);
+          // светлая тема разлетается так же на всю секцию — холст теперь на всю секцию
+          if (td > 0) sphere.paint(td, { reach: R, feather: FE, dark: true });
+          else if (!flat) sphere.paint(Math.max(0, tl), { reach: R, feather: FE });
+          else sphere.paint(0);   // пусто: видна сама картинка
+          if (vignette) vignette.style.opacity = "0";   // белая виньетка выбеливала весь набор на стыке светлой и тёмной (Иван, 12.12: «выцветание») — набор чёткий, как в движении   // белые края набора проявляются к концу светлой — без белой рамки поверх свечения и без щелчка в конце   // белые края светлого набора уходят, когда волна до них дошла
+          // надпись светлеет, когда до неё доходит волна
+          const tr = textBlock ? textBlock.getBoundingClientRect() : null;
+          const kt = tr ? cl((rv - Math.hypot(cx - (tr.left + tr.width / 2 - sr.left), cy - (tr.bottom - sr.top))) / 160 + 0.5) : 0;
+          toLight(title, tc[0], [255, 255, 255], kt);
+          toLight(desc, tc[1], [203, 213, 225], kt);
+        }, 0.5);
+        // Иван, 12.12: та же логика, что у Архитектуры и Применения — на подъезде выходит текст,
+        // первый скролл докатывает секцию и играет всю сцену (светлый набор, потом тёмный), колесо ждёт;
+        // вверх — назад целиком и секция уезжает
+        if (room) { room.lead = 0; pinScene(room, 2.7, 0); }   // по пути — только тёмная; «Заключение» не наезжает, идёт следом (Иван, 12.12)
+        Promise.all([new Promise((res) => { if (im.complete) res(0); else { im.onload = res; im.onerror = res; } }), import("@/lib/vv/iconSphere")]).then(([, m]) => {
+          if (dead) return;
+          END = m.END; sphere = m.makeIconSphere(cv, im);
+          const fit = () => {
+            const r = sroot.getBoundingClientRect(), b = pic.getBoundingClientRect(), f = frame.getBoundingClientRect();
+            sphere!.size(r.width, r.height, { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height }, { x: f.left - r.left, y: f.top - r.top, w: f.width, h: f.height });
+            room?.redraw();
+          };
+          fit();
+          const ro = new ResizeObserver(fit); ro.observe(frame); ro.observe(sroot); cleanups.push(() => ro.disconnect());
+        });
+      }
+    }
+
+    // ── колесо, как в EazyChange: над полосами и сценами медленнее; у сцены страница встаёт
+    // и ждёт, пока сцена доиграет (вниз — вперёд, вверх — назад); остановились на полпути —
+    // секция сама доезжает до шапки (вниз) или уходит под нижний край (вверх) ──
+    {
+      let gestStart = 0, busyUntil = 0, lastEvt = 0, tail = false, dir = 1, idle = 0, lastAbs = 0;
+      let bucket = 260; const RATE = 3.2, CAP = 260;
+      const go = (y: number, dur: number, ease?: (t: number) => number) => {
+        busyUntil = performance.now() + dur * 1000 + 60;
+        glideTo(Math.round(y), dur, false, ease);   // без блокировки: колесо её перебивает
+      };
+      const slowHere = (d: number) => (d > 0 ? [0.5, 0.85] : [0.15, 0.5]).some((k) => {
+        const hit = document.elementFromPoint(innerWidth / 2, vh() * k);
+        return !!hit && slowEls.some((e) => e.contains(hit));
+      });
+      const settle = () => {
+        if (performance.now() < busyUntil) return;
+        let best: HTMLElement | null = null, bt = Infinity;
+        for (const el of stops) {
+          const t = top(el), sc = scenes.find((s) => s.sec === el), st = sc ? stickOf(el) : HEAD;
+          // сцена с удержанием играет у своего места — доводка её не утаскивает
+          if (sc?.hold) continue;   // сцены под колесом никуда не доводятся — страница не «отталкивает»
+          if (t > st + 6 && t < vh() - 6 && t < bt) { bt = t; best = el; }
+        }
+        if (!best) return;
+        const st = scenes.some((s) => s.sec === best) ? stickOf(best) : HEAD;
+        const y = dir > 0 ? scrollY + bt - st : scrollY + bt - vh(), d = Math.abs(y - scrollY);
+        if (d < 4) return;
+        const dur = Math.min(0.85, 0.4 + d / 2200);
+        busyUntil = performance.now() + dur * 1000 + 120;
+        glideTo(Math.round(y), dur);
+      };
+      setWheelFilter((d) => {
+        if (d.event.type !== "wheel") return true;
+        const now = performance.now(), gap = now - lastEvt; lastEvt = now;
+        clearTimeout(idle); idle = window.setTimeout(settle, 90);
+        // пока страница сама едет — колесо молчит; хвост того же жеста (инерция тачпада) тоже
+        const ab = Math.abs(d.deltaY), grow = ab > lastAbs * 1.4 + 2; lastAbs = ab;
+        // Иван, 11.12: ничто на странице не держит пользователя — колесо всегда двигает страницу.
+        // Автодоводка, если едет, просто перебивается новым движением
+        void grow; void tail; void gap;
+        if (now < busyUntil) busyUntil = 0;
+        const sg = Math.sign(d.deltaY); if (!sg) return true;
+        dir = sg;
+        const y = scrollTarget();
+        // герой ⇄ обзор: один жест
+        const he = heroEnd();
+        if (sg < 0 && y > 2 && y <= he + 2) replayHero();   // к герою — заставка играет снова, скролл свой
+        bucket = Math.min(CAP, bucket + gap * RATE);
+        // сцена с удержанием (Архитектура): встала — пока играет, колесо почти стоит и дальше 60 px
+        // от места не пускает; вверх — так же, сцена играет назад
+        wheelDir = sg;
+        if (gap > 160) gestStart = now;
+        // Иван, 12.12 (видео): сцены Архитектуры, Применения и Иконок — под контролем колеса. Секция
+        // встала под шапкой — колесо крутит сцену, а не страницу: медленно — по чуть-чуть вперёд и назад,
+        // резко — сцена доигрывает, и остаток жеста везёт страницу дальше. Никаких автодоводок и откатов.
+        // У Иконок между светлой и тёмной — остановка: одним жестом её не проскочить, нужен новый скролл
+        void exitUp; void exitBusy;
+        for (const sc of scenes) if (sc.hold) {
+          // темп тот же, что на подъезде: столько же пикселей скролла на долю сцены
+          const yb = edgeOf(sc.sec), K = (vh() * 0.85 - stickOf(sc.sec)) / sc.lead, lo = sc.lead, m = sc.mid;
+          // держим, пока сцена не доиграла на экране (не только пока колесо не докрутило её до конца) —
+          // иначе быстрый жест проскакивал секцию, пока анимация догоняла (Иван, 12.12)
+          if (sg > 0 && (sc.want < 1 || sc.cv < 0.97) && y < yb + 1 && y + d.deltaY > yb - 1) {
+            const before = Math.max(0, yb - y), rest = d.deltaY - before;
+            if (rest <= 0) break;
+            let w = Math.max(sc.want, lo) + rest / K, over = Math.max(0, (w - 1) * K);
+            w = Math.min(1, w);
+            if (m !== undefined && w > m) {
+              if (sc.want < m - 1e-4) { w = m; over = 0; sc.midGest = gestStart; }
+              else if (Math.abs(sc.want - m) < 1e-4 && sc.midGest === gestStart) { w = m; over = 0; }
+            }
+            // секция уходит дальше, только когда сцена доиграла вся (Иван: «должна отыграть всю и тогда выходить»)
+            if (sc.cv < 0.97) over = 0;
+            sc.go(w); d.deltaY = before + over;
+            return d.deltaY >= 0.3;
+          }
+          if (sg < 0 && (sc.want > lo || sc.cv > lo + 0.03) && y > yb - 1 && y + d.deltaY < yb + 1) {
+            const before = Math.max(0, y - yb), rest = -d.deltaY - before;
+            if (rest <= 0) break;
+            let w = sc.want - rest / K, over = Math.max(0, (lo - w) * K);
+            w = Math.max(lo, w);
+            if (m !== undefined && w < m) {
+              if (sc.want > m + 1e-4) { w = m; over = 0; sc.midGest = gestStart; }
+              else if (Math.abs(sc.want - m) < 1e-4 && sc.midGest === gestStart) { w = m; over = 0; }
+            }
+            if (sc.cv > lo + 0.03) over = 0;
+            sc.go(w); d.deltaY = -(before + over);
+            return -d.deltaY >= 0.3;
+          }
+        }
+        // сцены по скроллу: пока секция поднимается к шапке — колесо вдвое медленнее
+        for (const sc of scenes) if (sc.scrub) { const t = top(sc.sec); if (t > scrubEnd(sc.sec) - 20 && t < vh() * 0.9) { d.deltaY *= 0.5; break; } }
+        if (slowHere(sg)) {
+          const m = Math.min(Math.abs(d.deltaY), bucket);
+          bucket -= m;
+          if (m < 0.5) return false;
+          d.deltaY = sg * m;
+        }
+        // сцены не держат колесо: доехала до шапки — играет сама по времени (onFrame выше),
+        // уехала выше — назад; страница при этом едет как обычно
+        return true;
+      });
+      cleanups.push(() => { setWheelFilter(null); clearTimeout(idle); });
+    }
+
+    kick();
+    return () => cleanups.reverse().forEach((f) => f());
+  }, []);
+
+  return <style>{PRE}</style>;
+}

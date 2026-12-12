@@ -171,6 +171,12 @@ export default function Lightbox() {
   // neighbouring carousel slides: is there anywhere to page to
   const [nav, setNav] = useState({ prev: false, next: false });
   const [fading, setFading] = useState(false);
+  // смена слайда в сторону, как в карусели на странице (Иван, 12.12): старый уезжает, новый въезжает
+  // одной лентой: старый и новый слайд стоят рядом и едут вместе, без затухания и наезда
+  const [slide, setSlide] = useState({ x: 0, anim: true });
+  const [prev, setPrev] = useState<{ shot: Shot; off: number } | null>(null);
+  const curShot = useRef<Shot | null>(null);
+  const curScale = useRef(1);
   const [shown, setShown] = useState(false);
   const [scale, setScale] = useState(1);
   const [narrow, setNarrow] = useState(false);
@@ -178,6 +184,7 @@ export default function Lightbox() {
   const [zoom, setZoom] = useState({ z: 1, x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
+  const prevTimer = useRef(0);
   const art = useRef<HTMLDivElement | null>(null);
   const touches = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef<{ x0: number; y0: number; t0: number; moved: boolean; pinch?: { d0: number; z0: number; mx: number; my: number; px: number; py: number } } | null>(null);
@@ -227,13 +234,16 @@ export default function Lightbox() {
     arrowOf(el, dir)?.click();
     const to = slidesOf(el)[at + dir] ?? slides[at + dir];
     opener.current = to;
-    setFading(true);
-    window.setTimeout(() => {
-      setZoom({ z: 1, x: 0, y: 0 });
-      setOpen(capture(to));
-      setNav(navOf(to));
-      setFading(false);
-    }, 120);
+    const old = curShot.current;
+    const D = (old ? old.width * curScale.current : window.innerWidth * 0.6) + Math.max(64, window.innerWidth * 0.06);
+    setZoom({ z: 1, x: 0, y: 0 });
+    setOpen(capture(to));
+    setNav(navOf(to));
+    if (old) setPrev({ shot: old, off: -dir * D });
+    setSlide({ x: dir * D, anim: false });
+    requestAnimationFrame(() => requestAnimationFrame(() => setSlide({ x: 0, anim: true })));
+    window.clearTimeout(prevTimer.current);
+    prevTimer.current = window.setTimeout(() => setPrev(null), 600);
   }, []);
 
   // the page behind stays still while the view is open (Ivan, 2026-12-11)
@@ -357,6 +367,7 @@ export default function Lightbox() {
     close();
   };
 
+  curShot.current = open; curScale.current = scale;
   if (!open) return null;
 
   return (
@@ -389,6 +400,12 @@ export default function Lightbox() {
       </div>
       {nav.prev && <NavArrow dir={-1} shown={shown && zoom.z === 1} narrow={narrow} onClick={() => go(-1)} />}
       {nav.next && <NavArrow dir={1} shown={shown && zoom.z === 1} narrow={narrow} onClick={() => go(1)} />}
+      <div style={{ position: "relative", flex: "none", pointerEvents: "none", transform: `translateX(${slide.x}px)`, transition: slide.anim ? "transform 520ms cubic-bezier(0.65, 0, 0.35, 1)" : "none" }}>
+      {prev && (
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", transform: `translateX(${prev.off}px)` }}>
+          <div className="figma-page" style={{ position: "relative", flex: "none", width: prev.shot.width, height: prev.shot.height, transform: `scale(${scale})` }} dangerouslySetInnerHTML={{ __html: prev.shot.html }} />
+        </div>
+      )}
       <div
         ref={art}
         style={{ position: "relative", flex: "none", pointerEvents: "none", transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.z})`, transition: dragging ? "none" : "transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1)" }}
@@ -398,6 +415,7 @@ export default function Lightbox() {
           style={{ position: "relative", width: open.width, height: open.height, transform: `scale(${shown ? scale : scale * 0.6})`, opacity: shown && !fading ? 1 : 0, transition: "transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease-out" }}
           dangerouslySetInnerHTML={{ __html: open.html }}
         />
+      </div>
       </div>
     </div>
   );

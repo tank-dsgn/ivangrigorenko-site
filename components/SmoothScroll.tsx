@@ -29,9 +29,9 @@ export function scrollToTop() {
 
 /** Glide to a spot with the page's own motion (the scroll proto rolls Final screens to the next group).
  *  lock: the wheel does nothing until the glide ends */
-export function glideTo(y: number, duration = 0.9, lock = false) {
+export function glideTo(y: number, duration = 0.9, lock = false, easing?: (t: number) => number) {
   // ease-out: picks the motion up at speed and settles, so it reads as the scroll carrying on
-  if (instance) instance.scrollTo(y, { duration, lock, easing: (t) => 1 - Math.pow(1 - t, 3) });
+  if (instance) instance.scrollTo(y, { duration, lock, easing: easing ?? ((t) => 1 - Math.pow(1 - t, 3)) });
   else window.scrollTo({ top: y, behavior: "smooth" });
 }
 

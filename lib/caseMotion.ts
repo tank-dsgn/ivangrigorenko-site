@@ -18,7 +18,7 @@
 
 // the cases that open with the flight. Ivan, 10.12: EazyChange; 11.12: Autotor too — the other
 // cards open plainly until he signs them off (all six: eazychange|autotor|pot|ostral|vv|mikulich)
-const CASES = /^\/(eazychange|autotor)-(ru|en)$/;
+const CASES = /^\/(eazychange|autotor|vv)-(ru|en)$/;   // VV: Ivan 12.12
 const SCROLL_KEY = "ig-home-y";
 
 export const isCase = (p: string) => CASES.test(p);

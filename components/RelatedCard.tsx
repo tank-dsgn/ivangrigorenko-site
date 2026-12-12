@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import CardImage, { type CardImageData } from "@/components/CardImage";
+import CardFly from "@/components/CardFly";
 
 export type RelatedCardSize = "mobile" | "tablet" | "desktop";
 
@@ -41,9 +42,11 @@ export default function RelatedCard({
         <div
           className={`${window_} ease-figma group-hover:shadow-thumb-hover h-[283px] w-[304px] rounded-3xl transition-[translate,box-shadow] duration-300 group-hover:-translate-y-1.5`}
           style={frame}
+          data-fly-window
         >
           <CardImage image={image} />
         </div>
+        <CardFly href={href} />
         <p
           className={`${text} ease-figma group-hover:text-accent text-[14px] leading-5 transition-[translate,color,font-weight] duration-300 group-hover:-translate-y-1.5 group-hover:font-semibold`}
         >
