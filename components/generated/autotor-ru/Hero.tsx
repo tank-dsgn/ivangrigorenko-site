@@ -35,11 +35,11 @@ export default function Hero() {
         <div style={{ position: "relative", width: "880px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", height: "528px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "14.67px", justifyContent: "center", alignItems: "center", position: "relative" }}>
             <p style={{ position: "absolute", left: "calc(50% + 0px)", top: "calc(50% + -0.5px)", transform: "translateX(-50%) translateY(-50%)", fontSize: "255px", lineHeight: "normal", fontWeight: 600, textAlign: "center", color: "transparent", whiteSpace: "nowrap", backgroundImage: "linear-gradient(to bottom, rgba(57, 129, 117, 0.28) 26%, rgba(50, 106, 96, 0.28) 78%), linear-gradient(rgba(57, 129, 117, 0.28), rgba(57, 129, 117, 0.28))", backgroundSize: "163px 100%, calc(100% - 163px) 100%", backgroundPosition: "right top, left top", backgroundRepeat: "no-repeat", WebkitBackgroundClip: "text", backgroundClip: "text" }}>{`AUTOTOR`}</p>
-            <span style={{ position: "relative", width: "880px", height: "530.75px", flexShrink: 0 }}>
+            <span data-hero-shot style={{ position: "relative", width: "880px", height: "530.75px", flexShrink: 0 }}>
               <img src="/a/3e25172e72a63a6ff97ef62382ea02d6462aeade.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "102.6%", maxWidth: "none" }} />
             </span>
           </div>
-          <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 600, textAlign: "center", color: "#ffffff", whiteSpace: "nowrap" }}>{`Разработка Платных Функций для Autotor.pl — UX/UI Дизайн, Монетизация`}</p>
+          <p data-hero-title style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 600, textAlign: "center", color: "#ffffff", whiteSpace: "nowrap" }}>{`Разработка Платных Функций для Autotor.pl — UX/UI Дизайн, Монетизация`}</p>
         </div>
       </div>
       </div>
