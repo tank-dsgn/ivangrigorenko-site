@@ -15,7 +15,7 @@ type Ctx = {
   slowEls: HTMLElement[];                                   // там колесо медленное
 };
 
-const SCREENS = [1, 2, 3, 4, 5].map((i) => `/proto/eazychange/flow/step${i}.webp?v=2`);
+const SCREENS = [1, 2, 3, 4, 5].map((i) => `/proto/eazychange/flow/step${i}.webp?v=3`);
 const TOPS = ["#08082a", "#08082a", "#0e255d", "#0e255d", "#0e255d"];   // цвет верха экрана → статус-бар
 const BLUE = "#0052fe";
 const GAP = 28;     // пилюля → пунктир и стрелка → телефон
@@ -80,9 +80,10 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   const screen = el("div", { position: "absolute", left: `${BZ}px`, top: `${BZ}px`, width: `${SW}px`, height: `${SH}px`, borderRadius: "51px", overflow: "hidden", background: "#08082a", isolation: "isolate" }, phone);
   const layers = SCREENS.slice(0, N).map((src, i) => {
     const l = el("div", { position: "absolute", inset: "0", willChange: "transform", background: "#fff" }, screen);
-    const bar = el("div", { height: "44px", background: TOPS[i], display: "flex", alignItems: "center", justifyContent: "space-between", padding: "4px 28px 0 36px", boxSizing: "border-box", color: "#fff", fontFamily: "-apple-system, 'SF Pro Text', system-ui, sans-serif", fontSize: "15px", fontWeight: "600" }, l);
+    const bar = el("div", { position: "relative", zIndex: "1", height: "44px", background: TOPS[i], display: "flex", alignItems: "center", justifyContent: "space-between", padding: "4px 28px 0 36px", boxSizing: "border-box", color: "#fff", fontFamily: "-apple-system, 'SF Pro Text', system-ui, sans-serif", fontSize: "15px", fontWeight: "600" }, l);
     bar.innerHTML = `<span>9:41</span>${STATUS_ICONS}`;
-    const img = el("img", { display: "block", width: `${SW}px`, height: "783px" }, l) as HTMLImageElement;
+    // Иван, 12.12: экраны 1 и 2 подняты на 16 px — кнопка «Exchange now» уходила в скругление рамки
+    const img = el("img", { display: "block", width: `${SW}px`, height: "783px", marginTop: i < 2 ? "-16px" : "0" }, l) as HTMLImageElement;
     img.src = src; img.alt = steps[i].act; img.decoding = "async";
     const dim = el("div", { position: "absolute", inset: "0", background: "#000", opacity: "0", pointerEvents: "none" }, l);
     return { l, dim };
@@ -185,8 +186,11 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
       const L = layers[i];
       // экран не прячем visibility: перерисовка большой картинки в момент появления давала рывок.
       // Ушедший за край экран просто обрезан рамкой телефона
-      L.l.style.transform = `translate3d(${((1 - enter) * 100 - leave * 30).toFixed(3)}%,0,0)`;
-      L.dim.style.opacity = String((leave * 0.3).toFixed(3));
+      // 1 → 2 — тот же экран, меняются только активные поля: без выезда, плавной сменой
+      if (i === 1) { L.l.style.transform = "none"; L.l.style.opacity = enter.toFixed(3); }
+      else if (i === 0) { L.l.style.transform = "none"; L.l.style.opacity = leave > 0.999 ? "0" : "1"; }  // под экраном 2 не выглядывает при переходе 2 → 3
+      else L.l.style.transform = `translate3d(${((1 - enter) * 100 - leave * 30).toFixed(3)}%,0,0)`;
+      L.dim.style.opacity = String((i === 0 ? 0 : leave * 0.3).toFixed(3));
       const x = rows[i];
       const glow = sub(a, 0, 0.7);
       x.on.style.opacity = glow.toFixed(3);
