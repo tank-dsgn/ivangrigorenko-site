@@ -1,6 +1,9 @@
 import { pageMetadata } from "@/lib/metadata";
 import SitePage from "@/components/SitePage";
 import BackToTop from "@/components/BackToTop";
+import PotHero from "@/components/PotHero";
+import PotBands from "@/components/PotBands";
+import PotScenarios from "@/components/PotScenarios";
 import Body, { shell } from "@/components/generated/pot-en";
 
 export const metadata = pageMetadata({ path: "/pot-en", title: "POT" });
@@ -9,6 +12,9 @@ export default function Page() {
   return (
     <SitePage lang="en" shell={shell}>
       <Body />
+      <PotHero />
+      <PotBands />
+      <PotScenarios />
       <BackToTop />
     </SitePage>
   );

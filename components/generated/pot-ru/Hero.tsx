@@ -24,10 +24,10 @@ export default function Hero() {
       <div className="figma-page hidden xl:block">
       <div style={{ alignSelf: "stretch", height: "824px", flexShrink: 0, backgroundImage: "linear-gradient(325.6deg, #85d785 0%, #307630 100%)", overflow: "hidden", position: "relative" }}>
         <div style={{ position: "absolute", left: "calc(50% + -1093px)", top: "calc(50% + -412px)", width: "2186px", height: "824px", overflow: "hidden" }}>
-          <div data-parallax="0.25" style={{ position: "absolute", left: "calc(50% + -1093.33px)", top: "calc(50% + -411.83px)", width: "2186px", height: "824.02px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4ca6e7e6e19b69b8a354d5cc6ccd927909b14dd3.webp)", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }} />
+          <div data-parallax="0.25" data-pot-hero style={{ position: "absolute", left: "calc(50% + -1093.33px)", top: "calc(50% + -411.83px)", width: "2186px", height: "824.02px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4ca6e7e6e19b69b8a354d5cc6ccd927909b14dd3.webp)", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }} />
         </div>
         <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "568px", backgroundImage: "linear-gradient(180deg, rgba(4, 13, 4, 0) 0%, #040d04 100%)" }} />
-        <p style={{ position: "absolute", left: "calc(50% + 0.5px)", top: "692px", transform: "translateX(-50%)", fontSize: "24px", lineHeight: "32px", fontWeight: 600, textAlign: "center", color: "#ffffff", whiteSpace: "nowrap" }}>{`Мобильное Приложение iOS — UX/UI, Дизайн Система, Прототипирование`}</p>
+        <p data-hero-title style={{ position: "absolute", left: "calc(50% + 0.5px)", top: "692px", transform: "translateX(-50%)", fontSize: "24px", lineHeight: "32px", fontWeight: 600, textAlign: "center", color: "#ffffff", whiteSpace: "nowrap" }}>{`Мобильное Приложение iOS — UX/UI, Дизайн Система, Прототипирование`}</p>
       </div>
       </div>
     </>
