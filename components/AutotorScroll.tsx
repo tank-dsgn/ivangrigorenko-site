@@ -26,6 +26,9 @@ import { glideTo } from "@/components/SmoothScroll";
 const VIDEO = "/video/case/autotor-trailer.mp4";
 const VIDEO_ASPECT = 1600 / 1168;
 const WHEEL = "/a/autotor-wheel.webp";
+const ROLL = 240;      // the wheel's turn while its band slides in, degrees
+const SPIN_ON = 70;    // and the extra turn after the band has stopped
+const SPIN_MS = 1600;
 const HEAD = 80;            // the site header
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -53,7 +56,7 @@ export default function AutotorScroll() {
       wheel.setAttribute("aria-hidden", "true");
       Object.assign(wheel.style, {
         position: "absolute", right: "-101px", top: "calc(50% + 107.47px)", width: "411px", height: "603px",
-        translate: "0 -50%", scale: "-1 1", opacity: ".045", overflow: "hidden", pointerEvents: "none", zIndex: "0",
+        translate: "0 -50%", scale: "-1 1", opacity: ".045", pointerEvents: "none", zIndex: "0",
       });
       const img = document.createElement("img");
       img.src = WHEEL; img.alt = ""; img.decoding = "async";
@@ -100,13 +103,33 @@ export default function AutotorScroll() {
       if (!sec) continue;
       sec.style.willChange = "translate";
       let cur = -1, target = 0, last = 0, loop = 0;
-      const paint = () => { sec.style.translate = `${side * (1 - io(cur)) * 100}% 0`; };
+      // the wheel rolls in with the band (as the Ostral gear turns with its band), and once
+      // the band has stopped it keeps turning a little longer and slows down — the
+      // «докрутка» that catches the eye (Ivan, 15.12)
+      const wheel = sec.querySelector<HTMLImageElement>(`img[src="${WHEEL}"]`);
+      if (wheel) wheel.style.transformOrigin = "48% 50%";      // the hub in the picture
+      let extra = 0, spinFrom = 0, spinTo = 0, spinAt = -1, arrived = false;
+      const spinning = () => spinAt >= 0;
+      const paint = () => {
+        sec.style.translate = `${side * (1 - io(cur)) * 100}% 0`;
+        if (!wheel) return;
+        if (io(cur) > 0.985 && !arrived) {                      // as good as stopped: the extra turn
+          arrived = true; spinFrom = extra; spinTo = extra - side * SPIN_ON; spinAt = performance.now();
+        } else if (io(cur) < 0.8) arrived = false;            // gone out again: next time it turns again
+        if (spinning()) {
+          const k = clamp((performance.now() - spinAt) / SPIN_MS);
+          extra = spinFrom + (spinTo - spinFrom) * (1 - Math.pow(1 - k, 3));   // slows down to a stop
+          if (k >= 1) spinAt = -1;
+        }
+        // the picture is mirrored, so the turn is mirrored too
+        wheel.style.rotate = `${-(side * (1 - io(cur)) * ROLL + extra)}deg`;
+      };
       const step = (now: number) => {
         const dt = Math.min(0.1, (now - last) / 1000); last = now;
         cur += (target - cur) * (1 - Math.exp(-dt / 0.22));
         if (Math.abs(target - cur) < 0.001) cur = target;
         paint();
-        loop = cur === target ? 0 : requestAnimationFrame(step);
+        loop = cur === target && !spinning() ? 0 : requestAnimationFrame(step);
       };
       loops.push(() => {
         target = clamp((vh() - sec.getBoundingClientRect().top) / (vh() * 0.6));
@@ -145,7 +168,7 @@ export default function AutotorScroll() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.setAttribute("aria-label", ru ? "Смотреть трейлер" : "Play the trailer");
-      btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
+      btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.3 4.64A1 1 0 0 0 6.8 5.5z" fill="currentColor"/></svg>';
       Object.assign(btn.style, {
         position: "absolute", left: "50%", top: `${still / 2}px`, translate: "-50% -50%", width: "72px", height: "72px", borderRadius: "50%",
         display: "flex", alignItems: "center", justifyContent: "center", padding: "0", cursor: "pointer", zIndex: "2",
