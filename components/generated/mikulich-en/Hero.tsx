@@ -46,11 +46,13 @@ export default function Hero() {
       <div className="figma-page hidden xl:block">
       <div style={{ alignSelf: "stretch", height: "824px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
         <div data-parallax="0.84" style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", overflow: "hidden", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }}>
-          <div style={{ position: "absolute", left: "-165px", right: "-39px", top: "calc(50% + 103.25px)", transform: "translateY(-50%)", aspectRatio: "2693 / 4096", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/37c1e534ac6fc7faeccf8d80ac49543e307631e3.webp)" }} />
+          {/* Иван, 16.12: сразу первый кадр ролика, как его ставит сцена, — без рывка фона при загрузке */}
+          <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/proto/mikulich/hero-frame.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", background: "rgba(24, 41, 52, 0.8)" }} />
         </div>
         <div style={{ position: "absolute", left: "0%", right: "0%", bottom: "0", height: "568px", backgroundImage: "linear-gradient(180deg, rgba(4, 13, 4, 0) 0%, #040d04 100%)" }} />
         <img
+          data-hero-logo
           src="/a/7eb33213e5379fa0222974d724324980979006fe.svg"
           alt=""
           aria-hidden="true"
@@ -58,7 +60,7 @@ export default function Hero() {
           decoding="async"
           style={{ position: "absolute", left: "calc(50% + -239px)", top: "calc(50% + -132px)", width: "478.39px", height: "229px" }}
         />
-        <p style={{ position: "absolute", left: "calc(50% + 0px)", top: "calc(50% + 296px)", transform: "translateX(-50%) translateY(-50%)", fontSize: "24px", lineHeight: "32px", fontWeight: 600, textAlign: "center", color: "#ffffff", whiteSpace: "nowrap" }}>{`Logo Development for Surgeon Dzmitry Mikulich — Identity, Branding`}</p>
+        <p data-hero-title style={{ position: "absolute", left: "calc(50% + 0px)", top: "calc(50% + 296px)", transform: "translateX(-50%) translateY(-50%)", fontSize: "24px", lineHeight: "32px", fontWeight: 600, textAlign: "center", color: "#ffffff", whiteSpace: "nowrap" }}>{`Logo Development for Surgeon Dzmitry Mikulich — Identity, Branding`}</p>
       </div>
       </div>
     </>
