@@ -22,7 +22,7 @@ const LEAVES = [
   { left: 1178.48, top: 79.67, w: 473.518, h: 456.137, iw: 367.762, ih: 301.051, deg: 145.62, side: "right" },
   { left: -202, top: 87, w: 470.37, h: 474.547, iw: 367.762, ih: 301.051, deg: 132.46, side: "left" },
 ] as const;
-const NAMES: [RegExp, number][] = [[/^(описание задачи|problem statement)/i, -1], [/^(заключение|conclusion)/i, 1]];
+const NAMES: [RegExp, number][] = [[/^(описание задачи|problem statement|task description)/i, -1], [/^(заключение|conclusion)/i, 1]];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
