@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import SitePage from "@/components/SitePage";
+import ReadProgress from "@/components/ReadProgress";
 import BackToTop from "@/components/BackToTop";
 import VVStory from "@/components/proto/VVStory";
 import Body, { shell } from "@/components/generated/vv-en";
@@ -12,6 +13,7 @@ export default function Page() {
       <Body />
       <VVStory />
       <BackToTop />
+      <ReadProgress />
     </SitePage>
   );
 }

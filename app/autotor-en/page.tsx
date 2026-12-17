@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import SitePage from "@/components/SitePage";
+import ReadProgress from "@/components/ReadProgress";
 import BackToTop from "@/components/BackToTop";
 import AutotorHero from "@/components/AutotorHero";
 import AutotorScroll from "@/components/AutotorScroll";
@@ -14,6 +15,7 @@ export default function Page() {
       <AutotorHero />
       <AutotorScroll />
       <BackToTop />
+      <ReadProgress />
     </SitePage>
   );
 }

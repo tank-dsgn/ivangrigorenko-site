@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import SitePage from "@/components/SitePage";
+import ReadProgress from "@/components/ReadProgress";
 import BackToTop from "@/components/BackToTop";
 import OstralStory from "@/components/proto/OstralStory";
 import Body, { shell } from "@/components/generated/ostral-ru";
@@ -12,6 +13,7 @@ export default function Page() {
       <Body />
       <BackToTop />
       <OstralStory />
+      <ReadProgress />
     </SitePage>
   );
 }

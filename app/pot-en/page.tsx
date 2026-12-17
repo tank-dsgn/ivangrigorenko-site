@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import SitePage from "@/components/SitePage";
+import ReadProgress from "@/components/ReadProgress";
 import BackToTop from "@/components/BackToTop";
 import PotHero from "@/components/PotHero";
 import PotBands from "@/components/PotBands";
@@ -16,6 +17,7 @@ export default function Page() {
       <PotBands />
       <PotScenarios />
       <BackToTop />
+      <ReadProgress />
     </SitePage>
   );
 }
