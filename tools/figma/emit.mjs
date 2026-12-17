@@ -805,6 +805,8 @@ export function createEmitter({
   // data from this list.
   const componentCalls = [];
   const SIZES = { 375: "mobile", 800: "tablet", 1280: "desktop" };
+  // the first card of each size is at the top of the screen: its picture loads at once (priority)
+  const firstCardDone = new Set();
   const visibleKids = (n) => (n.children || []).filter((c) => c.visible !== false);
   const texts = (n, out = []) => {
     if (n.visible === false) return out;
@@ -882,7 +884,9 @@ export function createEmitter({
       title,
       description,
       image: { src, style: position, ...(Object.keys(frame).length ? { frame } : {}), ...(hover ? { hover } : {}) },
+      ...(firstCardDone.has(size) ? {} : { priority: true }),
     };
+    firstCardDone.add(size);
     componentCalls.push({ component: "ProjectCard", props });
     return `${pad}<ProjectCard ${propsLiteral(props)} />\n`;
   }

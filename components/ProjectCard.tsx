@@ -24,6 +24,9 @@ export type ProjectCardImage = CardImageData & {
  * link, the text and the image from the design file (tools/figma/emit.mjs,
  * projectCard).
  *
+ * Every size comes alive the same way on scroll and opens its case out of the
+ * picture (CardMotion), on a phone and a tablet too (17.12).
+ *
  * Only the desktop card has a hover: it lifts 6px, the shadow thickens and
  * takes an indigo cast, and the image grows a little. The background stays
  * white. All of it over 300 ms.
@@ -35,8 +38,12 @@ export default function ProjectCard({
   title,
   description,
   image,
+  priority = false,
 }: {
   size: ProjectCardSize;
+  /** the first card on the page: its picture is at the top of the screen and loads at once,
+   *  not lazily (SEO, mobile LCP, 17.12) */
+  priority?: boolean;
   href: string;
   /** the line above the title: field, kind of work */
   tags: string;
@@ -44,7 +51,7 @@ export default function ProjectCard({
   description: string;
   image: ProjectCardImage;
 }) {
-  const picture = <CardImage image={image} trailer={trailerFor(href)} alt={title} />;
+  const picture = <CardImage image={image} trailer={trailerFor(href)} scrollPlay priority={priority} alt={title} />;
 
   // pre-line: a line break typed into the text by hand is kept
   const tagsText = "text-muted w-min min-w-full self-stretch font-normal whitespace-pre-line uppercase";
@@ -57,16 +64,20 @@ export default function ProjectCard({
         href={href}
         className="press-soft shadow-card flex flex-col items-start gap-4 self-stretch overflow-hidden rounded-xl bg-white pb-10"
       >
-        <div className="relative self-stretch overflow-hidden" style={image.frame}>
+        {/* the card itself rounds the top corners; the 12px radius the design file gives one
+            picture (EazyChange) rounded its bottom corners too, and the playing clip showed a
+            dark rim there (Ivan, 17.12) */}
+        <div data-card-window className="relative self-stretch overflow-hidden" style={{ ...image.frame, borderRadius: undefined }}>
           {picture}
         </div>
         <div className="flex flex-col items-start gap-2 self-stretch overflow-hidden px-5">
-          <p className={`${tagsText} text-[12px] leading-4`}>{tags}</p>
+          <p data-card-tags className={`${tagsText} text-[12px] leading-4`}>{tags}</p>
           <div className="flex flex-col items-start gap-2 self-stretch">
             <h2 className={`${titleText} text-[20px] leading-7`}>{title}</h2>
-            <p className={`${descriptionText} text-[16px] leading-6`}>{description}</p>
+            <p data-card-desc className={`${descriptionText} text-[16px] leading-6`}>{description}</p>
           </div>
         </div>
+        <CardMotion href={href} />
       </Link>
     );
   }
@@ -75,18 +86,22 @@ export default function ProjectCard({
     return (
       <Link
         href={href}
-        className="press-soft shadow-card flex h-[320px] w-[720px] shrink-0 flex-row items-start gap-6 overflow-hidden rounded-2xl bg-white pr-6"
+        className="press-soft shadow-card flex w-full max-w-[920px] flex-row items-stretch gap-6 overflow-hidden rounded-2xl bg-white pr-6"
       >
-        <div className="relative h-[320px] w-[384px] shrink-0 overflow-hidden" style={image.frame}>
+        {/* fluid between the breakpoints (17.12, Ivan): 720 wide at 800 as in the design
+            file, grows with the window up to the desktop card's 920; the picture keeps
+            the file's share of the width (384 of 720) and its proportions (384×320) */}
+        <div data-card-window className="relative aspect-[384/320] w-[53.33%] shrink-0 self-start overflow-hidden" style={image.frame}>
           {picture}
         </div>
         <div className="flex min-w-px flex-[1_0_0px] flex-col items-start gap-2 overflow-hidden py-6">
-          <p className={`${tagsText} text-[12px] leading-4`}>{tags}</p>
+          <p data-card-tags className={`${tagsText} text-[12px] leading-4`}>{tags}</p>
           <div className="flex flex-col items-start gap-3 self-stretch">
             <h2 className={`${titleText} text-[24px] leading-8`}>{title}</h2>
-            <p className={`${descriptionText} text-[16px] leading-6`}>{description}</p>
+            <p data-card-desc className={`${descriptionText} text-[16px] leading-6`}>{description}</p>
           </div>
         </div>
+        <CardMotion href={href} />
       </Link>
     );
   }
@@ -99,7 +114,7 @@ export default function ProjectCard({
     <Link href={href} className="press-soft group flex h-[400px] w-[920px] shrink-0 flex-col items-start">
       <div className="shadow-card ease-figma group-hover:shadow-card-hover flex h-[400px] shrink-0 flex-row items-center justify-between self-stretch overflow-hidden rounded-3xl bg-white transition-[translate,box-shadow] duration-300 group-hover:-translate-y-1.5">
         <div data-card-window className="relative h-[400px] w-[548px] shrink-0 overflow-hidden" style={image.frame}>
-          <CardImage image={image} trailer={trailerFor(href)} scrollPlay alt={title} />
+          <CardImage image={image} trailer={trailerFor(href)} scrollPlay priority={priority} alt={title} />
         </div>
         <div className="flex h-[400px] w-[372px] shrink-0 flex-col items-start justify-between overflow-hidden p-6">
           <div className="flex flex-col items-start gap-3 self-stretch">

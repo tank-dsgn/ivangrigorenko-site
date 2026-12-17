@@ -21,12 +21,12 @@ export type CardImageData = {
  * A card whose case has a trailer (lib/trailers.ts) shows the trailer's poster
  * instead, and the clip plays over it (CardTrailer).
  */
-export default function CardImage({ image, trailer, scrollPlay, alt = "" }: { image: CardImageData; trailer?: Trailer; scrollPlay?: boolean; /** the poster's alt text: the project name, for image search (SEO, 17.12) */ alt?: string }) {
+export default function CardImage({ image, trailer, scrollPlay, priority, alt = "" }: { image: CardImageData; trailer?: Trailer; scrollPlay?: boolean; /** the first card: its poster loads at once */ priority?: boolean; /** the poster's alt text: the project name, for image search (SEO, 17.12) */ alt?: string }) {
   if (trailer) {
     // The trailer's poster takes the still image's place, and the clip plays
     // over it, both filling the window (CardTrailer). No hover zoom: the clip
     // itself moves.
-    return <CardTrailer cuts={trailer.cuts} first={trailer.first} scrollPlay={scrollPlay} alt={alt} />;
+    return <CardTrailer cuts={trailer.cuts} first={trailer.first} scrollPlay={scrollPlay} priority={priority} alt={alt} />;
   }
 
   return CardImageStill({ image });

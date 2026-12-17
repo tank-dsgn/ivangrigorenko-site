@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { isCase, motionOk, openFromCard, rememberHomeY } from "@/lib/caseMotion";
+import { phoneOnly } from "@/components/CardTrailer";
 
 /**
- * The home page project card on desktop comes alive, after lusion.co
+ * The home page project card comes alive (desktop 10.12; phone and tablet 17.12), after lusion.co
  * (2026-12-10, Ivan's request; on localhost only until he says so).
  *
  * - The card comes into view: the line of tags types itself out, with a few
@@ -27,7 +28,8 @@ export default function CardMotion({ href }: { href: string }) {
     const card = ref.current?.closest("a");
     if (!card) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    // every size of the card, on a phone and a tablet too (17.12); the card the page does
+    // not show (the other sizes) never crosses the screen, so it never plays
 
     const tags = card.querySelector<HTMLElement>("[data-card-tags]");
     const desc = card.querySelector<HTMLElement>("[data-card-desc]");
@@ -45,6 +47,11 @@ export default function CardMotion({ href }: { href: string }) {
     const NOISE = "ABCDEFGHKMNPRSTUVXZ#%&*+/<>=?$@_0123456789";
 
 
+    // saving data, the poster stands without the clip (CardTrailer): it settles instead,
+    // a slight zoom out, together with the text
+    const poster = phoneOnly() ? card.querySelector<HTMLElement>("[data-card-window] img") : null;
+    let settle: Animation | null = null;
+
     let raf = 0, playing = false;
     const hide = () => {
       cancelAnimationFrame(raf); raf = 0; playing = false;
@@ -55,6 +62,8 @@ export default function CardMotion({ href }: { href: string }) {
       hide();
       void desc.offsetWidth;   // let the hidden state land, or the fade would not run
       playing = true;
+      settle?.cancel();
+      settle = poster?.animate([{ scale: "1.05" }, { scale: "1" }], { duration: 1200, easing: "cubic-bezier(.22,1,.36,1)" }) ?? null;
       const TYPE = 0.032, TAIL = 3;
       const t0 = performance.now();
       Object.assign(desc.style, { transition: "opacity .6s cubic-bezier(.22,1,.36,1) .38s, transform .6s cubic-bezier(.22,1,.36,1) .38s", opacity: "1", transform: "none" });
@@ -103,6 +112,7 @@ export default function CardMotion({ href }: { href: string }) {
     return () => {
       seen.disconnect();
       cancelAnimationFrame(raf);
+      settle?.cancel();
       card.removeEventListener("click", onClick);
       card.removeEventListener("pointerenter", warm);
       tags.textContent = tagsText; tags.style.position = ""; tags.removeAttribute("aria-label");

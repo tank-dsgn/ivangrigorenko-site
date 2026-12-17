@@ -20,15 +20,15 @@ export default function S1Block() {
       </div>
       {/* Tablet */}
       <div className="figma-page hidden md:block xl:hidden">
-      <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "56px 80px 56px 80px", background: "#ffffff", overflow: "hidden" }}>
-        <div style={{ width: "720px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center", position: "relative" }}>
+      <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "56px 40px 56px 40px", background: "#ffffff", overflow: "hidden" }}>
+        <div style={{ width: "100%", maxWidth: "920px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center", position: "relative" }}>
           <h1 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "28px", lineHeight: "36px", fontWeight: 400, color: "#64748b" }}>{`Привет, я Иван Григоренко — UX/UI дизайнер`}</h1>
           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "35px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}><span className="hover-words"><span>{`Создаю `}</span><span>{`понятные, `}</span><span>{`эстетичные `}</span><span>{`и `}</span><span>{`продуманные `}</span><span className="hover-words-accent">{`цифровые `}</span><span>{`продукты`}</span></span></p>
-          <span style={{ position: "absolute", left: "455px", right: "248.33px", top: "123px", height: "20px", flexShrink: 0 }}>
+          <span data-tablet-arrow style={{ position: "absolute", left: "455px", right: "248.33px", top: "123px", height: "20px", flexShrink: 0 }}>
             <img src="/a/2a06b471d4de3127fbd46048360701923de8101d.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-60.15%", width: "235.82%", top: "-46.17%", height: "224.26%", maxWidth: "none" }} />
           </span>
         </div>
-        <div style={{ width: "720px", flexShrink: 0, marginTop: "32px" }}>
+        <div style={{ width: "100%", maxWidth: "920px", flexShrink: 0, marginTop: "32px" }}>
           <ContactButton lang="ru" />
         </div>
       </div>

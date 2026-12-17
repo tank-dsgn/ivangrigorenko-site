@@ -23,9 +23,19 @@ import type { TrailerCut } from "@/lib/trailers";
  * blurred edge colour was tried and turned down by Ivan (2026-12-07): no
  * fields around the clip (2026-12-08).
  *
+ * The clip's file is not named in the markup: the page sets it only when it is
+ * about to play, so a phone fetches only the clips of the cards the reader
+ * actually scrolls to (SEO/speed audit, 17.12). When the visitor asks the
+ * browser to save data, only the poster.
+ *
+ * The first card's poster (priority) loads at once, not lazily: it is the
+ * largest picture on the first screen of a phone (LCP).
+ *
  * Off when the visitor asks for reduced motion: then only the poster.
  */
-export default function CardTrailer({ cuts, first, scrollPlay = false, alt = "" }: { cuts: TrailerCut[]; first: number; scrollPlay?: boolean; alt?: string }) {
+export const phoneOnly = () =>
+  !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+export default function CardTrailer({ cuts, first, scrollPlay = false, priority = false, alt = "" }: { cuts: TrailerCut[]; first: number; scrollPlay?: boolean; priority?: boolean; alt?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(first);
@@ -46,6 +56,13 @@ export default function CardTrailer({ cuts, first, scrollPlay = false, alt = "" 
     return () => watch.disconnect();
   }, [cuts]);
 
+  // the clip's file is set only once the page means to play it (arm, below); a change of
+  // cut follows it if it is already set
+  useEffect(() => {
+    const video = ref.current;
+    if (video?.getAttribute("src")) video.src = cuts[i].video;
+  }, [cuts, i]);
+
   // scrollPlay (the home page cards, desktop; 2026-12-10, Ivan's request after lusion.co):
   // the card crossing the middle of the screen plays its clip once, back on the poster at
   // the end (the first frame is the last). Scroll away and back — it plays again. The
@@ -57,7 +74,11 @@ export default function CardTrailer({ cuts, first, scrollPlay = false, alt = "" 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const show = () => (video.dataset.on = "");
+    const arm = () => {
+      if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
+    };
     const start = () => {
+      arm();
       video.preload = "auto";
       video.currentTime = 0;
       video.play().catch(() => {});
@@ -68,6 +89,9 @@ export default function CardTrailer({ cuts, first, scrollPlay = false, alt = "" 
       if (video.currentTime) video.currentTime = 0; // a seek on an unloaded clip would start loading it
     };
     video.addEventListener("playing", show);
+
+    // saving data: the poster only, no clip (see above)
+    if (phoneOnly()) return () => video.removeEventListener("playing", show);
 
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       let hovered = false;
@@ -91,6 +115,7 @@ export default function CardTrailer({ cuts, first, scrollPlay = false, alt = "" 
       const near = new IntersectionObserver(
         ([e]) => {
           if (!e.isIntersecting) return;
+          arm();
           video.preload = "auto";
           near.disconnect();
         },
@@ -109,33 +134,49 @@ export default function CardTrailer({ cuts, first, scrollPlay = false, alt = "" 
       };
     }
 
-    // A phone has no hover, so the card the reader is looking at plays: the
+    // A tablet has no hover, so the card the reader is looking at plays: the
     // one crossing the middle of the screen (a band 10% high). Scroll on to
     // the next card and this one stops and goes back to its poster; scroll
     // back and it starts over (2026-12-07, Ivan's request).
-    const seen = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), {
-      rootMargin: "-45% 0px -45% 0px",
+    // Since 17.12 (Ivan) it plays once, as on a desktop, back on the poster at the end
+    video.addEventListener("ended", stop);
+    // the clip starts loading once its card is on the screen, so it is ready by the middle
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      arm();
+      video.preload = "auto";
+      near.disconnect();
     });
+    near.observe(card);
+    const seen = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { video.loop = false; start(); }
+      else stop();
+    }, { rootMargin: "-45% 0px -45% 0px" });
     seen.observe(card);
     return () => {
+      near.disconnect();
       seen.disconnect();
       video.removeEventListener("playing", show);
+      video.removeEventListener("ended", stop);
     };
   }, [scrollPlay]);
 
+  // the poster is hidden while the clip plays over it: otherwise its dark edge showed through
+  // the clip's antialiased rounded corners as a rim (Ivan, 17.12)
   return (
-    <div ref={box} className="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div ref={box} className="pointer-events-none absolute inset-0 [&:has(>video[data-on])>img]:invisible" aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={cuts[i].poster}
         alt={alt}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         decoding="async"
         className="absolute inset-0 h-full w-full max-w-none object-cover"
       />
       <video
         ref={ref}
-        src={cuts[i].video}
+        data-src={cuts[i].video}
         muted
         loop
         playsInline

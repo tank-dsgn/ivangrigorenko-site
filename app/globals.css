@@ -233,3 +233,21 @@ html.card-dive::view-transition-new(root) { animation: none; mix-blend-mode: nor
 html.card-back::view-transition-old(root) { z-index: 1; }
 html.card-dive::view-transition-old(site-header),
 html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
+
+/* Home heading on a tablet without a mouse: the drawn arrow from the design file points
+   at the accent word. The heading is fluid there (17.12), so the word moves as the window
+   changes; the arrow is drawn on the word itself instead of at fixed coordinates */
+@media (min-width: 800px) and (max-width: 1279.98px) and (hover: none) {
+  [data-tablet-arrow] { display: none; }
+  .hover-words-accent { position: relative; }
+  .hover-words-accent::after {
+    content: "";
+    position: absolute;
+    left: calc(72% - 10px);
+    top: calc(62% - 9px);
+    width: 39px;
+    height: 45px;
+    background: url("/a/2a06b471d4de3127fbd46048360701923de8101d.svg") no-repeat center / contain;
+    pointer-events: none;
+  }
+}

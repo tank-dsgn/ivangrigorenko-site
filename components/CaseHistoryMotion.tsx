@@ -27,7 +27,7 @@ function onPop(e: PopStateEvent) {
   const from = current, to = location.pathname;
   const back = isCase(from) && isHome(to);
   const fwd = isHome(from) && isCase(to);
-  if ((!back && !fwd) || !motionOk()) return;
+  if ((!back && !fwd) || !motionOk(true)) return;
   const card = fwd ? cardWindow(to) : null;
   if (fwd && !card) return;
   e.stopImmediatePropagation();

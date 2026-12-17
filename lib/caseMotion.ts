@@ -11,8 +11,10 @@
  *
  * The smear also hides that the picture of the home page softens when scaled up.
  * About a second; it starts on the click, no wait. The header is its own layer and
- * stays put (globals.css, .card-dive). Desktop with a mouse only, never with
- * reduced motion: `motionOk`. The previous, quiet take (a window opening from
+ * stays put (globals.css, .card-dive). Never with reduced motion: `motionOk`.
+ * Since 17.12 a tap on a phone or tablet card opens the case the same way
+ * (a little quicker there, 0.8 s). Back and Forward stay plain on a touch screen:
+ * the phone's own swipe-back already moves the page, and two motions would fight. The previous, quiet take (a window opening from
  * the card) is in git history / scratchpad caseMotion.v4-window.ts.
  */
 
@@ -24,16 +26,17 @@ const SCROLL_KEY = "ig-home-y";
 export const isCase = (p: string) => CASES.test(p);
 export const isHome = (p: string) => p === "/" || p === "/home-ru" || p === "/home-en";
 
-export const motionOk = () =>
+/** `history`: Back/Forward — with a mouse only (see above); a click or tap: any screen */
+export const motionOk = (history = false) =>
   typeof document !== "undefined" &&
   !!document.startViewTransition &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-  window.matchMedia("(min-width: 1280px)").matches;
+  (!history || window.matchMedia("(hover: hover) and (pointer: fine)").matches);
 
-/** the picture of the home card that leads to `href`, if it is on the page */
+/** the picture of the home card that leads to `href`, if it is on the page. The page holds a
+ *  card per size (phone, tablet, desktop) and shows one: the shown one is taken */
 export const cardWindow = (href: string) =>
-  document.querySelector<HTMLElement>(`a[href="${href}"] [data-card-window]`);
+  [...document.querySelectorAll<HTMLElement>(`a[href="${href}"] [data-card-window]`)].find((el) => el.getClientRects().length > 0) ?? null;
 
 const onScreen = (r: DOMRect) => r.bottom > 0 && r.top < innerHeight && r.width > 0;
 
@@ -71,6 +74,7 @@ function dolly(r: DOMRect) {
 
 const FLY = "cubic-bezier(.65,0,.25,1)";   // a camera: gathers speed, then lands
 const DUR = 1000;
+const dur = () => (innerWidth < 1280 ? 800 : DUR);   // phone and tablet: a little quicker
 
 /** Open a case out of its card. `update` swaps the page and resolves once the case is in place. */
 export function openFromCard(card: HTMLElement, update: () => Promise<void>) {
@@ -88,7 +92,7 @@ export function openFromCard(card: HTMLElement, update: () => Promise<void>) {
         { offset: 0.75, transformOrigin: origin, transform: at(1, 0), filter: "blur(10px)" },
         { offset: 1, transformOrigin: origin, transform: at(1.06, 0), filter: "blur(14px)" },
       ],
-      { duration: DUR, easing: FLY, fill: "both", pseudoElement: "::view-transition-old(root)" },
+      { duration: dur(), easing: FLY, fill: "both", pseudoElement: "::view-transition-old(root)" },
     ));
     // the case comes out of the smear once the card fills the screen
     track(root.animate(
@@ -98,7 +102,7 @@ export function openFromCard(card: HTMLElement, update: () => Promise<void>) {
         { offset: 0.78, opacity: 1, filter: "blur(6px)", transform: "scale(1.025)" },
         { offset: 1, opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
       ],
-      { duration: DUR, easing: "cubic-bezier(.3,0,.2,1)", fill: "both", pseudoElement: "::view-transition-new(root)" },
+      { duration: dur(), easing: "cubic-bezier(.3,0,.2,1)", fill: "both", pseudoElement: "::view-transition-new(root)" },
     ));
   }).catch(report);
   vt.finished.finally(() => done(root, "card-dive"));
@@ -125,7 +129,7 @@ export function closeToCard(href: string, update: () => Promise<void>) {
         { offset: 0.22, opacity: 0, filter: "blur(8px)", transform: "scale(1.03)" },
         { offset: 1, opacity: 0, filter: "blur(8px)", transform: "scale(1.03)" },
       ],
-      { duration: DUR, easing: "linear", fill: "both", pseudoElement: "::view-transition-old(root)" },
+      { duration: dur(), easing: "linear", fill: "both", pseudoElement: "::view-transition-old(root)" },
     ));
     // …and the camera pulls back onto the home page. It starts half-way, not from the card
     // blown up to the whole screen: the card's picture is often its logo, and blown up it
@@ -138,12 +142,12 @@ export function closeToCard(href: string, update: () => Promise<void>) {
         { offset: 0.55, transformOrigin: origin, transform: at(0.16, 8), filter: "blur(2px)" },
         { offset: 1, transformOrigin: origin, transform: at(0, 0), filter: "blur(0px)" },
       ],
-      { duration: DUR, easing: FLY, fill: "both", pseudoElement: "::view-transition-new(root)" },
+      { duration: dur(), easing: FLY, fill: "both", pseudoElement: "::view-transition-new(root)" },
     ));
     // its own straight clock, so it overlaps the case going away — no blank screen between
     track(root.animate(
       [{ offset: 0, opacity: 0 }, { offset: 0.1, opacity: 0 }, { offset: 0.38, opacity: 1 }, { offset: 1, opacity: 1 }],
-      { duration: DUR, easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)" },
+      { duration: dur(), easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)" },
     ));
   }).catch(report);
   vt.finished.finally(() => done(root, "card-dive", "card-back"));
