@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { DEPLOY_URL, SITE_URL, findPage } from "@/lib/pages";
+import { seo } from "@/lib/seo";
 
 /**
- * The description and the social image are shared across the site, exactly as
+ * The social image is shared across the site, exactly as
  * in the original, where they are set once in the settings.
  */
 export const SITE_NAME = "IvanGrigorenko";
@@ -19,7 +20,10 @@ const OG_IMAGE = { url: `${DEPLOY_URL}/og.png`, width: 1200, height: 630, alt: S
 export function pageMetadata({ path, title }: { path: string; title?: string }): Metadata {
   const page = findPage(path);
   const url = `${SITE_URL}${path}`;
-  const fullTitle = title ? `${SITE_NAME} — ${title}` : SITE_NAME;
+  // the page's own title and description in its language (lib/seo.ts); the old shared pair otherwise
+  const own = seo[path];
+  const fullTitle = own?.title ?? (title ? `${SITE_NAME} — ${title}` : SITE_NAME);
+  const description = own?.description ?? SITE_DESCRIPTION;
 
   const languages = page
     ? {
@@ -30,12 +34,12 @@ export function pageMetadata({ path, title }: { path: string; title?: string }):
 
   return {
     title: fullTitle,
-    description: SITE_DESCRIPTION,
+    description,
     alternates: { canonical: url, languages },
     robots: page?.indexable === false ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
       title: fullTitle,
-      description: SITE_DESCRIPTION,
+      description,
       url,
       siteName: SITE_NAME,
       images: [OG_IMAGE],
@@ -45,7 +49,7 @@ export function pageMetadata({ path, title }: { path: string; title?: string }):
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description: SITE_DESCRIPTION,
+      description,
       images: [OG_IMAGE],
     },
   };

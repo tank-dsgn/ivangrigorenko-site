@@ -9,7 +9,7 @@ export default function Design() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center", padding: "32px 20px 0 20px", backgroundImage: "linear-gradient(180deg, #f2faf8 0%, #ffffff 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Key interface screens`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Key interface screens`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Based on the UX flow, interfaces were designed for all listing promotion scenarios — from package and payment method selection to transaction history. Each screen was adapted to Autotor.pl’s existing visual style and implemented in both light and dark themes to ensure visual consistency across the platform`}</p>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function Design() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center", padding: "40px 40px 0 40px", backgroundImage: "linear-gradient(180deg, #f2faf8 0%, #ffffff 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Key interface screens`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Key interface screens`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Based on the UX flow, interfaces were designed for all listing promotion scenarios — from package and payment method selection to transaction history. Each screen was adapted to Autotor.pl’s existing visual style and implemented in both light and dark themes to ensure visual consistency across the platform`}</p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function Design() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
         <div style={{ alignSelf: "stretch", height: "340px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "48px", justifyContent: "center", alignItems: "center", padding: "100px 160px 0 160px", backgroundImage: "linear-gradient(180deg, #f2faf8 0%, #ffffff 100%)", overflow: "hidden" }}>
           <div style={{ width: "960px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Key interface screens`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Key interface screens`}</h2>
             <p style={{ width: "1012px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Based on the UX flow, interfaces were designed for all listing promotion scenarios — from package and payment method selection to transaction history. Each screen was adapted to Autotor.pl’s existing visual style and implemented in both light and dark themes to ensure visual consistency across the platform`}</p>
           </div>
         </div>

@@ -69,7 +69,7 @@ export default function OstralStory() {
     function hero(sec: HTMLElement) {
       const box = sec.firstElementChild as HTMLElement;
       const bg = box?.firstElementChild as HTMLElement;
-      const [title, sub] = [...(box?.querySelectorAll<HTMLElement>("p") ?? [])];
+      const [title, sub] = [...(box?.querySelectorAll<HTMLElement>("p, h1, h2, h3") ?? [])];
       if (!bg || !title) return () => {};
       const prev = { h: box.style.height, pad: box.style.paddingBottom };
       box.style.height = `calc(100vh - ${HEAD}px)`;
@@ -211,7 +211,7 @@ export default function OstralStory() {
       const intro = blocks[0];
       const rest = blocks.slice(1);
       const items: { label: string; url: string }[] = [];
-      for (const b of rest) for (const p of b.querySelectorAll<HTMLElement>("p")) {
+      for (const b of rest) for (const p of b.querySelectorAll<HTMLElement>("p, h1, h2, h3")) {
         const pic = p.nextElementSibling as HTMLElement | null;
         const src = pic && [pic, ...pic.querySelectorAll<HTMLElement>("*")].map((e) => e.style.backgroundImage).find((u) => u && u.includes("url("));
         if (src) items.push({ label: p.textContent || "", url: src });

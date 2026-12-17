@@ -10,7 +10,7 @@ export default function Metafor() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Metaphors`}</p>
+              <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Metaphors`}</h2>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`The silhouette, the plasticity of surgical lines, and the doctor’s initials formed the basis of the concept. Their combination created an image in which the natural beauty of the body is united with the precision of the surgeon’s work`}</p>
             </div>
           </div>
@@ -48,7 +48,7 @@ export default function Metafor() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Metaphors`}</p>
+              <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Metaphors`}</h2>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`The silhouette, the plasticity of surgical lines, and the doctor’s initials formed the basis of the concept. Their combination created an image in which the natural beauty of the body is united with the precision of the surgeon’s work`}</p>
             </div>
           </div>
@@ -88,7 +88,7 @@ export default function Metafor() {
         <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#06181e" }}>{`Metaphors`}</p>
+              <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#06181e" }}>{`Metaphors`}</h2>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#475569" }}>{`The silhouette, the plasticity of surgical lines, and the doctor’s initials formed the basis of the concept. Their combination created an image in which the natural beauty of the body is united with the precision of the surgeon’s work`}</p>
             </div>
           </div>

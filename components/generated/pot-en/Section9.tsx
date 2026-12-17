@@ -23,7 +23,7 @@ export default function Section9() {
       <div className="figma-page md:hidden">
       <div style={{ alignSelf: "stretch", height: "789px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "32px 0 32px 0", background: "#ffffff", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "0 20px 0 20px" }}>
-          <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Store Screenshots`}</p>
+          <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Store Screenshots`}</h3>
           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`A selection of screens that convey a clear, natural, and harmonious Pot experience`}</p>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "center", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
@@ -40,7 +40,7 @@ export default function Section9() {
       <div className="figma-page hidden md:block xl:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center", padding: "40px 0 40px 0", background: "#ffffff", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-          <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Store Screenshots`}</p>
+          <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Store Screenshots`}</h3>
           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`A selection of screens that convey a clear, natural, and harmonious Pot experience`}</p>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 40px 0 40px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
@@ -57,7 +57,7 @@ export default function Section9() {
       <div className="figma-page hidden xl:block">
       <div className="sg-21" data-state="399:8331" style={{ alignSelf: "stretch", height: "1048px", flexShrink: 0, background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "100px", width: "1024px", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000" }}>{`App Store Screenshots`}</p>
+          <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000" }}>{`App Store Screenshots`}</h3>
           <p style={{ width: "1031px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#64748b" }}>{`A selection of screens that convey a clear, natural, and harmonious Pot experience`}</p>
         </div>
         <div style={{ position: "absolute", left: "calc(50% + -592px)", top: "212px", width: "1184px", height: "704px" }}>

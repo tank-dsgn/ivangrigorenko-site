@@ -23,7 +23,7 @@ export default function Section10() {
       <div className="figma-page md:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "32px 20px 32px 20px", background: "#000000", backgroundImage: "linear-gradient(325.15deg, rgba(28, 79, 28, 0.6) 0%, rgba(91, 224, 91, 0.6) 100%)", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`Pot Design System`}</p>
+          <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`Pot Design System`}</h3>
           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#e2e8f0" }}>{`UI tokens and elements that define Pot’s visual language`}</p>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
@@ -40,7 +40,7 @@ export default function Section10() {
       <div className="figma-page hidden md:block xl:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center", padding: "40px 40px 40px 40px", background: "#000000", backgroundImage: "linear-gradient(325.15deg, rgba(28, 79, 28, 0.6) 0%, rgba(91, 224, 91, 0.6) 100%)", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`Pot Design System`}</p>
+          <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`Pot Design System`}</h3>
           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#e2e8f0" }}>{`UI tokens and elements that define Pot’s visual language`}</p>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start" }}>
@@ -57,7 +57,7 @@ export default function Section10() {
       <div className="figma-page hidden xl:block">
       <div className="sg-20" data-state="394:130649" style={{ alignSelf: "stretch", height: "978px", flexShrink: 0, background: "#000000", backgroundImage: "linear-gradient(325.15deg, rgba(28, 79, 28, 0.6) 0%, rgba(91, 224, 91, 0.6) 100%)", overflow: "hidden", position: "relative" }}>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "100px", width: "1024px", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`Pot Design System`}</p>
+          <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`Pot Design System`}</h3>
           <p style={{ width: "1031px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#e2e8f0" }}>{`UI tokens and elements that define Pot’s visual language`}</p>
         </div>
         <div style={{ position: "absolute", left: "calc(50% + -592px)", top: "212px", width: "1184px", height: "634px" }}>

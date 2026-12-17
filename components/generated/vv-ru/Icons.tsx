@@ -9,7 +9,7 @@ export default function Icons() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", alignItems: "flex-start", padding: "32px 20px 32px 20px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Библиотека иконок`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Библиотека иконок`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Сформирован базовый набор из 300+ иконок, интегрированный в дизайн-систему. Размеры 16px / 20px / 24px применяются как стандартизированные варианты, обеспечивая единый масштаб и согласованность иконок во всех компонентах. Все иконки разработаны в едином стиле`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "8766.52px 8766.52px 8766.52px 8766.52px", overflow: "hidden" }}>
@@ -26,7 +26,7 @@ export default function Icons() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "40px 40px 40px 40px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Библиотека иконок`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Библиотека иконок`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Сформирован базовый набор из 300+ иконок, интегрированный в дизайн-систему. Размеры 16px / 20px / 24px применяются как стандартизированные варианты, обеспечивая единый масштаб и согласованность иконок во всех компонентах. Все иконки разработаны в едином стиле`}</p>
           </div>
           <div style={{ width: "720px", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "8766.52px 8766.52px 8766.52px 8766.52px", overflow: "hidden" }}>
@@ -46,7 +46,7 @@ export default function Icons() {
         </span>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "120px", width: "1024px", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Библиотека иконок`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Библиотека иконок`}</h2>
             <p style={{ width: "978px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Сформирован базовый набор из 300+ иконок, интегрированный в дизайн-систему. Размеры 16px / 20px / 24px применяются как стандартизированные варианты, обеспечивая единый масштаб и согласованность иконок во всех компонентах. Все иконки разработаны в едином стиле`}</p>
           </div>
           <div style={{ width: "882px", height: "566.37px", flexShrink: 0, borderRadius: "8766.52px 8766.52px 8766.52px 8766.52px", overflow: "hidden", position: "relative" }}>

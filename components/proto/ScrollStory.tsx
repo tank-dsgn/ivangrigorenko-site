@@ -84,7 +84,7 @@ export default function ScrollStory() {
     const more = find("see also");
     for (const s of sections) {
       if (s === hero || s === more) continue;
-      s.querySelectorAll<HTMLElement>("p").forEach((p) => {
+      s.querySelectorAll<HTMLElement>("p, h1, h2, h3").forEach((p) => {
         const fs = parseFloat(getComputedStyle(p).fontSize);
         p.classList.add(fs >= 28 ? "ss-head" : "ss-text");
       });
@@ -449,7 +449,7 @@ export default function ScrollStory() {
     }
 
     // ── 1. Герой: логотип и подпись уходят вверх ─────────────────────────
-    const heroContent = hero && ([...hero.querySelectorAll<HTMLElement>("div")].find((d) => d.querySelector("p") && d.offsetWidth < innerWidth * 0.8));
+    const heroContent = hero && ([...hero.querySelectorAll<HTMLElement>("div")].find((d) => d.querySelector("p, h1, h2, h3") && d.offsetWidth < innerWidth * 0.8));
     if (heroContent) {
       heroContent.style.willChange = "opacity, translate";
       onScroll.push(() => {
@@ -464,7 +464,7 @@ export default function ScrollStory() {
 
     // ── 4. Core user flow ────────────────────────────────────────────────
     const personas = find("personas");
-    const flowLabel = personas && [...personas.querySelectorAll("p")].find((p) => /core user flow|основной поток/i.test(p.innerText));
+    const flowLabel = personas && [...personas.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => /core user flow|основной поток/i.test(p.innerText));
     const flowRow = flowLabel?.nextElementSibling?.firstElementChild as HTMLElement | undefined;
     // Иван, 10.12: анимацию основного потока убрать совсем (потом, возможно, — горизонтальная прокрутка)
     const FLOW_CAMERA = false;
@@ -597,7 +597,7 @@ export default function ScrollStory() {
         });
       });
       // финальный логотип: светлая и тёмная плашки съезжаются
-      const finalLbl = [...logo.querySelectorAll("p")].find((p) => /final logo|финальный логотип/i.test(p.innerText));
+      const finalLbl = [...logo.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => /final logo|финальный логотип/i.test(p.innerText));
       const pair = finalLbl?.nextElementSibling?.firstElementChild as HTMLElement | undefined;
       if (pair && pair.children.length === 2) {
         const [l, r] = [...pair.children] as HTMLElement[];
@@ -852,7 +852,7 @@ export default function ScrollStory() {
       slowEls.push(cover);   // обложка «Финальные экраны» — сцена; группы после неё — обычная прокрутка
       const imgs = [...cover.querySelectorAll<HTMLImageElement>("img")].sort((x, y) => y.offsetWidth * y.offsetHeight - x.offsetWidth * x.offsetHeight);
       const lap = imgs[0]?.parentElement, mark = imgs[1];
-      const texts = [...cover.querySelectorAll<HTMLElement>("p")];
+      const texts = [...cover.querySelectorAll<HTMLElement>("p, h1, h2, h3")];
       const head = texts[0]?.parentElement;
       if (lap && head) {
         // фон — тот же, что в самом интерфейсе EazyChange (Figma «Bitblend», BG 2646:3283)

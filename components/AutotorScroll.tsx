@@ -119,7 +119,7 @@ export default function AutotorScroll() {
 
     // ── 2. Play over the first key-screens picture → the trailer, full width ──
     const design = sections.find((s) => starts(s, "key interface screens", "экраны ключевых интерфейсов"));
-    const label = design && [...design.querySelectorAll<HTMLElement>("p")].find((p) => getComputedStyle(p).textTransform === "uppercase");
+    const label = design && [...design.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => getComputedStyle(p).textTransform === "uppercase");
     const box = label?.nextElementSibling as HTMLElement | null | undefined;
     if (box) {
       const ru = location.pathname.endsWith("-ru");

@@ -9,7 +9,7 @@ export default function FinalDesign() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", padding: "32px 20px 32px 20px", background: "#06181e", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#f1f5f9" }}>{`Финальная концепция`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#f1f5f9" }}>{`Финальная концепция`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#94a3b8" }}>{`Точно выверенный контур силуэта внутри инициалов перекликается с ювелирной работой хирурга, его скрупулёзностью и умением формировать идеальные линии женской красоты`}</p>
           </div>
           <div style={{ alignSelf: "stretch", aspectRatio: "335 / 138.41", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#06181e", borderRadius: "25.51px", overflow: "hidden" }}>
@@ -23,7 +23,7 @@ export default function FinalDesign() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", padding: "40px 40px 40px 40px", background: "#06181e", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#f1f5f9" }}>{`Финальная концепция`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#f1f5f9" }}>{`Финальная концепция`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#94a3b8" }}>{`Точно выверенный контур силуэта внутри инициалов перекликается с ювелирной работой хирурга, его скрупулёзностью и умением формировать идеальные линии женской красоты`}</p>
           </div>
           <div style={{ width: "720px", height: "297.48px", flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", background: "#06181e", borderRadius: "25.51px", overflow: "hidden" }}>
@@ -37,7 +37,7 @@ export default function FinalDesign() {
       <div style={{ alignSelf: "stretch", height: "803px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", padding: "120px 122px 120px 122px", background: "#06181e", overflow: "hidden" }}>
         <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#f1f5f9" }}>{`Финальная концепция`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#f1f5f9" }}>{`Финальная концепция`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#94a3b8" }}>{`Точно выверенный контур силуэта внутри инициалов перекликается с ювелирной работой хирурга, его скрупулёзностью и умением формировать идеальные линии женской красоты`}</p>
           </div>
           <div data-lightbox="" role="button" tabIndex={0} style={{ width: "1024px", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "24px 24px 24px 24px", background: "#06181e", borderRadius: "24px", overflow: "hidden", cursor: "zoom-in" }}>

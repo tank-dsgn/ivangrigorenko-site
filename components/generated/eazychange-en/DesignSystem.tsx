@@ -9,7 +9,7 @@ export default function DesignSystem() {
       <div style={{ alignSelf: "stretch", height: "780px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "24px", alignItems: "center", padding: "100px 0 100px 0", background: "#f7f8fa", overflow: "hidden" }}>
         <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center", position: "relative" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Design System`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Design System`}</h2>
             <p style={{ width: "686px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`The design system simplifies interface creation, maintains consistency, and strengthens the product’s visual identity`}</p>
             <div style={{ display: "flex", flexDirection: "row", gap: "12px", alignItems: "center" }}>
               <div style={{ display: "flex", flexDirection: "row", justifyContent: "center", alignItems: "center", padding: "4px 12px 4px 12px", background: "#ffffff", borderRadius: "8px" }}>

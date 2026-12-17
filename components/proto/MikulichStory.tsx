@@ -586,7 +586,7 @@ export default function MikulichStory() {
     // тёмный знак DM; нажал — визитка, QR, переход к Инстаграму и до конца трейлера (13 с); в конце
     // 0,4 с на последнем кадре и обратно к кадру покоя с Play
     const ctx = find("context");
-    const cardsLabel = ctx && [...ctx.querySelectorAll<HTMLElement>("p")].find((p) => getComputedStyle(p).textTransform === "uppercase");
+    const cardsLabel = ctx && [...ctx.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => getComputedStyle(p).textTransform === "uppercase");
     const cardsGroup = cardsLabel?.parentElement;
     if (ctx && cardsLabel && cardsGroup) {
       const ru = location.pathname.endsWith("-ru");

@@ -9,7 +9,7 @@ export default function Komponents() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", alignItems: "flex-start", padding: "32px 20px 32px 20px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Компоненты`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Компоненты`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Компоненты построены на токенах и переменных и управляются параметрически. Это позволяет поддерживать консистентность интерфейса и масштабировать дизайн-систему без усложнения структуры`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f8f7fe", borderRadius: "12px" }}>
@@ -26,7 +26,7 @@ export default function Komponents() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "40px 40px 40px 40px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Компоненты`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Компоненты`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Компоненты построены на токенах и переменных и управляются параметрически. Это позволяет поддерживать консистентность интерфейса и масштабировать дизайн-систему без усложнения структуры`}</p>
           </div>
           <div style={{ width: "720px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f8f7fe", borderRadius: "16px" }}>
@@ -46,7 +46,7 @@ export default function Komponents() {
         </span>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "120px", width: "1024px", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Компоненты`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Компоненты`}</h2>
             <p style={{ width: "834px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Компоненты построены на токенах и переменных и управляются параметрически. Это позволяет поддерживать консистентность интерфейса и масштабировать дизайн-систему без усложнения структуры`}</p>
           </div>
           <div data-lightbox="" role="button" tabIndex={0} style={{ width: "980px", height: "655px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "24px", alignItems: "flex-start", padding: "24px 24px 24px 24px", background: "#f8f7fe", borderRadius: "16px", cursor: "zoom-in" }}>

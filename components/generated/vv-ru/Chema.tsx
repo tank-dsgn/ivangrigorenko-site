@@ -9,7 +9,7 @@ export default function Chema() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "32px 20px 32px 20px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Применение токенов`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Применение токенов`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Каждый элемент интерфейса связан с системой токенов: изменения в базе автоматически масштабируются на весь UI без ручной правки компонентов`}</p>
           </div>
           <div style={{ alignSelf: "stretch", aspectRatio: "357 / 186", position: "relative", overflow: "hidden" }}>
@@ -26,7 +26,7 @@ export default function Chema() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "40px 40px 40px 40px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Применение токенов`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Применение токенов`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Каждый элемент интерфейса связан с системой токенов: изменения в базе автоматически масштабируются на весь UI без ручной правки компонентов`}</p>
           </div>
           <div style={{ width: "736px", height: "424.5px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/493cdd0acf17f558f2d36baffe07eadb540ce9b2.webp)" }} />
@@ -44,7 +44,7 @@ export default function Chema() {
         </span>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "120px", width: "1024px", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Применение токенов`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Применение токенов`}</h2>
             <p style={{ width: "883px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Каждый элемент интерфейса связан с системой токенов: изменения в базе автоматически масштабируются на весь UI без ручной правки компонентов`}</p>
           </div>
           <div style={{ width: "990px", height: "527px", flexShrink: 0, position: "relative" }}>

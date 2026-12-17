@@ -1,3 +1,4 @@
+import HtmlLang from "@/components/HtmlLang";
 import Image from "next/image";
 import Link from "next/link";
 import MenuToggle from "@/components/MenuToggle";
@@ -36,7 +37,8 @@ export default function MenuPage({
   ];
 
   return (
-    <div className="min-h-screen bg-[#fafaf9]">
+    <div lang={lang} className="min-h-screen bg-[#fafaf9]">
+      <HtmlLang lang={lang} />
       <header className="shadow-header flex h-14 items-center justify-between px-5 md:px-10">
         <Link href={homeHref(lang)} aria-label={s.toHome}>
           <Logo className="w-8" />

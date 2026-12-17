@@ -9,7 +9,7 @@ export default function AI() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", background: "#ffffff", overflow: "hidden" }}>
         <div style={{ width: "960px", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Информационная архитектура`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Информационная архитектура`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#475569" }}>{`После анализа сценариев была создана информационная архитектура, которая помогла структурировать контент, определить иерархию экранов и приоритеты взаимодействия для разных устройств. Это позволило упростить путь пользователя и обеспечить логичную навигацию внутри обменника`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", borderRadius: "24px" }}>

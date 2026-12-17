@@ -33,7 +33,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "48px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", background: "#f9fafc", overflow: "hidden" }}>
           <div style={{ width: "960px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "flex-start" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Финальные экраны`}</p>
+              <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Финальные экраны`}</h2>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`После утверждения пользовательских сценариев перешли к разработке дизайна, визуальной части — созданию чистых, адаптивных интерфейсов`}</p>
             </div>
             <div style={{ alignSelf: "stretch", height: "576px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start", position: "relative" }}>

@@ -9,7 +9,7 @@ export default function Wireframes() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", backgroundImage: "linear-gradient(180deg, #fafaf9 0%, #ffffff 100%)", overflow: "hidden" }}>
         <div style={{ width: "960px", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Paper prototypes`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Paper prototypes`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#475569" }}>{`At this stage, low-fidelity, mobile-first prototypes were created to test key exchange scenarios and validate the interface logic without detailed visual design. The focus was on mobile UX, as most users complete exchanges from their smartphones`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>

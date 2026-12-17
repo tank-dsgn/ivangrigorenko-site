@@ -33,7 +33,7 @@ type Shot = { html: string; width: number; height: number };
 const capture = (opener: HTMLElement): Shot => {
   // the caption above the image is not wanted in the enlarged view, only the image itself
   const kids = [...opener.children].filter((c) => getComputedStyle(c).display !== "none");
-  const art = kids.filter((c) => c.tagName !== "P");
+  const art = kids.filter((c) => !/^(P|H[1-3])$/.test(c.tagName));
   const el = kids.length > 1 && art.length === 1 ? (art[0] as HTMLElement) : opener;
   const copy = el.cloneNode(true) as HTMLElement;
   // layers belonging to other carousel states are hidden by rules shaped like
@@ -85,14 +85,14 @@ const mirrorZoom = () => {
   // for each desktop block: its images and how many paragraphs it holds
   const wanted = desk
     .flatMap((d) => [...d.querySelectorAll("[data-lightbox]")])
-    .map((el) => ({ media: new Set(sig(el).split("|").filter(Boolean)), texts: el.querySelectorAll("p").length }))
+    .map((el) => ({ media: new Set(sig(el).split("|").filter(Boolean)), texts: el.querySelectorAll<HTMLElement>("p, h1, h2, h3").length }))
     .filter((w) => w.media.size);
   if (!wanted.length) return;
   // no more text than the desktop block plus one caption above it; beyond that it is a section with a heading, not a block
   const fits = (el: Element) => {
     const items = sig(el).split("|").filter(Boolean);
     if (!items.length) return false;
-    const texts = el.querySelectorAll("p").length;
+    const texts = el.querySelectorAll<HTMLElement>("p, h1, h2, h3").length;
     return wanted.some((w) => items.every((i) => w.media.has(i)) && (items.length === w.media.size || items.length >= 2) && texts <= w.texts + 1);
   };
   for (const page of narrow) {

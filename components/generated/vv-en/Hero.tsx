@@ -29,7 +29,7 @@ export default function Hero() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "53px", lineHeight: "normal", fontWeight: 700, fontFamily: "\"Inter\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"slnt\" 0", textAlign: "center", color: "#ffffff" }}>{`VV`}</p>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "33px", lineHeight: "normal", fontWeight: 600, fontFamily: "\"Inter\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"slnt\" 0", letterSpacing: "0.66px", textAlign: "center", color: "#ffffff" }}>{`Foundations`}</p>
           </div>
-          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`VV Foundations — Design System Development & Scaling`}</p>
+          <h1 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`VV Foundations — Design System Development & Scaling`}</h1>
         </div>
       </div>
       </div>
@@ -58,7 +58,7 @@ export default function Hero() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "68px", lineHeight: "normal", fontWeight: 700, fontFamily: "\"Inter\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"slnt\" 0", textAlign: "center", color: "#ffffff" }}>{`VV`}</p>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "48px", lineHeight: "normal", fontWeight: 500, fontFamily: "\"Inter\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"slnt\" 0", letterSpacing: "0.96px", textAlign: "center", color: "#ffffff" }}>{`Foundations`}</p>
           </div>
-          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "18px", lineHeight: "28px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`VV Foundations — Design System Development & Scaling`}</p>
+          <h1 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "18px", lineHeight: "28px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`VV Foundations — Design System Development & Scaling`}</h1>
         </div>
       </div>
       </div>
@@ -87,7 +87,7 @@ export default function Hero() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "116px", lineHeight: "normal", fontWeight: 700, fontFamily: "\"Inter\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"slnt\" 0", textAlign: "center", color: "#ffffff" }}>{`VV`}</p>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", marginTop: "-16px", fontSize: "74px", lineHeight: "normal", fontWeight: 500, fontFamily: "\"Inter\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"slnt\" 0", letterSpacing: "1.48px", textAlign: "center", color: "#ffffff" }}>{`Foundations`}</p>
           </div>
-          <p style={{ position: "absolute", left: "0", right: "0", bottom: "0", fontSize: "24px", lineHeight: "32px", fontWeight: 600, textAlign: "center", color: "#ffffff" }}>{`VV Foundations — Design System Development & Scaling`}</p>
+          <h1 style={{ position: "absolute", left: "0", right: "0", bottom: "0", fontSize: "24px", lineHeight: "32px", fontWeight: 600, textAlign: "center", color: "#ffffff" }}>{`VV Foundations — Design System Development & Scaling`}</h1>
         </div>
       </div>
       </div>

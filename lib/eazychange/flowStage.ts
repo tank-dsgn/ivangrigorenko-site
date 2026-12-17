@@ -44,7 +44,7 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   const row = card.firstElementChild as HTMLElement | null;
   if (!row) return;
   const steps = ([...row.children] as HTMLElement[]).filter((k) => k.tagName !== "SPAN").map((k) => {
-    const ps = k.querySelectorAll("p");
+    const ps = k.querySelectorAll<HTMLElement>("p, h1, h2, h3");
     return { title: ps[0]?.textContent ?? "", act: ps[1]?.textContent ?? "" };
   });
   const N = Math.min(steps.length, SCREENS.length);

@@ -9,7 +9,7 @@ export default function Logo1() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", background: "#f9fafc", overflow: "hidden" }}>
         <div style={{ width: "960px", display: "flex", flexDirection: "column", gap: "32px", alignItems: "flex-start" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-            <p style={{ fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a", whiteSpace: "nowrap" }}>{`Logo design`}</p>
+            <h2 style={{ fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a", whiteSpace: "nowrap" }}>{`Logo design`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#475569" }}>{`A logo was designed for Bitblend, a project that needed to convey the technological nature and reliability of cryptocurrency exchanges`}</p>
           </div>
           <div style={{ width: "960px", display: "flex", flexDirection: "column", gap: "32px", alignItems: "flex-start" }}>

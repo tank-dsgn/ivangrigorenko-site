@@ -41,7 +41,7 @@ export default function Audit() {
         </span>
         <div style={{ position: "relative", alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "0 20px 0 20px" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#06181e" }}>{`Internal Audit`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#06181e" }}>{`Internal Audit`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`An analysis of work across multiple studio projects revealed systemic issues: solutions were repeatedly recreated from scratch, components were built locally for each project, and interface parameters varied from one product to another. The lack of centralized tokens and variables slowed down development, made maintenance more complex, and required manual synchronization of changes`}</p>
           </div>
         </div>
@@ -90,7 +90,7 @@ export default function Audit() {
         </span>
         <div style={{ position: "relative", alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#06181e" }}>{`Internal Audit`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#06181e" }}>{`Internal Audit`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`An analysis of work across multiple studio projects revealed systemic issues: solutions were repeatedly recreated from scratch, components were built locally for each project, and interface parameters varied from one product to another. The lack of centralized tokens and variables slowed down development, made maintenance more complex, and required manual synchronization of changes`}</p>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function Audit() {
         </span>
         <div style={{ position: "relative", width: "1024px", height: "627px", flexShrink: 0 }}>
           <div style={{ position: "absolute", left: "0", top: "0", width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Internal Audit`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Internal Audit`}</h2>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#475569" }}>{`An analysis of work across multiple studio projects revealed systemic issues: solutions were repeatedly recreated from scratch, components were built locally for each project, and interface parameters varied from one product to another. The lack of centralized tokens and variables slowed down development, made maintenance more complex, and required manual synchronization of changes`}</p>
             </div>

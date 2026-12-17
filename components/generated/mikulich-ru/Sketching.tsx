@@ -9,7 +9,7 @@ export default function Sketching() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", padding: "32px 20px 32px 20px", backgroundImage: "linear-gradient(300.14deg, #ffffff 0%, #f5f7fa 100%)", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Эскизы`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Эскизы`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`Создавая эскизы, я тестировал разные способы объединить ключевые метафоры. Здесь собраны наиболее выразительные решения, ставшие основой для финальной концепции`}</p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "40px", alignItems: "center" }}>
@@ -29,7 +29,7 @@ export default function Sketching() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", backgroundImage: "linear-gradient(300.14deg, #ffffff 0%, #f5f7fa 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Эскизы`}</p>
+              <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Эскизы`}</h2>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`Создавая эскизы, я тестировал разные способы объединить ключевые метафоры. Здесь собраны наиболее выразительные решения, ставшие основой для финальной концепции`}</p>
             </div>
             <div style={{ width: "558px", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
@@ -54,7 +54,7 @@ export default function Sketching() {
         <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#06181e" }}>{`Эскизы`}</p>
+              <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#06181e" }}>{`Эскизы`}</h2>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#475569" }}>{`Создавая эскизы, я тестировал разные способы объединить ключевые метафоры. Здесь собраны наиболее выразительные решения, ставшие основой для финальной концепции`}</p>
             </div>
           </div>

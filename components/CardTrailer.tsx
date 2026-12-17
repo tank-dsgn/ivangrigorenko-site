@@ -25,7 +25,7 @@ import type { TrailerCut } from "@/lib/trailers";
  *
  * Off when the visitor asks for reduced motion: then only the poster.
  */
-export default function CardTrailer({ cuts, first, scrollPlay = false }: { cuts: TrailerCut[]; first: number; scrollPlay?: boolean }) {
+export default function CardTrailer({ cuts, first, scrollPlay = false, alt = "" }: { cuts: TrailerCut[]; first: number; scrollPlay?: boolean; alt?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(first);
@@ -128,7 +128,7 @@ export default function CardTrailer({ cuts, first, scrollPlay = false }: { cuts:
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={cuts[i].poster}
-        alt=""
+        alt={alt}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 h-full w-full max-w-none object-cover"

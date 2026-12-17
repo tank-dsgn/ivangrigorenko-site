@@ -12,7 +12,7 @@ export default function About() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", justifyContent: "center", alignItems: "center", padding: "24px 20px 40px 20px", background: "#fafaf9", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Рад знакомству`}</p>
+            <h1 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Рад знакомству`}</h1>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`Проектирую веб, десктоп и мобильные интерфейсы. Работал в командах и самостоятельно. Отвечал за продукты, собранные с нуля, а также проектировал новые функции и разделы в действующих сервисах.`}</p>
@@ -99,7 +99,7 @@ export default function About() {
       <div className="figma-page hidden md:block xl:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "40px 40px 40px 40px", background: "#fafaf9", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
-          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Рад знакомству`}</p>
+          <h1 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Рад знакомству`}</h1>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "32px", alignItems: "flex-start" }}>
             <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start" }}>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
@@ -187,7 +187,7 @@ export default function About() {
       <div className="figma-page hidden xl:block">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "72px 120px 72px 120px", background: "#fafaf9", overflow: "hidden" }}>
         <div style={{ width: "960px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
-          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#0f172a" }}>{`Рад знакомству`}</p>
+          <h1 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#0f172a" }}>{`Рад знакомству`}</h1>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "48px", alignItems: "flex-start" }}>
             <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "32px", alignItems: "flex-start" }}>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "20px", alignItems: "flex-start" }}>

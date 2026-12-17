@@ -28,7 +28,7 @@ export default function Figma() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "40px 40px 40px 40px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Структура дизайн-системы`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Структура дизайн-системы`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Это единое рабочее пространство: токены, стили, компоненты и документация структурированы по уровням и связаны между собой для удобной навигации и поддержки`}</p>
           </div>
           <div style={{ width: "720px", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f1f0f9", borderRadius: "16px" }}>
@@ -50,7 +50,7 @@ export default function Figma() {
         </span>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "120px", width: "1024px", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Структура дизайн-системы`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Структура дизайн-системы`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Это единое рабочее пространство: токены, стили, компоненты и документация структурированы по уровням и связаны между собой для удобной навигации и поддержки`}</p>
           </div>
           <div data-lightbox="" role="button" tabIndex={0} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "24px 24px 24px 24px", background: "#f1f0f9", borderRadius: "16px", cursor: "zoom-in" }}>

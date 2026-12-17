@@ -45,7 +45,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`${openSans.variable} ${openSansItalic.variable}`}>
+    // lang: Russian by default; English pages (the root and every *-en path) switch it
+    // before the first paint, and HtmlLang keeps it in step afterwards
+    <html lang="ru" className={`${openSans.variable} ${openSansItalic.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var p=location.pathname;if(p==="/"||/-en\\/?$/.test(p))document.documentElement.lang="en"})()`,
+          }}
+        />
+      </head>
       <body className={`${openSans.className} antialiased`}>
         {children}
         <Analytics />

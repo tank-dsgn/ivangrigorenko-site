@@ -20,9 +20,27 @@ const short: Record<string, string> = {
   "/linkedin": "/?utm_source=linkedin&utm_medium=profile",
 };
 
+/**
+ * Browser cache for the files in public/ (SEO, 17.12). Vercel served them with
+ * max-age=0, so every visit asked the server again about each of the hundred
+ * or so pictures on a case. Now a visit within a day takes them from the
+ * browser without asking; after that the old copy still shows at once while
+ * the browser checks for a new one in the background (stale-while-revalidate,
+ * a month). Not "immutable": the hashed files in /a are sometimes replaced
+ * under the same name (the paper-prototypes photo, 11.12), and a replaced file
+ * should reach visitors within a day.
+ */
+const CACHE = "public, max-age=86400, stale-while-revalidate=2592000";
+
 const nextConfig: NextConfig = {
-  images: {
-    formats: ["image/avif", "image/webp"],
+  async headers() {
+    return [
+      {
+        source: "/:dir(a|images|icons|proto|video|cv|cursor|fonts)/:path*",
+        headers: [{ key: "Cache-Control", value: CACHE }],
+      },
+      { source: "/:file(og\\.png|favicon\\.png)", headers: [{ key: "Cache-Control", value: CACHE }] },
+    ];
   },
   async redirects() {
     return Object.entries(short).map(([source, destination]) => ({ source, destination, permanent: false }));

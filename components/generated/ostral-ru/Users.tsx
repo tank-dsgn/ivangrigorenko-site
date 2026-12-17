@@ -10,7 +10,7 @@ export default function Users() {
         <div style={{ position: "absolute", left: "-133.73px", right: "-2389.04px", top: "0", aspectRatio: "2432 / 1744", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/6617090a67f051a943dac3342a65aefc31a469cb.webp)", opacity: 0.100000001490116 }} />
         <div style={{ position: "relative", alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Пользователи`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Пользователи`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`Платформа обслуживает разные роли — от инженера на объекте до руководителя, принимающего бюджетные решения. Понимание их целей и контекста работы стало основой для проектирования навигации и приоритизации данных`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
@@ -137,7 +137,7 @@ export default function Users() {
         <div style={{ position: "absolute", left: "-16px", right: "-1519.78px", top: "0", aspectRatio: "2432 / 1744", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/6617090a67f051a943dac3342a65aefc31a469cb.webp)", opacity: 0.100000001490116 }} />
         <div style={{ position: "relative", alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Пользователи`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Пользователи`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`Платформа обслуживает разные роли — от инженера на объекте до руководителя, принимающего бюджетные решения. Понимание их целей и контекста работы стало основой для проектирования навигации и приоритизации данных`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
@@ -264,7 +264,7 @@ export default function Users() {
         <div style={{ position: "absolute", left: "-879.94px", right: "-90.78px", top: "0", aspectRatio: "2432 / 1744", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/6617090a67f051a943dac3342a65aefc31a469cb.webp)", opacity: 0.100000001490116 }} />
         <div style={{ position: "relative", width: "1024px", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Пользователи`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Пользователи`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#334155" }}>{`Платформа обслуживает разные роли — от инженера на объекте до руководителя, принимающего бюджетные решения. Понимание их целей и контекста работы стало основой для проектирования навигации и приоритизации данных`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>

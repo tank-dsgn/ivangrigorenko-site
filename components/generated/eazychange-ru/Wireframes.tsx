@@ -9,7 +9,7 @@ export default function Wireframes() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", backgroundImage: "linear-gradient(180deg, #fafaf9 0%, #ffffff 100%)", overflow: "hidden" }}>
         <div style={{ width: "960px", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Бумажные прототипы`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Бумажные прототипы`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#475569" }}>{`На этом этапе создал низкоточные mobile-first прототипы, чтобы протестировать ключевые сценарии обмена и проверить логику интерфейса без детальной визуализации. Фокус был на мобильном UX, так как большинство пользователей совершают обмен со смартфона`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>

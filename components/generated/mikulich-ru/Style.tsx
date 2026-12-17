@@ -10,7 +10,7 @@ export default function Style() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "32px 20px 32px 20px", backgroundImage: "linear-gradient(153.93deg, #ffffff 0%, #f6f7f9 100%)" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Визуальный язык бренда`}</p>
+              <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Визуальный язык бренда`}</h2>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`Выбранные оттенки формируют спокойную, профессиональную атмосферу. А шрифт усиливает ощущение скульптурности и подчёркивает хирургическую аккуратность`}</p>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "20px", alignItems: "center" }}>
@@ -60,7 +60,7 @@ export default function Style() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "40px 40px 32px 40px", backgroundImage: "linear-gradient(153.93deg, #ffffff 0%, #f6f7f9 100%)" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Визуальный язык бренда`}</p>
+              <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Визуальный язык бренда`}</h2>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`Выбранные оттенки формируют спокойную, профессиональную атмосферу. А шрифт усиливает ощущение скульптурности и подчёркивает хирургическую аккуратность`}</p>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
@@ -112,7 +112,7 @@ export default function Style() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", padding: "120px 122px 100px 122px", backgroundImage: "linear-gradient(153.93deg, #ffffff 0%, #f6f7f9 100%)" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Визуальный язык бренда`}</p>
+              <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, color: "#0f172a" }}>{`Визуальный язык бренда`}</h2>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#475569" }}>{`Выбранные оттенки формируют спокойную, профессиональную атмосферу. А шрифт усиливает ощущение скульптурности и подчёркивает хирургическую аккуратность`}</p>
             </div>
             <div style={{ width: "1024px", height: "272px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "40px", alignItems: "center" }}>

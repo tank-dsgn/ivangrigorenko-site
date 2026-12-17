@@ -113,7 +113,7 @@ export default function Design() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "100px", justifyContent: "center", alignItems: "center", padding: "32px 20px 32px 20px", background: "#000000", backgroundImage: "linear-gradient(145.99deg, rgba(28, 79, 28, 0.6) 0%, rgba(91, 224, 91, 0.6) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`UI Implementation`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`UI Implementation`}</h2>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#e2e8f0" }}>{`The final design conveys an atmosphere of care and comfort: visual comfort, friendliness, and an emotional connection with the user. The Pot AI assistant became the center of the experience, helping users take care of plants step by step. The interface is adapted for light and dark themes to ensure comfortable interaction at any time of day.`}</p>
             </div>
@@ -122,7 +122,7 @@ export default function Design() {
         <div className="sg-14" data-state="674:82595" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "20px", justifyContent: "center", alignItems: "center", padding: "32px 20px 32px 20px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Warm Start`}</p>
+              <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Warm Start`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The Pot character instantly evokes sympathy and lowers the barrier before the first action`}</p>
             </div>
           </div>
@@ -149,7 +149,7 @@ export default function Design() {
         <VariantGroup initial="673:1429182" style={{ alignSelf: "stretch", position: "relative" }}>
           <div data-variant="673:1429182" style={{ display: "flex", flexDirection: "column", gap: "20px", alignItems: "center", padding: "32px 0 32px 0", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "0 20px 0 20px" }}>
-              <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Login`}</p>
+              <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Login`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The user can get started with Apple ID or email in one click`}</p>
             </div>
             <div data-swap-to="673:1429181" data-swap-ms="300" data-toggle="" style={{ width: "48px", height: "32px", flexShrink: 0, background: "#cdf4dc", borderRadius: "999px", cursor: "pointer", position: "relative" }}>
@@ -269,7 +269,7 @@ export default function Design() {
           </div>
           <div data-variant="673:1429181" style={{ display: "flex", flexDirection: "column", gap: "20px", alignItems: "center", padding: "32px 0 32px 0", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "0 20px 0 20px" }}>
-              <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Login`}</p>
+              <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Login`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The user can get started with Apple ID or email in one click`}</p>
             </div>
             <div data-swap-to="673:1429182" data-swap-ms="300" data-toggle="" style={{ width: "48px", height: "32px", flexShrink: 0, background: "#8eba9f", borderRadius: "999px", cursor: "pointer", position: "relative" }}>
@@ -293,7 +293,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "28px", alignItems: "center", padding: "32px 0 32px 0", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "43px", alignItems: "flex-end" }}>
             <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-              <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`Onboarding`}</p>
+              <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`Onboarding`}</h3>
               <p style={{ width: "305px", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`Short questions help customize the app based on the user’s experience, home conditions, and goals`}</p>
             </div>
           </div>
@@ -320,7 +320,7 @@ export default function Design() {
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "32px 0 32px 0", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Pot AI Assistance`}</p>
+            <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Pot AI Assistance`}</h3>
             <p style={{ width: "339px", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The AI assistant asks clarifying questions about symptoms and provides recommendations, helping the user diagnose plant issues`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "center", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
@@ -334,7 +334,7 @@ export default function Design() {
         </div>
         <div className="sg-15" data-state="677:161332" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "20px", justifyContent: "center", alignItems: "center", padding: "32px 0 32px 0", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "0 20px 0 20px" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Personal Digital Garden`}</p>
+            <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Personal Digital Garden`}</h3>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The user collects plants, keeps track of them, and takes care of them`}</p>
           </div>
           <div className="sn-15-1" data-swap-map='{"677:161332":"677:161331","677:161331":"677:161332"}' data-toggle="" style={{ width: "48px", height: "32px", flexShrink: 0, background: "#cdf4dc", borderRadius: "999px", cursor: "pointer", position: "relative" }}>
@@ -373,7 +373,7 @@ export default function Design() {
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "32px 0 32px 0", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "0 20px 0 20px" }}>
-            <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`Plant Recognition`}</p>
+            <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`Plant Recognition`}</h3>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The user takes a photo of a plant, and the app accurately identifies it`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "center", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
@@ -391,7 +391,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "32px 20px 32px 20px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Informative Plant Card`}</p>
+              <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Informative Plant Card`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The prototype demonstrates how Pot recognizes a plant and generates a detailed card with facts, characteristics, and care recommendations`}</p>
             </div>
             <div style={{ width: "287.69px", height: "589px", flexShrink: 0, position: "relative" }}>
@@ -422,7 +422,7 @@ export default function Design() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "100px", justifyContent: "center", alignItems: "center", padding: "40px 40px 40px 40px", background: "#000000", backgroundImage: "linear-gradient(145.99deg, rgba(28, 79, 28, 0.6) 0%, rgba(91, 224, 91, 0.6) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`UI Implementation`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`UI Implementation`}</h2>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#e2e8f0" }}>{`The final design conveys an atmosphere of care and comfort: visual comfort, friendliness, and an emotional connection with the user. The Pot AI assistant became the center of the experience, helping users take care of plants step by step. The interface is adapted for light and dark themes to ensure comfortable interaction at any time of day.`}</p>
             </div>
@@ -431,7 +431,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center", padding: "40px 40px 40px 40px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Warm Start`}</p>
+              <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Warm Start`}</h3>
               <p style={{ width: "486px", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The Pot character instantly evokes sympathy and lowers the barrier before the first action`}</p>
             </div>
           </div>
@@ -469,7 +469,7 @@ export default function Design() {
         <VariantGroup initial="673:1429182" style={{ alignSelf: "stretch", position: "relative" }}>
           <div data-variant="673:1429182" style={{ display: "flex", flexDirection: "column", gap: "20px", alignItems: "center", padding: "40px 0 40px 20px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "0 20px 0 20px" }}>
-              <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Login`}</p>
+              <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Login`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The user can get started with Apple ID or email in one click`}</p>
             </div>
             <div data-swap-to="673:1429181" data-swap-ms="300" data-toggle="" style={{ width: "48px", height: "32px", flexShrink: 0, background: "#cdf4dc", borderRadius: "999px", cursor: "pointer", position: "relative" }}>
@@ -589,7 +589,7 @@ export default function Design() {
           </div>
           <div data-variant="673:1429181" style={{ display: "flex", flexDirection: "column", gap: "20px", alignItems: "center", padding: "40px 0 40px 20px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "0 20px 0 20px" }}>
-              <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Login`}</p>
+              <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`App Login`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The user can get started with Apple ID or email in one click`}</p>
             </div>
             <div data-swap-to="673:1429182" data-swap-ms="300" data-toggle="" style={{ width: "48px", height: "32px", flexShrink: 0, background: "#8eba9f", borderRadius: "999px", cursor: "pointer", position: "relative" }}>
@@ -613,7 +613,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", alignItems: "flex-start", padding: "40px 0 40px 0", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "43px", alignItems: "flex-end", padding: "0 40px 0 40px" }}>
             <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-              <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`Onboarding`}</p>
+              <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`Onboarding`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`Short questions help customize the app based on the user’s experience, home conditions, and goals`}</p>
             </div>
           </div>
@@ -640,7 +640,7 @@ export default function Design() {
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center", padding: "40px 40px 40px 40px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Pot AI Assistance`}</p>
+            <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Pot AI Assistance`}</h3>
             <p style={{ width: "604px", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The AI assistant asks clarifying questions about symptoms and provides recommendations, helping the user diagnose plant issues`}</p>
           </div>
           <div style={{ width: "528px", height: "626.92px", flexShrink: 0, position: "relative" }}>
@@ -676,7 +676,7 @@ export default function Design() {
         </div>
         <div className="sg-16" data-state="677:161332" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "40px 0 40px 20px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "0 20px 0 20px" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Personal Digital Garden`}</p>
+            <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Personal Digital Garden`}</h3>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The user collects plants, keeps track of them, and takes care of them`}</p>
           </div>
           <div className="sn-16-1" data-swap-map='{"677:161332":"677:161331","677:161331":"677:161332"}' data-toggle="" style={{ width: "48px", height: "32px", flexShrink: 0, background: "#cdf4dc", borderRadius: "999px", cursor: "pointer", position: "relative" }}>
@@ -715,7 +715,7 @@ export default function Design() {
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center", padding: "40px 0 40px 0", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", padding: "0 20px 0 20px" }}>
-            <p style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`Plant Recognition`}</p>
+            <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`Plant Recognition`}</h3>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The user takes a photo of a plant, and the app accurately identifies it`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 40px 0 40px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
@@ -733,7 +733,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center", padding: "40px 40px 40px 40px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Informative Plant Card`}</p>
+              <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Informative Plant Card`}</h3>
               <p style={{ width: "626px", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`The prototype demonstrates how Pot recognizes a plant and generates a detailed card with facts, characteristics, and care recommendations`}</p>
             </div>
             <div style={{ width: "531.07px", height: "630.57px", flexShrink: 0, position: "relative" }}>
@@ -780,7 +780,7 @@ export default function Design() {
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "100px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", background: "#000000", backgroundImage: "linear-gradient(145.99deg, rgba(28, 79, 28, 0.6) 0%, rgba(91, 224, 91, 0.6) 100%)", overflow: "hidden" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`UI Implementation`}</p>
+            <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "36px", lineHeight: "40px", fontWeight: 700, textAlign: "center", color: "#ffffff" }}>{`UI Implementation`}</h2>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
               <p style={{ width: "1024px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#cbd5e1" }}>{`The final design conveys an atmosphere of care and comfort: visual comfort, friendliness, and an emotional connection with the user. The Pot AI assistant became the center of the experience, helping users take care of plants step by step. The interface is adapted for light and dark themes to ensure comfortable interaction at any time of day.`}</p>
             </div>
@@ -789,7 +789,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", height: "944px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "100px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
             <div style={{ width: "323px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000" }}>{`Warm Start`}</p>
+              <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000" }}>{`Warm Start`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#64748b" }}>{`The Pot character instantly evokes sympathy and lowers the barrier before the first action`}</p>
             </div>
             <div style={{ width: "626.76px", height: "744.18px", flexShrink: 0, position: "relative" }}>
@@ -1111,7 +1111,7 @@ export default function Design() {
           </div>
           <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "100px", width: "1024px", display: "flex", flexDirection: "row", gap: "43px", justifyContent: "flex-end", alignItems: "flex-end" }}>
             <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000", whiteSpace: "nowrap" }}>{`App Login`}</p>
+              <h3 style={{ fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000", whiteSpace: "nowrap" }}>{`App Login`}</h3>
               <p style={{ width: "1031px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#64748b" }}>{`The user can get started with Apple ID or email in one click`}</p>
             </div>
             <VariantGroup initial="366:858210" className="sn-17-23" data-swap-map='{"366:857902":"368:883595","368:883595":"366:857902","366:860910":"368:883720","368:883720":"366:860910"}' data-toggle="" style={{ width: "40px", height: "22px", flexShrink: 0, position: "relative", cursor: "pointer" }}>
@@ -1238,7 +1238,7 @@ export default function Design() {
           </div>
           <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "100px", width: "1024px", display: "flex", flexDirection: "row", gap: "43px", justifyContent: "flex-end", alignItems: "flex-end" }}>
             <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000", whiteSpace: "nowrap" }}>{`Onboarding`}</p>
+              <h3 style={{ fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000", whiteSpace: "nowrap" }}>{`Onboarding`}</h3>
               <p style={{ width: "1031px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#64748b" }}>{`Short questions help customize the app based on the user’s experience, home conditions, and goals`}</p>
             </div>
           </div>
@@ -1246,7 +1246,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", height: "944px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "100px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
             <div style={{ width: "323px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000" }}>{`Pot AI Assistance`}</p>
+              <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000" }}>{`Pot AI Assistance`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#64748b" }}>{`The AI assistant asks clarifying questions about symptoms and provides recommendations, helping the user diagnose plant issues`}</p>
             </div>
             <div style={{ width: "626.76px", height: "744.18px", flexShrink: 0, position: "relative" }}>
@@ -1285,7 +1285,7 @@ export default function Design() {
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "40px", alignItems: "flex-start" }}>
             <div style={{ width: "1024px", display: "flex", flexDirection: "row", gap: "43px", justifyContent: "flex-end", alignItems: "flex-end" }}>
               <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-                <p style={{ fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000", whiteSpace: "nowrap" }}>{`Personal Digital Garden`}</p>
+                <h3 style={{ fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000", whiteSpace: "nowrap" }}>{`Personal Digital Garden`}</h3>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#64748b" }}>{`The user collects plants, keeps track of them, and takes care of them`}</p>
               </div>
               <VariantGroup initial="366:858210" className="sn-19-1" data-swap-map='{"374:12637":"374:12638","374:12638":"374:12637"}' data-toggle="" style={{ width: "40px", height: "22px", flexShrink: 0, position: "relative", cursor: "pointer" }}>
@@ -1330,7 +1330,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", height: "944px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "40px", alignItems: "flex-start" }}>
             <div style={{ width: "1024px", height: "68px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000", whiteSpace: "nowrap" }}>{`Plant Recognition`}</p>
+              <h3 style={{ fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000", whiteSpace: "nowrap" }}>{`Plant Recognition`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#64748b" }}>{`The user takes a photo of a plant, and the app accurately identifies it`}</p>
             </div>
             <span style={{ width: "1024px", height: "630px", flexShrink: 0, position: "relative" }}>
@@ -1341,7 +1341,7 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", height: "944px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "100px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
             <div style={{ width: "323px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000" }}>{`Informative Plant Card`}</p>
+              <h3 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "30px", lineHeight: "36px", fontWeight: 700, color: "#000000" }}>{`Informative Plant Card`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#64748b" }}>{`The prototype demonstrates how Pot recognizes a plant and generates a detailed card with facts, characteristics, and care recommendations`}</p>
             </div>
             <div style={{ width: "626.76px", height: "744.18px", flexShrink: 0, position: "relative" }}>

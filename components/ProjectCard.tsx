@@ -44,7 +44,7 @@ export default function ProjectCard({
   description: string;
   image: ProjectCardImage;
 }) {
-  const picture = <CardImage image={image} trailer={trailerFor(href)} />;
+  const picture = <CardImage image={image} trailer={trailerFor(href)} alt={title} />;
 
   // pre-line: a line break typed into the text by hand is kept
   const tagsText = "text-muted w-min min-w-full self-stretch font-normal whitespace-pre-line uppercase";
@@ -63,7 +63,7 @@ export default function ProjectCard({
         <div className="flex flex-col items-start gap-2 self-stretch overflow-hidden px-5">
           <p className={`${tagsText} text-[12px] leading-4`}>{tags}</p>
           <div className="flex flex-col items-start gap-2 self-stretch">
-            <p className={`${titleText} text-[20px] leading-7`}>{title}</p>
+            <h2 className={`${titleText} text-[20px] leading-7`}>{title}</h2>
             <p className={`${descriptionText} text-[16px] leading-6`}>{description}</p>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function ProjectCard({
         <div className="flex min-w-px flex-[1_0_0px] flex-col items-start gap-2 overflow-hidden py-6">
           <p className={`${tagsText} text-[12px] leading-4`}>{tags}</p>
           <div className="flex flex-col items-start gap-3 self-stretch">
-            <p className={`${titleText} text-[24px] leading-8`}>{title}</p>
+            <h2 className={`${titleText} text-[24px] leading-8`}>{title}</h2>
             <p className={`${descriptionText} text-[16px] leading-6`}>{description}</p>
           </div>
         </div>
@@ -99,13 +99,13 @@ export default function ProjectCard({
     <Link href={href} className="press-soft group flex h-[400px] w-[920px] shrink-0 flex-col items-start">
       <div className="shadow-card ease-figma group-hover:shadow-card-hover flex h-[400px] shrink-0 flex-row items-center justify-between self-stretch overflow-hidden rounded-3xl bg-white transition-[translate,box-shadow] duration-300 group-hover:-translate-y-1.5">
         <div data-card-window className="relative h-[400px] w-[548px] shrink-0 overflow-hidden" style={image.frame}>
-          <CardImage image={image} trailer={trailerFor(href)} scrollPlay />
+          <CardImage image={image} trailer={trailerFor(href)} scrollPlay alt={title} />
         </div>
         <div className="flex h-[400px] w-[372px] shrink-0 flex-col items-start justify-between overflow-hidden p-6">
           <div className="flex flex-col items-start gap-3 self-stretch">
             <p data-card-tags className={`${tagsText} text-[14px] leading-5`}>{tags}</p>
             <div className="flex flex-col items-start gap-4 self-stretch">
-              <p data-card-title className={`${titleText} text-[30px] leading-9`}>{title}</p>
+              <h2 data-card-title className={`${titleText} text-[30px] leading-9`}>{title}</h2>
               <p data-card-desc className={`${descriptionText} text-[18px] leading-7`}>{description}</p>
             </div>
           </div>

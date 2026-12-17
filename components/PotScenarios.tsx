@@ -39,11 +39,11 @@ export default function PotScenarios() {
   useEffect(() => {
     if (!window.matchMedia("(min-width: 1280px)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const label = [...document.querySelectorAll<HTMLElement>(".figma-page p")]
+    const label = [...document.querySelectorAll<HTMLElement>(".figma-page :is(p, h1, h2, h3)")]
       .find((p) => p.offsetParent && /^(основные сценарии|core scenarios)$/i.test((p.textContent || "").trim()));
     const card = label?.nextElementSibling as HTMLElement | null;
     if (!label || !card) return;
-    const steps = [...card.querySelectorAll("p")].map((p) => p.textContent || "");
+    const steps = [...card.querySelectorAll<HTMLElement>("p, h1, h2, h3")].map((p) => p.textContent || "");
     const N = Math.min(steps.length, SCREENS.length);
     if (N < 2) return;
     const cleanups: (() => void)[] = [];

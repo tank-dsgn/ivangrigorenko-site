@@ -43,7 +43,7 @@ const NAMES: Record<string, string[]> = {
 // неоновым зажиганием. Если скрипт не запустится, надпись появится сама через 2,5 с
 const PRE = `@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
   @keyframes vvs-show { to { opacity: 1; } }
-  html:not(.vvs) main > .figma-page:nth-child(3) p { opacity: 0; animation: vvs-show .3s 2.5s forwards; }
+  html:not(.vvs) main > .figma-page:nth-child(3) :is(p, h1) { opacity: 0; animation: vvs-show .3s 2.5s forwards; }
 }`;
 
 /** a line of text rising out of its own mask: k 0 — hidden below, 1 — in place */
@@ -100,7 +100,7 @@ export default function VVStory() {
     // ── 1. Герой ─────────────────────────────────────────────────────────
     const heroRoot = hero.firstElementChild as HTMLElement;
     const whaleSpan = [...heroRoot.querySelectorAll<HTMLElement>("span")].find((s) => s.querySelector("svg image"));
-    const ps = [...heroRoot.querySelectorAll<HTMLElement>("p")];
+    const ps = [...heroRoot.querySelectorAll<HTMLElement>("p, h1, h2, h3")];
     const titleBox = ps[0]?.parentElement as HTMLElement | undefined;     // VV + Foundations
     const subtitle = ps.find((p) => p.parentElement !== titleBox);
     const heroText = titleBox?.parentElement as HTMLElement | undefined;
@@ -378,7 +378,7 @@ export default function VVStory() {
 
     // ── 3а. Архитектура токенов — 3D-пирамида ────────────────────────────
     if (arch) {
-      const raw = [...arch.querySelectorAll<HTMLElement>("p")].find((p) => p.textContent?.trim() === "Raw value");
+      const raw = [...arch.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => p.textContent?.trim() === "Raw value");
       const box = raw?.parentElement?.parentElement?.parentElement as HTMLElement | undefined;    // 757 × 366
       const root = arch.firstElementChild as HTMLElement;
       if (raw && box) {
@@ -387,7 +387,7 @@ export default function VVStory() {
         const arrow = box.lastElementChild as HTMLElement;
         const col = [...root.children].find((c) => c.contains(box)) as HTMLElement;
         const textBlock = col.firstElementChild as HTMLElement;
-        const [title, desc] = [...textBlock.querySelectorAll<HTMLElement>("p")];
+        const [title, desc] = [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")];
         [title, desc].forEach((e) => e && setStyle(e, {}));
         // линии кита на фоне — 62 отдельных контура; по ним проходит волна света
         // фон оживает одним мягким пятном света, которое проходит по линиям кита за сцену.
@@ -402,7 +402,7 @@ export default function VVStory() {
         setStyle(arrow, { visibility: "hidden" });
         const parts = groups.map((g) => {
           setStyle(g, {});
-          const chipP = g.querySelector<HTMLElement>("div > div > p")!, nameP = [...g.querySelectorAll<HTMLElement>("p")].find((p) => p !== chipP)!, line = g.querySelector<HTMLElement>(":scope > span")!;
+          const chipP = g.querySelector<HTMLElement>("div > div > p")!, nameP = [...g.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => p !== chipP)!, line = g.querySelector<HTMLElement>(":scope > span")!;
           const code = chipP.textContent || "";
           cleanups.push(() => { chipP.textContent = code; });
           return { g, chip: chipP.parentElement as HTMLElement, chipP, nameP, line, code };
@@ -501,7 +501,7 @@ export default function VVStory() {
       const box = card?.parentElement as HTMLElement | undefined;
       const textBlock = box?.previousElementSibling as HTMLElement | undefined;
       if (card && box) {
-        const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p")] : [];
+        const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")] : [];
         [title, desc].forEach((e) => e && setStyle(e, {}));
         const inner = [...card.children] as HTMLElement[];
         inner.forEach((e) => setStyle(e, {}));
@@ -552,7 +552,7 @@ export default function VVStory() {
       const textBlock = frame?.previousElementSibling as HTMLElement | undefined;
       const url = pic && /url\(["']?([^"')]+)/.exec(pic.style.backgroundImage)?.[1];
       if (frame && pic && url) {
-        const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p")] : [];
+        const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")] : [];
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (vignette) setStyle(vignette, {});
         setStyle(pic, {});
