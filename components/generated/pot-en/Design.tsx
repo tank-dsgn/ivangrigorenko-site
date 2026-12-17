@@ -1320,10 +1320,10 @@ export default function Design() {
               </VariantGroup>
             </div>
             <span className="sn-19-4" style={{ width: "1024px", height: "630px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/765b05f532cd90723731b0d9f80a748e92d61370.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-light.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
             </span>
             <span className="sn-19-5" style={{ width: "1024px", height: "630px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/bd19a7b244b58e216e793d6c627c7c0e41f7b875.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-dark.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
