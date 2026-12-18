@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { glideTo } from "@/components/SmoothScroll";
 
 /**
- * Autotor case, desktop: scenes on the scroll (Ivan, 12.12).
+ * Autotor case: scenes on the scroll (Ivan, 12.12; phone and tablet since 17.12 — the
+ * scroll stays native, nothing here holds it).
  *
  * 1. "Task description" and "Conclusion" — the two green bands come in from the side
  *    as the page brings them up, as on EazyChange (components/proto/ScrollStory, 0б):
@@ -21,7 +22,7 @@ import { glideTo } from "@/components/SmoothScroll";
  *    3 MB, no sound), loaded only once the page comes near the block.
  *
  * Works over the generated layout (generated/autotor-*), finds the blocks by their
- * headings (EN and RU) or place. Desktop only, off with reduced motion.
+ * headings (EN and RU) or place. All sizes, off with reduced motion.
  */
 const VIDEO = "/video/case/autotor-trailer.mp4";
 const VIDEO_ASPECT = 1600 / 1168;
@@ -32,44 +33,23 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function AutotorScroll() {
-  // the green bands: a ghosted car wheel at the right, from Ivan's Figma
-  // (Animations, node 61:6638, 12.12): 411 × 603, mirrored, 107.5 px below the band's
-  // centre. Tied to the band's right edge (101 px past it, as in the 1280 frame), not to
-  // the centre, so on a wide screen it stays at the edge; 4.5 % opacity, not Figma's 8 %
-  // (Ivan, 12.12: too visible)
+  // each size has its own copy of the page; when the window crosses 800 / 1280 the
+  // scenes are set up again on the copy in sight
   useEffect(() => {
-    if (innerWidth < 1280) return;
-    const bands = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((s) => {
-      const t = (s.innerText || "").trim().toLowerCase();
-      return s.offsetParent && ["task description", "описание задачи", "conclusion", "заключение"].some((n) => t.startsWith(n));
-    });
-    const added: HTMLElement[] = [];
-    for (const sec of bands) {
-      const band = sec.firstElementChild as HTMLElement | null;
-      if (!band) continue;
-      if (getComputedStyle(band).position === "static") band.style.position = "relative";
-      band.style.overflow = "hidden";
-      const wheel = document.createElement("div");
-      wheel.setAttribute("aria-hidden", "true");
-      Object.assign(wheel.style, {
-        position: "absolute", right: "-101px", top: "calc(50% + 107.47px)", width: "411px", height: "603px",
-        translate: "0 -50%", scale: "-1 1", opacity: ".045", pointerEvents: "none", zIndex: "0",
-      });
-      const img = document.createElement("img");
-      img.src = WHEEL; img.alt = ""; img.decoding = "async";
-      Object.assign(img.style, { position: "absolute", left: "0", top: "-5.67%", width: "107.09%", height: "109.88%", maxWidth: "none" });
-      wheel.append(img);
-      band.prepend(wheel);
-      // the text stays above the wheel
-      [...band.children].forEach((c) => { if (c !== wheel && getComputedStyle(c as HTMLElement).position === "static") (c as HTMLElement).style.position = "relative"; });
-      added.push(wheel);
-    }
-    return () => added.forEach((w) => w.remove());
+    let undo: (() => void) | undefined;
+    const setup = () => { undo?.(); const u = [wheels(), scenes()]; undo = () => u.forEach((f) => f?.()); };
+    const mqs = ["(min-width: 800px)", "(min-width: 1280px)"].map((q) => matchMedia(q));
+    mqs.forEach((m) => m.addEventListener("change", setup));
+    setup();
+    return () => { mqs.forEach((m) => m.removeEventListener("change", setup)); undo?.(); };
   }, []);
 
-  useEffect(() => {
+  return null;
+}
+
+function scenes(): (() => void) | undefined {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (innerWidth < 1280) return;
+    const desk = innerWidth >= 1280;
     const cleanups: (() => void)[] = [];
     const vh = () => innerHeight;
     const sections = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
@@ -123,23 +103,36 @@ export default function AutotorScroll() {
     const box = label?.nextElementSibling as HTMLElement | null | undefined;
     if (box) {
       const ru = location.pathname.endsWith("-ru");
-      const kids = [...box.children] as HTMLElement[];
       if (getComputedStyle(box).position === "static") box.style.position = "relative";
+      // phone/tablet: the picture is the block's own background; it goes into a layer of
+      // its own so it can fade out under the video like the desktop picture
+      let bgLayer: HTMLElement | null = null;
+      if (!box.children.length && box.style.backgroundImage) {
+        bgLayer = document.createElement("div");
+        const { backgroundImage, backgroundSize, backgroundPosition, backgroundRepeat } = box.style;
+        Object.assign(bgLayer.style, { position: "absolute", left: "0", top: "0", width: "100%", aspectRatio: box.style.aspectRatio, backgroundImage, backgroundSize, backgroundPosition, backgroundRepeat });
+        box.style.backgroundImage = "none";
+        box.prepend(bgLayer);
+      }
+      const kids = [...box.children] as HTMLElement[];
       const h0 = box.style.height;
-      const panel = box.parentElement?.parentElement ?? null;   // the grey panel around it: fixed 880 px, clips
+      // the grey panel around it: on desktop fixed 880 px and clips, so it grows too;
+      // on phone/tablet the panels take their height from the content
+      const panel = desk ? box.parentElement?.parentElement ?? null : null;
       const p0 = panel?.style.height ?? "", pH = panel?.offsetHeight ?? 0;
-      const still = box.offsetHeight;                          // 676: the picture's height
+      let still = box.offsetHeight;                            // the picture's height (676 on desktop)
       // the video as wide as the grid (1168 → 853 high), but never taller than the window
       // below the header, so all of it is in sight (Ivan, 12.12)
-      const GAP = 24;
-      const fullH = () => Math.round(Math.min(box.offsetWidth / VIDEO_ASPECT, vh() - HEAD - 2 * GAP));
+      const GAP = desk ? 24 : 12;
+      const head = () => document.querySelector("header")?.getBoundingClientRect().bottom ?? HEAD;
+      const fullH = () => Math.round(Math.min(box.offsetWidth / VIDEO_ASPECT, vh() - Math.max(0, head()) - 2 * GAP));
 
       const video = document.createElement("video");
       Object.assign(video, { muted: true, playsInline: true, preload: "none" });
       video.setAttribute("aria-label", ru ? "Трейлер Autotor.pl: покупка продвижения объявления" : "Autotor.pl trailer: buying a listing promotion");
       Object.assign(video.style, {
         position: "absolute", left: "50%", top: "0", translate: "-50% 0", height: "100%", aspectRatio: String(VIDEO_ASPECT), display: "block",
-        borderRadius: "20px", background: "#fff", boxShadow: "0 30px 60px -30px rgba(13,18,46,.25)",
+        borderRadius: desk ? "20px" : "12px", background: "#fff", boxShadow: "0 30px 60px -30px rgba(13,18,46,.25)",
         cursor: "pointer", opacity: "0", pointerEvents: "none", transition: "opacity .45s ease",
       });
 
@@ -147,15 +140,16 @@ export default function AutotorScroll() {
       btn.type = "button";
       btn.setAttribute("aria-label", ru ? "Смотреть трейлер" : "Play the trailer");
       btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.3 4.64A1 1 0 0 0 6.8 5.5z" fill="currentColor"/></svg>';
+      const bs = innerWidth < 800 ? 56 : 72;
       Object.assign(btn.style, {
-        position: "absolute", left: "50%", top: `${still / 2}px`, translate: "-50% -50%", width: "72px", height: "72px", borderRadius: "50%",
+        position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", width: `${bs}px`, height: `${bs}px`, borderRadius: "50%",
         display: "flex", alignItems: "center", justifyContent: "center", padding: "0", cursor: "pointer", zIndex: "2",
         background: "rgba(255,255,255,.92)", color: "var(--color-muted, #64748b)", border: "none",   // grey like "back to top"; indigo on hover
         boxShadow: "0 14px 40px -10px rgba(13,18,46,.45)", backdropFilter: "blur(6px)",
         transition: "opacity .3s, scale .25s, box-shadow .25s, color .2s, top .6s cubic-bezier(.2,.7,.2,1)",
       });
-      btn.addEventListener("mouseenter", () => { btn.style.scale = "1.08"; btn.style.color = "var(--color-accent, #4f46e5)"; btn.style.boxShadow = "0 16px 44px -8px rgba(79,70,229,.5)"; });
-      btn.addEventListener("mouseleave", () => { btn.style.scale = "1"; btn.style.color = "var(--color-muted, #64748b)"; btn.style.boxShadow = "0 14px 40px -10px rgba(13,18,46,.45)"; });
+      if (matchMedia("(hover: hover)").matches) btn.addEventListener("mouseenter", () => { btn.style.scale = "1.08"; btn.style.color = "var(--color-accent, #4f46e5)"; btn.style.boxShadow = "0 16px 44px -8px rgba(79,70,229,.5)"; });
+      if (matchMedia("(hover: hover)").matches) btn.addEventListener("mouseleave", () => { btn.style.scale = "1"; btn.style.color = "var(--color-muted, #64748b)"; btn.style.boxShadow = "0 14px 40px -10px rgba(13,18,46,.45)"; });
       const showBtn = (on: boolean) => { btn.style.opacity = on ? "1" : "0"; btn.style.pointerEvents = on ? "auto" : "none"; btn.tabIndex = on ? 0 : -1; };
 
       // the block grows from the picture's height to the video's, smoothly
@@ -165,14 +159,15 @@ export default function AutotorScroll() {
       let opened = false;
       const open = () => {
         if (opened) return; opened = true;
+        still = box.offsetHeight;
         box.style.height = `${still}px`; if (panel) panel.style.height = `${pH}px`;
         requestAnimationFrame(grow);
         btn.style.top = `${fullH() / 2}px`;
         kids.forEach((k) => { k.style.transition = "opacity .35s ease"; k.style.opacity = "0"; });
         video.style.opacity = "1"; video.style.pointerEvents = "auto";
         // bring the whole video into the window, just under the header
-        const top = box.getBoundingClientRect().top, h = fullH();
-        if (top < HEAD + GAP || top + h > vh() - GAP) glideTo(Math.round(scrollY + top - HEAD - GAP), 0.7);
+        const top = box.getBoundingClientRect().top, h = fullH(), hd = Math.max(0, head());
+        if (top < hd + GAP || top + h > vh() - GAP) glideTo(Math.round(scrollY + top - hd - GAP), 0.7);
       };
       const start = () => {
         if (!video.src) video.src = VIDEO;
@@ -189,6 +184,8 @@ export default function AutotorScroll() {
         opened = false;
         box.style.height = `${still}px`; if (panel) panel.style.height = `${pH}px`;
         btn.style.top = `${still / 2}px`;
+        // phone/tablet: once it has shrunk back, the block is fluid again
+        if (!desk) setTimeout(() => { if (!opened) { box.style.height = h0; btn.style.top = "50%"; } }, 650);
         kids.forEach((k) => (k.style.opacity = "1"));
         video.style.opacity = "0"; video.style.pointerEvents = "none";
         showBtn(true);
@@ -209,6 +206,7 @@ export default function AutotorScroll() {
       cleanups.push(() => {
         nearBy.disconnect(); removeEventListener("resize", onResize); clearTimeout(back);
         video.pause(); video.remove(); btn.remove();
+        if (bgLayer) { box.style.backgroundImage = bgLayer.style.backgroundImage; bgLayer.remove(); }
         box.style.height = h0; box.style.transition = "";
         if (panel) { panel.style.height = p0; panel.style.transition = ""; }
         kids.forEach((k) => { k.style.opacity = ""; k.style.transition = ""; });
@@ -217,7 +215,41 @@ export default function AutotorScroll() {
 
     req();
     return () => cleanups.forEach((f) => f());
-  }, []);
-
-  return null;
 }
+/** the green bands: a ghosted car wheel at the right, from Ivan's Figma
+ *  (Animations, node 61:6638, 12.12): 411 × 603, mirrored, 107.5 px below the band's
+ *  centre. Tied to the band's right edge (101 px past it, as in the 1280 frame), not to
+ *  the centre, so on a wide screen it stays at the edge; 4.5 % opacity, not Figma's 8 %
+ *  (Ivan, 12.12: too visible) */
+function wheels(): () => void {
+    // phone/tablet (17.12): the same wheel, scaled with the window (1280 → 1), not under 0.5
+    const k = Math.min(1, Math.max(0.5, innerWidth / 1280));
+    const bands = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((s) => {
+      const t = (s.innerText || "").trim().toLowerCase();
+      return s.offsetParent && ["task description", "описание задачи", "conclusion", "заключение"].some((n) => t.startsWith(n));
+    });
+    const added: HTMLElement[] = [];
+    for (const sec of bands) {
+      const band = sec.firstElementChild as HTMLElement | null;
+      if (!band) continue;
+      if (getComputedStyle(band).position === "static") band.style.position = "relative";
+      band.style.overflow = "hidden";
+      const wheel = document.createElement("div");
+      wheel.setAttribute("aria-hidden", "true");
+      Object.assign(wheel.style, {
+        position: "absolute", right: `${-101 * k}px`, top: `calc(50% + ${107.47 * k}px)`, width: `${411 * k}px`, height: `${603 * k}px`,
+        translate: "0 -50%", scale: "-1 1", opacity: ".045", pointerEvents: "none", zIndex: "0",
+      });
+      const img = document.createElement("img");
+      img.src = WHEEL; img.alt = ""; img.decoding = "async";
+      Object.assign(img.style, { position: "absolute", left: "0", top: "-5.67%", width: "107.09%", height: "109.88%", maxWidth: "none" });
+      wheel.append(img);
+      band.prepend(wheel);
+      // the text stays above the wheel
+      [...band.children].forEach((c) => { if (c !== wheel && getComputedStyle(c as HTMLElement).position === "static") (c as HTMLElement).style.position = "relative"; });
+      added.push(wheel);
+    }
+    return () => added.forEach((w) => w.remove());
+}
+
+
