@@ -10,11 +10,19 @@
  * 3. «Экраны» — горизонтальная лента, как lusion.co/projects/ddd_2024 (Иван, 15.12): встаёт на
  *    «Авторизации», прокрутка ведёт экраны вбок, соседи видны по бокам.
  *
- * Отключается при prefers-reduced-motion и на узких экранах: остаётся свёрстанная страница.
+ * Телефон (<800) и планшет (800–1279), 18.12: те же три оживления, скролл всегда нативный.
+ * Герой — по высоте Figma, растёт с шириной; повтор ролика — по тапу. Полосы те же; на телефоне
+ * чертёж сдвинут так, чтобы круглая деталь была в кадре. Лента экранов — та же липкая сцена,
+ * карточка шире (88 % на телефоне, 72 % на планшете), лента по центру по высоте;
+ * по тапу экран открывается крупно (общий Lightbox: щипок, двойной тап).
+ * При смене ширины (поворот, DevTools) сценарий собирается заново под свой брейкпоинт.
+ *
+ * Отключается при prefers-reduced-motion: остаётся свёрстанная страница.
  */
 import { useEffect } from "react";
 
-const HEAD = 80;
+type Mode = "m" | "t" | "d";
+const modeNow = (): Mode => (innerWidth >= 1280 ? "d" : innerWidth >= 800 ? "t" : "m");
 const VIDEO = "/video/ostral-hero.mp4";
 const POSTER = "/video/ostral-hero-poster.webp";
 const FLASH = "rgb(255, 237, 209)";   // средний цвет последнего кадра ролика (пик вспышки)
@@ -22,8 +30,26 @@ const FLASH = "rgb(255, 237, 209)";   // средний цвет последн�
 export default function OstralStory() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (innerWidth < 1280) return;
+    let mode = modeNow();
+    let stop = setup(mode);
+    // смена брейкпоинта: видна другая вёрстка из Figma — разбираем и собираем заново
+    const onResize = () => {
+      const m = modeNow();
+      if (m === mode) return;
+      stop(); mode = m;
+      requestAnimationFrame(() => { stop = setup(mode); });
+    };
+    addEventListener("resize", onResize);
+    return () => { removeEventListener("resize", onResize); stop(); };
+  }, []);
 
+  return null;
+}
+
+function setup(mode: Mode): () => void {
+    const HEAD = mode === "d" ? 80 : 56;   // шапка: h-14 до 1280, h-20 на десктопе
+    const touch = mode !== "d";
+    const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const cleanups: (() => void)[] = [];
     const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -72,16 +98,28 @@ export default function OstralStory() {
       const [title, sub] = [...(box?.querySelectorAll<HTMLElement>("p, h1, h2, h3") ?? [])];
       if (!bg || !title) return () => {};
       const prev = { h: box.style.height, pad: box.style.paddingBottom };
-      box.style.height = `calc(100vh - ${HEAD}px)`;
-      box.style.paddingBottom = "64px";   // подпись у нижнего края, ниже строки HUD из трейлера
+      if (touch) {
+        // телефон и планшет: высота как в Figma (406 / 454), дальше растёт с шириной 16:9,
+        // но не выше экрана. svh — чтобы высота не прыгала с адресной строкой
+        box.style.height = `min(calc(100svh - ${HEAD}px), max(406px, 56.25vw))`;
+      } else {
+        box.style.height = `calc(100vh - ${HEAD}px)`;
+        box.style.paddingBottom = "64px";   // подпись у нижнего края, ниже строки HUD из трейлера
+      }
       bg.style.visibility = "hidden";
       // надпись OSTRAL уже есть в кадре трейлера; своя остаётся для поиска и чтения с экрана
       title.style.opacity = "0";
 
       const video = document.createElement("video");
-      video.muted = true; video.playsInline = true; video.preload = "auto"; video.src = VIDEO; video.poster = POSTER;
+      video.muted = true; video.playsInline = true; video.preload = "auto"; video.poster = POSTER;
+      video.setAttribute("playsinline", ""); video.setAttribute("muted", "");
+      // Save-Data на телефоне/планшете: только первый кадр, без ролика
+      const still = touch && saveData;
+      if (!still) video.src = VIDEO;
       video.setAttribute("aria-hidden", "true");
-      Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", pointerEvents: "none" });
+      // на узком экране кадр сдвинут вправо: в окне и надпись OSTRAL, и лицо героини
+      const pos = mode === "m" ? "60% 45%" : "50% 40%";
+      Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, pointerEvents: "none" });
       bg.after(video);
       const flash = document.createElement("div");
       Object.assign(flash.style, { position: "absolute", inset: "0", background: FLASH, opacity: "0", pointerEvents: "none" });
@@ -100,7 +138,7 @@ export default function OstralStory() {
 
       let run = 0, loop = 0, playing = false;
       const play = () => {
-        if (playing) return;
+        if (playing || still) return;
         const id = ++run;
         playing = true;
         video.currentTime = 0;
@@ -132,13 +170,14 @@ export default function OstralStory() {
         mo.observe(root, { attributes: true, attributeFilter: ["class"] });
       } else kick();
 
-      // повтор — только по наведению на героя, и только когда ролик уже стоит
+      // повтор — только по наведению на героя (на тач-экране — по тапу), и только когда ролик уже стоит
       const onEnter = () => play();
-      sec.addEventListener("mouseenter", onEnter);
+      const evt = touch ? "click" : "mouseenter";
+      sec.addEventListener(evt, onEnter);
 
       return () => {
         run++; cancelAnimationFrame(loop); clearTimeout(startTimer); mo?.disconnect();
-        sec.removeEventListener("mouseenter", onEnter);
+        sec.removeEventListener(evt, onEnter);
         video.pause(); video.remove(); flash.remove(); reset();
         box.style.height = prev.h; box.style.paddingBottom = prev.pad; bg.style.visibility = ""; title.style.opacity = "";
       };
@@ -162,8 +201,16 @@ export default function OstralStory() {
       });
       if (bg && url) bg.after(disk);
       let cx = 0, cy = 0;
+      const prevBg = bg ? { l: bg.style.left, r: bg.style.right, w: bg.style.width } : null;
       const fit = () => {
         if (!bg) return;
+        if (mode === "m") {
+          // телефон: в Figma деталь за правым краем. Чертёж ~2,2 ширины экрана (и не ниже
+          // полосы), круглая деталь — у правого края, наполовину в кадре
+          const sw = box.offsetWidth, sh = box.offsetHeight;
+          const w = Math.max(sw * 2.2, sh * (2432 / 1744) * 1.02);
+          Object.assign(bg.style, { width: `${w}px`, right: "auto", left: `${sw * 0.84 - FX * w}px` });
+        }
         const W = bg.offsetWidth, H = bg.offsetHeight, L = bg.offsetLeft, T = bg.offsetTop, R = FR * W;
         cx = L + FX * W; cy = T + FY * H;
         Object.assign(disk.style, {
@@ -172,7 +219,7 @@ export default function OstralStory() {
         });
       };
       fit();
-      const ro = new ResizeObserver(fit); if (bg) ro.observe(bg);
+      const ro = new ResizeObserver(fit); if (bg) ro.observe(bg); if (box) ro.observe(box);
 
       let cur = -1, target = 0, last = 0, loop = 0, absTop = 0;
       const paint = () => {
@@ -197,7 +244,10 @@ export default function OstralStory() {
         if (!loop) { last = performance.now(); loop = requestAnimationFrame(step); }
         else paint();
       });
-      return () => { cancelAnimationFrame(loop); ro.disconnect(); disk.remove(); sec.style.translate = ""; sec.style.willChange = ""; };
+      return () => {
+        cancelAnimationFrame(loop); ro.disconnect(); disk.remove(); sec.style.translate = ""; sec.style.willChange = "";
+        if (bg && prevBg) Object.assign(bg.style, { left: prevBg.l, right: prevBg.r, width: prevBg.w });
+      };
     }
 
     // ── 3. Экраны: горизонтальная лента (как lusion.co/projects/ddd_2024) ──
@@ -221,43 +271,51 @@ export default function OstralStory() {
       // sticky не работает внутри overflow: hidden
       const prevOv = wrap.style.overflow; wrap.style.overflow = "visible";
       // Иван, 15.12: текст оторван от экранов — отступ под текстом 80 → 24, над подписью 56 → 32
-      const GAP_TOP = 32;
-      const prevPad = intro.style.paddingBottom; intro.style.paddingBottom = "24px";
+      const GAP_TOP = touch ? 0 : 32;
+      const prevPad = intro.style.paddingBottom; if (!touch) intro.style.paddingBottom = "24px";
 
       const stage = document.createElement("div");
       const pin = document.createElement("div");
       const track = document.createElement("div");
       Object.assign(stage.style, { position: "relative", background: "#fdfdff" });
-      Object.assign(pin.style, { position: "sticky", top: `${HEAD}px`, overflow: "hidden", display: "flex", alignItems: "flex-start", paddingTop: `${GAP_TOP}px`, boxSizing: "border-box" });
+      Object.assign(pin.style, { position: "sticky", top: `${HEAD}px`, overflow: "hidden", display: "flex", alignItems: touch ? "center" : "flex-start", paddingTop: `${GAP_TOP}px`, boxSizing: "border-box" });
       Object.assign(track.style, { display: "flex", alignItems: "flex-start", willChange: "transform" });
       stage.appendChild(pin); pin.appendChild(track);
       intro.after(stage);
 
       const els = items.map((it) => {
         const fig = document.createElement("figure");
-        Object.assign(fig.style, { margin: "0", flex: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px", transformOrigin: "50% 40%", willChange: "transform" });
+        Object.assign(fig.style, { margin: "0", flex: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: mode === "m" ? "12px" : "20px", transformOrigin: "50% 40%", willChange: "transform" });
         const cap = document.createElement("figcaption");
-        Object.assign(cap.style, { fontSize: "14px", lineHeight: "20px", textTransform: "uppercase", letterSpacing: ".02em", color: "#64748b", textAlign: "center", whiteSpace: "nowrap" });
+        Object.assign(cap.style, { fontSize: mode === "m" ? "12px" : "14px", lineHeight: mode === "m" ? "16px" : "20px", textTransform: "uppercase", letterSpacing: ".02em", color: "#64748b", textAlign: "center", whiteSpace: "nowrap" });
         cap.appendChild(document.createTextNode(it.label));
         const frame = document.createElement("div");
-        Object.assign(frame.style, { position: "relative", width: "100%", borderRadius: "12px", overflow: "hidden", boxShadow: "0 0 0 1px #cdd0f6, 0 30px 60px -30px rgba(13,18,46,.28)", background: "#fff" });
+        Object.assign(frame.style, { position: "relative", width: "100%", borderRadius: mode === "m" ? "6px" : "12px", overflow: "hidden", boxShadow: mode === "m" ? "0 0 0 1px #cdd0f6, 0 16px 32px -18px rgba(13,18,46,.28)" : "0 0 0 1px #cdd0f6, 0 30px 60px -30px rgba(13,18,46,.28)", background: "#fff" });
         const pic = document.createElement("div");
         Object.assign(pic.style, { position: "absolute", inset: "0", backgroundImage: it.url, backgroundSize: "100% 100%", backgroundRepeat: "no-repeat" });
         frame.appendChild(pic);
+        // телефон и планшет: экран мелкий — по тапу открывается крупно в общем Lightbox
+        if (touch) { frame.setAttribute("data-lightbox", ""); frame.setAttribute("role", "button"); frame.setAttribute("aria-label", it.label); frame.style.cursor = "zoom-in"; }
         fig.append(cap, frame);
         track.appendChild(fig);
         return { fig, frame, cap };
       });
 
       // карточка ~62 % ширины окна: по бокам видно соседей, экран целиком влезает по высоте
-      let itemW = 0, gap = 0, travel = 0;
+      // телефон и планшет: карточка шире (88 / 72 %), высота сцены по svh — адресная строка
+      // не дёргает её; пересчёт только при смене ширины
+      const FRAC = mode === "m" ? 0.88 : mode === "t" ? 0.72 : 0.62;
+      let itemW = 0, gap = 0, travel = 0, lastW = 0;
       const layout = () => {
-        const H = vh() - HEAD;
-        const frameH = Math.min(H - GAP_TOP - 56 - 40, (innerWidth * 0.62) * 1024 / 1440);
+        if (touch && innerWidth === lastW) return;
+        lastW = innerWidth;
+        if (touch) pin.style.height = `calc(100svh - ${HEAD}px)`;
+        else pin.style.height = `${vh() - HEAD}px`;
+        const H = pin.offsetHeight;
+        const frameH = Math.min(H - GAP_TOP - 56 - 40, (innerWidth * FRAC) * 1024 / 1440);
         itemW = Math.round(frameH * 1440 / 1024);
-        gap = Math.round(Math.max(48, innerWidth * 0.04));
+        gap = Math.round(touch ? Math.max(16, innerWidth * 0.04) : Math.max(48, innerWidth * 0.04));
         travel = (items.length - 1) * (itemW + gap);
-        pin.style.height = `${H}px`;
         stage.style.height = `${H + travel}px`;
         track.style.gap = `${gap}px`;
         track.style.paddingLeft = `${(innerWidth - itemW) / 2}px`;
@@ -285,7 +343,7 @@ export default function OstralStory() {
           // Иван, 15.12 (как у Lusion DDD): соседний экран меньше и плавно расширяется,
           // пока доезжает до центра; уходящий так же сжимается
           const g = 1 - io(clamp(Math.abs(d) / 0.62));
-          const grow = 0.8 + 0.2 * g;
+          const grow = touch ? 0.9 + 0.1 * g : 0.8 + 0.2 * g;
           fig.style.transform = `scale(${(grow * (1 - 0.05 * k)).toFixed(4)}) skewX(${skew.toFixed(2)}deg)`;
           fig.style.opacity = String(1 - 0.35 * clamp(Math.abs(d) - 0.35));
         });
@@ -299,7 +357,4 @@ export default function OstralStory() {
         wrap.style.overflow = prevOv; intro.style.paddingBottom = prevPad;
       };
     }
-  }, []);
-
-  return null;
 }
