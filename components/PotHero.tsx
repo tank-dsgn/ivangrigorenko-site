@@ -23,7 +23,10 @@ import { useEffect } from "react";
  * The flat picture stays until the tiles of the first frame are decoded, then they take
  * its place in the same frame (no fade: they are the same picture), so nothing shows
  * through during the card → case flight. The drift starts after the flight has landed.
- * Desktop only (≥1280). Reduced motion: the flat picture, as before.
+ * All widths (phone and tablet since 18.12): the same columns in the smaller hero of the
+ * phone/tablet layouts; the drift speed and the shadows scale with the picture, so the phones
+ * move as calmly as on desktop. Rebuilt when the window changes the hero's size (rotation).
+ * Reduced motion or Save-Data: the flat picture, as before.
  */
 const IMG_W = 3000;
 const ROT_W = 3163, ROT_H = 2479;     // the picture turned upright: its bounding box
@@ -39,29 +42,48 @@ const RAMP = 500;                     // ms to get up to speed: starts at once, 
 
 // the tiles hold the device only; the hero's own green stays one background for all of
 // them, and each phone casts the same soft shadow (Ivan: no backgrounds of their own)
-const SHADOW = "drop-shadow(0 18px 26px rgba(0,0,0,.5)) drop-shadow(0 0 34px rgba(0,0,0,.55))";   // as soft and wide as in the original picture (Ivan, 15.12)
+// as soft and wide as in the original picture (Ivan, 15.12); k — the hero's size against desktop
+const shadow = (k: number) => `drop-shadow(0 ${18 * k}px ${26 * k}px rgba(0,0,0,.5)) drop-shadow(0 0 ${34 * k}px rgba(0,0,0,.55))`;
+const DESK_S = 2186 / IMG_W;          // the scale of the picture in the desktop hero
 const TITLE_OUT = { clipPath: "inset(0 0 100% 0)", translate: "0 60%" };
 const TITLE_IN = { clipPath: "inset(0 0 -20% 0)", translate: "0 0" };
 const TITLE_MS = 900;
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
+const shown = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].find((e) => e.getClientRects().length > 0) ?? null;
 
 export default function PotHero() {
   useEffect(() => {
-    const host = document.querySelector<HTMLElement>("[data-pot-hero]");
-    if (!host) return;
-    if (!window.matchMedia("(min-width: 1280px)").matches) return;
-    const title = document.querySelector<HTMLElement>("[data-hero-title]");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      if (title) Object.assign(title.style, { animation: "none", clipPath: "none" });
+    if (!document.querySelector("[data-pot-hero]")) return;
+    const titles = [...document.querySelectorAll<HTMLElement>("[data-hero-title]")];
+    const flat = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    if (flat) {
+      titles.forEach((t) => Object.assign(t.style, { animation: "none", clipPath: "none" }));
+      document.querySelectorAll<HTMLElement>("[data-pot-hero]").forEach((h) => h.style.setProperty("background-image", "url(/a/4ca6e7e6e19b69b8a354d5cc6ccd927909b14dd3.webp)", "important"));
       return;
     }
     // the title waits under its mask until the flight has landed, then rises out of it
-    // (the same move as the headings of EazyChange)
+    // (the same move as the headings of EazyChange); once per page
     let titleAnim: Animation | null = null;
-    if (title) { title.style.animation = "none"; Object.assign(title.style, TITLE_OUT); }
+    let titleDone = false;
+    titles.forEach((t) => { t.style.animation = "none"; Object.assign(t.style, TITLE_OUT); });
 
+    // wait for the card → case flight to land (the html carries .card-dive meanwhile)
+    const landed = () => new Promise<void>((res) => {
+      const root = document.documentElement;
+      if (!root.classList.contains("card-dive")) return res();
+      const mo = new MutationObserver(() => { if (!root.classList.contains("card-dive")) { mo.disconnect(); res(); } });
+      mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+    });
+
+    let gone = false;
+    const build = (host: HTMLElement) => {
+    let dead = false;
     const s = host.offsetWidth / IMG_W;
+    const k = s / DESK_S;                                  // 1 on desktop, ~0.4 on a phone
+    const speed = SPEED * Math.max(0.45, Math.min(1, k));
+    const SHADOW = shadow(Math.max(0.4, Math.min(1, k)));
     const L = K * P * s;                                   // one loop, css px
     const stage = document.createElement("div");
     stage.setAttribute("aria-hidden", "true");
@@ -94,29 +116,19 @@ export default function PotHero() {
           filter: SHADOW,
         });
         col.append(img);
-        if (slot < orig.length && j === j0 + slot) first.push(img);
+        if (slot < orig.length && j === j0 + slot) { img.fetchPriority = "high"; first.push(img); }
       }
       stage.append(col);
       cols.push({ el: col, dir });
     }
     host.append(stage);
 
-    let gone = false;
     const anims: Animation[] = [];
-    const bg = host.style.backgroundImage;
-
-    // wait for the card → case flight to land (the html carries .card-dive meanwhile)
-    const landed = () => new Promise<void>((res) => {
-      const root = document.documentElement;
-      if (!root.classList.contains("card-dive")) return res();
-      const mo = new MutationObserver(() => { if (!root.classList.contains("card-dive")) { mo.disconnect(); res(); } });
-      mo.observe(root, { attributes: true, attributeFilter: ["class"] });
-    });
 
     const startCols = () => {
       for (const { el, dir } of cols) {
         const a = el.animate([{ transform: "translateY(0)" }, { transform: `translateY(${dir * L}px)` }], {
-          duration: (L / SPEED) * 1000, iterations: Infinity, easing: "linear",
+          duration: (L / speed) * 1000, iterations: Infinity, easing: "linear",
         });
         a.playbackRate = 0;
         anims.push(a);
@@ -124,7 +136,7 @@ export default function PotHero() {
       // start gently: from still to full speed
       const t0 = performance.now();
       const ramp = (now: number) => {
-        if (gone) return;
+        if (dead) return;
         const u = Math.min(1, (now - t0) / RAMP);
         const r = u * u * (3 - 2 * u);
         anims.forEach((a) => { a.playbackRate = r; });
@@ -134,41 +146,72 @@ export default function PotHero() {
     };
 
     Promise.all(first.map((i) => i.decode().catch(() => {}))).then(async () => {
-      if (gone) return;
+      if (dead) return;
       // the phones fade in over the plain green; the picture with its own shadows is never shown
       stage.style.visibility = "visible";
-      const fade = stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
-      fade.finished.then(() => { if (!gone) host.style.backgroundImage = "none"; }).catch(() => {});
+      stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
       // the phones move at once; only the title waits for the card flight to land
       startCols();
+      if (titleDone) return;
+      titleDone = true;
       await landed();
       if (gone) return;
+      const title = shown("[data-hero-title]");
+      titles.filter((t) => t !== title).forEach((t) => Object.assign(t.style, { clipPath: "none", translate: "" }));
       if (title) {
         const a = title.animate([TITLE_OUT, TITLE_IN], { duration: TITLE_MS, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both" });
         titleAnim = a;
         a.finished.then(() => { if (gone) return; Object.assign(title.style, { clipPath: "none", translate: "" }); a.cancel(); }).catch(() => {});
-      }
-
+      } else titles.forEach((t) => Object.assign(t.style, { clipPath: "none", translate: "" }));
     });
 
     return () => {
-      gone = true;
-      titleAnim?.cancel();
-      if (title) Object.assign(title.style, { animation: "", clipPath: "", translate: "" });
+      dead = true;
       anims.forEach((a) => a.cancel());
       stage.remove();
-      host.style.backgroundImage = bg;
+    };
+    };
+
+    // one stage in the hero that is on screen; built again when that hero changes size
+    // (phone ↔ tablet ↔ desktop, rotation); the mobile address bar changes only the height
+    let host = shown("[data-pot-hero]");
+    let w = host?.offsetWidth ?? 0;
+    let drop = host ? build(host) : () => {};
+    let timer = 0;
+    const onResize = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const h = shown("[data-pot-hero]");
+        if (h === host && (h?.offsetWidth ?? 0) === w) return;
+        drop(); host = h; w = h?.offsetWidth ?? 0;
+        drop = h ? build(h) : () => {};
+      }, 150);
+    };
+    addEventListener("resize", onResize);
+
+    return () => {
+      gone = true;
+      clearTimeout(timer);
+      removeEventListener("resize", onResize);
+      drop();
+      titleAnim?.cancel();
+      titles.forEach((t) => Object.assign(t.style, { animation: "", clipPath: "", translate: "" }));
     };
   }, []);
 
-  // until the script takes over, the title waits hidden on desktop; if the script never
+  // until the script takes over, the title waits hidden; if the script never
   // comes, it shows up by itself after 4 s
   return (
-    <style>{`@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+    <style>{`@media (prefers-reduced-motion: no-preference) {
   [data-hero-title] { clip-path: inset(0 0 100% 0); animation: pot-title-late 0s 4s forwards; }
   /* the static picture has its own, different shadows: never show it, only the live phones (Ivan, 15.12) */
   [data-pot-hero] { background-image: none !important; }
 }
-@keyframes pot-title-late { to { clip-path: none; } }`}</style>
+@keyframes pot-title-late { to { clip-path: none; } }
+/* phone and tablet: the rows of screens that swipe sideways stop on a screen, gently */
+@media (max-width: 1279.98px) {
+  .figma-page div[style*="overflow-x: auto"] { scroll-snap-type: x proximity; scroll-padding-inline: 20px; }
+  .figma-page div[style*="overflow-x: auto"] > * { scroll-snap-align: start; }
+}`}</style>
   );
 }

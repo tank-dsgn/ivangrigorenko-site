@@ -12,6 +12,10 @@ import { useEffect } from "react";
  * at −3.59° over black and three palm leaves at 10 % (public/a/pot-bg/palm.webp). The leaves
  * keep their places from the 1440 frame: the left one to the left edge, the two right ones
  * to the right edge.
+ *
+ * Phone and tablet (18.12): the same ride-in and leaves; the leaves shrink with the window
+ * (to 45 % at most), so they stay a background and don't cover the text. Rebuilt when the
+ * window crosses a breakpoint and another band (phone / tablet / desktop) is on screen.
  */
 const BG = "linear-gradient(-3.588586deg, rgba(28, 79, 28, 0.6) 34.023%, rgba(91, 224, 91, 0.6) 123.5%), linear-gradient(90deg, #000 0%, #000 100%)";
 const PALM = "/a/pot-bg/palm.webp";
@@ -29,15 +33,19 @@ const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3)
 
 export default function PotBands() {
   useEffect(() => {
-    if (!window.matchMedia("(min-width: 1280px)").matches) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cleanups: (() => void)[] = [];
-    const pages = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
+    const visible = () => [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
+    let cleanups: (() => void)[] = [];
+    let built: HTMLElement[] = [];
+    const setup = () => {
+    const pages = visible();
+    const k = Math.max(0.45, Math.min(1, window.innerWidth / FRAME));
 
     for (const [re, side] of NAMES) {
       const sec = pages.find((p) => re.test((p.innerText || "").trim()));
       const band = sec?.firstElementChild as HTMLElement | null;
       if (!sec || !band) continue;
+      built.push(sec);
 
       // the background from Figma
       const prev = { bg: band.style.backgroundImage, pos: band.style.position };
@@ -49,14 +57,14 @@ export default function PotBands() {
       for (const l of LEAVES) {
         const box = document.createElement("div");
         Object.assign(box.style, {
-          position: "absolute", top: `${l.top}px`, width: `${l.w}px`, height: `${l.h}px`,
+          position: "absolute", top: `${l.top * k}px`, width: `${l.w * k}px`, height: `${l.h * k}px`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          [l.side]: `${l.side === "left" ? l.left : FRAME - l.left - l.w}px`,
+          [l.side]: `${(l.side === "left" ? l.left : FRAME - l.left - l.w) * k}px`,
         });
         const img = document.createElement("img");
         img.src = PALM; img.alt = ""; img.decoding = "async"; img.draggable = false;
         Object.assign(img.style, {
-          flex: "none", width: `${l.iw}px`, height: `${l.ih}px`, maxWidth: "none",
+          flex: "none", width: `${l.iw * k}px`, height: `${l.ih * k}px`, maxWidth: "none",
           objectFit: "cover", opacity: "0.1", transform: `rotate(${l.deg}deg)`,
         });
         box.append(img);
@@ -103,7 +111,21 @@ export default function PotBands() {
         mainEl.style.overflowX = prevOv;
       });
     }
-    return () => cleanups.forEach((f) => f());
+    };
+    setup();
+    // another layout on screen (phone ↔ tablet ↔ desktop): build again for it
+    let timer = 0;
+    const onResize = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const now = visible();
+        if (built.every((b) => now.includes(b)) && built.length) return;
+        cleanups.forEach((f) => f()); cleanups = []; built = [];
+        setup();
+      }, 150);
+    };
+    addEventListener("resize", onResize);
+    return () => { clearTimeout(timer); removeEventListener("resize", onResize); cleanups.forEach((f) => f()); };
   }, []);
 
   return null;
