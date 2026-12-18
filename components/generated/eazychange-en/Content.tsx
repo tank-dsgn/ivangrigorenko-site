@@ -91,7 +91,7 @@ export default function Content() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "32px 20px 32px 20px", background: "#f9fafc", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "20px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Research & Analysis`}</p>
+              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Personas & User Flows`}</p>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`By identifying key user types and their interaction scenarios, we focused on real user needs and designed an intuitive exchange logic that works equally well for both beginners and experienced traders`}</p>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
@@ -586,7 +586,7 @@ export default function Content() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "40px 40px 40px 40px", background: "#f9fafc", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Research & Analysis`}</p>
+              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Personas & User Flows`}</p>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`By identifying key user types and their interaction scenarios, we focused on real user needs and designed an intuitive exchange logic that works equally well for both beginners and experienced traders`}</p>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
@@ -935,7 +935,8 @@ export default function Content() {
           src="/a/e5e0e3376811f426f5f056a3875d14d360ac8217.webp"
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          loading="eager"
+          fetchPriority="high"
           decoding="async"
           style={{ position: "absolute", left: "calc(50% + -1022px)", top: "calc(50% + -550px)", width: "2044px", height: "1022px", flexShrink: 0, transform: "translateY(var(--parallax, 0px))" }}
         />

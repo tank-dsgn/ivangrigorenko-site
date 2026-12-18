@@ -21,6 +21,7 @@
  * Всё отключается при prefers-reduced-motion.
  */
 import { mountFlowStage } from "@/lib/eazychange/flowStage";
+import { mountTouchCover, mountTouchFlow } from "@/lib/eazychange/touchStory";
 import { useEffect } from "react";
 import { glideTo, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
 
@@ -62,7 +63,15 @@ export default function ScrollStory() {
     const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
     // видимая версия страницы (десктоп / планшет / телефон — три копии разметки)
-    const sections = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
+    const desktop = innerWidth >= 1280;
+    // На телефоне и планшете (17.12) весь кейс — одна копия разметки из Figma: секции —
+    // прямые потомки её корня (герой, обзор, описание задачи… заключение), «Смотрите также» — отдельно.
+    // На десктопе секция — обёртка .figma-page, её содержимое — первый потомок; boxOf выравнивает разницу
+    const pages = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
+    const sections = desktop || !pages[0]?.firstElementChild
+      ? pages
+      : [...(pages[0].firstElementChild.children as HTMLCollectionOf<HTMLElement>), ...pages.slice(1)];
+    const boxOf = (s: HTMLElement) => ((desktop || s.classList.contains("figma-page")) ? s.firstElementChild as HTMLElement | null : s);
     // секции узнаём по заголовку — английскому или русскому (страницы EN и RU одни и те же)
     const RU: Record<string, string> = {
       "see also": "смотрите также", personas: "персоны", "information architecture": "информационная архитектура",
@@ -75,7 +84,6 @@ export default function ScrollStory() {
       return t.startsWith(name) || (!!RU[name] && t.startsWith(RU[name]));
     };
     const find = (start: string) => sections.find((s) => startsAs(s, start.toLowerCase()));
-    const desktop = innerWidth >= 1280;
     const vh = () => innerHeight;
     const topOf = (el: Element) => el.getBoundingClientRect().top;
 
@@ -331,7 +339,8 @@ export default function ScrollStory() {
     // ── 0б. Тёмные полосы въезжают сбоку, а не снизу: Problem statement слева, Conclusion справа.
     // Полоса идёт в общем потоке на своём месте и по мере появления выезжает по горизонтали:
     // с разгоном и торможением, сглажено по времени.
-    if (stackSecs.length) {
+    // На телефоне и планшете (17.12) — так же: полосы стоят в общем потоке, прокрутка нативная
+    if (stackSecs.length || !desktop) {
       // уехавшая за край полоса не должна давать горизонтальную прокрутку; clip не ломает sticky
       const mainEl = sections[0].parentElement!;
       const prevOv = mainEl.style.overflowX; mainEl.style.overflowX = "clip";
@@ -344,7 +353,7 @@ export default function ScrollStory() {
         // место полосы, пока она не доехала, — фон секции над ней (Design System), а не то,
         // что стоит в стопке под страницей (иначе сквозь щель видна последняя группа Final screens)
         const prev = sections[sections.indexOf(sec) - 1];
-        if (side > 0 && prev) {
+        if (side > 0 && prev && stackSecs.length) {
           const slot = document.createElement("div");
           Object.assign(slot.style, { position: "absolute", left: "0", right: "0", top: "100%", background: pageBg(prev), pointerEvents: "none" });
           const fit = () => { slot.style.height = `${sec.offsetHeight}px`; };
@@ -405,25 +414,26 @@ export default function ScrollStory() {
       btn.setAttribute("aria-label", "Back to top");
       btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';
       Object.assign(btn.style, {
-        position: "fixed", right: "32px", bottom: "32px", zIndex: "60", width: "48px", height: "48px", borderRadius: "50%",
+        position: "fixed", right: desktop ? "32px" : "20px", bottom: desktop ? "32px" : "20px", zIndex: "60", width: "48px", height: "48px", borderRadius: "50%",
         display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
         // обводка той же толщины, что линия стрелки (2 px); стрелка без наведения — цвет пунктов шапки
         background: "#fff", color: "var(--color-muted, #64748b)", border: "2px solid var(--color-muted, #64748b)", boxShadow: "0 8px 24px -8px rgba(13,18,46,.25)",
         opacity: "0", translate: "0 16px", pointerEvents: "none", transition: "opacity .3s, translate .3s, color .2s, border-color .2s, box-shadow .2s",
       });
       // наведение: фон остаётся белым, стрелка и тень — индиго (--color-accent)
-      btn.addEventListener("mouseenter", () => {
+      btn.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;   // на тач-экране «наведение» залипло бы после касания
         btn.style.color = "var(--color-accent, #4f46e5)"; btn.style.borderColor = "var(--color-accent, #4f46e5)";
         btn.style.boxShadow = "0 10px 28px -6px rgba(79,70,229,.45)";
       });
-      btn.addEventListener("mouseleave", () => {
+      btn.addEventListener("pointerleave", () => {
         btn.style.color = "var(--color-muted, #64748b)"; btn.style.borderColor = "var(--color-muted, #64748b)"; btn.style.boxShadow = "0 8px 24px -8px rgba(13,18,46,.25)";
       });
       // наверх: длинный путь через все сцены дёргается. Поэтому страница на миг прикрывается
       // занавесом под шапкой, переносится на полтора экрана от верха и оттуда плавно
       // доезжает до самого начала, тормозя в конце
       const curtain = document.createElement("div");
-      Object.assign(curtain.style, { position: "fixed", left: "0", right: "0", top: "80px", bottom: "0", background: "#fff", zIndex: "48", opacity: "0", pointerEvents: "none", transition: "opacity .18s ease-out" });
+      Object.assign(curtain.style, { position: "fixed", left: "0", right: "0", top: desktop ? "80px" : "56px", bottom: "0", background: "#fff", zIndex: "48", opacity: "0", pointerEvents: "none", transition: "opacity .18s ease-out" });
       document.body.appendChild(curtain); cleanups.push(() => curtain.remove());
       btn.addEventListener("click", () => {
         const near = Math.round(vh() * 1.5);
@@ -449,7 +459,20 @@ export default function ScrollStory() {
     }
 
     // ── 1. Герой: логотип и подпись уходят вверх ─────────────────────────
-    const heroContent = hero && ([...hero.querySelectorAll<HTMLElement>("div")].find((d) => d.querySelector("p, h1, h2, h3") && d.offsetWidth < innerWidth * 0.8));
+    const heroContent = hero && desktop && ([...hero.querySelectorAll<HTMLElement>("div")].find((d) => d.querySelector("p, h1, h2, h3") && d.offsetWidth < innerWidth * 0.8));
+    // телефон и планшет: логотип и подпись стоят в разметке порознь — уходят вверх вместе,
+    // чуть быстрее страницы, и гаснут. Только translate и opacity; прокрутка своя, нативная
+    const heroBits = hero && !desktop ? [hero.querySelector<HTMLElement>("h1, p"), heroLogo(hero)].filter((x): x is HTMLElement => !!x) : [];
+    if (heroBits.length) {
+      heroBits.forEach((e) => { e.style.willChange = "opacity, translate"; });
+      cleanups.push(() => heroBits.forEach((e) => { e.style.translate = ""; e.style.opacity = ""; e.style.willChange = ""; }));
+      onScroll.push(() => {
+        const y = Math.max(0, scrollY), H = hero!.offsetHeight;
+        if (y > H * 1.2) return;
+        const t = clamp(y / (H * 0.6));
+        heroBits.forEach((e) => { e.style.translate = `0 ${(-y * 0.35).toFixed(1)}px`; e.style.opacity = String(1 - io(t)); });
+      });
+    }
     if (heroContent) {
       heroContent.style.willChange = "opacity, translate";
       onScroll.push(() => {
@@ -473,6 +496,8 @@ export default function ScrollStory() {
       flowLabel.nextElementSibling!.querySelectorAll(".ss-text, .ss-media").forEach((e) => e.classList.remove("ss-text", "ss-media"));
       mountFlowStage(flowLabel, flowLabel.nextElementSibling as HTMLElement, { head: 80, onScroll, snaps, cleanups, slowEls });
     }
+    // телефон и планшет: шаги столбиком загораются по очереди (lib/eazychange/touchStory.ts)
+    if (flowLabel && !desktop && flowLabel.nextElementSibling) mountTouchFlow(flowLabel.nextElementSibling as HTMLElement, { head: 56, onScroll, cleanups });
     if (flowRow && FLOW_CAMERA) {
       // общее появление текста (CSS-анимация) перебило бы своё — снимаем его внутри ряда
       flowRow.querySelectorAll(".ss-text, .ss-media").forEach((e) => e.classList.remove("ss-text", "ss-media"));
@@ -567,7 +592,7 @@ export default function ScrollStory() {
 
     // ── 5. Information Architecture: карта раскрывается сверху вниз ──────
     const ia = find("information architecture");
-    const iaBox = ia?.firstElementChild?.firstElementChild as HTMLElement | undefined;
+    const iaBox = (ia && boxOf(ia))?.firstElementChild as HTMLElement | undefined;
     if (iaBox) {
       ia!.querySelectorAll(".ss-text, .ss-head, .ss-media").forEach((e) => e.classList.remove("ss-text", "ss-head", "ss-media"));
       iaBox.classList.add("ss-block");
@@ -576,11 +601,12 @@ export default function ScrollStory() {
     // ── 6. Logo design: сетки едут в разные стороны ──────────────────────
     const logo = find("logo design");
     if (logo) {
-      const grids = [...logo.querySelectorAll<HTMLElement>("div[style*='url(']")].filter((d) => d.offsetWidth > 600);
+      // сетки — во всю колонку текста (на десктопе 960, на телефоне 335); ход — в той же доле ширины
+      const grids = [...logo.querySelectorAll<HTMLElement>("div[style*='url(']")].filter((d) => d.offsetWidth > Math.min(600, innerWidth * 0.6));
       grids.forEach((g, i) => {
         g.classList.remove("ss-media");
         if (g.parentElement) g.parentElement.style.overflow = "hidden";
-        const AMP = 380;
+        const AMP = Math.round(380 * Math.min(1, g.offsetWidth / 960));
         // без увеличения: та же сетка, достроенная по краям копиями её же карточек
         // (по шагу решётки), едет внутри рамки — видно столько вариантов, сколько в макете
         const wide = ["/proto/eazychange/logo-type-wide.webp", "/proto/eazychange/logo-icon-wide.webp"][i];
@@ -603,7 +629,8 @@ export default function ScrollStory() {
         const [l, r] = [...pair.children] as HTMLElement[];
         onScroll.push(() => {
           const t = io(prog(pair, 0.95, 0.55));
-          l.style.translate = `${-(1 - t) * 160}px 0`; r.style.translate = `${(1 - t) * 160}px 0`;
+          const sh = 160 * Math.min(1, pair.offsetWidth / 960);
+          l.style.translate = `${-(1 - t) * sh}px 0`; r.style.translate = `${(1 - t) * sh}px 0`;
           l.style.opacity = r.style.opacity = String(t);
         });
       }
@@ -614,29 +641,47 @@ export default function ScrollStory() {
     // и выводим элементы по очереди: значок (кольца доворачиваются), буквы одна за другой
     // снизу, стрелка вытягивается, потом второй значок и буквы EAZYCHANGE.
     const ren = find("renaming");
-    const newLogo = ren?.querySelector<HTMLImageElement>("img");
-    if (newLogo) {
-      newLogo.classList.remove("ss-media");
-      newLogo.style.opacity = "0";
+    const newLogo = desktop ? ren?.querySelector<HTMLImageElement>("img") : null;
+    // телефон и планшет: в их разметке логотипы — одна картинка-растр. Берём тот же SVG, что
+    // на десктопе (его разметка на странице есть, просто скрыта), и ставим поверх растра
+    const touchCard = !desktop && ren ? ([...ren.querySelectorAll<HTMLElement>("div")].find((d) => d.style.aspectRatio && [...d.children].some((c) => (c as HTMLElement).style.backgroundImage.includes("url("))) ?? null) : null;
+    const touchRaster = touchCard ? [...touchCard.children].find((c) => (c as HTMLElement).style.backgroundImage.includes("url(")) as HTMLElement : null;
+    const svgSrc = newLogo?.getAttribute("src")
+      ?? (touchRaster ? [...document.querySelectorAll<HTMLElement>(".figma-page")].find((x) => startsAs(x, "renaming"))?.querySelector("img")?.getAttribute("src") : null);
+    if (svgSrc && (newLogo || touchRaster)) {
+      newLogo?.classList.remove("ss-media");
+      touchCard?.classList.remove("ss-media"); touchRaster?.classList.remove("ss-media");
+      if (newLogo) newLogo.style.opacity = "0";
       (async () => {
-        const txt = await fetch(newLogo.getAttribute("src")!).then((r) => r.text());
+        const txt = await fetch(svgSrc).then((r) => r.text());
         if (dead) return;
         const holder = document.createElement("div");
         holder.innerHTML = txt.replace(/<\?xml[^>]*>/, "").replace(/clip(\d)_0_47539/g, "ssren-clip$1");
         const svg = holder.querySelector("svg")!;
-        svg.setAttribute("style", newLogo.getAttribute("style") || "");
-        Object.assign(svg.style, { clipPath: "none", maskImage: "none", opacity: "1", display: "block", overflow: "visible" });
-        // карточка и логотипы крупнее: под пропорции страницы карточка выше (236 → 288),
-        // логотипы ×1,12, всё по центру. Ширина остаётся по колонке текста
-        const card = newLogo.parentElement as HTMLElement;
-        const CARD_H = 288, K = 1.12;
-        const lw = (parseFloat(newLogo.style.width) || 735.5) * K, lh = (parseFloat(newLogo.style.height) || 80) * K;
-        const prevH = card.style.height;
-        card.style.height = `${CARD_H}px`;
-        Object.assign(svg.style, { width: `${lw}px`, height: `${lh}px`, left: `calc(50% - ${lw / 2}px)`, top: `${(CARD_H - lh) / 2}px` });
-        cleanups.push(() => { card.style.height = prevH; });
-        newLogo.after(svg); newLogo.style.display = "none";
-        cleanups.push(() => { svg.remove(); newLogo.style.display = ""; newLogo.style.opacity = ""; });
+        if (newLogo) {
+          svg.setAttribute("style", newLogo.getAttribute("style") || "");
+          Object.assign(svg.style, { clipPath: "none", maskImage: "none", opacity: "1", display: "block", overflow: "visible" });
+          // карточка и логотипы крупнее: под пропорции страницы карточка выше (236 → 288),
+          // логотипы ×1,12, всё по центру. Ширина остаётся по колонке текста
+          const card = newLogo.parentElement as HTMLElement;
+          const CARD_H = 288, K = 1.12;
+          const lw = (parseFloat(newLogo.style.width) || 735.5) * K, lh = (parseFloat(newLogo.style.height) || 80) * K;
+          const prevH = card.style.height;
+          card.style.height = `${CARD_H}px`;
+          Object.assign(svg.style, { width: `${lw}px`, height: `${lh}px`, left: `calc(50% - ${lw / 2}px)`, top: `${(CARD_H - lh) / 2}px` });
+          cleanups.push(() => { card.style.height = prevH; });
+          newLogo.after(svg); newLogo.style.display = "none";
+          cleanups.push(() => { svg.remove(); newLogo.style.display = ""; newLogo.style.opacity = ""; });
+        } else if (touchCard && touchRaster) {
+          // те же доли, что на десктопе: логотипы — 86 % ширины карточки, по центру; карточка
+          // резиновая, поэтому размеры в процентах
+          const vb = svg.viewBox.baseVal, ar = vb && vb.width ? vb.height / vb.width : 80 / 735.5;
+          if (getComputedStyle(touchCard).position === "static") touchCard.style.position = "relative";
+          Object.assign(svg.style, { position: "absolute", left: "7%", width: "86%", height: "auto", top: "50%", translate: "0 -50%", aspectRatio: `1 / ${ar}`, display: "block", overflow: "visible", pointerEvents: "none" });
+          svg.removeAttribute("width"); svg.removeAttribute("height");
+          touchRaster.after(svg); touchRaster.style.visibility = "hidden";
+          cleanups.push(() => { svg.remove(); touchRaster.style.visibility = ""; });
+        }
         const q = (id: string) => svg.querySelector<SVGGElement>(`[id="${id}"]`);
         const byX = (g: Element | null) => (g ? [...g.querySelectorAll<SVGGraphicsElement>("path")].sort((m, n) => m.getBBox().x - n.getBBox().x) : []);
         const icon1 = q("Group 93"), word1 = byX(q("Bitblend")), arrow = q("Line 49"), icon2 = q("Icon"), word2 = byX(q("Name"));
@@ -720,6 +765,9 @@ export default function ScrollStory() {
 
     // ── 8. Final screens: группы сменяют друг друга под шапкой ──────────
     const fin = find("final screens");
+    // телефон и планшет: обложка — первый блок секции, фон стягивается в крышку ноутбука сам
+    const finCover = fin && !desktop ? (boxOf(fin)?.firstElementChild as HTMLElement | null) : null;
+    if (finCover) mountTouchCover(finCover, { head: 56, onScroll, cleanups });
     if (fin && desktop) {
       const box = fin.firstElementChild as HTMLElement;
       const kids = [...box.children] as HTMLElement[];
@@ -971,22 +1019,36 @@ export default function ScrollStory() {
       // герой
       const bgImg = hero?.querySelector<HTMLImageElement>("img[data-parallax]");
       if (bgImg && desktop) heroNetwork(bgImg, scene);
+      // телефон и планшет: тот же фон (та же картинка, другой кадр) — div с фоновой картинкой
+      const bgDiv = !desktop && hero ? [...hero.children].find((d) => (d as HTMLElement).offsetWidth > innerWidth * 1.5 && (d as HTMLElement).style.backgroundImage.includes("url(")) as HTMLElement | undefined : undefined;
+      if (bgDiv) heroNetwork(bgDiv, scene);
       // тёмные полосы
       for (const name of ["problem statement", "conclusion"]) {
         const s = find(name);
-        const band = s && ([...s.querySelectorAll<HTMLElement>("div")].find((d) => d.offsetWidth >= innerWidth - 2 && getComputedStyle(d).backgroundImage.includes("gradient")) || s.firstElementChild as HTMLElement);
+        const band = s && ([s, ...s.querySelectorAll<HTMLElement>("div")].find((d) => d.offsetWidth >= innerWidth - 2 && getComputedStyle(d).backgroundImage.includes("gradient")) || s.firstElementChild as HTMLElement);
         if (band) bandNetwork(band, graph);
       }
     })();
 
-    function heroNetwork(img: HTMLImageElement, scene: { pulses: any[]; flashes: any[] }) {
-      const TS = 1.6, S = 2, DELAY = 0.35;
+    // логотип героя на телефоне и планшете: квадратная картинка фоном
+    function heroLogo(h: HTMLElement) {
+      return [...h.children].find((d) => {
+        const e = d as HTMLElement;
+        return e.style.backgroundImage.includes("url(") && e.offsetWidth < innerWidth * 0.8 && Math.abs(e.offsetWidth - e.offsetHeight) < 2;
+      }) as HTMLElement | undefined;
+    }
+
+    function heroNetwork(img: HTMLElement, scene: { pulses: any[]; flashes: any[] }) {
+      const TS = 1.6, DELAY = 0.35;
+      // сцена задана в координатах десктопного фона 2044×1022; на телефоне и планшете тот же фон
+      // меньше (1875 px) и сдвинут — масштаб k, дыра вокруг логотипа — по его месту на экране
+      const k = img.offsetWidth / 2044, S = 2 * k, BW = img.offsetWidth, BH = img.offsetHeight;
       const pulses = scene.pulses.map((p) => ({ ...p, t0: p.t0 * TS, t1: p.t1 * TS }));
       const flashes = scene.flashes.map((f) => ({ ...f, t: f.t * TS }));
       const DUR = Math.max(...pulses.map((p) => p.t1)) + 1.6;
       const cv = document.createElement("canvas");
-      cv.width = 2044 * S; cv.height = 1022 * S;
-      Object.assign(cv.style, { position: "absolute", left: img.style.left, top: img.style.top, width: "2044px", height: "1022px", transform: "translateY(var(--parallax, 0px))", pointerEvents: "none" });
+      cv.width = Math.round(BW * 2); cv.height = Math.round(BH * 2);
+      Object.assign(cv.style, { position: "absolute", left: img.style.left, top: img.style.top, width: `${BW}px`, height: `${BH}px`, transform: "translateY(var(--parallax, 0px))", pointerEvents: "none" });
       // переменная параллакса стоит на самой картинке — читаем её оттуда
       img.after(cv);
       cleanups.push(() => cv.remove());
@@ -995,7 +1057,13 @@ export default function ScrollStory() {
       const ctx = cv.getContext("2d")!;
       const ox = 302, oy = 138;                       // окно героя 1440×824 внутри фона 2044×1022
       const P = (q: Pt): Pt => [(q[0] + ox) * S, (q[1] + oy) * S];
-      const C: Pt = [(720 + ox) * S, (372.5 + oy) * S], R = 158 * S;
+      let C: Pt = [(720 + ox) * S, (372.5 + oy) * S], R = 158 * S;
+      const logoEl = !desktop && hero ? heroLogo(hero) : undefined;
+      if (logoEl) {
+        const lr = logoEl.getBoundingClientRect(), br = img.getBoundingClientRect();
+        C = [(lr.left + lr.width / 2 - br.left) * 2, (lr.top + lr.height / 2 - br.top) * 2];
+        R = 158 * 2 * (lr.width / 329);   // на десктопе логотип 329 px, дыра 158
+      }
       const ease: Record<string, (t: number) => number> = { in: (t) => t * t * t, out: (t) => 1 - Math.pow(1 - t, 3), inout: io };
       const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
       const render = (t: number) => {
@@ -1038,10 +1106,10 @@ export default function ScrollStory() {
         const frame = () => { if (id !== run) return; const t = (clock() - t0) / 1000; (window as any).__ssHeroT = t; render(t); if (t < DUR) requestAnimationFrame(frame); };
         requestAnimationFrame(frame);
       };
-      if (img.complete) go(); else img.addEventListener("load", () => go(), { once: true });
+      if (!(img instanceof HTMLImageElement) || img.complete) go(); else img.addEventListener("load", () => go(), { once: true });
       // вернулись наверх к герою — сеть проигрывается заново
       onScroll.push(() => {
-        const H = img.closest<HTMLElement>(".figma-page")!.offsetHeight;
+        const H = hero!.offsetHeight;
         if (scrollY > H * 0.8) away = true;
         else if (away && scrollY < H * 0.15) { away = false; go(0.1); }
       });
