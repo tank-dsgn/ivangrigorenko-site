@@ -393,7 +393,7 @@ export default function Content() {
                   <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`Styles`}</p>
                 </div>
                 <div style={{ display: "flex", flexDirection: "row", justifyContent: "center", alignItems: "center", padding: "4px 8px 4px 8px", background: "#ffffff", borderRadius: "8px" }}>
-                  <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`komponents`}</p>
+                  <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`Components`}</p>
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "row", gap: "8px", justifyContent: "center", alignItems: "flex-start" }}>
@@ -865,7 +865,7 @@ export default function Content() {
                   <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`Styles`}</p>
                 </div>
                 <div style={{ display: "flex", flexDirection: "row", justifyContent: "center", alignItems: "center", padding: "4px 8px 4px 8px", background: "#ffffff", borderRadius: "8px" }}>
-                  <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`komponents`}</p>
+                  <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`Components`}</p>
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "row", gap: "8px", justifyContent: "center", alignItems: "flex-start" }}>

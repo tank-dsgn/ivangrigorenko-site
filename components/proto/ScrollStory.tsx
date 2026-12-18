@@ -22,7 +22,7 @@
  */
 import { mountFlowStage } from "@/lib/eazychange/flowStage";
 import { mountTouchCover, mountTouchFlow } from "@/lib/eazychange/touchStory";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { glideTo, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
 
 const CSS = `
@@ -45,7 +45,16 @@ const CSS = `
 type Pt = [number, number];
 
 export default function ScrollStory() {
+  // сцены десктопа и тача разные: окно перешло через 1280 (DevTools, поворот планшета) —
+  // всё снимается и ставится заново под новую ширину (Иван, 18.12: на 768 оставались десктопные остановки)
+  const [wide, setWide] = useState<boolean | null>(null);
   useEffect(() => {
+    const f = () => setWide(innerWidth >= 1280);
+    f(); addEventListener("resize", f);
+    return () => removeEventListener("resize", f);
+  }, []);
+  useEffect(() => {
+    if (wide === null) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const style = document.createElement("style");
     style.textContent = CSS;
@@ -655,7 +664,48 @@ export default function ScrollStory() {
           l.style.translate = `${-(1 - t) * sh}px 0`; r.style.translate = `${(1 - t) * sh}px 0`;
           l.style.opacity = r.style.opacity = String(t);
         });
+      } else if (pair && !desktop && pair.style.backgroundImage.includes("url(")) {
+        // телефон и планшет (Иван, 18.12, видео 2): здесь обе плашки — одна картинка 1340×424
+        // (светлая 0…664, тёмная 668…1340). Режем её на две копии по шву и сводим так же, как на десктопе
+        pair.classList.remove("ss-media");
+        const SPLIT = 666 / 1340;
+        const half = (side: number) => {
+          const c = pair.cloneNode() as HTMLElement;
+          c.classList.remove("ss-media");
+          c.style.clipPath = side < 0 ? `inset(0 ${((1 - SPLIT) * 100).toFixed(2)}% 0 0)` : `inset(0 0 0 ${(SPLIT * 100).toFixed(2)}%)`;
+          pair.after(c);
+          cleanups.push(() => c.remove());
+          return c;
+        };
+        const l = half(-1), r = half(1);
+        pair.style.visibility = "hidden";
+        cleanups.push(() => { pair.style.visibility = ""; });
+        onScroll.push(() => {
+          const t = io(prog(pair, 0.95, 0.55));
+          const sh = 160 * Math.min(1, pair.offsetWidth / 960);
+          l.style.translate = `${-(1 - t) * sh}px 0`; r.style.translate = `${(1 - t) * sh}px 0`;
+          l.style.opacity = r.style.opacity = String(t);
+        });
       }
+      // «Выбор шрифта» той же высоты, что «Разработка иконки» (Иван, 18.12): рамка берёт пропорции
+      // соседней, сетка внутри — во всю высоту рамки
+      if (!desktop) {
+        const tf = under(/typeface|выбор шрифта/i), ic = under(/icon development|разработка иконки/i);
+        const tfBox = tf?.parentElement, icBox = ic?.parentElement;
+        if (tf && ic && tfBox && icBox && icBox.style.aspectRatio) {
+          const prev = { ar: tfBox.style.aspectRatio, t: tf.style.top, b: tf.style.bottom, tr: tf.style.transform, a: tf.style.aspectRatio, l: tf.style.left };
+          tfBox.style.aspectRatio = icBox.style.aspectRatio;
+          Object.assign(tf.style, { top: "0", bottom: "0", left: "0", transform: "none", aspectRatio: "auto" });
+          cleanups.push(() => { tfBox.style.aspectRatio = prev.ar; Object.assign(tf.style, { top: prev.t, bottom: prev.b, left: prev.l, transform: prev.tr, aspectRatio: prev.a }); });
+        }
+      }
+    }
+
+    // Design System: теги (Styles, Components…) — две строки по два; от 560 px — в одну строку (CSS .ds-tags)
+    if (!desktop) {
+      const tag = [...document.querySelectorAll<HTMLElement>("p")].find((e) => e.offsetParent && /^(styles|стили)$/i.test(e.innerText.trim()));
+      const wrap = tag?.parentElement?.parentElement?.parentElement;
+      if (wrap && getComputedStyle(wrap).flexDirection === "column") { wrap.classList.add("ds-tags"); cleanups.push(() => wrap.classList.remove("ds-tags")); }
     }
 
     // ── 7. Renaming: BITBLEND → EAZYCHANGE по элементам ─────────────────
@@ -667,6 +717,13 @@ export default function ScrollStory() {
     // телефон и планшет: в их разметке логотипы — одна картинка-растр. Берём тот же SVG, что
     // на десктопе (его разметка на странице есть, просто скрыта), и ставим поверх растра
     const touchCard = !desktop && ren ? ([...ren.querySelectorAll<HTMLElement>("div")].find((d) => d.style.aspectRatio && [...d.children].some((c) => (c as HTMLElement).style.backgroundImage.includes("url("))) ?? null) : null;
+    // Иван, 18.12 (видео 2): на широкой карточке (768, планшет) тёмный фон с логотипами слишком высокий —
+    // 335/106 даёт 230 px при ширине 728. Ниже, логотипы той же ширины
+    if (touchCard && touchCard.offsetWidth >= 600) {
+      const prevAR = touchCard.style.aspectRatio;
+      touchCard.style.aspectRatio = "335 / 80";
+      cleanups.push(() => { touchCard.style.aspectRatio = prevAR; });
+    }
     const touchRaster = touchCard ? [...touchCard.children].find((c) => (c as HTMLElement).style.backgroundImage.includes("url(")) as HTMLElement : null;
     const svgSrc = newLogo?.getAttribute("src")
       ?? (touchRaster ? [...document.querySelectorAll<HTMLElement>(".figma-page")].find((x) => startsAs(x, "renaming"))?.querySelector("img")?.getAttribute("src") : null);
@@ -1223,6 +1280,6 @@ export default function ScrollStory() {
 
     req();
     return () => { cleanups.forEach((f) => f()); style.remove(); bar.remove(); };
-  }, []);
+  }, [wide]);
   return null;
 }

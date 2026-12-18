@@ -273,11 +273,17 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
    телефон — карточки во всю ширину колонки с полями 16 px; от 560 px (768 и т. п.) — по две в ряд;
    планшет — по две в ряд, сетка резиновая 720 → 920 px, как карточки на главной */
 @media (max-width: 799.98px) {
-  div:has(> div > div > [data-related-card="mobile"]) { padding-left: 16px !important; padding-right: 16px !important; }
+  /* края — по тексту страницы (20 px на телефоне и до 800), Иван 18.12: «отступы не соблюдены» */
+  div:has(> div > div > [data-related-card="mobile"]) { padding-left: 20px !important; padding-right: 20px !important; }
   div:has(> [data-related-card="mobile"]) { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 24px 16px; }
 }
 @media (min-width: 560px) and (max-width: 799.98px) {
   div:has(> [data-related-card="mobile"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* EazyChange, Design System: теги в одну строку, когда место есть (Иван, 18.12) */
+  .ds-tags { flex-direction: row !important; }
+}
+@media (min-width: 800px) and (max-width: 1279.98px) {
+  .ds-tags { flex-direction: row !important; }
 }
 @media (min-width: 800px) and (max-width: 1279.98px) {
   div:has(> div > [data-related-card="tablet"]) { width: 100% !important; max-width: 920px; }

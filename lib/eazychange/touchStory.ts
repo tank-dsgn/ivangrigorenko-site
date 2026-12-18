@@ -26,11 +26,14 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
- * «Основной поток» на телефоне и планшете (Иван, 18.12, по видео): как на десктопе — блок встаёт
- * под шапку и стоит, пока прокрутка ведёт по шагам; экран в телефоне сменяется следующим.
- * Слева — вертикальный таймлайн с номерами и стрелками, справа — название шага и телефон.
- * «Липкая сцена»: секция sticky внутри высокой дорожки, прогресс — доля пройденной дорожки.
- * Прокрутку не перехватывает: палец ведёт страницу как обычно, назад сцена отматывается сама.
+ * «Основной поток» на телефоне и планшете. Блок встаёт под шапку и стоит, пока прокрутка ведёт
+ * по шагам; экран в телефоне сменяется следующим. «Липкая сцена»: секция sticky внутри высокой
+ * дорожки, прогресс — доля пройденной дорожки. Прокрутку не перехватывает.
+ * Иван, 18.12 (видео 2): как можно ближе к десктопу.
+ *  - широкая карточка (от 640 px: 768 и планшет) — раскладка десктопа: пилюли с подписями слева,
+ *    линия с номерами, пунктир пилюля → номер → стрелка → телефон справа;
+ *  - узкая (телефон) — название шага сверху по левому краю, под ним номера на линии слева
+ *    и телефон справа; от активного номера к телефону дорисовывается пунктир со стрелкой.
  */
 export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) {
   const items = ([...card.children] as HTMLElement[]).filter((k) => k.tagName !== "SPAN");
@@ -56,38 +59,15 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   const stage = el("div", { position: "sticky", width: "100%", fontFamily: font }, track);
   card.style.display = "none"; label.style.display = "none";
   card.after(track);
+  const wide = track.offsetWidth >= 640;
 
   const cap = el("p", { position: "absolute", left: "0", top: "16px", margin: "0", fontSize: capStyle.fontSize, lineHeight: capStyle.lineHeight, textTransform: "uppercase", color: capStyle.color, whiteSpace: "nowrap" }, stage, label.textContent ?? "");
   const box = el("div", { position: "absolute", left: "0", right: "0", background: "#fff", borderRadius: cardRadius, overflow: "hidden" }, stage);
+  const inner = el("div", { position: "absolute" }, box);
 
-  // таймлайн: номера на линии, между ними — стрелка вниз
-  const rail = el("div", { position: "absolute", width: "2px", background: "#e2e8f0", borderRadius: "1px" }, box);
-  const fill = el("div", { position: "absolute", inset: "0", background: BLUE, transformOrigin: "50% 0", transform: "scaleY(0)", borderRadius: "1px" }, rail);
-  const badges = steps.slice(0, N).map((_, i) => {
-    const num = String(i + 1).padStart(2, "0");
-    const b = el("div", { position: "absolute", width: "36px", height: "28px", borderRadius: "8px", background: "#fff", boxShadow: "0 0 0 1px #e2e8f0 inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "600", color: "#94a3b8" }, box, num);
-    const on = el("div", { position: "absolute", inset: "0", borderRadius: "8px", background: BLUE, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", opacity: "0" }, b, num);
-    return { b, on };
-  });
-  const arrows = steps.slice(0, N - 1).map(() => {
-    const a = el("div", { position: "absolute", width: "12px", height: "8px", background: "#fff" }, box);
-    a.innerHTML = `<svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true" style="display:block"><path d="M1.5 1.5 6 6l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    a.style.color = "#cbd5e1";
-    return a;
-  });
-
-  // название шага: подпись экрана и действие; сменяются, сдвигаясь вверх
-  const textBox = el("div", { position: "absolute" }, box);
-  const texts = steps.slice(0, N).map((s) => {
-    const t = el("div", { position: "absolute", left: "0", right: "0", top: "0", textAlign: "center", opacity: "0" }, textBox);
-    el("p", { margin: "0", fontSize: "12px", lineHeight: "16px", color: "#64748b", textTransform: "uppercase", letterSpacing: ".02em" }, t, s.title);
-    el("p", { margin: "4px 0 0", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#0f172a" }, t, s.act);
-    return t;
-  });
-
-  // телефон — тот же, что на десктопе: экран 375 × (44 + 783), рамка 11, масштаб целиком
+  // ── телефон — тот же, что на десктопе: экран 375 × (44 + 783), рамка 11, масштаб целиком ──
   const SW = 375, SH = 44 + 783, BZ = 11, PW = SW + BZ * 2, PH = SH + BZ * 2;
-  const phone = el("div", { position: "absolute", left: "0", top: "0", width: `${PW}px`, height: `${PH}px`, transformOrigin: "0 0", borderRadius: "62px", background: "linear-gradient(145deg,#2b2f3a,#0b0c10 40%,#1b1d24)", boxShadow: "0 40px 80px -30px rgba(13,18,46,.45), 0 0 0 1.5px #3a3f4b inset" }, box);
+  const phone = el("div", { position: "absolute", left: "0", top: "0", width: `${PW}px`, height: `${PH}px`, transformOrigin: "0 0", borderRadius: "62px", background: "linear-gradient(145deg,#2b2f3a,#0b0c10 40%,#1b1d24)", boxShadow: "0 40px 80px -30px rgba(13,18,46,.45), 0 0 0 1.5px #3a3f4b inset" }, inner);
   const screen = el("div", { position: "absolute", left: `${BZ}px`, top: `${BZ}px`, width: `${SW}px`, height: `${SH}px`, borderRadius: "51px", overflow: "hidden", background: "#08082a", isolation: "isolate" }, phone);
   const layers = SCREENS.slice(0, N).map((src, i) => {
     const l = el("div", { position: "absolute", inset: "0", willChange: "transform", background: "#fff" }, screen);
@@ -100,11 +80,48 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   });
   el("div", { position: "absolute", left: "50%", top: `${BZ + 11}px`, width: "120px", height: "34px", marginLeft: "-60px", borderRadius: "20px", background: "#000", zIndex: "2" }, phone);
 
+  // ── линия с номерами, пунктир и стрелка — те же, что на десктопе ──
+  const rail = el("div", { position: "absolute", width: "2px", background: "#e2e8f0", borderRadius: "1px" }, inner);
+  const fill = el("div", { position: "absolute", inset: "0", background: BLUE, transformOrigin: "50% 0", transform: "scaleY(0)", borderRadius: "1px" }, rail);
+  const dots = "repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px)";
+  const BW = wide ? 44 : 36, BH = wide ? 32 : 28;
+  const rows = steps.slice(0, N).map((s, i) => {
+    const r = el("div", { position: "absolute", left: "0", width: "0", height: "0" }, inner);
+    // широкая: подпись над пилюлей, пилюля и пунктир до номера
+    let cardBox: HTMLElement | null = null, pill: HTMLElement | null = null, base: HTMLElement | null = null, on: HTMLElement | null = null, lineL: HTMLElement | null = null, lineLOn: HTMLElement | null = null;
+    if (wide) {
+      cardBox = el("div", { position: "absolute", left: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }, r);
+      el("p", { margin: "0", fontSize: "14px", lineHeight: "20px", color: "#64748b", whiteSpace: "nowrap" }, cardBox, s.title);
+      pill = el("div", { position: "relative", width: "100%" }, cardBox);
+      base = el("div", { position: "absolute", inset: "0", background: "#f8fafc", boxShadow: "0 0 0 1px #e2e8f0 inset" }, pill);
+      on = el("div", { position: "absolute", inset: "0", background: "rgba(72,174,255,.09)", boxShadow: `0 0 0 1.5px ${BLUE} inset, 0 18px 40px -22px rgba(0,82,254,.45)`, opacity: "0" }, pill);
+      el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 20px", textAlign: "center", fontSize: "15px", lineHeight: "20px", fontWeight: "600", color: "#0f172a" }, pill, s.act);
+      lineL = el("div", { position: "absolute", top: "-1px", height: "2px", color: "#cbd5e1", backgroundImage: dots }, r);
+      lineLOn = el("div", { position: "absolute", inset: "0", color: BLUE, backgroundImage: dots, transformOrigin: "0 50%", transform: "scaleX(0)" }, lineL);
+    }
+    const lineR = el("div", { position: "absolute", top: "-1px", height: "2px", color: BLUE, backgroundImage: dots, transformOrigin: "0 50%", transform: "scaleX(0)" }, r);
+    const arrow = el("div", { position: "absolute", top: "-6px", width: "8px", height: "12px", opacity: "0" }, r);
+    arrow.innerHTML = `<svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" style="display:block"><path d="M1.5 1.5 6 6l-4.5 4.5" stroke="${BLUE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const num = String(i + 1).padStart(2, "0");
+    const badge = el("div", { position: "absolute", top: `${-BH / 2}px`, width: `${BW}px`, height: `${BH}px`, borderRadius: wide ? "9px" : "8px", background: "#fff", boxShadow: "0 0 0 1px #e2e8f0 inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: wide ? "13px" : "12px", fontWeight: "600", color: "#94a3b8" }, r, num);
+    const badgeOn = el("div", { position: "absolute", inset: "0", borderRadius: "inherit", background: BLUE, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", opacity: "0" }, badge, num);
+    return { r, cardBox, pill, base, on, lineL, lineLOn, lineR, arrow, badge, badgeOn };
+  });
+
+  // узкая: название шага сверху по левому краю; старое гаснет, новое загорается
+  const textBox = wide ? null : el("div", { position: "absolute" }, inner);
+  const texts = textBox ? steps.slice(0, N).map((s) => {
+    const t = el("div", { position: "absolute", left: "0", right: "0", top: "0", opacity: "0" }, textBox);
+    el("p", { margin: "0", fontSize: "12px", lineHeight: "16px", color: "#64748b", textTransform: "uppercase", letterSpacing: ".02em" }, t, s.title);
+    el("p", { margin: "4px 0 0", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#0f172a" }, t, s.act);
+    return t;
+  }) : [];
+
   // ── геометрия ──
   let STEP = 0;
+  const GAP = wide ? 28 : 12;                            // пилюля → пунктир, стрелка → телефон
   const layout = () => {
     const H = innerHeight - ctx.head, W = track.offsetWidth;
-    const wide = W >= 600;                               // планшет и широкий телефон: больше воздуха
     const PAD = wide ? 32 : 16, CAP = 16 + 16 + 8, BOTTOM = 16;
     STEP = Math.round(innerHeight * 0.6);
     stage.style.top = `${ctx.head}px`;
@@ -112,36 +129,64 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
     track.style.height = `${H + (N - 1) * STEP + Math.round(innerHeight * 0.25)}px`;
     const boxH = H - CAP - BOTTOM;
     box.style.top = `${CAP}px`; box.style.height = `${boxH}px`;
-    const LINE = wide ? 56 : 44;                         // колонка таймлайна
-    const areaL = PAD + LINE + (wide ? 24 : 12), areaW = W - areaL - PAD;
-    const TEXT = wide ? 52 : 64, GAPT = wide ? 20 : 14;
-    const phH = boxH - PAD * 2 - TEXT - GAPT;
-    const scale = Math.max(0.3, Math.min(phH / PH, areaW / PW, wide ? 0.9 : 0.8));
-    const pw = PW * scale, ph = PH * scale;
-    // текст и телефон — одной группой по центру карточки по высоте
-    const groupH = TEXT + GAPT + ph, top0 = Math.max(PAD, (boxH - groupH) / 2);
-    // на широкой карточке таймлайн стоит рядом с телефоном, вся группа — по центру
-    // (у левого края карточки он оказывался далеко от экрана)
-    const SIDE = 40, groupL = wide ? Math.max(PAD, (W - (LINE + SIDE + pw)) / 2) : 0;
-    const cx = wide ? groupL + LINE + SIDE + pw / 2 : areaL + areaW / 2;
-    const tw = wide ? Math.max(pw + 120, 320) : areaW;
-    textBox.style.left = `${cx - tw / 2}px`; textBox.style.width = `${tw}px`; textBox.style.top = `${top0}px`;
-    phone.style.transform = `translate(${cx - pw / 2}px, ${top0 + TEXT + GAPT}px) scale(${scale})`;
-    // номера делят высоту телефона поровну
-    const lx = (wide ? groupL : PAD) + LINE / 2;
-    const y0 = top0 + TEXT + GAPT + 14, y1 = top0 + TEXT + GAPT + ph - 14;
-    const pitch = (y1 - y0) / (N - 1);
-    badges.forEach((x, i) => { x.b.style.left = `${lx - 18}px`; x.b.style.top = `${y0 + i * pitch - 14}px`; });
-    arrows.forEach((a, i) => { a.style.left = `${lx - 6}px`; a.style.top = `${y0 + (i + 0.5) * pitch - 4}px`; });
-    rail.style.left = `${lx - 1}px`; rail.style.top = `${y0}px`; rail.style.height = `${y1 - y0}px`;
+    // содержимое карточки: на широком планшете не шире десктопного (896), по центру
+    const IW = Math.min(W - PAD * 2, 896), IH = boxH - PAD * 2;
+    Object.assign(inner.style, { left: `${(W - IW) / 2}px`, top: `${PAD}px`, width: `${IW}px`, height: `${IH}px` });
+    if (wide) {
+      const scale = Math.min(0.82, IH / PH, (IW * 0.42) / PW);
+      const pw = PW * scale, ph = PH * scale;
+      const phoneLeft = IW - pw, ptop = (IH - ph) / 2;
+      phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
+      // пилюля и пунктиры делят остаток: пилюля до 316, обе части пунктира поровну
+      const CW = Math.round(Math.max(200, Math.min(316, (phoneLeft - BW - GAP * 2) * 0.55)));
+      const half = Math.max(16, (phoneLeft - CW - BW - GAP * 2) / 2);
+      const AX = CW + GAP + half + BW / 2;
+      const top = ptop + 74, bottom = ptop + ph - 46;
+      const pitch = (bottom - top) / (N - 1);
+      const pillH = Math.round(Math.max(52, Math.min(76, pitch - 44)));
+      rows.forEach((x, i) => {
+        x.r.style.top = `${top + i * pitch}px`;
+        Object.assign(x.cardBox!.style, { width: `${CW}px`, top: `${-(28 + pillH / 2)}px` });
+        for (const e of [x.pill!, x.base!, x.on!]) { e.style.height = `${pillH}px`; e.style.borderRadius = `${pillH / 2}px`; }
+        Object.assign(x.lineL!.style, { left: `${CW + GAP}px`, width: `${Math.max(0, AX - BW / 2 - 6 - (CW + GAP))}px` });
+        x.badge.style.left = `${AX - BW / 2}px`;
+        const l = AX + BW / 2 + 6, w = Math.max(0, phoneLeft - GAP - l);
+        Object.assign(x.lineR.style, { left: `${l}px`, width: `${Math.max(0, w - 2)}px` });
+        x.arrow.style.left = `${l + w - 7}px`;
+      });
+      rail.style.left = `${AX - 1}px`; rail.style.top = `${top}px`; rail.style.height = `${bottom - top}px`;
+    } else {
+      const TEXT = 64, GAPT = 16;
+      const LINE = BW;                                   // колонка номеров у левого края
+      const MINLINE = 40;                                // место под пунктир со стрелкой
+      const phH = IH - TEXT - GAPT;
+      const scale = Math.max(0.3, Math.min(phH / PH, (IW - LINE - MINLINE - GAP) / PW, 0.8));
+      const pw = PW * scale, ph = PH * scale;
+      const groupH = TEXT + GAPT + ph, top0 = Math.max(0, (IH - groupH) / 2);
+      const ptop = top0 + TEXT + GAPT, phoneLeft = IW - pw;
+      Object.assign(textBox!.style, { left: "0", width: `${IW}px`, top: `${top0}px` });
+      phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
+      const y0 = ptop + 40, y1 = ptop + ph - 40;
+      const pitch = (y1 - y0) / (N - 1);
+      rows.forEach((x, i) => {
+        x.r.style.top = `${y0 + i * pitch}px`;
+        x.badge.style.left = "0";
+        const l = BW + 6, w = Math.max(0, phoneLeft - GAP - l);
+        Object.assign(x.lineR.style, { left: `${l}px`, width: `${Math.max(0, w - 2)}px` });
+        x.arrow.style.left = `${l + w - 7}px`;
+      });
+      rail.style.left = `${BW / 2 - 1}px`; rail.style.top = `${y0}px`; rail.style.height = `${y1 - y0}px`;
+    }
   };
   layout();
   const onResize = () => { layout(); paint(); };
   addEventListener("resize", onResize);
 
+  // те же доли шага, что на десктопе: сначала гаснет старый шаг и въезжает экран,
+  // потом дорисовываются пунктир и стрелка
   const uNow = () => (ctx.head - track.getBoundingClientRect().top) / STEP;
   const sine = (t: number) => (1 - Math.cos(Math.PI * clamp(t))) / 2;
-  const tr = (u: number, i: number) => sine((u - i - 0.15) / 0.75);
+  const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
   const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
   const draw = (u: number) => {
     let filled = 0;
@@ -150,18 +195,27 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
     for (let i = 0; i < N; i++) {
       const enter = i === 0 ? 1 : tr(u, i - 1);
       const leave = i === N - 1 ? 0 : tr(u, i);
+      const a = enter * (1 - leave);
       const L = layers[i];
       if (i === 1) { L.l.style.transform = "none"; L.l.style.opacity = enter.toFixed(3); }   // 1 → 2: тот же экран, меняются поля
       else if (i === 0) { L.l.style.transform = "none"; L.l.style.opacity = leave > 0.999 ? "0" : "1"; }
       else L.l.style.transform = `translate3d(${((1 - enter) * 100 - leave * 30).toFixed(3)}%,0,0)`;
       L.dim.style.opacity = (i === 0 ? 0 : leave * 0.3).toFixed(3);
-      badges[i].on.style.opacity = sub(enter, 0.3, 0.8).toFixed(3);   // пройденные номера остаются синими
-      // название: входит снизу, уходит вверх
-      const t = texts[i], a = enter * (1 - leave);
-      // старое название гаснет в первой половине перехода, новое загорается во второй — не накладываются
-      t.style.opacity = (sub(enter, 0.5, 1) * (1 - sub(leave, 0, 0.5))).toFixed(3);
-      t.style.transform = `translateY(${((1 - enter) * 14 - leave * 14).toFixed(2)}px)`;
-      if (i < N - 1) arrows[i].style.color = tr(u, i) > 0.5 ? BLUE : "#cbd5e1";
+      const x = rows[i];
+      if (x.on) {
+        const glow = sub(a, 0, 0.7);
+        x.on.style.opacity = glow.toFixed(3);
+        x.cardBox!.style.opacity = (0.5 + 0.5 * glow).toFixed(3);
+        x.lineLOn!.style.transform = `scaleX(${sub(a, 0.25, 0.7).toFixed(4)})`;
+      }
+      x.lineR.style.transform = `scaleX(${sub(a, 0.5, 0.95).toFixed(4)})`;
+      x.arrow.style.opacity = sub(a, 0.85, 1).toFixed(3);
+      x.badgeOn.style.opacity = sub(enter, 0.3, 0.8).toFixed(3);   // пройденные номера остаются синими
+      const t = texts[i];
+      if (t) {
+        t.style.opacity = (sub(enter, 0.5, 1) * (1 - sub(leave, 0, 0.5))).toFixed(3);
+        t.style.transform = `translateY(${((1 - enter) * 14 - leave * 14).toFixed(2)}px)`;
+      }
     }
   };
   // натив уже плавный; лёгкое сглаживание только против рывков (быстрый взмах пальцем)
@@ -195,8 +249,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
 /**
  * Обложка «Финальные экраны»: на десктопе тёмный фон сжимается в экран ноутбука, пока страница
  * стоит. Здесь ноутбук с надписью — одна картинка; тёмный фон (тот же, что на десктопе) лежит под
- * ней и, когда ноутбук доходит до середины экрана, сам стягивается в крышку (0,9 с), текст темнеет.
- * Прокрутили обратно выше — разворачивается назад. Прокрутку не держит.
+ * ней и по мере прокрутки стягивается в крышку, текст темнеет. Назад — разворачивается. Прокрутку не держит.
  */
 export function mountTouchCover(cover: HTMLElement, ctx: Ctx) {
   const lap = [...cover.querySelectorAll<HTMLElement>("div")].find((d) => d.style.aspectRatio && d.style.backgroundImage.includes("url("));
@@ -231,33 +284,36 @@ export function mountTouchCover(cover: HTMLElement, ctx: Ctx) {
     const rad = I.width * 0.022;
     dark.style.clipPath = `inset(${T * c}px ${R * c}px ${B * c}px ${L * c}px round ${rad * c}px)`;
     // строка темнеет, когда верхний край тёмного фона проходит по ней
+    // сначала все замеры, потом записи — иначе каждая строка заново пересчитывает страницу
+    const rs = texts.map((p) => p.getBoundingClientRect());
     texts.forEach((p, i) => {
-      const r = p.getBoundingClientRect(), top = r.top - C.top, h = r.height || 1;
+      const top = rs[i].top - C.top, h = rs[i].height || 1;
       const tc = clamp((T * c - top) / h);
       p.style.color = `rgb(${orig[i].map((v) => Math.round(255 + (v - 255) * tc)).join(",")})`;
     });
   };
-  const PLAY = 0.9;
-  let cv = 0, want = 0, loop = 0, last = 0;
+  // Иван, 18.12 (видео 2): доигрывание по времени ощущалось как остановка — пока фон стягивался,
+  // казалось, что дальше не уехать. Теперь стягивание идёт за прокруткой: ноутбук
+  // проходит от 90 % до 50 % высоты окна — фон из полного становится экраном. Быстро крутишь — и оно быстро
+  const target = () => {
+    // по обложке, а не по ноутбуку: его масштаб сам меняется от прогресса
+    const r = cover.getBoundingClientRect(), H = innerHeight;
+    return clamp((H * 0.9 - (r.top + r.height * 0.6)) / (H * 0.4));
+  };
+  let cv = target(), loop = 0, last = 0;
   const step = (now: number) => {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    cv = clamp(cv + Math.sign(want - cv) * dt / PLAY);
+    loop = 0;
+    const t = target(), dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    cv += (t - cv) * (1 - Math.exp(-dt / 0.08));
+    if (Math.abs(t - cv) < 0.002) cv = t;
     paint(io(cv));
-    loop = cv !== want ? requestAnimationFrame(step) : 0;
+    if (cv !== t) loop = requestAnimationFrame(step); else last = 0;
   };
-  const go = (w: number) => {
-    want = w;
-    if (cv !== want && !loop) { last = performance.now(); loop = requestAnimationFrame(step); }
-  };
-  // открыли страницу ниже обложки — она уже в обычном виде
-  const first = lap.getBoundingClientRect();
-  if (first.top + first.height / 2 < innerHeight * 0.55) { cv = want = 1; }
   paint(io(cv));
   ctx.onScroll.push(() => {
-    const r = lap.getBoundingClientRect(), H = innerHeight;
-    if (r.top + r.height / 2 < H * 0.6) go(1);          // ноутбук дошёл до середины — стягивается
-    else if (r.top > H * 0.92) go(0);                   // ушёл за нижний край — к следующему разу тёмный
-    else if (!loop) paint(io(cv));                      // ширина окна могла поменяться
+    const r = cover.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > innerHeight + 100) return;
+    if (!loop) loop = requestAnimationFrame(step);
   });
   const onResize = () => paint(io(cv));
   addEventListener("resize", onResize);
