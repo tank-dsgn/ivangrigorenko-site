@@ -411,10 +411,11 @@ export default function ScrollStory() {
     {
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.className = "back-to-top";   // отступы на телефоне и планшете — в app/globals.css
       btn.setAttribute("aria-label", "Back to top");
       btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';
       Object.assign(btn.style, {
-        position: "fixed", right: desktop ? "32px" : "20px", bottom: desktop ? "32px" : "20px", zIndex: "60", width: "48px", height: "48px", borderRadius: "50%",
+        position: "fixed", right: "32px", bottom: "32px", zIndex: "60", width: "48px", height: "48px", borderRadius: "50%",
         display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
         // обводка той же толщины, что линия стрелки (2 px); стрелка без наведения — цвет пунктов шапки
         background: "#fff", color: "var(--color-muted, #64748b)", border: "2px solid var(--color-muted, #64748b)", boxShadow: "0 8px 24px -8px rgba(13,18,46,.25)",
@@ -433,7 +434,8 @@ export default function ScrollStory() {
       // занавесом под шапкой, переносится на полтора экрана от верха и оттуда плавно
       // доезжает до самого начала, тормозя в конце
       const curtain = document.createElement("div");
-      Object.assign(curtain.style, { position: "fixed", left: "0", right: "0", top: desktop ? "80px" : "56px", bottom: "0", background: "#fff", zIndex: "48", opacity: "0", pointerEvents: "none", transition: "opacity .18s ease-out" });
+      curtain.className = "back-to-top-curtain";
+      Object.assign(curtain.style, { position: "fixed", left: "0", right: "0", top: "80px", bottom: "0", background: "#fff", zIndex: "48", opacity: "0", pointerEvents: "none", transition: "opacity .18s ease-out" });
       document.body.appendChild(curtain); cleanups.push(() => curtain.remove());
       btn.addEventListener("click", () => {
         const near = Math.round(vh() * 1.5);
