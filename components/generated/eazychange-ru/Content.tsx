@@ -10,7 +10,7 @@ export default function Content() {
       <div className="figma-page md:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#ffffff", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", height: "418px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
-          <div style={{ position: "absolute", left: "calc(50% + -625.5px)", top: "-121px", width: "1875.2px", height: "938.06px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
+          <div style={{ position: "absolute", left: "50%", top: "169px", width: "max(1106px, 100%)", aspectRatio: "2044 / 1022", translate: "-50% -50%", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", height: "426px", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.434) 100%)" }} />
           <div style={{ position: "absolute", left: "calc(50% + -88.5px)", top: "80px", width: "178px", height: "178px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7bee8320ba0026d396dc8b914449053405cea1f2.webp)" }} />
           <h1 style={{ position: "absolute", left: "20px", right: "20px", top: "290px", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Платформа Криптообмена — UX/UI, Дизайн-Система и Развитие Бренда`}</h1>
@@ -425,7 +425,7 @@ export default function Content() {
       <div className="figma-page hidden md:block xl:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#ffffff", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", height: "398px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
-          <div style={{ position: "absolute", left: "calc(50% + -626px)", top: "-121px", width: "1875.2px", height: "938.06px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
+          <div style={{ position: "absolute", left: "50%", top: "169px", width: "max(1106px, 100%)", aspectRatio: "2044 / 1022", translate: "-50% -50%", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", height: "426px", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.434) 100%)" }} />
           <div style={{ position: "absolute", left: "calc(50% + -89px)", top: "80px", width: "178px", height: "178px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7bee8320ba0026d396dc8b914449053405cea1f2.webp)" }} />
           <h1 style={{ position: "absolute", left: "6.13%", right: "5.87%", top: "290px", fontSize: "18px", lineHeight: "28px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Платформа Криптообмена — UX/UI, Дизайн-Система и Развитие Бренда`}</h1>

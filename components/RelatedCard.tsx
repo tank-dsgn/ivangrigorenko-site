@@ -56,15 +56,30 @@ export default function RelatedCard({
     );
   }
 
+  // Телефон и планшет (Иван, 18.12): карточка резиновая — во всю ширину своей ячейки, окно держит
+  // пропорции макета (300 × высота окна), картинка — те же координаты, пересчитанные в доли окна.
+  // Сетку (одна колонка, по две в ряд) задаёт app/globals.css по data-related-card
+  const W0 = 300, H0 = parseFloat(String(frame?.height ?? "280")) || 280;
+  const { height: _h, ...frameRest } = frame ?? {};
   return (
-    <Link href={href} className="press-soft flex w-[300px] shrink-0 flex-col items-start gap-2">
+    <Link href={href} data-related-card={size} className="press-soft flex w-full min-w-0 flex-col items-start gap-2">
       <div
-        className={`${window_} h-[280px] self-stretch ${size === "tablet" ? "rounded-2xl" : "rounded-xl"}`}
-        style={frame}
+        className={`${window_} w-full self-stretch ${size === "tablet" ? "rounded-2xl" : "rounded-xl"}`}
+        style={{ ...frameRest, aspectRatio: `${W0} / ${H0}` }}
       >
-        <CardImage image={image} />
+        <CardImage image={{ ...image, style: toShares(image.style, W0, H0) }} />
       </div>
       <p className={`${text} text-[12px] leading-4`}>{label}</p>
     </Link>
   );
+}
+
+/** Координаты картинки из макета (px в окне W × H) → доли окна, чтобы окно могло тянуться */
+function toShares(style: CSSProperties, W: number, H: number): CSSProperties {
+  const out: Record<string, unknown> = { ...style };
+  const conv = (v: unknown, base: number) =>
+    typeof v === "string" ? v.replace(/(-?\d+(?:\.\d+)?)px/g, (_, n) => `${+((parseFloat(n) / base) * 100).toFixed(3)}%`) : v;
+  for (const k of ["left", "right", "width"] as const) if (k in out) out[k] = conv(out[k], W);
+  for (const k of ["top", "bottom", "height"] as const) if (k in out) out[k] = conv(out[k], H);
+  return out as CSSProperties;
 }

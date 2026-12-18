@@ -15,9 +15,9 @@ type Ctx = {
   slowEls: HTMLElement[];                                   // там колесо медленное
 };
 
-const SCREENS = [1, 2, 3, 4, 5].map((i) => `/proto/eazychange/flow/step${i}.webp?v=3`);
-const TOPS = ["#08082a", "#08082a", "#0e255d", "#0e255d", "#0e255d"];   // цвет верха экрана → статус-бар
-const BLUE = "#0052fe";
+export const SCREENS = [1, 2, 3, 4, 5].map((i) => `/proto/eazychange/flow/step${i}.webp?v=3`);
+export const TOPS = ["#08082a", "#08082a", "#0e255d", "#0e255d", "#0e255d"];   // цвет верха экрана → статус-бар
+export const BLUE = "#0052fe";
 const GAP = 28;     // пилюля → пунктир и стрелка → телефон
 const SHIFT = 0;    // было 8: активная пилюля выезжала к линии, и у неактивных отступ до пунктира становился 36 вместо 28
 const CAP_TOP = 24, BOX_TOP = CAP_TOP + 20 + 8, PAD = 32;   // подпись, карточка под ней, отступ внутри
@@ -35,7 +35,7 @@ const el = (tag: string, style: Partial<CSSStyleDeclaration> = {}, parent?: HTML
   return e;
 };
 
-const STATUS_ICONS = `<svg width="68" height="12" viewBox="0 0 68 12" fill="#fff" aria-hidden="true">
+export const STATUS_ICONS = `<svg width="68" height="12" viewBox="0 0 68 12" fill="#fff" aria-hidden="true">
 <rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/>
 <path d="M30.5 2.2c2.3 0 4.4.9 6 2.4l1.1-1.1A10 10 0 0 0 30.5.6c-2.7 0-5.2 1.1-7.1 2.9l1.1 1.1a8.4 8.4 0 0 1 6-2.4Zm0 3.3c1.4 0 2.7.5 3.7 1.4l1.1-1.1a7 7 0 0 0-9.6 0l1.1 1.1c1-.9 2.3-1.4 3.7-1.4Zm0 3.3c.5 0 1 .2 1.4.5L30.5 11l-1.4-1.7c.4-.3.9-.5 1.4-.5Z"/>
 <rect x="43.5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="45.5" y="2.5" width="15" height="7" rx="1.6"/><rect x="65.5" y="4" width="1.6" height="4" rx=".8" fill-opacity=".45"/></svg>`;
