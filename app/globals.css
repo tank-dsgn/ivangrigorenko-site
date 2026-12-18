@@ -251,3 +251,9 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
     pointer-events: none;
   }
 }
+
+/* Button "back to top" on a phone and a tablet: 48 px, 16 px from the right and bottom edges
+   (Ivan, 18.12). The desktop keeps 32 px. Its position is an inline style, hence !important */
+@media (max-width: 1279.98px) {
+  .back-to-top { right: 16px !important; bottom: 16px !important; }
+}

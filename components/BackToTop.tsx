@@ -43,6 +43,7 @@ export default function BackToTop({ label = "Back to top" }: { label?: string })
       />
       <button
         type="button"
+        className="back-to-top"
         aria-label={label}
         onClick={go}
         onMouseEnter={() => setHover(true)}
