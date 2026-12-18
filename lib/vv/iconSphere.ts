@@ -32,7 +32,7 @@ export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement) {
   function paint(T: number, opt?: { reach?: number; feather?: number; dark?: boolean }) {
     const dk = opt?.dark ? opt : undefined, FE = opt?.feather ?? 0;
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
-    if (!im.complete || !im.naturalWidth) return;
+    if (!im.complete || !im.naturalWidth || !cv.width || !cv.height) return;   // скрытая секция (смена брейкпоинта) — нечего рисовать
     if (dk && !dark) dark = makeDark();
     const src: CanvasImageSource = dk ? dark! : im;
     const t = Math.max(0, T), S = pic.w / 1108;          // the trailer drew the set 1108 px wide
