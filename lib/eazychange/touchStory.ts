@@ -30,7 +30,7 @@ const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3)
  * по шагам; экран в телефоне сменяется следующим. «Липкая сцена»: секция sticky внутри высокой
  * дорожки, прогресс — доля пройденной дорожки. Прокрутку не перехватывает.
  * Иван, 18.12 (видео 2): как можно ближе к десктопу.
- *  - широкая карточка (от 640 px: 768 и планшет) — раскладка десктопа: пилюли с подписями слева,
+ *  - широкая карточка (от 700 px: iPad mini 744, 768 и планшет) — раскладка десктопа: пилюли с подписями слева,
  *    линия с номерами, пунктир пилюля → номер → стрелка → телефон справа;
  *  - узкая (телефон) — название шага сверху по левому краю, под ним номера на линии слева
  *    и телефон справа; от активного номера к телефону дорисовывается пунктир со стрелкой.
@@ -59,7 +59,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   const stage = el("div", { position: "sticky", width: "100%", fontFamily: font }, track);
   card.style.display = "none"; label.style.display = "none";
   card.after(track);
-  const wide = track.offsetWidth >= 640;
+  const wide = track.offsetWidth >= 700;
 
   const cap = el("p", { position: "absolute", left: "0", top: "16px", margin: "0", fontSize: capStyle.fontSize, lineHeight: capStyle.lineHeight, textTransform: "uppercase", color: capStyle.color, whiteSpace: "nowrap" }, stage, label.textContent ?? "");
   const box = el("div", { position: "absolute", left: "0", right: "0", background: "#fff", borderRadius: cardRadius, overflow: "hidden" }, stage);
@@ -95,7 +95,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
       pill = el("div", { position: "relative", width: "100%" }, cardBox);
       base = el("div", { position: "absolute", inset: "0", background: "#f8fafc", boxShadow: "0 0 0 1px #e2e8f0 inset" }, pill);
       on = el("div", { position: "absolute", inset: "0", background: "rgba(72,174,255,.09)", boxShadow: `0 0 0 1.5px ${BLUE} inset, 0 18px 40px -22px rgba(0,82,254,.45)`, opacity: "0" }, pill);
-      el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 20px", textAlign: "center", fontSize: "15px", lineHeight: "20px", fontWeight: "600", color: "#0f172a" }, pill, s.act);
+      el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 12px", textAlign: "center", fontSize: "15px", lineHeight: "20px", fontWeight: "600", color: "#0f172a" }, pill, s.act);
       lineL = el("div", { position: "absolute", top: "-1px", height: "2px", color: "#cbd5e1", backgroundImage: dots }, r);
       lineLOn = el("div", { position: "absolute", inset: "0", color: BLUE, backgroundImage: dots, transformOrigin: "0 50%", transform: "scaleX(0)" }, lineL);
     }
@@ -119,7 +119,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
 
   // ── геометрия ──
   let STEP = 0, pinTop = ctx.head;                       // pinTop — где сцена стоит, пока листаются шаги
-  const GAP = wide ? 28 : 12;                            // пилюля → пунктир, стрелка → телефон
+  let GAP = wide ? 28 : 12;                            // пилюля → пунктир, стрелка → телефон
   const layout = () => {
     const H = innerHeight - ctx.head, W = track.offsetWidth;
     const PAD = wide ? 32 : 16, CAP = 16 + 16 + 8, BOTTOM = 16;
@@ -145,8 +145,11 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
       const phoneLeft = IW - pw, ptop = 0;
       fit(ph);
       phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
-      // пилюля и пунктиры делят остаток: пилюля до 316, обе части пунктира поровну
-      const CW = Math.round(Math.max(200, Math.min(316, (phoneLeft - BW - GAP * 2) * 0.55)));
+      // пилюля и пунктиры делят остаток: пилюля до 316, обе части пунктира поровну.
+      // Около 768 места меньше: отступы 16 вместо 28, зато пилюля шире и длинный шаг — в две строки, а не в три
+      GAP = IW < 760 ? 16 : 28;
+      const room = phoneLeft - BW - GAP * 2;
+      const CW = Math.round(Math.min(316, Math.max(room * 0.55, Math.min(236, room - 40))));
       const half = Math.max(16, (phoneLeft - CW - BW - GAP * 2) / 2);
       const AX = CW + GAP + half + BW / 2;
       const top = ptop + 74, bottom = ptop + ph - 46;
