@@ -190,15 +190,14 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
       const ptop = TEXT + GAPT, phoneLeft = IW - pw;
       Object.assign(textBox!.style, { left: "0", top: "0" });
       phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
-      // номера — вровень с корпусом телефона: верх 01 по верхнему краю, низ 05 по нижнему (Иван, 19.12)
-      const y0 = ptop + BH / 2, y1 = ptop + ph - BH / 2;
-      // у 01 и 05 стрелка приходится на скругление корпуса — дотягиваем, чтобы зазор был как у остальных
-      const rad = 62 * scale, dy = Math.max(0, rad - BH / 2), curve = rad - Math.sqrt(rad * rad - dy * dy);
+      // 01 и 05 — там, где на левом боку корпуса начинается скругление (радиус 62 до масштаба):
+      // стрелки приходят в прямой край, а не в угол (Иван, 19.12; вровень с корпусом было слишком растянуто)
+      const rad = 62 * scale, y0 = ptop + rad, y1 = ptop + ph - rad;
       const pitch = (y1 - y0) / (N - 1);
       rows.forEach((x, i) => {
         x.r.style.top = `${y0 + i * pitch}px`;
         x.badge.style.left = "0";
-        const l = BW + 6, w = Math.max(0, phoneLeft - GAP - l + (i === 0 || i === N - 1 ? curve : 0));
+        const l = BW + 6, w = Math.max(0, phoneLeft - GAP - l);
         Object.assign(x.lineR.style, { left: `${l}px`, width: `${Math.max(0, w - 2)}px` });
         x.arrow.style.left = `${l + w - 7}px`;
       });
