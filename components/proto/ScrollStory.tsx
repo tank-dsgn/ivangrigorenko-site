@@ -1055,7 +1055,7 @@ export default function ScrollStory() {
           }
         };
         coverPaint(0);
-        // Иван, 19.12: как «Основной поток» — обложка встаёт на место, один скролл запускает превращение,
+        // Иван, 19.12: как «Основной поток» — обложка встаёт на место, тот же скролл запускает превращение,
         // оно доигрывает до конца, и только потом страница едет дальше; вверх — зеркально
         const finalScene = pinScene({ box, pin: () => Math.min(stick[0], 80), dur: 0.9, draw: (u) => coverPaint!(io(u)), onScroll, cleanups });
         finale = finalScene;

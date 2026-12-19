@@ -303,7 +303,7 @@ export function mountTouchCover(cover: HTMLElement, ctx: Ctx): FlowSteps | undef
       p.style.color = `rgb(${orig[i].map((v) => Math.round(255 + (v - 255) * tc)).join(",")})`;
     });
   };
-  // Иван, 19.12: как «Основной поток» — обложка встаёт под шапкой, один скролл запускает превращение,
+  // Иван, 19.12: как «Основной поток» — обложка встаёт под шапкой, тот же скролл запускает превращение,
   // оно доигрывает до конца, и только потом страница едет дальше. Вверх — так же, в обратную сторону
   const player = pinScene({ box: cover.parentElement as HTMLElement, pin: () => ctx.head, dur: 0.9, draw: (u) => paint(io(u)), onScroll: ctx.onScroll, cleanups: ctx.cleanups });
   ctx.cleanups.push(() => {
