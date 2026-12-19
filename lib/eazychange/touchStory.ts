@@ -1,11 +1,11 @@
 /*
  * EazyChange на телефоне и планшете (< 1280, 17.12): те сцены десктопа, которым на узком
  * экране нужна своя раскладка. Правило Ивана: никакая анимация не держит прокрутку,
- * на тач-экранах прокрутка нативная — события не перехватываются: сцены либо идут за
- * положением страницы (sticky-дорожка «Основного потока», отматывается назад сама), либо,
- * дойдя до места, доигрывают сами по времени. Анимируются только transform, opacity, clip-path и цвет текста.
+ * на тач-экранах прокрутка нативная — события не перехватываются: сцены идут за
+ * положением страницы, а «Основной поток» — по шагам, каждый доигрывает сам. Анимируются только transform, opacity, clip-path и цвет текста.
  */
 
+import { flowSteps, type FlowSteps } from "@/lib/eazychange/flowSteps";
 import { BLUE, SCREENS, STATUS_ICONS, TOPS } from "@/lib/eazychange/flowStage";
 
 type Ctx = {
@@ -28,14 +28,14 @@ const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3)
 /**
  * «Основной поток» на телефоне и планшете. Блок встаёт под шапку и стоит, пока прокрутка ведёт
  * по шагам; экран в телефоне сменяется следующим. «Липкая сцена»: секция sticky внутри высокой
- * дорожки, прогресс — доля пройденной дорожки. Прокрутку не перехватывает.
+ * дорожки. Один скролл — один шаг, переход доигрывает до конца (lib/eazychange/flowSteps).
  * Иван, 18.12 (видео 2): как можно ближе к десктопу.
  *  - широкая карточка (от 700 px: iPad mini 744, 768 и планшет) — раскладка десктопа: пилюли с подписями слева,
  *    линия с номерами, пунктир пилюля → номер → стрелка → телефон справа;
  *  - узкая (телефон) — название шага сверху по центру карточки, под ним номера на линии слева
  *    и телефон справа; от активного номера к телефону дорисовывается пунктир со стрелкой.
  */
-export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) {
+export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx): FlowSteps | undefined {
   const items = ([...card.children] as HTMLElement[]).filter((k) => k.tagName !== "SPAN");
   const steps = items.map((k) => {
     const ps = k.querySelectorAll<HTMLElement>("p, h1, h2, h3");
@@ -208,13 +208,9 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
     }
   };
   layout();
-  const onResize = () => { layout(); paint(); };
-  addEventListener("resize", onResize);
-  document.fonts?.ready.then(() => { if (track.isConnected) onResize(); });   // высота текста — по своему шрифту
 
   // те же доли шага, что на десктопе: сначала гаснет старый шаг и въезжает экран,
   // потом дорисовываются пунктир и стрелка
-  const uNow = () => (pinTop - track.getBoundingClientRect().top) / STEP;
   const sine = (t: number) => (1 - Math.cos(Math.PI * clamp(t))) / 2;
   const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
   const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
@@ -248,32 +244,17 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
       }
     }
   };
-  // натив уже плавный; лёгкое сглаживание только против рывков (быстрый взмах пальцем)
-  const TAU = 0.1;
-  let uS = NaN, rafId = 0, last = 0;
-  const loop = (now: number) => {
-    rafId = 0;
-    const target = uNow();
-    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    if (Number.isNaN(uS) || Math.abs(target - uS) > 3) uS = target;
-    else uS += (target - uS) * (1 - Math.exp(-dt / TAU));
-    if (Math.abs(target - uS) < 0.0005) uS = target;
-    draw(uS);
-    if (uS !== target) rafId = requestAnimationFrame(loop); else last = 0;
-  };
-  const paint = () => {
-    const r = track.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > innerHeight + 200) return;
-    if (!rafId) rafId = requestAnimationFrame(loop);
-  };
-  ctx.onScroll.push(paint);
-  draw(uNow());
+  const player = flowSteps({ track, count: N, pin: () => pinTop, step: () => STEP, tail: () => Math.round(innerHeight * 0.25), draw, onScroll: ctx.onScroll, cleanups: ctx.cleanups });
+  const onResize = () => { layout(); player.refit(); };
+  addEventListener("resize", onResize);
+  document.fonts?.ready.then(() => { if (track.isConnected) onResize(); });   // высота текста — по своему шрифту
   screen.querySelectorAll("img").forEach((im) => (im as HTMLImageElement).decode?.().catch(() => {}));
   ctx.cleanups.push(() => {
-    cancelAnimationFrame(rafId); removeEventListener("resize", onResize);
+    removeEventListener("resize", onResize);
     track.remove(); card.style.display = ""; label.style.display = ""; void cap;
     clipped.forEach((e) => { e.style.overflow = ""; });
   });
+  return player;
 }
 
 /**

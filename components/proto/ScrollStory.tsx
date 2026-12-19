@@ -20,6 +20,7 @@
  *     проигрывается сама, когда полоса встала; при прокрутке вверх — обратно.
  * Всё отключается при prefers-reduced-motion.
  */
+import type { FlowSteps } from "@/lib/eazychange/flowSteps";
 import { mountFlowStage } from "@/lib/eazychange/flowStage";
 import graph from "@/lib/eazychange/bandGraph.json";
 import scene from "@/lib/eazychange/heroScene.json";
@@ -171,11 +172,13 @@ export default function ScrollStory() {
       const hit = document.elementFromPoint(innerWidth / 2, vh() * k);
       return !!hit && slowEls.some((e) => e.contains(hit));
     });
+    let flow: FlowSteps | undefined;   // «Основной поток»: пока он стоит, колесо листает его шаги
     if (desktop) {
       const RATE = 3.2, CAP = 260;   // пикселей в миллисекунду; запас на один рывок
       let bucket = CAP, lastEvt = 0, tail = false;
       setWheelFilter((d) => {
         if (d.event.type !== "wheel") return true;
+        if (flow && !flow.wheel(d)) return false;
         const now = performance.now(), gap = now - lastEvt; lastEvt = now;
         // блок держит: шаги гасятся, и хвост того же жеста (инерция тачпада) тоже —
         // дальше страница поедет только от нового движения
@@ -208,6 +211,9 @@ export default function ScrollStory() {
         }
         return true;
       });
+      cleanups.push(() => setWheelFilter(null));
+    } else {
+      setWheelFilter((d) => !flow || flow.wheel(d));   // узкое окно с мышью или тачпадом; палец сюда не попадает
       cleanups.push(() => setWheelFilter(null));
     }
     {
@@ -511,10 +517,10 @@ export default function ScrollStory() {
     // Иван, 11.12: вместо горизонтального ряда — таймлайн с iPhone на скролле (вариант 2 из Figma)
     if (flowLabel && flowRow && desktop) {
       flowLabel.nextElementSibling!.querySelectorAll(".ss-text, .ss-media").forEach((e) => e.classList.remove("ss-text", "ss-media"));
-      mountFlowStage(flowLabel, flowLabel.nextElementSibling as HTMLElement, { head: 80, onScroll, snaps, cleanups, slowEls });
+      flow = mountFlowStage(flowLabel, flowLabel.nextElementSibling as HTMLElement, { head: 80, onScroll, snaps, cleanups });
     }
     // телефон и планшет: шаги столбиком загораются по очереди (lib/eazychange/touchStory.ts)
-    if (flowLabel && !desktop && flowLabel.nextElementSibling) mountTouchFlow(flowLabel, flowLabel.nextElementSibling as HTMLElement, { head: 56, onScroll, cleanups });
+    if (flowLabel && !desktop && flowLabel.nextElementSibling) flow = mountTouchFlow(flowLabel, flowLabel.nextElementSibling as HTMLElement, { head: 56, onScroll, cleanups });
     if (flowRow && FLOW_CAMERA) {
       // общее появление текста (CSS-анимация) перебило бы своё — снимаем его внутри ряда
       flowRow.querySelectorAll(".ss-text, .ss-media").forEach((e) => e.classList.remove("ss-text", "ss-media"));
