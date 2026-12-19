@@ -32,7 +32,7 @@ const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3)
  * Иван, 18.12 (видео 2): как можно ближе к десктопу.
  *  - широкая карточка (от 700 px: iPad mini 744, 768 и планшет) — раскладка десктопа: пилюли с подписями слева,
  *    линия с номерами, пунктир пилюля → номер → стрелка → телефон справа;
- *  - узкая (телефон) — название шага сверху по левому краю, под ним номера на линии слева
+ *  - узкая (телефон) — название шага сверху по центру карточки, под ним номера на линии слева
  *    и телефон справа; от активного номера к телефону дорисовывается пунктир со стрелкой.
  */
 export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) {
@@ -108,10 +108,10 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
     return { r, cardBox, pill, base, on, lineL, lineLOn, lineR, arrow, badge, badgeOn };
   });
 
-  // узкая: название шага сверху по левому краю; старое гаснет, новое загорается
+  // узкая: название шага сверху по центру карточки (Иван, 19.12); старое гаснет, новое загорается
   const textBox = wide ? null : el("div", { position: "absolute" }, inner);
   const texts = textBox ? steps.slice(0, N).map((s) => {
-    const t = el("div", { position: "absolute", left: "0", right: "0", top: "0", opacity: "0" }, textBox);
+    const t = el("div", { position: "absolute", left: "0", right: "0", top: "0", textAlign: "center", opacity: "0" }, textBox);
     el("p", { margin: "0", fontSize: "12px", lineHeight: "16px", color: "#64748b", textTransform: "uppercase", letterSpacing: ".02em" }, t, s.title);
     el("p", { margin: "4px 0 0", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#0f172a" }, t, s.act);
     return t;
@@ -190,12 +190,15 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
       const ptop = TEXT + GAPT, phoneLeft = IW - pw;
       Object.assign(textBox!.style, { left: "0", top: "0" });
       phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
-      const y0 = ptop + 40, y1 = ptop + ph - 40;
+      // номера — вровень с корпусом телефона: верх 01 по верхнему краю, низ 05 по нижнему (Иван, 19.12)
+      const y0 = ptop + BH / 2, y1 = ptop + ph - BH / 2;
+      // у 01 и 05 стрелка приходится на скругление корпуса — дотягиваем, чтобы зазор был как у остальных
+      const rad = 62 * scale, dy = Math.max(0, rad - BH / 2), curve = rad - Math.sqrt(rad * rad - dy * dy);
       const pitch = (y1 - y0) / (N - 1);
       rows.forEach((x, i) => {
         x.r.style.top = `${y0 + i * pitch}px`;
         x.badge.style.left = "0";
-        const l = BW + 6, w = Math.max(0, phoneLeft - GAP - l);
+        const l = BW + 6, w = Math.max(0, phoneLeft - GAP - l + (i === 0 || i === N - 1 ? curve : 0));
         Object.assign(x.lineR.style, { left: `${l}px`, width: `${Math.max(0, w - 2)}px` });
         x.arrow.style.left = `${l + w - 7}px`;
       });
