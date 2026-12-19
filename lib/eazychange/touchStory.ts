@@ -118,24 +118,32 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   }) : [];
 
   // ── геометрия ──
-  let STEP = 0;
+  let STEP = 0, pinTop = ctx.head;                       // pinTop — где сцена стоит, пока листаются шаги
   const GAP = wide ? 28 : 12;                            // пилюля → пунктир, стрелка → телефон
   const layout = () => {
     const H = innerHeight - ctx.head, W = track.offsetWidth;
     const PAD = wide ? 32 : 16, CAP = 16 + 16 + 8, BOTTOM = 16;
     STEP = Math.round(innerHeight * 0.6);
-    stage.style.top = `${ctx.head}px`;
-    stage.style.height = `${H}px`;
-    track.style.height = `${H + (N - 1) * STEP + Math.round(innerHeight * 0.25)}px`;
-    const boxH = H - CAP - BOTTOM;
-    box.style.top = `${CAP}px`; box.style.height = `${boxH}px`;
+    const maxH = H - CAP - BOTTOM;
+    // Иван, 19.12: карточка — по содержимому, а не на весь экран (сверху и снизу оставалась пустота).
+    // Сцена стоит посередине между шапкой и низом окна
+    const fit = (contentH: number) => {
+      const boxH = Math.min(maxH, Math.ceil(contentH) + PAD * 2), stageH = CAP + boxH + BOTTOM;
+      pinTop = ctx.head + Math.max(0, Math.round((H - stageH) / 2));
+      stage.style.top = `${pinTop}px`;
+      stage.style.height = `${stageH}px`;
+      track.style.height = `${stageH + (N - 1) * STEP + Math.round(innerHeight * 0.25)}px`;
+      box.style.top = `${CAP}px`; box.style.height = `${boxH}px`;
+      inner.style.height = `${boxH - PAD * 2}px`;
+    };
     // содержимое карточки: на широком планшете не шире десктопного (896), по центру
-    const IW = Math.min(W - PAD * 2, 896), IH = boxH - PAD * 2;
-    Object.assign(inner.style, { left: `${(W - IW) / 2}px`, top: `${PAD}px`, width: `${IW}px`, height: `${IH}px` });
+    const IW = Math.min(W - PAD * 2, 896), IH = maxH - PAD * 2;
+    Object.assign(inner.style, { left: `${(W - IW) / 2}px`, top: `${PAD}px`, width: `${IW}px` });
     if (wide) {
       const scale = Math.min(0.82, IH / PH, (IW * 0.42) / PW);
       const pw = PW * scale, ph = PH * scale;
-      const phoneLeft = IW - pw, ptop = (IH - ph) / 2;
+      const phoneLeft = IW - pw, ptop = 0;
+      fit(ph);
       phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
       // пилюля и пунктиры делят остаток: пилюля до 316, обе части пунктира поровну
       const CW = Math.round(Math.max(200, Math.min(316, (phoneLeft - BW - GAP * 2) * 0.55)));
@@ -156,15 +164,28 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
       });
       rail.style.left = `${AX - 1}px`; rail.style.top = `${top}px`; rail.style.height = `${bottom - top}px`;
     } else {
-      const TEXT = 64, GAPT = 16;
+      // место под текст — по самому высокому шагу, а не с запасом на две строки
+      textBox!.style.width = `${IW}px`;
+      // Одно действие длиннее остальных и переносилось — из-за него у всех шагов был пустой ряд над
+      // телефоном. Размер общий для всех: самый крупный из 16–14 px, при котором всё в одну строку
+      const acts = texts.map((t) => t.lastElementChild as HTMLElement);
+      const size = [16, 15, 14].find((fs) => {
+        acts.forEach((a) => { a.style.fontSize = `${fs}px`; });
+        return acts.every((a) => a.offsetHeight <= 24);
+      });
+      if (!size) acts.forEach((a) => { a.style.fontSize = "16px"; });
+      const TEXT = Math.max(...texts.map((t) => t.offsetHeight)), GAPT = 16;
+      // не влезло и в 14 — две строки; короткие тогда прижаты к телефону, отступ до него у всех один
+      texts.forEach((t) => { t.style.top = `${TEXT - t.offsetHeight}px`; });
+      textBox!.dataset.size = String(size ?? "2 lines");
       const LINE = BW;                                   // колонка номеров у левого края
       const MINLINE = 40;                                // место под пунктир со стрелкой
       const phH = IH - TEXT - GAPT;
       const scale = Math.max(0.3, Math.min(phH / PH, (IW - LINE - MINLINE - GAP) / PW, 0.8));
       const pw = PW * scale, ph = PH * scale;
-      const groupH = TEXT + GAPT + ph, top0 = Math.max(0, (IH - groupH) / 2);
-      const ptop = top0 + TEXT + GAPT, phoneLeft = IW - pw;
-      Object.assign(textBox!.style, { left: "0", width: `${IW}px`, top: `${top0}px` });
+      fit(TEXT + GAPT + ph);
+      const ptop = TEXT + GAPT, phoneLeft = IW - pw;
+      Object.assign(textBox!.style, { left: "0", top: "0" });
       phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
       const y0 = ptop + 40, y1 = ptop + ph - 40;
       const pitch = (y1 - y0) / (N - 1);
@@ -181,10 +202,11 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   layout();
   const onResize = () => { layout(); paint(); };
   addEventListener("resize", onResize);
+  document.fonts?.ready.then(() => { if (track.isConnected) onResize(); });   // высота текста — по своему шрифту
 
   // те же доли шага, что на десктопе: сначала гаснет старый шаг и въезжает экран,
   // потом дорисовываются пунктир и стрелка
-  const uNow = () => (ctx.head - track.getBoundingClientRect().top) / STEP;
+  const uNow = () => (pinTop - track.getBoundingClientRect().top) / STEP;
   const sine = (t: number) => (1 - Math.cos(Math.PI * clamp(t))) / 2;
   const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
   const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
