@@ -4,7 +4,7 @@
  * справа один iPhone. Блок встаёт под шапку, прокрутка ведёт по шагам: линия заполняется,
  * активный шаг подсвечивается, в телефоне экран сменяется следующим (push справа, как в iOS).
  * Всё — функция одного прогресса u (0…N−1), поэтому вверх отматывается точно.
- * Анимируются только transform и opacity.
+ * Анимируются только transform, opacity и clip-path (заливка вертикали).
  */
 
 type Ctx = {
@@ -98,8 +98,11 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
 
   // линия посередине: серая дорожка и синяя заливка
   const AX = W / 2;
-  const rail = el("div", { position: "absolute", left: `${AX - 1}px`, width: "2px", background: "#e2e8f0", borderRadius: "1px" }, inner);
-  const fill = el("div", { position: "absolute", inset: "0", background: BLUE, transformOrigin: "50% 0", transform: "scaleY(0)", borderRadius: "1px" }, rail);
+  // вертикаль — тот же пунктир, что по горизонтали (Иван, 19.12). Синий открывается обрезкой, а не
+  // масштабом: точки не растягиваются и ложатся ровно на серые
+  const dotsV = "repeating-linear-gradient(180deg, currentColor 0 3px, transparent 3px 7px)";
+  const rail = el("div", { position: "absolute", left: `${AX - 1}px`, width: "2px", color: "#cbd5e1", backgroundImage: dotsV }, inner);
+  const fill = el("div", { position: "absolute", inset: "0", color: BLUE, backgroundImage: dotsV, clipPath: "inset(0 0 100% 0)" }, rail);
 
   const dots = "repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px)";
   const rows = steps.slice(0, N).map((s, i) => {
@@ -179,7 +182,7 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   const draw = (u: number) => {
     let filled = 0;
     for (let i = 0; i < N - 1; i++) filled += tr(u, i);
-    fill.style.transform = `scaleY(${(filled / (N - 1)).toFixed(4)})`;
+    fill.style.clipPath = `inset(0 0 ${((1 - filled / (N - 1)) * 100).toFixed(2)}% 0)`;
     for (let i = 0; i < N; i++) {
       const enter = i === 0 ? 1 : tr(u, i - 1);
       const leave = i === N - 1 ? 0 : tr(u, i);

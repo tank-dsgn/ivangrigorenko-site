@@ -81,8 +81,11 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   el("div", { position: "absolute", left: "50%", top: `${BZ + 11}px`, width: "120px", height: "34px", marginLeft: "-60px", borderRadius: "20px", background: "#000", zIndex: "2" }, phone);
 
   // ── линия с номерами, пунктир и стрелка — те же, что на десктопе ──
-  const rail = el("div", { position: "absolute", width: "2px", background: "#e2e8f0", borderRadius: "1px" }, inner);
-  const fill = el("div", { position: "absolute", inset: "0", background: BLUE, transformOrigin: "50% 0", transform: "scaleY(0)", borderRadius: "1px" }, rail);
+  // вертикаль — тот же пунктир, что по горизонтали (Иван, 19.12). Синий открывается обрезкой, а не
+  // масштабом: точки не растягиваются и ложатся ровно на серые
+  const dotsV = "repeating-linear-gradient(180deg, currentColor 0 3px, transparent 3px 7px)";
+  const rail = el("div", { position: "absolute", width: "2px", color: "#cbd5e1", backgroundImage: dotsV }, inner);
+  const fill = el("div", { position: "absolute", inset: "0", color: BLUE, backgroundImage: dotsV, clipPath: "inset(0 0 100% 0)" }, rail);
   const dots = "repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px)";
   const BW = wide ? 44 : 36, BH = wide ? 32 : 28;
   const rows = steps.slice(0, N).map((s, i) => {
@@ -218,7 +221,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx) 
   const draw = (u: number) => {
     let filled = 0;
     for (let i = 0; i < N - 1; i++) filled += tr(u, i);
-    fill.style.transform = `scaleY(${(filled / (N - 1)).toFixed(4)})`;
+    fill.style.clipPath = `inset(0 0 ${((1 - filled / (N - 1)) * 100).toFixed(2)}% 0)`;
     for (let i = 0; i < N; i++) {
       const enter = i === 0 ? 1 : tr(u, i - 1);
       const leave = i === N - 1 ? 0 : tr(u, i);
