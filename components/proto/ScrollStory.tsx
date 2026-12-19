@@ -45,16 +45,20 @@ const CSS = `
 type Pt = [number, number];
 
 export default function ScrollStory() {
-  // сцены десктопа и тача разные: окно перешло через 1280 (DevTools, поворот планшета) —
-  // всё снимается и ставится заново под новую ширину (Иван, 18.12: на 768 оставались десктопные остановки)
-  const [wide, setWide] = useState<boolean | null>(null);
+  // Сцены меряют страницу один раз при запуске. Ширина поменялась (DevTools, поворот телефона или
+  // планшета) — всё снимается и ставится заново: иначе на 768 оставались десктопные остановки (18.12),
+  // а сеть в тёмных полосах — шириной 375, только слева (19.12). На десктопе раскладка одна, там
+  // важен лишь переход через 1280. Высота не в счёт: на телефоне её меняет адресная строка
+  const [layout, setLayout] = useState<number | null>(null);
   useEffect(() => {
-    const f = () => setWide(innerWidth >= 1280);
-    f(); addEventListener("resize", f);
-    return () => removeEventListener("resize", f);
+    const read = () => setLayout(innerWidth >= 1280 ? 1280 : innerWidth);
+    let timer = 0;
+    const onResize = () => { clearTimeout(timer); timer = window.setTimeout(read, 150); };   // тянут край окна — один раз в конце
+    read(); addEventListener("resize", onResize);
+    return () => { clearTimeout(timer); removeEventListener("resize", onResize); };
   }, []);
   useEffect(() => {
-    if (wide === null) return;
+    if (layout === null) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const style = document.createElement("style");
     style.textContent = CSS;
@@ -1212,8 +1216,20 @@ export default function ScrollStory() {
       // волна слева направо — линии дорастают от точки к точке, точки загораются
       // на узкой полосе (телефон, планшет) сеть меньше: иначе в кадре только её середина, редкие линии
       const G = Math.min(1, Math.max(W / 1100, 0.5));
-      const N = graph.nodes.map(([x, y]) => [((x - 720) * G + W / 2) * S, ((y - 412) * G + H / 2) * S] as Pt);
-      const E = graph.edges.map(([i, j]) => ({ i, j, L: Math.hypot(N[i][0] - N[j][0], N[i][1] - N[j][1]) }));
+      // У сети героя правая половина на высоте полосы почти без линий: на телефоне и планшете справа было
+      // пусто (Иван, 19.12). Берём густую левую половину и её же, повёрнутую на 180° вокруг центра, —
+      // линии по всей ширине, и симметрия не читается
+      let { nodes, edges } = graph;
+      if (!desktop) {
+        const n = nodes.length, left = edges.filter(([i, j]) => nodes[i][0] < 760 && nodes[j][0] < 760);
+        const used = new Set(left.flatMap(([i, j]) => [i, j]));
+        const all = [...nodes, ...nodes.map(([x, y]) => [1440 - x, 824 - y])];
+        const ids = [...used, ...[...used].map((i) => i + n)], at = new Map(ids.map((id, k) => [id, k]));
+        nodes = ids.map((id) => all[id]);
+        edges = [...left, ...left.map(([i, j]) => [i + n, j + n])].map(([i, j]) => [at.get(i)!, at.get(j)!]);
+      }
+      const N = nodes.map(([x, y]) => [((x - 720) * G + W / 2) * S, ((y - 412) * G + H / 2) * S] as Pt);
+      const E = edges.map(([i, j]) => ({ i, j, L: Math.hypot(N[i][0] - N[j][0], N[i][1] - N[j][1]) }));
       const arr = N.map((q) => q[0]);
       E.forEach((e) => { if (arr[e.j] < arr[e.i]) [e.i, e.j] = [e.j, e.i]; });
       const SPEED = 900 * S, DUR = (Math.max(...arr) + 400 * S) / SPEED + 1;
@@ -1280,6 +1296,6 @@ export default function ScrollStory() {
 
     req();
     return () => { cleanups.forEach((f) => f()); style.remove(); bar.remove(); };
-  }, [wide]);
+  }, [layout]);
   return null;
 }
