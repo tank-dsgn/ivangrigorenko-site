@@ -20,7 +20,7 @@
  *     проигрывается сама, когда полоса встала; при прокрутке вверх — обратно.
  * Всё отключается при prefers-reduced-motion.
  */
-import type { FlowSteps } from "@/lib/eazychange/flowSteps";
+import { pinScene, type FlowSteps } from "@/lib/eazychange/flowSteps";
 import { mountFlowStage } from "@/lib/eazychange/flowStage";
 import graph from "@/lib/eazychange/bandGraph.json";
 import scene from "@/lib/eazychange/heroScene.json";
@@ -172,13 +172,15 @@ export default function ScrollStory() {
       const hit = document.elementFromPoint(innerWidth / 2, vh() * k);
       return !!hit && slowEls.some((e) => e.contains(hit));
     });
-    let flow: FlowSteps | undefined;   // «Основной поток»: пока он стоит, колесо листает его шаги
+    let flow: FlowSteps | undefined;     // «Основной поток»: пока он стоит, колесо листает его шаги
+    let finale: FlowSteps | undefined;   // обложка «Финальных экранов»: то же, два состояния
+    const stepWheel = (d: Parameters<FlowSteps["wheel"]>[0]) => (!flow || flow.wheel(d)) && (!finale || finale.wheel(d));
     if (desktop) {
       const RATE = 3.2, CAP = 260;   // пикселей в миллисекунду; запас на один рывок
       let bucket = CAP, lastEvt = 0, tail = false;
       setWheelFilter((d) => {
         if (d.event.type !== "wheel") return true;
-        if (flow && !flow.wheel(d)) return false;
+        if (!stepWheel(d)) return false;
         const now = performance.now(), gap = now - lastEvt; lastEvt = now;
         // блок держит: шаги гасятся, и хвост того же жеста (инерция тачпада) тоже —
         // дальше страница поедет только от нового движения
@@ -213,7 +215,7 @@ export default function ScrollStory() {
       });
       cleanups.push(() => setWheelFilter(null));
     } else {
-      setWheelFilter((d) => !flow || flow.wheel(d));   // узкое окно с мышью или тачпадом; палец сюда не попадает
+      setWheelFilter(stepWheel);   // узкое окно с мышью или тачпадом; палец сюда не попадает
       cleanups.push(() => setWheelFilter(null));
     }
     {
@@ -858,7 +860,7 @@ export default function ScrollStory() {
     const fin = find("final screens");
     // телефон и планшет: обложка — первый блок секции, фон стягивается в крышку ноутбука сам
     const finCover = fin && !desktop ? (boxOf(fin)?.firstElementChild as HTMLElement | null) : null;
-    if (finCover) mountTouchCover(finCover, { head: 56, onScroll, cleanups });
+    if (finCover) finale = mountTouchCover(finCover, { head: 56, onScroll, cleanups });
     if (fin && desktop) {
       const box = fin.firstElementChild as HTMLElement;
       const kids = [...box.children] as HTMLElement[];
@@ -887,7 +889,7 @@ export default function ScrollStory() {
         };
         let a = Infinity, b = -Infinity;
         // экраны — длинные скриншоты, обрезанные рамкой: берём только видимую часть
-        k.querySelectorAll<HTMLElement>("p, img, [style*='url(']").forEach((e) => {
+        k.querySelectorAll<HTMLElement>("p, h1, h2, h3, img, [style*='url(']").forEach((e) => {
           if (e.offsetHeight < 2 || e.offsetWidth < 2 || e.dataset.ssBg) return;   // фон обложки — не содержимое
           let top = off(e), bot = top + e.offsetHeight;
           if (isNaN(top)) return;
@@ -921,7 +923,7 @@ export default function ScrollStory() {
         if (shades[i]) shades[i].style.top = `${-up}px`;
         if (i) { k.style.boxShadow = up ? "" : SHADOW; if (exts[i]) exts[i].style.boxShadow = up ? SHADOW : ""; }
       };
-      const remeasure = () => { coverPaint?.(1); stack.forEach((k, i) => { stick[i] = measure(k); place(i); }); req(); };
+      const remeasure = () => { stack.forEach((k, i) => { stick[i] = measure(k); place(i); }); finale?.refit(); req(); };
       box.addEventListener("load", remeasure, true);
       // окно поменяло высоту — центр другой, пересчитываем
       let rz = 0;
@@ -988,7 +990,6 @@ export default function ScrollStory() {
       // (он того же цвета), ноутбук уменьшается до обычного, текст темнеет, проявляется
       // надпись EAZYCHANGE — и дальше наезжают группы экранов
       const cover = stack[0];
-      slowEls.push(cover);   // обложка «Финальные экраны» — сцена; группы после неё — обычная прокрутка
       const imgs = [...cover.querySelectorAll<HTMLImageElement>("img")].sort((x, y) => y.offsetWidth * y.offsetHeight - x.offsetWidth * x.offsetHeight);
       const lap = imgs[0]?.parentElement, mark = imgs[1];
       const texts = [...cover.querySelectorAll<HTMLElement>("p, h1, h2, h3")];
@@ -1028,9 +1029,6 @@ export default function ScrollStory() {
         stick[0] = measure(cover); place(0);
         // крышка ноутбука внутри картинки (доли), без подставки
         const LID = { l: 0.081, r: 0.925, t: 0.0, b: 0.904 }, RAD = 28;
-        // обложка: стоит, пока не прокрутили 0,12 экрана; дальше превращение играет само,
-        // целиком (0,9 с), остановиться посередине нельзя. Первая группа начинает наезжать
-        // после 0,6 экрана — и не раньше, чем превращение доиграло и прошла пауза
         const EXTRA = Math.max(0, Math.round(vh() * 0.6 - SPAN + (vh() - stick[1])));
         if (GROUPS) cover.style.marginBottom = `${SPAN - cover.offsetHeight + EXTRA}px`;
         // крупный ноутбук растёт вниз от верхнего края — зазор под текстом один и тот же в обоих состояниях
@@ -1057,45 +1055,14 @@ export default function ScrollStory() {
           }
         };
         coverPaint(0);
-        const PLAYC = 0.9, PAUSE = 1000;   // секунд на превращение; мс паузы после него
-        let cv = 0, want = 0, cl = 0, clast = 0, doneAt = 0;
-        const cstep = (now: number) => {
-          const dt = Math.min(0.1, (now - clast) / 1000); clast = now;
-          cv = clamp(cv + Math.sign(want - cv) * dt / PLAYC);
-          coverPaint!(io(cv));
-          if (cv === want) { cl = 0; if (want === 1 && !doneAt) doneAt = performance.now(); }
-          else cl = requestAnimationFrame(cstep);
-        };
-        const go = (w: number) => {
-          want = w; if (w === 0) doneAt = 0;
-          if (cv !== want && !cl) { clast = performance.now(); cl = requestAnimationFrame(cstep); }
-        };
-        cleanups.push(() => cancelAnimationFrame(cl));
-        onScroll.push(() => {
-          // d — сколько прокручено с момента, как обложка встала на место
-          const d = stick[0] - marks[0].getBoundingClientRect().top;
-          if (GROUPS) {
-            if (d > vh() * 0.12) go(1);
-            else if (d < vh() * 0.02) go(0);
-          } else {
-            // без групп страница сама встаёт на обложке и ждёт превращения (ниже, waits);
-            // проскочили место (полоса прокрутки, клавиши) — играет сразу; вернулись выше — назад
-            if (d > vh() * 0.02) go(1);
-            else if (d < -vh() * 0.15) go(0);
-          }
-          if (!cl) coverPaint!(io(cv));   // обложку может уменьшать уход под группу — перерисовать края
-        });
-        // пауза на обложку: первая группа не наезжает, пока превращение не доиграло и не прошла секунда
-        // Иван, 10.12 (вечер): только здесь страница держит колесо — обложка встала по центру,
-        // фон сжимается в экран ноутбука (0,9 с), и сразу дальше прокрутка снова работает
-        const coverEdge = () => Math.round(scrollY + marks[0].getBoundingClientRect().top - stick[0]);
-        if (!GROUPS) waits.push({ sec: fin, ready: () => doneAt > 0, finish: () => go(1), edge: coverEdge });
-        // вверх — зеркально: обложка встаёт на то же место, экран ноутбука разворачивается в фон,
-        // и только потом страница едет выше (Иван, 10.12)
-        if (!GROUPS) upWaits.push({ ready: () => cv === 0 && want === 0, finish: () => go(0), edge: coverEdge });
-        if (GROUPS) waits.push({
-          sec: fin, ready: () => doneAt > 0 && performance.now() - doneAt > PAUSE, finish: () => go(1),
-          edge: () => scrollY + marks[1].getBoundingClientRect().top - vh(),
+        // Иван, 19.12: как «Основной поток» — обложка встаёт на место, один скролл запускает превращение,
+        // оно доигрывает до конца, и только потом страница едет дальше; вверх — зеркально
+        const finalScene = pinScene({ box, pin: () => Math.min(stick[0], 80), dur: 0.9, draw: (u) => coverPaint!(io(u)), onScroll, cleanups });
+        finale = finalScene;
+        // чуть не доехали до сцены сверху — доводим
+        snaps.unshift((y, dir) => {
+          const d = finalScene.first() - y;
+          return dir > 0 && d > 4 && d < vh() * 0.22 ? y + d : null;
         });
       }
     }

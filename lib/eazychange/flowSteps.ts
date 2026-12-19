@@ -31,6 +31,8 @@ type Opts = {
   step: () => number;      // запас прокрутки на один шаг, px
   tail: () => number;      // запас после последнего шага, px
   draw: (u: number) => void;
+  dur?: number;            // длина перехода, с
+  minHold?: number;        // колесо: сколько держать шаг самое малое, мс
   onScroll: (() => void)[];
   cleanups: (() => void)[];
 };
@@ -45,7 +47,7 @@ export type FlowSteps = {
   refit: () => void;
 };
 
-export function flowSteps({ track, count, pin, step, tail, draw, onScroll, cleanups }: Opts): FlowSteps {
+export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, minHold = MIN_HOLD, onScroll, cleanups }: Opts): FlowSteps {
   const LAST = count - 1;
   const first = () => Math.round(track.getBoundingClientRect().top + scrollY - pin());
   const rest = (k: number) => first() + k * step();
@@ -56,14 +58,14 @@ export function flowSteps({ track, count, pin, step, tail, draw, onScroll, clean
   let cur = clamp(Math.round(u()), 0, LAST), shown = cur, raf = 0, last = 0;
   const frame = (now: number) => {
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    const gap = cur - shown, move = (dt / DUR) * Math.max(1, Math.abs(gap));   // отстала на два шага — идёт вдвое быстрее
+    const gap = cur - shown, move = (dt / dur) * Math.max(1, Math.abs(gap));   // отстала на два шага — идёт вдвое быстрее
     shown = Math.abs(gap) <= move ? cur : shown + Math.sign(gap) * move;
     draw(shown);
     if (shown !== cur) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
   };
   const go = (k: number, now = false) => {
     cur = clamp(k, 0, LAST);
-    if (now) { shown = cur; draw(shown); }
+    if (now && shown !== cur) { shown = cur; draw(shown); }
     if (shown !== cur && !raf) { last = 0; raf = requestAnimationFrame(frame); }
   };
   draw(shown);
@@ -88,7 +90,15 @@ export function flowSteps({ track, count, pin, step, tail, draw, onScroll, clean
   const arm = () => { clearTimeout(idle); idle = window.setTimeout(settle, IDLE); };
   const onTouch = (e: TouchEvent) => {
     down = e.touches.length > 0;
-    if (e.type === "touchstart" && e.touches.length === 1) begin("touch", scrollY);
+    if (e.type === "touchstart" && e.touches.length === 1) {
+      // коснулись, пока страница ещё катилась по запасу: переход доигран — сразу ставим на место шага,
+      // иначе новый свайп ушёл бы в запас впустую
+      const at = u();
+      if (shown === cur && at > 0 && at < uEnd() && !(cur === LAST && at >= LAST) && Math.abs(rest(cur) - scrollY) > 2) {
+        quiet = true; jumpTo(rest(cur)); prevY = scrollY;
+      }
+      begin("touch", scrollY);
+    }
     if (!down) arm();
   };
   addEventListener("touchstart", onTouch, { passive: true });
@@ -100,8 +110,11 @@ export function flowSteps({ track, count, pin, step, tail, draw, onScroll, clean
     if (quiet) { quiet = false; if (Math.abs(y - rest(cur)) < 2) return; }
     if (!dy) return;
     const at = u();
-    if (at <= 0) go(0, at < -2);                          // блок ещё ниже или уже выше — крайние шаги
-    else if (at >= uEnd()) go(LAST, at > uEnd() + 2);
+    // блок ещё ниже или уже выше — крайние шаги. Колесо могло уже выбрать следующий шаг, пока
+    // страница доезжает до блока, — тогда смотрим, куда она едет, а не где сейчас
+    const to = g?.kind === "wheel" ? (scrollTarget() - first()) / step() : at;
+    if (at <= 0 && to <= 0) go(0, at < -2);
+    else if (at >= uEnd() && to >= uEnd()) go(LAST, at > uEnd() + 2);
     if (!g) {
       // страницу поставили сразу на место внутри блока (обновили страницу) — показываем этот шаг
       if (Math.abs(dy) > step() * 1.5 && at > 0 && at < uEnd()) { go(Math.round(at), true); arm(); return; }
@@ -125,22 +138,24 @@ export function flowSteps({ track, count, pin, step, tail, draw, onScroll, clean
        a = Math.abs(d.deltaY), s = Math.sign(d.deltaY);
     // новое движение: сменили направление, была пауза или толкнули сильнее (инерция только затихает, поэтому и долгая инерция — не «крутят дальше»)
     const push = gap > 120 || a > size * 2 + 4, held = now - since;
-    const fresh = s !== dir || (held > MIN_HOLD && push) || (held > MAX_HOLD && a >= peak * 0.6);
+    const fresh = s !== dir || (held > minHold && push) || (held > MAX_HOLD && a >= peak * 0.6);
     peak = Math.max(peak, a);
     size = gap > 120 ? a : size * 0.7 + a * 0.3; evt = now; dir = s;
     if (!g || g.kind !== "wheel") begin("wheel", scrollY);
     arm();
-    const y = scrollTarget(), top = first(), end = top + LAST * step();
-    if (y < top - 2 || y > end + 2) {
+    const y = scrollTarget(), top = first(), end = top + LAST * step(), edge = end + tail();   // end…edge — запас, сцена в нём ещё стоит
+    if (y < top - 2 || y > edge + 2 || (s > 0 && y > end + 2)) {
       hold = false;
       // доехали до блока — встаём ровно на него
-      if (s > 0 && y < top && y + d.deltaY > top) { d.deltaY = top - y; go(0); keep(now + 300); }
-      else if (s < 0 && y > end && y + d.deltaY < end) { d.deltaY = end - y; go(LAST); keep(now + 300); }
+      if (s > 0 && y < top && y + d.deltaY >= top - 2) { d.deltaY = top - y; go(0); keep(now + 300); }
+      else if (s < 0 && y > edge && y + d.deltaY <= edge + 2) { d.deltaY = edge - y; go(LAST); keep(now + 300); }
       return true;
     }
     if (hold && !fresh) return false;
     hold = false;
-    if ((s > 0 && cur === LAST) || (s < 0 && cur === 0)) return true;   // крайний шаг — страница едет дальше
+    // крайний шаг — страница едет дальше; запас проскакиваем, иначе первый щелчок ушёл бы впустую
+    if (s > 0 && cur === LAST) { jumpTo(edge); return true; }
+    if (s < 0 && cur === 0) { if (y > top + 2) jumpTo(top); return true; }
     go(cur + s); keep(now);
     glideTo(rest(cur), 0.4);
     return false;
@@ -152,4 +167,29 @@ export function flowSteps({ track, count, pin, step, tail, draw, onScroll, clean
   });
   arm();
   return { wheel, first, refit: () => { draw(shown); arm(); } };
+}
+
+/**
+ * Сцена из двух состояний, которая стоит на месте, пока не доиграет («Финальные экраны», Иван, 19.12:
+ * «отыгрывает анимация, и тогда только мы проскролливаем»). Прилипает весь блок box вместе с тем, что
+ * ниже сцены, поэтому на экране ничего не сдвигается, пока прокрутка идёт внутри запаса.
+ */
+export function pinScene({ box, pin, draw, dur, onScroll, cleanups }: { box: HTMLElement; pin: () => number; dur: number } & Pick<Opts, "draw" | "onScroll" | "cleanups">): FlowSteps {
+  const mark = document.createElement("div"), room = document.createElement("div");
+  mark.style.cssText = room.style.cssText = "flex:none;height:0";
+  box.before(mark); box.after(room);
+  const old = { position: box.style.position, top: box.style.top };
+  let STEP = 0, TAIL = 0;
+  const layout = () => {
+    // палец не перехватываем, поэтому запас большой: и резкий взмах не увозит страницу, пока сцена играет
+    STEP = Math.round(navigator.maxTouchPoints > 0 ? Math.max(1600, innerHeight * 1.6) : innerHeight * 0.9); TAIL = Math.round(innerHeight * 0.25);
+    box.style.position = "sticky"; box.style.top = `${pin()}px`;
+    room.style.height = `${STEP + TAIL}px`;
+  };
+  layout();
+  const player = flowSteps({ track: mark, count: 2, pin, step: () => STEP, tail: () => TAIL, draw, dur, minHold: dur * 1000, onScroll, cleanups });
+  const refit = () => { layout(); player.refit(); };
+  addEventListener("resize", refit);
+  cleanups.push(() => { removeEventListener("resize", refit); mark.remove(); room.remove(); Object.assign(box.style, old); });
+  return { ...player, refit };
 }

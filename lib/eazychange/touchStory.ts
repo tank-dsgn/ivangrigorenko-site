@@ -5,7 +5,7 @@
  * положением страницы, а «Основной поток» — по шагам, каждый доигрывает сам. Анимируются только transform, opacity, clip-path и цвет текста.
  */
 
-import { flowSteps, type FlowSteps } from "@/lib/eazychange/flowSteps";
+import { flowSteps, pinScene, type FlowSteps } from "@/lib/eazychange/flowSteps";
 import { BLUE, SCREENS, STATUS_ICONS, TOPS } from "@/lib/eazychange/flowStage";
 
 type Ctx = {
@@ -262,7 +262,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
  * стоит. Здесь ноутбук с надписью — одна картинка; тёмный фон (тот же, что на десктопе) лежит под
  * ней и по мере прокрутки стягивается в крышку, текст темнеет. Назад — разворачивается. Прокрутку не держит.
  */
-export function mountTouchCover(cover: HTMLElement, ctx: Ctx) {
+export function mountTouchCover(cover: HTMLElement, ctx: Ctx): FlowSteps | undefined {
   const lap = [...cover.querySelectorAll<HTMLElement>("div")].find((d) => d.style.aspectRatio && d.style.backgroundImage.includes("url("));
   const texts = [...cover.querySelectorAll<HTMLElement>("p, h1, h2, h3")];
   if (!lap || !texts.length) return;
@@ -303,38 +303,15 @@ export function mountTouchCover(cover: HTMLElement, ctx: Ctx) {
       p.style.color = `rgb(${orig[i].map((v) => Math.round(255 + (v - 255) * tc)).join(",")})`;
     });
   };
-  // Иван, 18.12 (видео 2): доигрывание по времени ощущалось как остановка — пока фон стягивался,
-  // казалось, что дальше не уехать. Теперь стягивание идёт за прокруткой: ноутбук
-  // проходит от 90 % до 50 % высоты окна — фон из полного становится экраном. Быстро крутишь — и оно быстро
-  const target = () => {
-    // по обложке, а не по ноутбуку: его масштаб сам меняется от прогресса
-    const r = cover.getBoundingClientRect(), H = innerHeight;
-    return clamp((H * 0.9 - (r.top + r.height * 0.6)) / (H * 0.4));
-  };
-  let cv = target(), loop = 0, last = 0;
-  const step = (now: number) => {
-    loop = 0;
-    const t = target(), dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    cv += (t - cv) * (1 - Math.exp(-dt / 0.08));
-    if (Math.abs(t - cv) < 0.002) cv = t;
-    paint(io(cv));
-    if (cv !== t) loop = requestAnimationFrame(step); else last = 0;
-  };
-  paint(io(cv));
-  ctx.onScroll.push(() => {
-    const r = cover.getBoundingClientRect();
-    if (r.bottom < -100 || r.top > innerHeight + 100) return;
-    if (!loop) loop = requestAnimationFrame(step);
-  });
-  const onResize = () => paint(io(cv));
-  addEventListener("resize", onResize);
+  // Иван, 19.12: как «Основной поток» — обложка встаёт под шапкой, один скролл запускает превращение,
+  // оно доигрывает до конца, и только потом страница едет дальше. Вверх — так же, в обратную сторону
+  const player = pinScene({ box: cover.parentElement as HTMLElement, pin: () => ctx.head, dur: 0.9, draw: (u) => paint(io(u)), onScroll: ctx.onScroll, cleanups: ctx.cleanups });
   ctx.cleanups.push(() => {
-    cancelAnimationFrame(loop);
-    removeEventListener("resize", onResize);
     dark.remove();
     lifted.forEach((e) => { e.style.position = ""; e.style.zIndex = ""; });
     texts.forEach((p) => { p.style.color = ""; });
     lap.style.scale = ""; lap.style.transformOrigin = "";
     cover.style.position = prevPos;
   });
+  return player;
 }
