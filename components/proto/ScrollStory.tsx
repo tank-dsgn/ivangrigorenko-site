@@ -21,6 +21,8 @@
  * Всё отключается при prefers-reduced-motion.
  */
 import { mountFlowStage } from "@/lib/eazychange/flowStage";
+import graph from "@/lib/eazychange/bandGraph.json";
+import scene from "@/lib/eazychange/heroScene.json";
 import { mountTouchCover, mountTouchFlow } from "@/lib/eazychange/touchStory";
 import { useEffect, useState } from "react";
 import { glideTo, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
@@ -1094,10 +1096,7 @@ export default function ScrollStory() {
 
     // ── 1 и 9. Сеть: герой при входе, тёмные полосы при появлении ────────
     (async () => {
-      const [scene, graph] = await Promise.all([
-        fetch("/proto/eazychange/scene1.json").then((r) => r.json()),
-        fetch("/proto/eazychange/graph.json").then((r) => r.json()),
-      ]);
+      await null;   // после остальных сцен; сами данные — в коде страницы, а не отдельной загрузкой (Иван, 19.12: пауза в герое)
       if (dead) return;
       // герой
       const bgImg = hero?.querySelector<HTMLImageElement>("img[data-parallax]");
@@ -1122,7 +1121,10 @@ export default function ScrollStory() {
     }
 
     function heroNetwork(img: HTMLElement, scene: { pulses: any[]; flashes: any[] }) {
-      const TS = 1.6, DELAY = 0.35;
+      // Иван, 19.12: после обновления — никакой паузы. Первые линии сцены идут за краем кадра
+      // (на телефоне видна только середина фона: заметное движение было лишь с 1,4 с), поэтому
+      // начинаем не с нуля сцены, а с момента SKIP, и за 0,2 с мягко проявляем уже начатые линии
+      const TS = 1.6, SKIP = desktop ? 0.5 : 0.9;
       // сцена задана в координатах десктопного фона 2044×1022; на телефоне и планшете тот же фон
       // меньше (1875 px) и сдвинут — масштаб k, дыра вокруг логотипа — по его месту на экране
       const k = img.offsetWidth / 2044, S = 2 * k, BW = img.offsetWidth, BH = img.offsetHeight;
@@ -1187,9 +1189,9 @@ export default function ScrollStory() {
         ctx.restore();
       };
       let run = 0, away = false;
-      const go = (delay = DELAY) => {
-        const id = ++run, t0 = clock() + delay * 1000;
-        const frame = () => { if (id !== run) return; const t = (clock() - t0) / 1000; (window as any).__ssHeroT = t; render(t); if (t < DUR) requestAnimationFrame(frame); };
+      const go = () => {
+        const id = ++run, t0 = clock() - SKIP * 1000;
+        const frame = () => { if (id !== run) return; const t = (clock() - t0) / 1000; (window as any).__ssHeroT = t; cv.style.opacity = String(clamp((t - SKIP) / 0.2)); render(t); if (t < DUR) requestAnimationFrame(frame); };
         requestAnimationFrame(frame);
       };
       if (!(img instanceof HTMLImageElement) || img.complete) go(); else img.addEventListener("load", () => go(), { once: true });
@@ -1197,7 +1199,7 @@ export default function ScrollStory() {
       onScroll.push(() => {
         const H = hero!.offsetHeight;
         if (scrollY > H * 0.8) away = true;
-        else if (away && scrollY < H * 0.15) { away = false; go(0.1); }
+        else if (away && scrollY < H * 0.15) { away = false; go(); }
       });
     }
 
