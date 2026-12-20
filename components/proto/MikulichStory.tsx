@@ -114,7 +114,86 @@ const paintStroke = (s: Stroke, k: number, F = 0.05) => {
   s.ctx.putImageData(s.img, 0, 0);
 };
 
+/** ролик визитки с кнопкой Play перед визитками; d — десктоп, t — планшет, m — телефон */
+const mountPlayer = (ctx: HTMLElement, mode: "d" | "t" | "m"): (() => void) => {
+  const D = mode === "d", M = mode === "m";
+  const cardsLabel = [...ctx.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => getComputedStyle(p).textTransform === "uppercase");
+  const cardsGroup = cardsLabel?.parentElement;
+  if (!cardsLabel || !cardsGroup) return () => {};
+  const ru = location.pathname.endsWith("-ru");
+  const ASPECT = 2192 / 1600;
+  const group = document.createElement("div");
+  Object.assign(group.style, { alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px" });
+  const box = document.createElement("div");
+  Object.assign(box.style, { position: "relative", alignSelf: "stretch", aspectRatio: String(ASPECT), borderRadius: D ? "24px" : M ? "12px" : "16px", overflow: "hidden", background: "#0a1a1f" });
+  const video = document.createElement("video");
+  Object.assign(video, { muted: true, playsInline: true, preload: "none", poster: P + "cards-poster.webp" });
+  video.setAttribute("aria-label", ru ? "Ролик: визитка Dr. Mikulich" : "Clip: Dr. Mikulich business card");
+  Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block", cursor: "pointer" });
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.setAttribute("aria-label", ru ? "Смотреть ролик" : "Play the clip");
+  btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.03 4.29A1 1 0 0 0 7.5 5.14z" fill="currentColor"/></svg>';
+  // Иван, 20.12: на телефоне, планшете и любом тач-экране наведения нет — Play сразу как в ховере
+  // десктопа: индиго и индиговая тень
+  const HOT = { color: "var(--color-accent, #4f46e5)", boxShadow: "0 16px 44px -8px rgba(79,70,229,.5)" };
+  const CALM = { color: "var(--color-muted, #64748b)", boxShadow: "0 14px 40px -10px rgba(13,18,46,.45)" };
+  const rest = !D || matchMedia("(hover: none)").matches ? HOT : CALM;
+  Object.assign(btn.style, {
+    position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", width: M ? "56px" : "72px", height: M ? "56px" : "72px", borderRadius: "50%",
+    display: "flex", alignItems: "center", justifyContent: "center", padding: "0", cursor: "pointer", zIndex: "2",
+    background: "rgba(255,255,255,.92)", border: "none",
+    ...rest, backdropFilter: "blur(6px)", transition: "opacity .3s, scale .25s, box-shadow .25s, color .2s",
+  });
+  btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") Object.assign(btn.style, HOT, { scale: "1.08" }); });
+  btn.addEventListener("pointerleave", () => Object.assign(btn.style, rest, { scale: "1" }));
+  const showBtn = (on: boolean) => { btn.style.opacity = on ? "1" : "0"; btn.style.pointerEvents = on ? "auto" : "none"; btn.tabIndex = on ? 0 : -1; };
+  const start = () => {
+    if (!video.src) video.src = "/video/case/mikulich-cards.mp4";
+    if (video.ended) video.currentTime = 0;
+    video.play().catch(() => showBtn(true));
+    showBtn(false);
+  };
+  let back = 0;
+  btn.addEventListener("click", start);
+  video.addEventListener("click", () => { if (video.paused) start(); else video.pause(); });
+  video.addEventListener("pause", () => { if (!video.ended) showBtn(true); });
+  // конец (Иван, 16.12): ролик обрезан на круглом знаке, без тёмного хвоста — сразу кадр покоя с Play
+  video.addEventListener("ended", () => { back = window.setTimeout(() => { video.load(); showBtn(true); }, 0); });
+  video.addEventListener("play", () => clearTimeout(back));
+  const nearBy = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { video.preload = "auto"; if (!video.src) video.src = "/video/case/mikulich-cards.mp4"; nearBy.disconnect(); }
+  }, { rootMargin: "100% 0px" });
+  nearBy.observe(box);
+  // Иван, 16.12: светлый финал ролика сливался со страницей — тонкая рамка цвета проекта поверх видео
+  const frame = document.createElement("div");
+  Object.assign(frame.style, { position: "absolute", inset: "0", borderRadius: "inherit", border: "1px solid rgba(120, 147, 168, .45)", pointerEvents: "none", zIndex: "1" });
+  Object.assign(box.style, { boxShadow: "0 12px 32px -12px rgba(120, 147, 168, .35)" });
+  box.append(video, frame, btn);
+  group.append(box);   // Иван, 15.12: подпись над роликом не нужна
+  // телефон и планшет: ролик целиком помещается в окно (под шапкой 56 px)
+  if (!D) Object.assign(box.style, { width: "100%", maxWidth: `calc((100svh - 120px) * ${ASPECT.toFixed(4)})`, alignSelf: "center" });
+  cardsGroup.before(group);
+  return () => { nearBy.disconnect(); clearTimeout(back); video.pause(); video.removeAttribute("src"); group.remove(); };
+};
+
 export default function MikulichStory() {
+  // Иван, 20.12: плеер работает и на телефоне с планшетом; остальные сцены ниже 1280 пока не играют
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let off = () => {};
+    const build = () => {
+      off(); off = () => {};
+      if (innerWidth >= 1280) return;
+      const ctx = [...document.querySelectorAll<HTMLElement>(".figma-page")].find((e) => e.offsetParent && NAMES.context.some((n) => e.innerText.trim().toLowerCase().startsWith(n)));
+      if (ctx) off = mountPlayer(ctx, innerWidth >= 800 ? "t" : "m");
+    };
+    build();
+    const qs = [matchMedia("(min-width: 800px)"), matchMedia("(min-width: 1280px)")];
+    qs.forEach((q) => q.addEventListener("change", build));
+    return () => { qs.forEach((q) => q.removeEventListener("change", build)); off(); };
+  }, []);
+
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (innerWidth < 1280) return;
@@ -586,59 +665,7 @@ export default function MikulichStory() {
     // тёмный знак DM; нажал — визитка, QR, переход к Инстаграму и до конца трейлера (13 с); в конце
     // 0,4 с на последнем кадре и обратно к кадру покоя с Play
     const ctx = find("context");
-    const cardsLabel = ctx && [...ctx.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => getComputedStyle(p).textTransform === "uppercase");
-    const cardsGroup = cardsLabel?.parentElement;
-    if (ctx && cardsLabel && cardsGroup) {
-      const ru = location.pathname.endsWith("-ru");
-      const ASPECT = 2192 / 1600;
-      const group = document.createElement("div");
-      Object.assign(group.style, { alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px" });
-      const box = document.createElement("div");
-      Object.assign(box.style, { position: "relative", alignSelf: "stretch", aspectRatio: String(ASPECT), borderRadius: "24px", overflow: "hidden", background: "#0a1a1f" });
-      const video = document.createElement("video");
-      Object.assign(video, { muted: true, playsInline: true, preload: "none", poster: P + "cards-poster.webp" });
-      video.setAttribute("aria-label", ru ? "Ролик: визитка Dr. Mikulich" : "Clip: Dr. Mikulich business card");
-      Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block", cursor: "pointer" });
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("aria-label", ru ? "Смотреть ролик" : "Play the clip");
-      btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.03 4.29A1 1 0 0 0 7.5 5.14z" fill="currentColor"/></svg>';
-      const btnShadow = "0 14px 40px -10px rgba(13,18,46,.45)";
-      Object.assign(btn.style, {
-        position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", width: "72px", height: "72px", borderRadius: "50%",
-        display: "flex", alignItems: "center", justifyContent: "center", padding: "0", cursor: "pointer", zIndex: "2",
-        background: "rgba(255,255,255,.92)", color: "var(--color-muted, #64748b)", border: "none",
-        boxShadow: btnShadow, backdropFilter: "blur(6px)", transition: "opacity .3s, scale .25s, box-shadow .25s, color .2s",
-      });
-      btn.addEventListener("mouseenter", () => { btn.style.scale = "1.08"; btn.style.color = "var(--color-accent, #4f46e5)"; btn.style.boxShadow = "0 16px 44px -8px rgba(79,70,229,.5)"; });
-      btn.addEventListener("mouseleave", () => { btn.style.scale = "1"; btn.style.color = "var(--color-muted, #64748b)"; btn.style.boxShadow = btnShadow; });
-      const showBtn = (on: boolean) => { btn.style.opacity = on ? "1" : "0"; btn.style.pointerEvents = on ? "auto" : "none"; btn.tabIndex = on ? 0 : -1; };
-      const start = () => {
-        if (!video.src) video.src = "/video/case/mikulich-cards.mp4";
-        if (video.ended) video.currentTime = 0;
-        video.play().catch(() => showBtn(true));
-        showBtn(false);
-      };
-      let back = 0;
-      btn.addEventListener("click", start);
-      video.addEventListener("click", () => { if (video.paused) start(); else video.pause(); });
-      video.addEventListener("pause", () => { if (!video.ended) showBtn(true); });
-      // конец (Иван, 16.12): ролик обрезан на круглом знаке, без тёмного хвоста — сразу кадр покоя с Play
-      video.addEventListener("ended", () => { back = window.setTimeout(() => { video.load(); showBtn(true); }, 0); });
-      video.addEventListener("play", () => clearTimeout(back));
-      const nearBy = new IntersectionObserver((es) => {
-        if (es.some((e) => e.isIntersecting)) { video.preload = "auto"; if (!video.src) video.src = "/video/case/mikulich-cards.mp4"; nearBy.disconnect(); }
-      }, { rootMargin: "100% 0px" });
-      nearBy.observe(box);
-      // Иван, 16.12: светлый финал ролика сливался со страницей — тонкая рамка цвета проекта поверх видео
-      const frame = document.createElement("div");
-      Object.assign(frame.style, { position: "absolute", inset: "0", borderRadius: "inherit", border: "1px solid rgba(120, 147, 168, .45)", pointerEvents: "none", zIndex: "1" });
-      Object.assign(box.style, { boxShadow: "0 12px 32px -12px rgba(120, 147, 168, .35)" });
-      box.append(video, frame, btn);
-      group.append(box);   // Иван, 15.12: подпись над роликом не нужна
-      cardsGroup.before(added(group));
-      cleanups.push(() => { nearBy.disconnect(); clearTimeout(back); video.pause(); video.removeAttribute("src"); });
-    }
+    if (ctx) cleanups.push(mountPlayer(ctx, "d"));
 
     // ── 3. Заключение въезжает справа ────────────────────────────────────
     const concl = find("conclusion");
