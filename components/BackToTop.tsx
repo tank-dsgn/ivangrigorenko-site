@@ -33,12 +33,11 @@ export default function BackToTop({ label = "Back to top" }: { label?: string })
 
   return (
     <>
-      {/* phone and tablet (Ivan, 19.12): 44 px, 16 px from the right and bottom edges; the header there is 56 */}
-      <style>{`@media (max-width: 1279.98px) { :root { --btt-size: 44px; --btt-gap: 16px; --btt-head: 56px; } }`}</style>
       <div
         aria-hidden="true"
+        className="back-to-top-curtain"
         style={{
-          position: "fixed", left: 0, right: 0, top: "var(--btt-head, 80px)", bottom: 0, background: "#fff", zIndex: 48, pointerEvents: "none",
+          position: "fixed", left: 0, right: 0, top: 80, bottom: 0, background: "#fff", zIndex: 48, pointerEvents: "none",
           opacity: curtain === "in" ? 1 : 0,
           transition: curtain === "in" ? "opacity .18s ease-out" : "opacity .45s ease-out",
         }}
@@ -47,11 +46,12 @@ export default function BackToTop({ label = "Back to top" }: { label?: string })
         type="button"
         aria-label={label}
         onClick={go}
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
+        className="back-to-top"
+        onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(true); }}
+        onPointerLeave={() => setHover(false)}
         tabIndex={on ? 0 : -1}
         style={{
-          position: "fixed", right: "var(--btt-gap, 32px)", bottom: "var(--btt-gap, 32px)", zIndex: 60, width: "var(--btt-size, 48px)", height: "var(--btt-size, 48px)", borderRadius: "50%",
+          position: "fixed", right: 32, bottom: 32, zIndex: 60, width: 48, height: 48, borderRadius: "50%",
           display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
           background: "#fff", color: hover ? ACCENT : MUTED, border: `2px solid ${hover ? ACCENT : MUTED}`,
           boxShadow: hover ? "0 10px 28px -6px rgba(79,70,229,.45)" : "0 8px 24px -8px rgba(13,18,46,.25)",
