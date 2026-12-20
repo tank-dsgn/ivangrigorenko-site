@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { glideTo } from "@/components/SmoothScroll";
 
 /**
- * Autotor case, desktop: scenes on the scroll (Ivan, 12.12).
+ * Autotor case: scenes on the scroll (Ivan, 12.12). The bands are desktop only; the
+ * Play button with the trailer works on every size (Ivan, 20.12).
  *
  * 1. "Task description" and "Conclusion" — the two green bands come in from the side
  *    as the page brings them up, as on EazyChange (components/proto/ScrollStory, 0б):
@@ -21,7 +22,7 @@ import { glideTo } from "@/components/SmoothScroll";
  *    3 MB, no sound), loaded only once the page comes near the block.
  *
  * Works over the generated layout (generated/autotor-*), finds the blocks by their
- * headings (EN and RU) or place. Desktop only, off with reduced motion.
+ * headings (EN and RU) or place. All sizes, off with reduced motion.
  */
 const VIDEO = "/video/case/autotor-trailer.mp4";
 const VIDEO_ASPECT = 1600 / 1168;
@@ -32,12 +33,200 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function AutotorScroll() {
-  // the green bands: a ghosted car wheel at the right, from Ivan's Figma
-  // (Animations, node 61:6638, 12.12): 411 × 603, mirrored, 107.5 px below the band's
-  // centre. Tied to the band's right edge (101 px past it, as in the 1280 frame), not to
-  // the centre, so on a wide screen it stays at the edge; 4.5 % opacity, not Figma's 8 %
-  // (Ivan, 12.12: too visible)
+  // each size has its own copy of the page; when the window crosses 800 / 1280 the
+  // scenes are set up again on the copy in sight
   useEffect(() => {
+    let undo: (() => void) | undefined;
+    const setup = () => { undo?.(); const u = [wheels(), scenes()]; undo = () => u.forEach((f) => f?.()); };
+    const mqs = ["(min-width: 800px)", "(min-width: 1280px)"].map((q) => matchMedia(q));
+    mqs.forEach((m) => m.addEventListener("change", setup));
+    setup();
+    return () => { mqs.forEach((m) => m.removeEventListener("change", setup)); undo?.(); };
+  }, []);
+
+  return null;
+}
+
+function scenes(): (() => void) | undefined {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const desk = innerWidth >= 1280;
+    const cleanups: (() => void)[] = [];
+    const vh = () => innerHeight;
+    const sections = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
+    const starts = (s: HTMLElement, ...names: string[]) => {
+      const t = (s.innerText || "").trim().toLowerCase();
+      return names.some((n) => t.startsWith(n));
+    };
+    const loops: (() => void)[] = [];
+    let raf = 0;
+    const tick = () => { raf = 0; loops.forEach((f) => f()); };
+    const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    addEventListener("scroll", req, { passive: true });
+    addEventListener("resize", req, { passive: true });
+    cleanups.push(() => { removeEventListener("scroll", req); removeEventListener("resize", req); cancelAnimationFrame(raf); });
+
+    // ── 1. the green bands come in from the side ──────────────────────────
+    const main = sections[0]?.parentElement;
+    if (main && desk) {
+      const prev = main.style.overflowX;
+      main.style.overflowX = "clip";   // a band off to the side must not widen the page
+      cleanups.push(() => { main.style.overflowX = prev; });
+    }
+    const bands: [HTMLElement | undefined, number][] = [
+      [sections.find((s) => starts(s, "task description", "описание задачи")), -1],
+      [sections.find((s) => starts(s, "conclusion", "заключение")), 1],
+    ];
+    for (const [sec, side] of bands) {
+      if (!sec || !desk) continue;   // the bands ride in on desktop only
+      sec.style.willChange = "translate";
+      let cur = -1, target = 0, last = 0, loop = 0;
+      // the wheel only rides with its band and never turns (Ivan, 16.12: the turning "looks awful")
+      const paint = () => { sec.style.translate = `${side * (1 - io(cur)) * 100}% 0`; };
+      const step = (now: number) => {
+        const dt = Math.min(0.1, (now - last) / 1000); last = now;
+        cur += (target - cur) * (1 - Math.exp(-dt / 0.22));
+        if (Math.abs(target - cur) < 0.001) cur = target;
+        paint();
+        loop = cur === target ? 0 : requestAnimationFrame(step);
+      };
+      loops.push(() => {
+        target = clamp((vh() - sec.getBoundingClientRect().top) / (vh() * 0.6));
+        if (cur < 0) { cur = target; paint(); return; }
+        if (!loop) { last = performance.now(); loop = requestAnimationFrame(step); }
+      });
+      cleanups.push(() => { cancelAnimationFrame(loop); sec.style.translate = ""; sec.style.willChange = ""; });
+    }
+
+    // ── 2. Play over the first key-screens picture → the trailer, full width ──
+    const design = sections.find((s) => starts(s, "key interface screens", "экраны ключевых интерфейсов"));
+    const label = design && [...design.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => getComputedStyle(p).textTransform === "uppercase");
+    const box = label?.nextElementSibling as HTMLElement | null | undefined;
+    if (box) {
+      const ru = location.pathname.endsWith("-ru");
+      if (getComputedStyle(box).position === "static") box.style.position = "relative";
+      // phone/tablet: the picture is the block's own background; it goes into a layer of
+      // its own so it can fade out under the video like the desktop picture
+      let bgLayer: HTMLElement | null = null;
+      if (!box.children.length && box.style.backgroundImage) {
+        bgLayer = document.createElement("div");
+        const { backgroundImage, backgroundSize, backgroundPosition, backgroundRepeat } = box.style;
+        Object.assign(bgLayer.style, { position: "absolute", left: "0", top: "0", width: "100%", aspectRatio: box.style.aspectRatio, backgroundImage, backgroundSize, backgroundPosition, backgroundRepeat });
+        box.style.backgroundImage = "none";
+        box.prepend(bgLayer);
+      }
+      const kids = [...box.children] as HTMLElement[];
+      const h0 = box.style.height;
+      // the grey panel around it: on desktop fixed 880 px and clips, so it grows too;
+      // on phone/tablet the panels take their height from the content
+      const panel = desk ? box.parentElement?.parentElement ?? null : null;
+      const p0 = panel?.style.height ?? "", pH = panel?.offsetHeight ?? 0;
+      let still = box.offsetHeight;                            // the picture's height (676 on desktop)
+      // the video as wide as the grid (1168 → 853 high), but never taller than the window
+      // below the header, so all of it is in sight (Ivan, 12.12)
+      const GAP = desk ? 24 : 12;
+      const head = () => document.querySelector("header")?.getBoundingClientRect().bottom ?? HEAD;
+      const fullH = () => Math.round(Math.min(box.offsetWidth / VIDEO_ASPECT, vh() - Math.max(0, head()) - 2 * GAP));
+
+      const video = document.createElement("video");
+      Object.assign(video, { muted: true, playsInline: true, preload: "none" });
+      video.setAttribute("aria-label", ru ? "Трейлер Autotor.pl: покупка продвижения объявления" : "Autotor.pl trailer: buying a listing promotion");
+      Object.assign(video.style, {
+        position: "absolute", left: "50%", top: "0", translate: "-50% 0", height: "100%", aspectRatio: String(VIDEO_ASPECT), display: "block",
+        borderRadius: desk ? "20px" : "12px", background: "#fff", boxShadow: "0 30px 60px -30px rgba(13,18,46,.25)",
+        cursor: "pointer", opacity: "0", pointerEvents: "none", transition: "opacity .45s ease",
+      });
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", ru ? "Смотреть трейлер" : "Play the trailer");
+      btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.3 4.64A1 1 0 0 0 6.8 5.5z" fill="currentColor"/></svg>';
+      const bs = innerWidth < 800 ? 56 : 72;
+      // phone, tablet and any touch screen have no hover: there the button wears the desktop
+      // hover look at rest, indigo icon and indigo shadow (Ivan, 20.12)
+      const touch = !desk || matchMedia("(hover: none)").matches;
+      const HOT = { color: "var(--color-accent, #4f46e5)", boxShadow: "0 16px 44px -8px rgba(79,70,229,.5)" };
+      const REST = touch ? HOT : { color: "var(--color-muted, #64748b)", boxShadow: "0 14px 40px -10px rgba(13,18,46,.45)" };
+      Object.assign(btn.style, {
+        position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", width: `${bs}px`, height: `${bs}px`, borderRadius: "50%",
+        display: "flex", alignItems: "center", justifyContent: "center", padding: "0", cursor: "pointer", zIndex: "2",
+        background: "rgba(255,255,255,.92)", color: REST.color, border: "none",   // grey like "back to top"; indigo on hover
+        boxShadow: REST.boxShadow, backdropFilter: "blur(6px)",
+        transition: "opacity .3s, scale .25s, box-shadow .25s, color .2s, top .6s cubic-bezier(.2,.7,.2,1)",
+      });
+      if (matchMedia("(hover: hover)").matches) btn.addEventListener("mouseenter", () => { btn.style.scale = "1.08"; Object.assign(btn.style, HOT); });
+      if (matchMedia("(hover: hover)").matches) btn.addEventListener("mouseleave", () => { btn.style.scale = "1"; Object.assign(btn.style, REST); });
+      const showBtn = (on: boolean) => { btn.style.opacity = on ? "1" : "0"; btn.style.pointerEvents = on ? "auto" : "none"; btn.tabIndex = on ? 0 : -1; };
+
+      // the block grows from the picture's height to the video's, smoothly
+      box.style.transition = "height .6s cubic-bezier(.2,.7,.2,1)";
+      if (panel) panel.style.transition = "height .6s cubic-bezier(.2,.7,.2,1)";
+      const grow = () => { box.style.height = `${fullH()}px`; if (panel) panel.style.height = `${pH + fullH() - still}px`; };
+      let opened = false;
+      const open = () => {
+        if (opened) return; opened = true;
+        still = box.offsetHeight;
+        box.style.height = `${still}px`; if (panel) panel.style.height = `${pH}px`;
+        requestAnimationFrame(grow);
+        btn.style.top = `${fullH() / 2}px`;
+        kids.forEach((k) => { k.style.transition = "opacity .35s ease"; k.style.opacity = "0"; });
+        video.style.opacity = "1"; video.style.pointerEvents = "auto";
+        // bring the whole video into the window, just under the header
+        const top = box.getBoundingClientRect().top, h = fullH(), hd = Math.max(0, head());
+        if (top < hd + GAP || top + h > vh() - GAP) glideTo(Math.round(scrollY + top - hd - GAP), 0.7);
+      };
+      const start = () => {
+        if (!video.src) video.src = VIDEO;
+        open();
+        if (video.ended || video.currentTime > video.duration - 0.1) video.currentTime = 0;
+        video.play().catch(() => showBtn(true));
+        showBtn(false);
+      };
+      btn.addEventListener("click", start);
+      video.addEventListener("click", () => { if (video.paused) start(); else video.pause(); });
+      // ends on "Sukces!": it stays there a moment, then the block goes back to the picture with Play
+      let back = 0;
+      const close = () => {
+        opened = false;
+        box.style.height = `${still}px`; if (panel) panel.style.height = `${pH}px`;
+        btn.style.top = `${still / 2}px`;
+        // phone/tablet: once it has shrunk back, the block is fluid again
+        if (!desk) setTimeout(() => { if (!opened) { box.style.height = h0; btn.style.top = "50%"; } }, 650);
+        kids.forEach((k) => (k.style.opacity = "1"));
+        video.style.opacity = "0"; video.style.pointerEvents = "none";
+        showBtn(true);
+      };
+      video.addEventListener("pause", () => { if (!video.ended) showBtn(true); });
+      video.addEventListener("ended", () => { back = window.setTimeout(close, 400); });
+      video.addEventListener("play", () => clearTimeout(back));
+      const onResize = () => { if (opened) { grow(); btn.style.top = `${fullH() / 2}px`; } };
+      addEventListener("resize", onResize);
+
+      // the clip loads only once the page comes near the block
+      const nearBy = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { video.preload = "auto"; if (!video.src) video.src = VIDEO; nearBy.disconnect(); }
+      }, { rootMargin: "100% 0px" });
+      nearBy.observe(box);
+
+      box.append(video, btn);
+      cleanups.push(() => {
+        nearBy.disconnect(); removeEventListener("resize", onResize); clearTimeout(back);
+        video.pause(); video.remove(); btn.remove();
+        if (bgLayer) { box.style.backgroundImage = bgLayer.style.backgroundImage; bgLayer.remove(); }
+        box.style.height = h0; box.style.transition = "";
+        if (panel) { panel.style.height = p0; panel.style.transition = ""; }
+        kids.forEach((k) => { k.style.opacity = ""; k.style.transition = ""; });
+      });
+    }
+
+    req();
+    return () => cleanups.forEach((f) => f());
+}
+/** the green bands: a ghosted car wheel at the right, from Ivan's Figma
+ *  (Animations, node 61:6638, 12.12): 411 × 603, mirrored, 107.5 px below the band's
+ *  centre. Tied to the band's right edge (101 px past it, as in the 1280 frame), not to
+ *  the centre, so on a wide screen it stays at the edge; 4.5 % opacity, not Figma's 8 %
+ *  (Ivan, 12.12: too visible) */
+function wheels(): (() => void) | undefined {
     if (innerWidth < 1280) return;
     const bands = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((s) => {
       const t = (s.innerText || "").trim().toLowerCase();
@@ -65,159 +254,4 @@ export default function AutotorScroll() {
       added.push(wheel);
     }
     return () => added.forEach((w) => w.remove());
-  }, []);
-
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (innerWidth < 1280) return;
-    const cleanups: (() => void)[] = [];
-    const vh = () => innerHeight;
-    const sections = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
-    const starts = (s: HTMLElement, ...names: string[]) => {
-      const t = (s.innerText || "").trim().toLowerCase();
-      return names.some((n) => t.startsWith(n));
-    };
-    const loops: (() => void)[] = [];
-    let raf = 0;
-    const tick = () => { raf = 0; loops.forEach((f) => f()); };
-    const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    addEventListener("scroll", req, { passive: true });
-    addEventListener("resize", req, { passive: true });
-    cleanups.push(() => { removeEventListener("scroll", req); removeEventListener("resize", req); cancelAnimationFrame(raf); });
-
-    // ── 1. the green bands come in from the side ──────────────────────────
-    const main = sections[0]?.parentElement;
-    if (main) {
-      const prev = main.style.overflowX;
-      main.style.overflowX = "clip";   // a band off to the side must not widen the page
-      cleanups.push(() => { main.style.overflowX = prev; });
-    }
-    const bands: [HTMLElement | undefined, number][] = [
-      [sections.find((s) => starts(s, "task description", "описание задачи")), -1],
-      [sections.find((s) => starts(s, "conclusion", "заключение")), 1],
-    ];
-    for (const [sec, side] of bands) {
-      if (!sec) continue;
-      sec.style.willChange = "translate";
-      let cur = -1, target = 0, last = 0, loop = 0;
-      // the wheel only rides with its band and never turns (Ivan, 16.12: the turning "looks awful")
-      const paint = () => { sec.style.translate = `${side * (1 - io(cur)) * 100}% 0`; };
-      const step = (now: number) => {
-        const dt = Math.min(0.1, (now - last) / 1000); last = now;
-        cur += (target - cur) * (1 - Math.exp(-dt / 0.22));
-        if (Math.abs(target - cur) < 0.001) cur = target;
-        paint();
-        loop = cur === target ? 0 : requestAnimationFrame(step);
-      };
-      loops.push(() => {
-        target = clamp((vh() - sec.getBoundingClientRect().top) / (vh() * 0.6));
-        if (cur < 0) { cur = target; paint(); return; }
-        if (!loop) { last = performance.now(); loop = requestAnimationFrame(step); }
-      });
-      cleanups.push(() => { cancelAnimationFrame(loop); sec.style.translate = ""; sec.style.willChange = ""; });
-    }
-
-    // ── 2. Play over the first key-screens picture → the trailer, full width ──
-    const design = sections.find((s) => starts(s, "key interface screens", "экраны ключевых интерфейсов"));
-    const label = design && [...design.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => getComputedStyle(p).textTransform === "uppercase");
-    const box = label?.nextElementSibling as HTMLElement | null | undefined;
-    if (box) {
-      const ru = location.pathname.endsWith("-ru");
-      const kids = [...box.children] as HTMLElement[];
-      if (getComputedStyle(box).position === "static") box.style.position = "relative";
-      const h0 = box.style.height;
-      const panel = box.parentElement?.parentElement ?? null;   // the grey panel around it: fixed 880 px, clips
-      const p0 = panel?.style.height ?? "", pH = panel?.offsetHeight ?? 0;
-      const still = box.offsetHeight;                          // 676: the picture's height
-      // the video as wide as the grid (1168 → 853 high), but never taller than the window
-      // below the header, so all of it is in sight (Ivan, 12.12)
-      const GAP = 24;
-      const fullH = () => Math.round(Math.min(box.offsetWidth / VIDEO_ASPECT, vh() - HEAD - 2 * GAP));
-
-      const video = document.createElement("video");
-      Object.assign(video, { muted: true, playsInline: true, preload: "none" });
-      video.setAttribute("aria-label", ru ? "Трейлер Autotor.pl: покупка продвижения объявления" : "Autotor.pl trailer: buying a listing promotion");
-      Object.assign(video.style, {
-        position: "absolute", left: "50%", top: "0", translate: "-50% 0", height: "100%", aspectRatio: String(VIDEO_ASPECT), display: "block",
-        borderRadius: "20px", background: "#fff", boxShadow: "0 30px 60px -30px rgba(13,18,46,.25)",
-        cursor: "pointer", opacity: "0", pointerEvents: "none", transition: "opacity .45s ease",
-      });
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("aria-label", ru ? "Смотреть трейлер" : "Play the trailer");
-      btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.3 4.64A1 1 0 0 0 6.8 5.5z" fill="currentColor"/></svg>';
-      Object.assign(btn.style, {
-        position: "absolute", left: "50%", top: `${still / 2}px`, translate: "-50% -50%", width: "72px", height: "72px", borderRadius: "50%",
-        display: "flex", alignItems: "center", justifyContent: "center", padding: "0", cursor: "pointer", zIndex: "2",
-        background: "rgba(255,255,255,.92)", color: "var(--color-muted, #64748b)", border: "none",   // grey like "back to top"; indigo on hover
-        boxShadow: "0 14px 40px -10px rgba(13,18,46,.45)", backdropFilter: "blur(6px)",
-        transition: "opacity .3s, scale .25s, box-shadow .25s, color .2s, top .6s cubic-bezier(.2,.7,.2,1)",
-      });
-      btn.addEventListener("mouseenter", () => { btn.style.scale = "1.08"; btn.style.color = "var(--color-accent, #4f46e5)"; btn.style.boxShadow = "0 16px 44px -8px rgba(79,70,229,.5)"; });
-      btn.addEventListener("mouseleave", () => { btn.style.scale = "1"; btn.style.color = "var(--color-muted, #64748b)"; btn.style.boxShadow = "0 14px 40px -10px rgba(13,18,46,.45)"; });
-      const showBtn = (on: boolean) => { btn.style.opacity = on ? "1" : "0"; btn.style.pointerEvents = on ? "auto" : "none"; btn.tabIndex = on ? 0 : -1; };
-
-      // the block grows from the picture's height to the video's, smoothly
-      box.style.transition = "height .6s cubic-bezier(.2,.7,.2,1)";
-      if (panel) panel.style.transition = "height .6s cubic-bezier(.2,.7,.2,1)";
-      const grow = () => { box.style.height = `${fullH()}px`; if (panel) panel.style.height = `${pH + fullH() - still}px`; };
-      let opened = false;
-      const open = () => {
-        if (opened) return; opened = true;
-        box.style.height = `${still}px`; if (panel) panel.style.height = `${pH}px`;
-        requestAnimationFrame(grow);
-        btn.style.top = `${fullH() / 2}px`;
-        kids.forEach((k) => { k.style.transition = "opacity .35s ease"; k.style.opacity = "0"; });
-        video.style.opacity = "1"; video.style.pointerEvents = "auto";
-        // bring the whole video into the window, just under the header
-        const top = box.getBoundingClientRect().top, h = fullH();
-        if (top < HEAD + GAP || top + h > vh() - GAP) glideTo(Math.round(scrollY + top - HEAD - GAP), 0.7);
-      };
-      const start = () => {
-        if (!video.src) video.src = VIDEO;
-        open();
-        if (video.ended || video.currentTime > video.duration - 0.1) video.currentTime = 0;
-        video.play().catch(() => showBtn(true));
-        showBtn(false);
-      };
-      btn.addEventListener("click", start);
-      video.addEventListener("click", () => { if (video.paused) start(); else video.pause(); });
-      // ends on "Sukces!": it stays there a moment, then the block goes back to the picture with Play
-      let back = 0;
-      const close = () => {
-        opened = false;
-        box.style.height = `${still}px`; if (panel) panel.style.height = `${pH}px`;
-        btn.style.top = `${still / 2}px`;
-        kids.forEach((k) => (k.style.opacity = "1"));
-        video.style.opacity = "0"; video.style.pointerEvents = "none";
-        showBtn(true);
-      };
-      video.addEventListener("pause", () => { if (!video.ended) showBtn(true); });
-      video.addEventListener("ended", () => { back = window.setTimeout(close, 400); });
-      video.addEventListener("play", () => clearTimeout(back));
-      const onResize = () => { if (opened) { grow(); btn.style.top = `${fullH() / 2}px`; } };
-      addEventListener("resize", onResize);
-
-      // the clip loads only once the page comes near the block
-      const nearBy = new IntersectionObserver((es) => {
-        if (es.some((e) => e.isIntersecting)) { video.preload = "auto"; if (!video.src) video.src = VIDEO; nearBy.disconnect(); }
-      }, { rootMargin: "100% 0px" });
-      nearBy.observe(box);
-
-      box.append(video, btn);
-      cleanups.push(() => {
-        nearBy.disconnect(); removeEventListener("resize", onResize); clearTimeout(back);
-        video.pause(); video.remove(); btn.remove();
-        box.style.height = h0; box.style.transition = "";
-        if (panel) { panel.style.height = p0; panel.style.transition = ""; }
-        kids.forEach((k) => { k.style.opacity = ""; k.style.transition = ""; });
-      });
-    }
-
-    req();
-    return () => cleanups.forEach((f) => f());
-  }, []);
-
-  return null;
 }
