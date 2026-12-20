@@ -31,7 +31,7 @@ const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3)
  * Иван, 18.12 (видео 2): как можно ближе к десктопу.
  *  - широкая карточка (от 700 px: iPad mini 744, 768 и планшет) — раскладка десктопа: пилюли с подписями слева,
  *    линия с номерами, пунктир пилюля → номер → стрелка → телефон справа;
- *  - узкая (телефон) — название шага сверху по центру телефона, под ним номера на линии слева
+ *  - узкая (телефон) — название шага в плашке над телефоном, под ним номера на линии слева
  *    и телефон справа; от активного номера к телефону дорисовывается пунктир со стрелкой.
  */
 export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx): FlowSteps | undefined {
@@ -119,13 +119,16 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
     return { r, cardBox, pill, base, on, lineL, lineLOn, lineR, arrow, badge, badgeOn };
   });
 
-  // узкая: название шага сверху по центру телефона (Иван, 19.12); старое гаснет, новое загорается
+  // узкая: над телефоном подпись и плашка шириной с него, как активная пилюля на планшете и десктопе
+  // (Иван, 20.12). Плашка одна на все шаги и стоит на месте, меняются только тексты
   const textBox = wide ? null : el("div", { position: "absolute" }, inner);
-  const texts = textBox ? steps.slice(0, N).map((s) => {
-    const t = el("div", { position: "absolute", left: "0", right: "0", top: "0", textAlign: "center", opacity: "0" }, textBox);
-    el("p", { margin: "0", fontSize: "12px", lineHeight: "16px", color: "#64748b", textTransform: "uppercase", letterSpacing: ".02em" }, t, s.title);
-    el("p", { margin: "4px 0 0", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#0f172a", textWrap: "balance" }, t, s.act);
-    return t;
+  const CAPH = 16, CAPGAP = 6;                           // подпись и отступ до плашки
+  const plate = textBox && el("div", { position: "absolute", left: "0", right: "0", top: `${CAPH + CAPGAP}px`, background: "rgba(72,174,255,.09)", boxShadow: `0 0 0 1.5px ${BLUE} inset, 0 18px 40px -22px rgba(0,82,254,.45)` }, textBox);
+  const texts = textBox && plate ? steps.slice(0, N).map((s) => {
+    const cap = el("p", { position: "absolute", left: "0", right: "0", top: "0", margin: "0", textAlign: "center", fontSize: "12px", lineHeight: `${CAPH}px`, color: "#64748b", whiteSpace: "nowrap", opacity: "0" }, textBox, s.title);
+    const p = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 12px", textAlign: "center", lineHeight: "18px", fontWeight: "600", color: "#0f172a", opacity: "0" }, plate);
+    const act = el("span", { textWrap: "balance" }, p, s.act);
+    return { cap, p, act };
   }) : [];
 
   // ── геометрия ──
@@ -179,23 +182,23 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       rail.style.left = `${AX - 1}px`; rail.style.top = `${top}px`; rail.style.height = `${bottom - top}px`;
     } else {
       // место под текст — по самому высокому шагу, а не с запасом на две строки
-      // Иван, 19.12: текст выровнен по телефону — колонка шириной с корпус, прямо над ним.
-      // Размер общий для всех шагов: самый крупный из 16–14 px, при котором всё в одну строку;
-      // не влезло и в 14 — самый крупный, при котором хватает двух строк
-      const acts = texts.map((t) => t.lastElementChild as HTMLElement);
-      const GAPT = 16, MINLINE = 40;                     // до телефона; место под пунктир со стрелкой
+      // Размер текста общий для всех шагов: самый крупный из 14–12 px, при котором хватает двух строк.
+      // Высота плашки — по самому длинному названию, поэтому при смене шагов она не скачет
+      const GAPT = 12, MINLINE = 40, LH = 18;            // до телефона; место под пунктир со стрелкой
       let TEXT = 0, scale = Math.min((IW - BW - MINLINE - GAP) / PW, 0.8);   // слева — колонка номеров BW
       const measure = () => {
         textBox!.style.width = `${PW * scale}px`;
-        const fits = (lines: number) => [16, 15, 14].find((fs) => {
-          acts.forEach((a) => { a.style.fontSize = `${fs}px`; });
-          return acts.every((a) => a.offsetHeight <= lines * 22 + 2);
-        });
-        const size = fits(1) ?? fits(2) ?? 14;
+        const tallest = () => Math.max(...texts.map((t) => t.act.offsetHeight));
+        const size = [14, 13, 12].find((fs) => {
+          texts.forEach((t) => { t.p.style.fontSize = `${fs}px`; });
+          return tallest() <= LH * 2 + 2;
+        }) ?? 12;
         textBox!.dataset.size = String(size);
-        TEXT = Math.max(...texts.map((t) => t.offsetHeight));
+        const h = Math.max(LH * 2, tallest()) + 16;
+        plate!.style.height = `${h}px`; plate!.style.borderRadius = `${h / 2}px`;
+        TEXT = CAPH + CAPGAP + h;
       };
-      // на низком экране телефон мельче, колонка у́же, и текст может занять больше строк — пересчитываем
+      // на низком экране телефон мельче, плашка у́же, и текст может занять больше строк — пересчитываем
       for (let k = 0; k < 4; k++) {
         measure();
         const next = Math.max(0.3, Math.min((IH - TEXT - GAPT) / PH, scale));
@@ -203,8 +206,6 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
         scale = next;
       }
       measure();
-      // короткие прижаты к телефону, отступ до него у всех один
-      texts.forEach((t) => { t.style.top = `${TEXT - t.offsetHeight}px`; });
       const pw = PW * scale, ph = PH * scale;
       fit(TEXT + GAPT + ph);
       const ptop = TEXT + GAPT, phoneLeft = IW - pw;
@@ -256,8 +257,9 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       x.badgeOn.style.opacity = sub(enter, 0.3, 0.8).toFixed(3);   // пройденные номера остаются синими
       const t = texts[i];
       if (t) {
-        t.style.opacity = (sub(enter, 0.5, 1) * (1 - sub(leave, 0, 0.5))).toFixed(3);
-        t.style.transform = `translateY(${((1 - enter) * 14 - leave * 14).toFixed(2)}px)`;
+        const o = (sub(enter, 0.5, 1) * (1 - sub(leave, 0, 0.5))).toFixed(3);
+        const shift = `translateY(${((1 - enter) * 8 - leave * 8).toFixed(2)}px)`;
+        for (const e of [t.cap, t.p]) { e.style.opacity = o; e.style.transform = shift; }
       }
     }
   };
