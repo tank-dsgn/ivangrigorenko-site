@@ -1,7 +1,6 @@
 // Section "content" — generated from Figma.
 // To regenerate: node tools/figma/generate.mjs eazychange-en --sections
 
-import VariantGroup from "@/components/VariantGroup";
 import RelatedCard from "@/components/RelatedCard";
 import Button from "@/components/Button";
 
@@ -12,7 +11,7 @@ export default function Content() {
       <div className="figma-page md:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#ffffff", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", height: "418px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
-          <div style={{ position: "absolute", left: "calc(50% + -625.5px)", top: "-121px", width: "1875.2px", height: "938.06px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
+          <div style={{ position: "absolute", left: "50%", top: "169px", width: "max(1106px, 100%)", aspectRatio: "2044 / 1022", translate: "-50% -50%", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", height: "426px", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.434) 100%)" }} />
           <div style={{ position: "absolute", left: "calc(50% + -88.5px)", top: "80px", width: "178px", height: "178px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7bee8320ba0026d396dc8b914449053405cea1f2.webp)" }} />
           <h1 style={{ position: "absolute", left: "20px", right: "20px", top: "290px", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Crypto Exchange Platform — UX/UI Design, Design System & Brand Evolution`}</h1>
@@ -91,7 +90,7 @@ export default function Content() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "32px 20px 32px 20px", background: "#f9fafc", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "20px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Research & Analysis`}</p>
+              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Personas & User Flows`}</p>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`By identifying key user types and their interaction scenarios, we focused on real user needs and designed an intuitive exchange logic that works equally well for both beginners and experienced traders`}</p>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
@@ -394,7 +393,7 @@ export default function Content() {
                   <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`Styles`}</p>
                 </div>
                 <div style={{ display: "flex", flexDirection: "row", justifyContent: "center", alignItems: "center", padding: "4px 8px 4px 8px", background: "#ffffff", borderRadius: "8px" }}>
-                  <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`komponents`}</p>
+                  <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`Components`}</p>
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "row", gap: "8px", justifyContent: "center", alignItems: "flex-start" }}>
@@ -437,46 +436,13 @@ export default function Content() {
             </div>
           </div>
         </div>
-        <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "20px", alignItems: "center", padding: "32px 20px 32px 20px", background: "#ffffff", overflow: "hidden" }}>
-          <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
-            <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 600, textAlign: "center", color: "#0f172a" }}>{`Let’s connect`}</p>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "15px", lineHeight: "20px", fontWeight: 400, textAlign: "center", color: "#334155" }}>{`Open to new projects and collaborations`}</p>
-            </div>
-            <VariantGroup initial="941:619226" style={{ position: "relative" }}>
-              <div data-variant="941:619226" data-hover-to="941:619228" data-hover-ms="0" style={{ display: "flex", flexDirection: "row", justifyContent: "center", alignItems: "center" }}>
-                <p style={{ fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#4f46e5", whiteSpace: "nowrap" }}>{`Ivan.Grigorenko.dsgn@gmail.com`}</p>
-              </div>
-              <div data-variant="941:619228" data-lazy data-hover-to="941:619228" data-hover-ms="0" style={{ display: "flex", flexDirection: "row", justifyContent: "center", alignItems: "center" }}>
-                <p style={{ fontSize: "16px", lineHeight: "24px", fontWeight: 400, textDecoration: "underline", color: "#4f46e5", whiteSpace: "nowrap" }}>{`Ivan.Grigorenko.dsgn@gmail.com`}</p>
-              </div>
-            </VariantGroup>
-          </div>
-          <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "32px", justifyContent: "center", alignItems: "flex-start" }}>
-            <a href="https://www.behance.net/ivangrigorenko" target="_blank" rel="noopener noreferrer" style={{ width: "24px", height: "24px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
-              <span style={{ position: "absolute", left: "0%", right: "0%", top: "20.83%", bottom: "16.67%" }}>
-                <img src="/a/f0d5d271cd2e42df84ae7de00882f4bb366f26a5.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
-              </span>
-            </a>
-            <a href="https://www.linkedin.com/in/ivan-grigorenko-1382b0156/" target="_blank" rel="noopener noreferrer" style={{ width: "24px", height: "24px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
-              <span style={{ position: "absolute", left: "0%", right: "0%", top: "0%", bottom: "0%" }}>
-                <img src="/a/9e078540bb5edbd54985d9751b1c0c281c8b5949.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
-              </span>
-            </a>
-            <a href="https://dribbble.com/ivangrigorenko" target="_blank" rel="noopener noreferrer" style={{ width: "24px", height: "24px", flexShrink: 0, position: "relative" }}>
-              <span style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0" }}>
-                <img src="/a/c0627244b4e3c62c6d56030769075b04a3317ce2.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
-              </span>
-            </a>
-          </div>
-        </div>
       </div>
       </div>
       {/* Tablet */}
       <div className="figma-page hidden md:block xl:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#ffffff", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", height: "398px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
-          <div style={{ position: "absolute", left: "calc(50% + -626px)", top: "-121px", width: "1875.2px", height: "938.06px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
+          <div style={{ position: "absolute", left: "50%", top: "169px", width: "max(1106px, 100%)", aspectRatio: "2044 / 1022", translate: "-50% -50%", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", height: "426px", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.434) 100%)" }} />
           <div style={{ position: "absolute", left: "calc(50% + -89px)", top: "80px", width: "178px", height: "178px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7bee8320ba0026d396dc8b914449053405cea1f2.webp)" }} />
           <h1 style={{ position: "absolute", left: "49px", right: "47px", bottom: "79px", fontSize: "18px", lineHeight: "28px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Crypto Exchange Platform — UX/UI Design, Design System & Brand Evolution`}</h1>
@@ -586,7 +552,7 @@ export default function Content() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "40px 40px 40px 40px", background: "#f9fafc", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
-              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Research & Analysis`}</p>
+              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, color: "#0f172a" }}>{`Personas & User Flows`}</p>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`By identifying key user types and their interaction scenarios, we focused on real user needs and designed an intuitive exchange logic that works equally well for both beginners and experienced traders`}</p>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
@@ -899,7 +865,7 @@ export default function Content() {
                   <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`Styles`}</p>
                 </div>
                 <div style={{ display: "flex", flexDirection: "row", justifyContent: "center", alignItems: "center", padding: "4px 8px 4px 8px", background: "#ffffff", borderRadius: "8px" }}>
-                  <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`komponents`}</p>
+                  <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600, textTransform: "uppercase", textAlign: "center", color: "#0052fe", whiteSpace: "nowrap" }}>{`Components`}</p>
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "row", gap: "8px", justifyContent: "center", alignItems: "flex-start" }}>
@@ -935,7 +901,8 @@ export default function Content() {
           src="/a/e5e0e3376811f426f5f056a3875d14d360ac8217.webp"
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          loading="eager"
+          fetchPriority="high"
           decoding="async"
           style={{ position: "absolute", left: "calc(50% + -1022px)", top: "calc(50% + -550px)", width: "2044px", height: "1022px", flexShrink: 0, transform: "translateY(var(--parallax, 0px))" }}
         />
