@@ -271,7 +271,7 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
 
 /* «Смотрите также» на телефоне и планшете, все кейсы (Иван, 18.12; RelatedCard):
    телефон — карточки во всю ширину колонки с полями 16 px; от 560 px (768 и т. п.) — по две в ряд;
-   планшет — по две в ряд, сетка резиновая 720 → 920 px, как карточки на главной */
+   планшет — по две в ряд, от 1000 px — по три; сетка резиновая, во всю ширину текста */
 @media (max-width: 799.98px) {
   /* края — по тексту страницы (20 px на телефоне и до 800), Иван 18.12: «отступы не соблюдены» */
   div:has(> div > div > [data-related-card="mobile"]) { padding-left: 20px !important; padding-right: 20px !important; }
@@ -286,6 +286,11 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
   .ds-tags { flex-direction: row !important; }
 }
 @media (min-width: 800px) and (max-width: 1279.98px) {
-  div:has(> div > [data-related-card="tablet"]) { width: 100% !important; max-width: 920px; }
+  div:has(> div > [data-related-card="tablet"]) { width: 100% !important; }
   div:has(> [data-related-card="tablet"]) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100% !important; }
+}
+/* широкий планшет (1024 и т. п.): по три в ряд, как на десктопе, — по две были слишком огромные
+   (Иван, 20.12); края вровень с текстом страницы */
+@media (min-width: 1000px) and (max-width: 1279.98px) {
+  div:has(> [data-related-card="tablet"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
