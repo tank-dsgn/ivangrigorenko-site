@@ -31,7 +31,7 @@ const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3)
  * Иван, 18.12 (видео 2): как можно ближе к десктопу.
  *  - широкая карточка (от 700 px: iPad mini 744, 768 и планшет) — раскладка десктопа: пилюли с подписями слева,
  *    линия с номерами, пунктир пилюля → номер → стрелка → телефон справа;
- *  - узкая (телефон) — название шага сверху по центру карточки, под ним номера на линии слева
+ *  - узкая (телефон) — название шага сверху по центру телефона, под ним номера на линии слева
  *    и телефон справа; от активного номера к телефону дорисовывается пунктир со стрелкой.
  */
 export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx): FlowSteps | undefined {
@@ -119,12 +119,12 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
     return { r, cardBox, pill, base, on, lineL, lineLOn, lineR, arrow, badge, badgeOn };
   });
 
-  // узкая: название шага сверху по центру карточки (Иван, 19.12); старое гаснет, новое загорается
+  // узкая: название шага сверху по центру телефона (Иван, 19.12); старое гаснет, новое загорается
   const textBox = wide ? null : el("div", { position: "absolute" }, inner);
   const texts = textBox ? steps.slice(0, N).map((s) => {
     const t = el("div", { position: "absolute", left: "0", right: "0", top: "0", textAlign: "center", opacity: "0" }, textBox);
     el("p", { margin: "0", fontSize: "12px", lineHeight: "16px", color: "#64748b", textTransform: "uppercase", letterSpacing: ".02em" }, t, s.title);
-    el("p", { margin: "4px 0 0", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#0f172a" }, t, s.act);
+    el("p", { margin: "4px 0 0", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#0f172a", textWrap: "balance" }, t, s.act);
     return t;
   }) : [];
 
@@ -179,27 +179,36 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       rail.style.left = `${AX - 1}px`; rail.style.top = `${top}px`; rail.style.height = `${bottom - top}px`;
     } else {
       // место под текст — по самому высокому шагу, а не с запасом на две строки
-      textBox!.style.width = `${IW}px`;
-      // Одно действие длиннее остальных и переносилось — из-за него у всех шагов был пустой ряд над
-      // телефоном. Размер общий для всех: самый крупный из 16–14 px, при котором всё в одну строку
+      // Иван, 19.12: текст выровнен по телефону — колонка шириной с корпус, прямо над ним.
+      // Размер общий для всех шагов: самый крупный из 16–14 px, при котором всё в одну строку;
+      // не влезло и в 14 — самый крупный, при котором хватает двух строк
       const acts = texts.map((t) => t.lastElementChild as HTMLElement);
-      const size = [16, 15, 14].find((fs) => {
-        acts.forEach((a) => { a.style.fontSize = `${fs}px`; });
-        return acts.every((a) => a.offsetHeight <= 24);
-      });
-      if (!size) acts.forEach((a) => { a.style.fontSize = "16px"; });
-      const TEXT = Math.max(...texts.map((t) => t.offsetHeight)), GAPT = 16;
-      // не влезло и в 14 — две строки; короткие тогда прижаты к телефону, отступ до него у всех один
+      const GAPT = 16, MINLINE = 40;                     // до телефона; место под пунктир со стрелкой
+      let TEXT = 0, scale = Math.min((IW - BW - MINLINE - GAP) / PW, 0.8);   // слева — колонка номеров BW
+      const measure = () => {
+        textBox!.style.width = `${PW * scale}px`;
+        const fits = (lines: number) => [16, 15, 14].find((fs) => {
+          acts.forEach((a) => { a.style.fontSize = `${fs}px`; });
+          return acts.every((a) => a.offsetHeight <= lines * 22 + 2);
+        });
+        const size = fits(1) ?? fits(2) ?? 14;
+        textBox!.dataset.size = String(size);
+        TEXT = Math.max(...texts.map((t) => t.offsetHeight));
+      };
+      // на низком экране телефон мельче, колонка у́же, и текст может занять больше строк — пересчитываем
+      for (let k = 0; k < 4; k++) {
+        measure();
+        const next = Math.max(0.3, Math.min((IH - TEXT - GAPT) / PH, scale));
+        if (Math.abs(next - scale) < 0.001) break;
+        scale = next;
+      }
+      measure();
+      // короткие прижаты к телефону, отступ до него у всех один
       texts.forEach((t) => { t.style.top = `${TEXT - t.offsetHeight}px`; });
-      textBox!.dataset.size = String(size ?? "2 lines");
-      const LINE = BW;                                   // колонка номеров у левого края
-      const MINLINE = 40;                                // место под пунктир со стрелкой
-      const phH = IH - TEXT - GAPT;
-      const scale = Math.max(0.3, Math.min(phH / PH, (IW - LINE - MINLINE - GAP) / PW, 0.8));
       const pw = PW * scale, ph = PH * scale;
       fit(TEXT + GAPT + ph);
       const ptop = TEXT + GAPT, phoneLeft = IW - pw;
-      Object.assign(textBox!.style, { left: "0", top: "0" });
+      Object.assign(textBox!.style, { left: `${phoneLeft}px`, top: "0" });
       phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
       // 01 и 05 — там, где на левом боку корпуса начинается скругление (радиус 62 до масштаба):
       // стрелки приходят в прямой край, а не в угол (Иван, 19.12; вровень с корпусом было слишком растянуто)
