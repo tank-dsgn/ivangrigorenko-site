@@ -7,6 +7,7 @@
  * Анимируются только transform, opacity и clip-path (заливка вертикали).
  */
 
+import { walletTap } from "@/lib/eazychange/tap";
 import { flowSteps, type FlowSteps } from "@/lib/eazychange/flowSteps";
 
 type Ctx = {
@@ -174,7 +175,9 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
   const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
 
+  const tap = layers[1] && walletTap(layers[1].l, 1, ctx.cleanups);
   const draw = (u: number) => {
+    tap?.(u);
     let filled = 0;
     for (let i = 0; i < N - 1; i++) filled += tr(u, i);
     fill.style.clipPath = `inset(0 0 ${((1 - filled / (N - 1)) * 100).toFixed(2)}% 0)`;

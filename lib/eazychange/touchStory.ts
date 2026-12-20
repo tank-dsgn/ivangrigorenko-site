@@ -5,6 +5,7 @@
  * положением страницы, а «Основной поток» — по шагам, каждый доигрывает сам. Анимируются только transform, opacity, clip-path и цвет текста.
  */
 
+import { walletTap } from "@/lib/eazychange/tap";
 import { flowSteps, pinScene, type FlowSteps } from "@/lib/eazychange/flowSteps";
 import { BLUE, SCREENS, STATUS_ICONS, TOPS } from "@/lib/eazychange/flowStage";
 
@@ -232,7 +233,9 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const sine = (t: number) => (1 - Math.cos(Math.PI * clamp(t))) / 2;
   const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
   const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
+  const tap = layers[1] && walletTap(layers[1].l, 1, ctx.cleanups);
   const draw = (u: number) => {
+    tap?.(u);
     let filled = 0;
     for (let i = 0; i < N - 1; i++) filled += tr(u, i);
     fill.style.clipPath = `inset(0 0 ${((1 - filled / (N - 1)) * 100).toFixed(2)}% 0)`;
