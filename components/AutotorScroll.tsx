@@ -141,15 +141,20 @@ function scenes(): (() => void) | undefined {
       btn.setAttribute("aria-label", ru ? "Смотреть трейлер" : "Play the trailer");
       btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.3 4.64A1 1 0 0 0 6.8 5.5z" fill="currentColor"/></svg>';
       const bs = innerWidth < 800 ? 56 : 72;
+      // phone, tablet and any touch screen have no hover: there the button wears the desktop
+      // hover look at rest, indigo icon and indigo shadow (Ivan, 20.12)
+      const touch = !desk || matchMedia("(hover: none)").matches;
+      const HOT = { color: "var(--color-accent, #4f46e5)", boxShadow: "0 16px 44px -8px rgba(79,70,229,.5)" };
+      const REST = touch ? HOT : { color: "var(--color-muted, #64748b)", boxShadow: "0 14px 40px -10px rgba(13,18,46,.45)" };
       Object.assign(btn.style, {
         position: "absolute", left: "50%", top: "50%", translate: "-50% -50%", width: `${bs}px`, height: `${bs}px`, borderRadius: "50%",
         display: "flex", alignItems: "center", justifyContent: "center", padding: "0", cursor: "pointer", zIndex: "2",
-        background: "rgba(255,255,255,.92)", color: "var(--color-muted, #64748b)", border: "none",   // grey like "back to top"; indigo on hover
-        boxShadow: "0 14px 40px -10px rgba(13,18,46,.45)", backdropFilter: "blur(6px)",
+        background: "rgba(255,255,255,.92)", color: REST.color, border: "none",   // grey like "back to top"; indigo on hover
+        boxShadow: REST.boxShadow, backdropFilter: "blur(6px)",
         transition: "opacity .3s, scale .25s, box-shadow .25s, color .2s, top .6s cubic-bezier(.2,.7,.2,1)",
       });
-      if (matchMedia("(hover: hover)").matches) btn.addEventListener("mouseenter", () => { btn.style.scale = "1.08"; btn.style.color = "var(--color-accent, #4f46e5)"; btn.style.boxShadow = "0 16px 44px -8px rgba(79,70,229,.5)"; });
-      if (matchMedia("(hover: hover)").matches) btn.addEventListener("mouseleave", () => { btn.style.scale = "1"; btn.style.color = "var(--color-muted, #64748b)"; btn.style.boxShadow = "0 14px 40px -10px rgba(13,18,46,.45)"; });
+      if (matchMedia("(hover: hover)").matches) btn.addEventListener("mouseenter", () => { btn.style.scale = "1.08"; Object.assign(btn.style, HOT); });
+      if (matchMedia("(hover: hover)").matches) btn.addEventListener("mouseleave", () => { btn.style.scale = "1"; Object.assign(btn.style, REST); });
       const showBtn = (on: boolean) => { btn.style.opacity = on ? "1" : "0"; btn.style.pointerEvents = on ? "auto" : "none"; btn.tabIndex = on ? 0 : -1; };
 
       // the block grows from the picture's height to the video's, smoothly
