@@ -35,6 +35,7 @@ export default function BackToTop({ label = "Back to top" }: { label?: string })
     <>
       <div
         aria-hidden="true"
+        className="back-to-top-curtain"
         style={{
           position: "fixed", left: 0, right: 0, top: 80, bottom: 0, background: "#fff", zIndex: 48, pointerEvents: "none",
           opacity: curtain === "in" ? 1 : 0,
@@ -43,11 +44,11 @@ export default function BackToTop({ label = "Back to top" }: { label?: string })
       />
       <button
         type="button"
-        className="back-to-top"
         aria-label={label}
         onClick={go}
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
+        className="back-to-top"
+        onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(true); }}
+        onPointerLeave={() => setHover(false)}
         tabIndex={on ? 0 : -1}
         style={{
           position: "fixed", right: 32, bottom: 32, zIndex: 60, width: 48, height: 48, borderRadius: "50%",
