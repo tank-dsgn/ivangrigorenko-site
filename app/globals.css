@@ -252,8 +252,8 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
   }
 }
 
-/* Button "back to top" on a phone and a tablet: 48 px, 16 px from the right and bottom edges
-   (Ivan, 18.12). The desktop keeps 32 px. Its position is an inline style, hence !important */
+/* Button "back to top" on a phone and a tablet: 44 px, 16 px from the right and bottom edges
+   (Ivan, 19.12). The desktop keeps 48 px and 32 px. Its box is an inline style, hence !important */
 @media (max-width: 1279.98px) {
-  .back-to-top { right: 16px !important; bottom: 16px !important; }
+  .back-to-top { right: 16px !important; bottom: 16px !important; width: 44px !important; height: 44px !important; }
 }
