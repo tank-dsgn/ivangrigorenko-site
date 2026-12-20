@@ -48,10 +48,10 @@ export default function BackToTop({ label = "Back to top" }: { label?: string })
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         tabIndex={on ? 0 : -1}
-        // телефон и планшет: 48 px, 16 px от правого и нижнего края; десктоп — 32 px (Иван, 18.12)
-        className="right-4 bottom-4 xl:right-8 xl:bottom-8"
+        // телефон и планшет: 44 px, 16 px от правого и нижнего края (Иван, 19.12); десктоп: 48 px и 32 px
+        className="right-4 bottom-4 size-11 xl:right-8 xl:bottom-8 xl:size-12"
         style={{
-          position: "fixed", zIndex: 60, width: 48, height: 48, borderRadius: "50%",
+          position: "fixed", zIndex: 60, borderRadius: "50%",
           display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
           background: "#fff", color: hover ? ACCENT : MUTED, border: `2px solid ${hover ? ACCENT : MUTED}`,
           boxShadow: hover ? "0 10px 28px -6px rgba(79,70,229,.45)" : "0 8px 24px -8px rgba(13,18,46,.25)",
