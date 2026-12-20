@@ -233,7 +233,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const sine = (t: number) => (1 - Math.cos(Math.PI * clamp(t))) / 2;
   const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
   const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
-  const tap = layers[1] && walletTap(layers[1].l, 1, ctx.cleanups);
+  const tap = layers[1] && walletTap(layers[1].l, 1, SCREENS[0], SCREENS[1], ctx.cleanups);
   const draw = (u: number) => {
     tap?.(u);
     let filled = 0;
