@@ -240,6 +240,8 @@ function wheels(): () => void {
         position: "absolute", right: `${-101 * k}px`, top: `calc(50% + ${107.47 * k}px)`, width: `${411 * k}px`, height: `${603 * k}px`,
         translate: "0 -50%", scale: "-1 1", opacity: ".045", pointerEvents: "none", zIndex: "0",
       });
+      // phone (Ivan, 20.12): the wheel stands on the band's bottom edge, half of it past the right edge
+      if (innerWidth < 800) Object.assign(wheel.style, { right: `${(-411 * k) / 2}px`, top: "auto", bottom: "0", translate: "none" });
       const img = document.createElement("img");
       img.src = WHEEL; img.alt = ""; img.decoding = "async";
       Object.assign(img.style, { position: "absolute", left: "0", top: "-5.67%", width: "107.09%", height: "109.88%", maxWidth: "none" });
@@ -251,5 +253,3 @@ function wheels(): () => void {
     }
     return () => added.forEach((w) => w.remove());
 }
-
-
