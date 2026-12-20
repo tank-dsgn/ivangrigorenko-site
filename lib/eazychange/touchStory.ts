@@ -210,7 +210,8 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       const pw = PW * scale, ph = PH * scale;
       fit(TEXT + GAPT + ph);
       const ptop = TEXT + GAPT, phoneLeft = IW - pw;
-      Object.assign(textBox!.style, { left: `${phoneLeft}px`, top: "0" });
+      // плашка с подписью — по центру всей карточки, а не телефона (Иван, 20.12, проба)
+      Object.assign(textBox!.style, { left: `${(IW - pw) / 2}px`, top: "0" });
       phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
       // 01 и 05 — там, где на левом боку корпуса начинается скругление (радиус 62 до масштаба):
       // стрелки приходят в прямой край, а не в угол (Иван, 19.12; вровень с корпусом было слишком растянуто)
