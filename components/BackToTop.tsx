@@ -33,8 +33,8 @@ export default function BackToTop({ label = "Back to top" }: { label?: string })
 
   return (
     <>
-      {/* phone and tablet (Ivan, 18.12): 48 px, 16 px from the right and bottom edges; the header there is 56 */}
-      <style>{`@media (max-width: 1279.98px) { :root { --btt-gap: 16px; --btt-head: 56px; } }`}</style>
+      {/* phone and tablet (Ivan, 19.12): 44 px, 16 px from the right and bottom edges; the header there is 56 */}
+      <style>{`@media (max-width: 1279.98px) { :root { --btt-size: 44px; --btt-gap: 16px; --btt-head: 56px; } }`}</style>
       <div
         aria-hidden="true"
         style={{
@@ -51,7 +51,7 @@ export default function BackToTop({ label = "Back to top" }: { label?: string })
         onMouseLeave={() => setHover(false)}
         tabIndex={on ? 0 : -1}
         style={{
-          position: "fixed", right: "var(--btt-gap, 32px)", bottom: "var(--btt-gap, 32px)", zIndex: 60, width: 48, height: 48, borderRadius: "50%",
+          position: "fixed", right: "var(--btt-gap, 32px)", bottom: "var(--btt-gap, 32px)", zIndex: 60, width: "var(--btt-size, 48px)", height: "var(--btt-size, 48px)", borderRadius: "50%",
           display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
           background: "#fff", color: hover ? ACCENT : MUTED, border: `2px solid ${hover ? ACCENT : MUTED}`,
           boxShadow: hover ? "0 10px 28px -6px rgba(79,70,229,.45)" : "0 8px 24px -8px rgba(13,18,46,.25)",
