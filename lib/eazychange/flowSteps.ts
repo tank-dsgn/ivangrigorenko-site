@@ -203,6 +203,11 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
 export function pinScene({ box, pin, draw, dur, onScroll, cleanups }: { box: HTMLElement; pin: () => number; dur: number } & Pick<Opts, "draw" | "onScroll" | "cleanups">): FlowSteps {
   const mark = document.createElement("div"), room = document.createElement("div");
   mark.style.cssText = room.style.cssText = "flex:none;height:0";
+  // Прилипание кончается вместе с родителем, поэтому запас должен быть в нём последним. Если после box
+  // идут ещё секции, сцена стояла бы до их конца и «Заключение» ложилось поверх последних экранов
+  // (Иван, 19.12) — тогда у сцены свой родитель
+  const own = box.nextElementSibling ? document.createElement("div") : null;
+  if (own) { own.style.cssText = "display:flex;flex-direction:column;flex:none;align-self:stretch;width:100%"; box.before(own); own.append(box); }
   box.before(mark); box.after(room);
   const old = { position: box.style.position, top: box.style.top };
   let STEP = 0;
@@ -216,6 +221,7 @@ export function pinScene({ box, pin, draw, dur, onScroll, cleanups }: { box: HTM
   const player = flowSteps({ track: mark, count: 2, pin, step: () => STEP, tail: () => 0, draw, dur, auto: true, onScroll, cleanups });
   const refit = () => { layout(); player.refit(); };
   addEventListener("resize", refit);
-  cleanups.push(() => { removeEventListener("resize", refit); mark.remove(); room.remove(); Object.assign(box.style, old); });
+  cleanups.push(() => { removeEventListener("resize", refit); mark.remove(); room.remove(); Object.assign(box.style, old);
+    if (own) { own.before(box); own.remove(); } });
   return { ...player, refit };
 }

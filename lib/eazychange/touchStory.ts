@@ -27,8 +27,7 @@ const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3)
 
 /**
  * «Основной поток» на телефоне и планшете. Блок встаёт под шапку и стоит, пока прокрутка ведёт
- * по шагам; экран в телефоне сменяется следующим. «Липкая сцена»: секция sticky внутри высокой
- * дорожки. Один скролл — один шаг, переход доигрывает до конца (lib/eazychange/flowSteps).
+ * по шагам; экран в телефоне сменяется следующим. Вместе с ним стоит вся страница вокруг. Один скролл — один шаг, переход доигрывает до конца (lib/eazychange/flowSteps).
  * Иван, 18.12 (видео 2): как можно ближе к десктопу.
  *  - широкая карточка (от 700 px: iPad mini 744, 768 и планшет) — раскладка десктопа: пилюли с подписями слева,
  *    линия с номерами, пунктир пилюля → номер → стрелка → телефон справа;
@@ -56,7 +55,16 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
 
   const track = el("div", { position: "relative", alignSelf: "stretch", width: "100%" });
   track.setAttribute("data-ss-skip", "");
-  const stage = el("div", { position: "sticky", width: "100%", fontFamily: font }, track);
+  const stage = el("div", { position: "relative", width: "100%", fontFamily: font }, track);
+  // Иван, 19.12: пока блок стоит, вокруг него должны стоять и соседние блоки. Прилипает не сам блок,
+  // а вся страница кейса: запас прокрутки лежит после неё, и внутри запаса на экране не сдвигается ничего
+  // Прилипает содержимое .figma-page, а запас лежит внутри неё же: прилипание кончается вместе с
+  // .figma-page. Если прилепить саму .figma-page, она едет до конца <main> и накрывает «Смотрите также»
+  const page = card.closest<HTMLElement>(".figma-page")?.firstElementChild as HTMLElement | null | undefined;
+  if (!page) return;
+  const mark = el("div", { height: "0" }), room = el("div", { height: "0" });
+  const pageStyle = { position: page.style.position, top: page.style.top };
+  page.before(mark); page.after(room);
   card.style.display = "none"; label.style.display = "none";
   card.after(track);
   const wide = track.offsetWidth >= 700;
@@ -121,7 +129,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   }) : [];
 
   // ── геометрия ──
-  let STEP = 0, pinTop = ctx.head;                       // pinTop — где сцена стоит, пока листаются шаги
+  let STEP = 0, TAIL = 0, pinTop = ctx.head;                       // pinTop — где сцена стоит, пока листаются шаги
   let GAP = wide ? 28 : 12;                            // пилюля → пунктир, стрелка → телефон
   const layout = () => {
     const H = innerHeight - ctx.head, W = track.offsetWidth;
@@ -133,9 +141,9 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
     const fit = (contentH: number) => {
       const boxH = Math.min(maxH, Math.ceil(contentH) + PAD * 2), stageH = CAP + boxH + BOTTOM;
       pinTop = ctx.head + Math.max(0, Math.round((H - stageH) / 2));
-      stage.style.top = `${pinTop}px`;
       stage.style.height = `${stageH}px`;
-      track.style.height = `${stageH + (N - 1) * STEP + Math.round(innerHeight * 0.25)}px`;
+      TAIL = Math.round(innerHeight * 0.25);
+      room.style.height = `${(N - 1) * STEP + TAIL}px`;
       box.style.top = `${CAP}px`; box.style.height = `${boxH}px`;
       inner.style.height = `${boxH - PAD * 2}px`;
     };
@@ -244,13 +252,21 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       }
     }
   };
-  const player = flowSteps({ track, count: N, pin: () => pinTop, step: () => STEP, tail: () => Math.round(innerHeight * 0.25), draw, onScroll: ctx.onScroll, cleanups: ctx.cleanups });
-  const onResize = () => { layout(); player.refit(); };
+  // место страницы, при котором блок встаёт на pinTop
+  const pin = () => Math.round(pinTop - (stage.getBoundingClientRect().top - page.getBoundingClientRect().top));
+  const place = () => { page.style.position = "sticky"; page.style.top = `${pin()}px`; };
+  place();
+  const player = flowSteps({ track: mark, count: N, pin, step: () => STEP, tail: () => TAIL, draw, onScroll: ctx.onScroll, cleanups: ctx.cleanups });
+  const onResize = () => { layout(); place(); player.refit(); };
   addEventListener("resize", onResize);
+  // блоки выше догрузились и сдвинули сцену — место прилипания следует за ней
+  const ro = new ResizeObserver(() => { if (page.style.top !== `${pin()}px`) { place(); player.refit(); } });
+  ro.observe(page);
   document.fonts?.ready.then(() => { if (track.isConnected) onResize(); });   // высота текста — по своему шрифту
   screen.querySelectorAll("img").forEach((im) => (im as HTMLImageElement).decode?.().catch(() => {}));
   ctx.cleanups.push(() => {
     removeEventListener("resize", onResize);
+    ro.disconnect(); mark.remove(); room.remove(); Object.assign(page.style, pageStyle);
     track.remove(); card.style.display = ""; label.style.display = ""; void cap;
     clipped.forEach((e) => { e.style.overflow = ""; });
   });

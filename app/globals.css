@@ -252,10 +252,10 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
   }
 }
 
-/* Кнопка «наверх» на всех страницах (BackToTop, ScrollStory): на телефоне и планшете 48 px
-   с отступом 16 px от правого и нижнего края (Иван, 18.12); занавес — под шапкой 56 px */
+/* Кнопка «наверх» на всех страницах (BackToTop, ScrollStory): на телефоне и планшете 44 px
+   с отступом 16 px от правого и нижнего края (Иван, 18.12 и 19.12); занавес — под шапкой 56 px */
 @media (max-width: 1279.98px) {
-  .back-to-top { right: 16px !important; bottom: 16px !important; }
+  .back-to-top { right: 16px !important; bottom: 16px !important; width: 44px !important; height: 44px !important; }
   .back-to-top-curtain { top: 56px !important; }
 }
 
