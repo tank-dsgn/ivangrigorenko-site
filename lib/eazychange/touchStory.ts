@@ -126,7 +126,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const plate = textBox && el("div", { position: "absolute", left: "0", right: "0", top: `${CAPH + CAPGAP}px`, background: "rgba(72,174,255,.09)", boxShadow: `0 0 0 1.5px ${BLUE} inset, 0 18px 40px -22px rgba(0,82,254,.45)` }, textBox);
   const texts = textBox && plate ? steps.slice(0, N).map((s) => {
     const cap = el("p", { position: "absolute", left: "0", right: "0", top: "0", margin: "0", textAlign: "center", fontSize: "12px", lineHeight: `${CAPH}px`, color: "#64748b", whiteSpace: "nowrap", opacity: "0" }, textBox, s.title);
-    const p = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 12px", textAlign: "center", lineHeight: "18px", fontWeight: "600", color: "#0f172a", opacity: "0" }, plate);
+    const p = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 12px", textAlign: "center", lineHeight: "16px", fontWeight: "600", color: "#0f172a", opacity: "0" }, plate);
     const act = el("span", { textWrap: "balance" }, p, s.act);
     return { cap, p, act };
   }) : [];
@@ -182,17 +182,17 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       rail.style.left = `${AX - 1}px`; rail.style.top = `${top}px`; rail.style.height = `${bottom - top}px`;
     } else {
       // место под текст — по самому высокому шагу, а не с запасом на две строки
-      // Размер текста общий для всех шагов: самый крупный из 14–12 px, при котором хватает двух строк.
+      // Размер текста общий для всех шагов: 12 px (Иван, 20.12: меньше), 11 — если не хватает двух строк.
       // Высота плашки — по самому длинному названию, поэтому при смене шагов она не скачет
-      const GAPT = 12, MINLINE = 40, LH = 18;            // до телефона; место под пунктир со стрелкой
+      const GAPT = 20, MINLINE = 40, LH = 16;            // до телефона; место под пунктир со стрелкой
       let TEXT = 0, scale = Math.min((IW - BW - MINLINE - GAP) / PW, 0.8);   // слева — колонка номеров BW
       const measure = () => {
         textBox!.style.width = `${PW * scale}px`;
         const tallest = () => Math.max(...texts.map((t) => t.act.offsetHeight));
-        const size = [14, 13, 12].find((fs) => {
+        const size = [12, 11].find((fs) => {
           texts.forEach((t) => { t.p.style.fontSize = `${fs}px`; });
           return tallest() <= LH * 2 + 2;
-        }) ?? 12;
+        }) ?? 11;
         textBox!.dataset.size = String(size);
         const h = Math.max(LH * 2, tallest()) + 16;
         plate!.style.height = `${h}px`; plate!.style.borderRadius = `${h / 2}px`;
