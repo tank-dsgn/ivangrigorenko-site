@@ -227,8 +227,6 @@ function scenes(): (() => void) | undefined {
  *  the centre, so on a wide screen it stays at the edge; 4.5 % opacity, not Figma's 8 %
  *  (Ivan, 12.12: too visible) */
 function wheels(): () => void {
-    // phone/tablet (17.12): the same wheel, scaled with the window (1280 → 1), not under 0.5
-    const k = Math.min(1, Math.max(0.5, innerWidth / 1280));
     const bands = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((s) => {
       const t = (s.innerText || "").trim().toLowerCase();
       return s.offsetParent && ["task description", "описание задачи", "conclusion", "заключение"].some((n) => t.startsWith(n));
@@ -242,11 +240,12 @@ function wheels(): () => void {
       const wheel = document.createElement("div");
       wheel.setAttribute("aria-hidden", "true");
       Object.assign(wheel.style, {
-        position: "absolute", right: `${-101 * k}px`, top: `calc(50% + ${107.47 * k}px)`, width: `${411 * k}px`, height: `${603 * k}px`,
+        position: "absolute", right: "-101px", top: "calc(50% + 107.47px)", width: "411px", height: "603px",
         translate: "0 -50%", scale: "-1 1", opacity: ".045", pointerEvents: "none", zIndex: "0",
       });
-      // phone (Ivan, 20.12): the wheel stands on the band's bottom edge, half of it past the right edge
-      if (innerWidth < 800) Object.assign(wheel.style, { right: `${(-411 * k) / 2}px`, top: "auto", bottom: "0", translate: "none" });
+      // phone and tablet (Ivan, 20–21.12): the wheel is as tall as the band, half of it past the
+      // right edge; it follows the band's height as the window changes (375 → 768 → 1024 → 1279)
+      if (innerWidth < 1280) Object.assign(wheel.style, { right: "0", top: "0", height: "100%", width: "auto", aspectRatio: "411 / 603", translate: "50% 0" });
       const img = document.createElement("img");
       img.src = WHEEL; img.alt = ""; img.decoding = "async";
       Object.assign(img.style, { position: "absolute", left: "0", top: "-5.67%", width: "107.09%", height: "109.88%", maxWidth: "none" });
