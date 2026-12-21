@@ -1,12 +1,12 @@
 /*
  * EazyChange на телефоне и планшете (< 1280, 17.12): те сцены десктопа, которым на узком
  * экране нужна своя раскладка. Правило Ивана: никакая анимация не держит прокрутку,
- * на тач-экранах прокрутка нативная — события не перехватываются: сцены идут за
- * положением страницы, а «Основной поток» — по шагам, каждый доигрывает сам. Анимируются только transform, opacity, clip-path и цвет текста.
+ * на тач-экранах прокрутка нативная. Исключение (Иван, 20.12) — сцены по шагам, «Основной поток» и
+ * обложка «Финальных экранов»: пока такая сцена стоит, один свайп — ровно один шаг. Анимируются только transform, opacity, clip-path и цвет текста.
  */
 
 import { walletTap } from "@/lib/eazychange/tap";
-import { flowSteps, pinScene, type FlowSteps } from "@/lib/eazychange/flowSteps";
+import { flowSteps, pinScene, stableHeight, type FlowSteps } from "@/lib/eazychange/flowSteps";
 import { BLUE, SCREENS, STATUS_ICONS, TOPS } from "@/lib/eazychange/flowStage";
 
 type Ctx = {
@@ -136,9 +136,9 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   let STEP = 0, TAIL = 0, pinTop = ctx.head;                       // pinTop — где сцена стоит, пока листаются шаги
   let GAP = wide ? 28 : 12;                            // пилюля → пунктир, стрелка → телефон
   const layout = () => {
-    const H = innerHeight - ctx.head, W = track.offsetWidth;
+    const VH = stableHeight(), H = VH - ctx.head, W = track.offsetWidth;
     const PAD = wide ? 32 : 16, CAP = 16 + 16 + 8, BOTTOM = 16;
-    STEP = Math.round(innerHeight * 0.6);
+    STEP = Math.round(VH * 0.6);
     const maxH = H - CAP - BOTTOM;
     // Иван, 19.12: карточка — по содержимому, а не на весь экран (сверху и снизу оставалась пустота).
     // Сцена стоит посередине между шапкой и низом окна
@@ -146,7 +146,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       const boxH = Math.min(maxH, Math.ceil(contentH) + PAD * 2), stageH = CAP + boxH + BOTTOM;
       pinTop = ctx.head + Math.max(0, Math.round((H - stageH) / 2));
       stage.style.height = `${stageH}px`;
-      TAIL = Math.round(innerHeight * 0.25);
+      TAIL = Math.round(VH * 0.25);
       room.style.height = `${(N - 1) * STEP + TAIL}px`;
       box.style.top = `${CAP}px`; box.style.height = `${boxH}px`;
       inner.style.height = `${boxH - PAD * 2}px`;
