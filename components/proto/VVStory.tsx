@@ -353,8 +353,11 @@ export default function VVStory() {
     // Внахлёст: следующая секция наезжает поверх сыгранной сцены, пока та ещё стоит
     const pinScene = (sc: Scene, screens: number, over = 0.55) => {
       const sec = sc.sec;
-      // телефон боком, длинная секция: выше экрана не залипает — играет по положению на экране
-      if (TOUCH && sec.offsetHeight > vh() - HEAD - 8) { sc.scrub = true; return; }
+      // телефон, планшет (Иван, 21.12): отступы сцен — как у остальных секций (32/40 px), без растяжки
+      // на экран. Поэтому секция не залипает, если она заметно ниже экрана (иначе под ней пусто) или
+      // выше экрана — сцена играет по положению секции на экране. Залипает только та, что почти во весь экран
+      const room = vh() - HEAD, h0 = sec.offsetHeight;
+      if (TOUCH && (h0 > room - 8 || h0 < room * 0.85)) { sc.scrub = true; return; }
       // телефон, планшет: секция ниже экрана — пока стоит, растянута на весь экран под шапкой,
       // содержимое посередине (иначе под ней пустая полоса страницы)
       if (TOUCH) {
@@ -383,7 +386,11 @@ export default function VVStory() {
       const li = slowEls.indexOf(sec); if (li >= 0) slowEls.splice(li, 1);
     };
     // сцена по скроллу доигрывает, когда секция встала (высокая — когда её низ дошёл до низа окна)
-    const scrubEnd = (sec: HTMLElement) => Math.min(HEAD, vh() - sec.offsetHeight);
+    // десктоп: доигрывает, когда секция встала; телефон, планшет: когда секция посередине экрана
+    // под шапкой (высокая — когда её низ дошёл до низа окна)
+    const scrubEnd = (sec: HTMLElement) => TOUCH
+      ? Math.round(sec.offsetHeight <= vh() - HEAD ? HEAD + (vh() - HEAD - sec.offsetHeight) / 2 : vh() - sec.offsetHeight)
+      : Math.min(HEAD, vh() - sec.offsetHeight);
     let prevY = scrollY, wheelDir = 1, exitBusy = 0;
     // вверх: сцена разобралась целиком (и текст, и фон) — секция сама уезжает вниз, к предыдущей
     let exitRaf = 0;
@@ -667,7 +674,7 @@ export default function VVStory() {
           if (!sphere) { pic.style.visibility = ""; return; }
           // светлая тема и тёмная — одно и то же движение (Иван, 11.12): набор выходит из купола,
           // фронт света расходится из центра; у тёмной вместе с фронтом идёт фиолетовый фон секции
-          const tl = END, td = cl((p - 0.25) / 0.622) * END, kd = td / END;   // запас до тёмной такой же, как после неё (Иван, 12.12)
+          const tl = END, td = (TOUCH ? cl((p - 0.55) / 0.45) : cl((p - 0.25) / 0.622)) * END, kd = td / END;   // запас до тёмной такой же, как после неё (Иван, 12.12)
           const flat = tl >= END && td <= 0;
           pic.style.visibility = flat ? "" : "hidden";      // развернулся — снова сама картинка, она резче
           if (td > 0) pic.style.visibility = "";            // под тёмным фронтом остаётся светлый набор
