@@ -66,9 +66,12 @@ export default function RelatedCard({
       <div
         className={`${window_} w-full self-stretch ${size === "tablet" ? "rounded-2xl" : "rounded-xl"}`}
         style={{ ...frameRest, aspectRatio: `${W0} / ${H0}` }}
+        data-fly-window
       >
         <CardImage image={{ ...image, style: toShares(image.style, W0, H0) }} />
       </div>
+      {/* a tap opens the case with the same flight as on desktop (Ivan, 21.12) */}
+      <CardFly href={href} />
       <p className={`${text} text-[12px] leading-4`}>{label}</p>
     </Link>
   );
