@@ -6,13 +6,14 @@
  * идёт по времени. Поэтому застрять посередине нельзя, где бы страница ни остановилась.
  *
  * Сцена стоит (sticky), и место внутри её дорожки глазу не видно. Этим и пользуемся:
- *  - палец: прокрутка нативная, ничего не перехватывается. Сдвинул на TRIGGER px — шаг; сколько бы
- *    инерция ни проехала, шаг один, а когда страница встала, место незаметно ставится на этот шаг.
- *    Взмах, который унёс страницу за блок, не держим — она уезжает дальше;
+ *  - палец (Иван, 20.12, с телефона: «один свайп — один экран, дальше не должно ехать»): пока сцена
+ *    стоит, свайп не прокручивает страницу, а листает ровно один шаг — инерции взяться неоткуда.
+ *    На крайнем шаге свайп наружу нативный, страница едет дальше. Инерция, с которой подъехали к
+ *    сцене, гаснет в её запасе. Во всех остальных местах страницы прокрутка нативная;
  *  - колесо и тачпад (Lenis): пока сцена стоит, движение колеса — это команда «следующий» или
  *    «предыдущий». Хвост того же жеста (инерция тачпада) гасится. Крутят без остановки — шаги идут
  *    один за другим, а после последнего страница едет дальше;
- *  - клавиши и полоса прокрутки — как палец.
+ *  - клавиши и полоса прокрутки: сдвинули на TRIGGER px — шаг, потом место незаметно ставится на него.
  */
 import { glideTo, jumpTo, scrollTarget } from "@/components/SmoothScroll";
 
@@ -49,6 +50,16 @@ export type FlowSteps = {
   refit: () => void;
 };
 
+/** Высота окна, которая не меняется, когда на телефоне прячется и выезжает строка адреса: иначе
+ *  сцена пересчитывалась бы посреди прокрутки и дёргалась */
+export function stableHeight() {
+  const e = document.createElement("div");
+  e.style.cssText = "position:fixed;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.append(e);
+  const h = e.offsetHeight; e.remove();
+  return h || innerHeight;
+}
+
 export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto = false, onScroll, cleanups }: Opts): FlowSteps {
   const LAST = count - 1;
   const first = () => Math.round(track.getBoundingClientRect().top + scrollY - pin());
@@ -72,52 +83,118 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
   };
   draw(shown);
 
-  // ── палец, клавиши, полоса прокрутки ──
+  // ── клавиши, полоса прокрутки (и начало движения колеса) ──
   // from — откуда начался жест; inside — сцена уже стояла; base — с какого шага
-  type Gesture = { kind: "touch" | "other" | "wheel"; from: number; inside: boolean; base: number };
-  let g: Gesture | null = null, down = false, idle = 0, run = 0, prevY = scrollY, quiet = false;
+  type Gesture = { kind: "other" | "wheel"; from: number; inside: boolean; base: number };
+  let g: Gesture | null = null, down = false, idle = 0, run = 0, prevY = scrollY, quiet = NaN;
   const begin = (kind: Gesture["kind"], from: number) => {
     const at = (from - first()) / step();
     g = { kind, from, inside: at >= -0.01 && at <= uEnd() + 0.01, base: cur };
   };
+  /** поставить страницу внутри запаса: сцена стоит, сдвиг не виден */
+  const shift = (y: number) => { if (Math.abs(y - scrollY) < 2) return; quiet = y; jumpTo(y); prevY = scrollY; };
+
+  // ── палец ──
+  // spot — место шага: у крайних это самый край запаса, чтобы свайп наружу сразу вёз страницу;
+  // park — середина запаса: здесь пережидаем инерцию и переход, отсюда до обоих краёв далеко
+  const edgeY = () => first() + LAST * step() + tail();
+  const spot = (k: number) => (k === LAST ? edgeY() : rest(k));
+  const park = () => Math.round((first() + edgeY()) / 2);
+  const inRoom = (y = scrollY) => y > first() + 1 && y < edgeY() - 1;
+  const busy = () => shown !== cur;
+  type Touch = { x: number; y: number; base: number; inside: boolean; mode: "" | "step" | "native"; done: boolean };
+  let t: Touch | null = null, finger = false, fling = false, within = inRoom();   // finger — последним двигал палец
   const settle = () => {
     if (down) return;
     g = null;
+    if (finger) {
+      if (inRoom() && busy()) { arm(); return; }
+      fling = false;
+      if (inRoom()) shift(spot(cur));
+      return;
+    }
     const at = u();
     if ((auto ? at < 0 : at <= 0) || at >= uEnd() || (cur === LAST && at >= LAST)) return;
-    const y = rest(cur);
-    if (Math.abs(y - scrollY) < 2) return;
-    quiet = true; jumpTo(y); prevY = scrollY;             // сцена стоит — сдвиг не виден
+    shift(rest(cur));
   };
   const arm = () => { clearTimeout(idle); idle = window.setTimeout(settle, IDLE); };
-  const onTouch = (e: TouchEvent) => {
-    down = e.touches.length > 0;
-    if (e.type === "touchstart" && e.touches.length === 1) {
-      // коснулись, пока страница ещё катилась по запасу: переход доигран — сразу ставим на место шага,
-      // иначе новый свайп ушёл бы в запас впустую
-      const at = u();
-      if (shown === cur && at > 0 && at < uEnd() && !(cur === LAST && at >= LAST) && Math.abs(rest(cur) - scrollY) > 2) {
-        quiet = true; jumpTo(rest(cur)); prevY = scrollY;
-      }
-      begin("touch", scrollY);
-    }
-    if (!down) arm();
+  const onStart = (e: TouchEvent) => {
+    down = true; fling = false;
+    if (e.touches.length !== 1) { t = null; return; }     // два пальца — масштаб, не трогаем
+    const y = scrollY, f = e.touches[0];
+    const inside = y >= first() - 1 && y <= edgeY() + 1 && (visualViewport?.scale ?? 1) < 1.01
+      && document.documentElement.style.overflow !== "hidden";          // открыт просмотр картинки (holdPage)
+    t = { x: f.clientX, y: f.clientY, base: cur, inside, mode: "", done: false };
+    finger = true; g = null;
+    if (inside && inRoom()) { within = true; shift(busy() ? park() : spot(cur)); }
   };
-  addEventListener("touchstart", onTouch, { passive: true });
-  addEventListener("touchend", onTouch, { passive: true });
-  addEventListener("touchcancel", onTouch, { passive: true });
+  const onMove = (e: TouchEvent) => {
+    if (!t?.inside || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - t.x, dy = t.y - e.touches[0].clientY;   // dy > 0 — вперёд
+    if (!t.mode) {
+      if (!dx && !dy) return;
+      const out = dy > 0 ? cur === LAST : cur === 0;
+      // наружу — только когда сцена доиграла
+      t.mode = Math.abs(dx) > Math.abs(dy) * 1.2 || (out && !busy()) ? "native" : "step";
+    }
+    if (t.mode !== "step") return;
+    if (e.cancelable) e.preventDefault();
+    if (!t.done && Math.abs(dy) > TRIGGER) { t.done = true; go(t.base + Math.sign(dy)); }
+  };
+  const onEnd = (e: TouchEvent) => {
+    down = e.touches.length > 0;
+    if (down) return;
+    const f = e.changedTouches[0];
+    fling = !t || !f || Math.hypot(f.clientX - t.x, f.clientY - t.y) > 6;     // тап страницу не катит
+    if (t?.mode === "step") shift(busy() ? park() : spot(cur));
+    t = null; arm();
+  };
+  addEventListener("touchstart", onStart, { passive: true });
+  addEventListener("touchend", onEnd, { passive: true });
+  addEventListener("touchcancel", onEnd, { passive: true });
+  // слушатель, который может остановить прокрутку, висит только рядом со сценой: в остальных местах
+  // браузер катит страницу, никого не спрашивая
+  let near = false;
+  const watch = () => {
+    const y = scrollY, want = y > first() - innerHeight && y < edgeY() + innerHeight;
+    if (want === near) return;
+    near = want;
+    if (near) addEventListener("touchmove", onMove, { passive: false }); else removeEventListener("touchmove", onMove);
+  };
+  watch();
+  /** страницу везёт палец или его инерция; true — разобрались здесь */
+  const byFinger = (y: number, from: number) => {
+    if (!finger || (!down && !fling)) return false;
+    arm();
+    if (!inRoom(y)) {
+      const over = y - edgeY(), px = y - first(), far = auto ? innerHeight * 0.5 : 0;
+      within = false;
+      if (px <= -far) go(0, px < -innerHeight); else if (over >= far) go(LAST, over > innerHeight);
+      return true;
+    }
+    if (!within) {                                       // въехали: сцена встаёт на ближнем шаге, двухшаговая — сразу играет
+      within = true;
+      const above = from < park();
+      go(above === auto ? LAST : 0);
+    }
+    if (!down) shift(park());                            // инерция гаснет здесь, наружу не выносит
+    return true;
+  };
 
   onScroll.push(() => {
+    watch();
     const y = scrollY, dy = y - prevY, from = prevY; prevY = y;
-    if (quiet) { quiet = false; if (Math.abs(y - rest(cur)) < 2) return; }
+    if (Math.abs(y - quiet) < 2) { quiet = NaN; return; }
+    quiet = NaN;
     if (!dy) return;
+    if (byFinger(y, from)) return;
+    finger = false;
     const at = u();
     if (auto) {
       run = Math.sign(dy) === Math.sign(run) ? run + dy : dy;
       if (!g) begin("other", from);
-      // колесо подъезжает к месту с замедлением — играть начинаем чуть раньше полной остановки;
-      // палец — только когда сцена уже стоит
-      const near = g!.kind === "touch" ? 0 : innerHeight * 0.06, px = at * step(), over = px - uEnd() * step();
+      // колесо подъезжает к месту с замедлением — играть начинаем чуть раньше полной остановки
+      const near = innerHeight * 0.06, px = at * step(), over = px - uEnd() * step();
       const moved = Math.abs(run) >= (g!.kind === "wheel" ? 1 : TRIGGER);
       if (px < -innerHeight * 0.5) go(0, px < -innerHeight);
       else if (over > innerHeight * 0.5) go(LAST, over > innerHeight * 1.5);
@@ -160,6 +237,7 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
     const fresh = s !== dir || (ready && push) || (ready && held > MAX_HOLD && a >= peak * 0.6);
     peak = Math.max(peak, a);
     size = gap > 120 ? a : size * 0.7 + a * 0.3; evt = now; dir = s;
+    finger = false;
     if (!g || g.kind !== "wheel") begin("wheel", scrollY);
     arm();
     const y = scrollTarget(), top = first(), end = top + LAST * step(), edge = end + tail();   // end…edge — запас, сцена в нём ещё стоит
@@ -189,10 +267,11 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
 
   cleanups.push(() => {
     cancelAnimationFrame(raf); clearTimeout(idle);
-    removeEventListener("touchstart", onTouch); removeEventListener("touchend", onTouch); removeEventListener("touchcancel", onTouch);
+    removeEventListener("touchstart", onStart); removeEventListener("touchmove", onMove);
+    removeEventListener("touchend", onEnd); removeEventListener("touchcancel", onEnd);
   });
   arm();
-  return { wheel, first, refit: () => { draw(shown); arm(); } };
+  return { wheel, first, refit: () => { draw(shown); watch(); arm(); } };
 }
 
 /**
@@ -212,8 +291,8 @@ export function pinScene({ box, pin, draw, dur, onScroll, cleanups }: { box: HTM
   const old = { position: box.style.position, top: box.style.top };
   let STEP = 0;
   const layout = () => {
-    // палец не перехватываем, поэтому запас большой: и резкий взмах не увозит страницу, пока сцена играет
-    STEP = Math.round(navigator.maxTouchPoints > 0 ? Math.max(1600, innerHeight * 1.6) : innerHeight * 0.9);
+    // запас большой: в нём гаснет инерция резкого взмаха, с которой подъехали
+    STEP = Math.round(navigator.maxTouchPoints > 0 ? Math.max(1600, stableHeight() * 1.6) : innerHeight * 0.9);
     box.style.position = "sticky"; box.style.top = `${pin()}px`;
     room.style.height = `${STEP}px`;
   };
