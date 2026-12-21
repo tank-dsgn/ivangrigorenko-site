@@ -232,11 +232,20 @@ function wheels(): () => void {
       return s.offsetParent && ["task description", "описание задачи", "conclusion", "заключение"].some((n) => t.startsWith(n));
     });
     const added: HTMLElement[] = [];
+    const undoPad: (() => void)[] = [];
     for (const sec of bands) {
       const band = sec.firstElementChild as HTMLElement | null;
       if (!band) continue;
       if (getComputedStyle(band).position === "static") band.style.position = "relative";
       band.style.overflow = "hidden";
+      // phone and tablet (Ivan, 21.12): more air above and below the text — 32 px at 375,
+      // 56 at 768, 72 at 1024, fluid in between (the side paddings stay as in Figma)
+      const pad0 = [band.style.paddingTop, band.style.paddingBottom];
+      if (innerWidth < 1280) {
+        const v = innerWidth < 800 ? "max(32px, calc(32px + (100vw - 375px) * 24 / 393))" : "calc(56px + (100vw - 768px) / 16)";
+        band.style.paddingTop = band.style.paddingBottom = v;
+      }
+      undoPad.push(() => { [band.style.paddingTop, band.style.paddingBottom] = pad0; });
       const wheel = document.createElement("div");
       wheel.setAttribute("aria-hidden", "true");
       Object.assign(wheel.style, {
@@ -255,5 +264,5 @@ function wheels(): () => void {
       [...band.children].forEach((c) => { if (c !== wheel && getComputedStyle(c as HTMLElement).position === "static") (c as HTMLElement).style.position = "relative"; });
       added.push(wheel);
     }
-    return () => added.forEach((w) => w.remove());
+    return () => { added.forEach((w) => w.remove()); undoPad.forEach((f) => f()); };
 }
