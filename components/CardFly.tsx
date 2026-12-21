@@ -7,7 +7,7 @@ import { isCase, motionOk, openFromCard } from "@/lib/caseMotion";
 /**
  * A card in "See also" at the end of a case opens the next case with the same flight
  * into the picture as a card on the projects page (lib/caseMotion, CardMotion).
- * Ivan, 12.12. Same limits: desktop with a mouse, no reduced motion, and only the
+ * Ivan, 12.12; phone and tablet cards too since 21.12 (tap). No reduced motion, and only the
  * cases that have the flight (isCase); otherwise the link simply opens the case.
  */
 export default function CardFly({ href }: { href: string }) {
