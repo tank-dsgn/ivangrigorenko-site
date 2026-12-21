@@ -101,7 +101,10 @@ function setup(mode: Mode): () => void {
       if (touch) {
         // телефон и планшет: высота как в Figma (406 / 454), дальше растёт с шириной 16:9,
         // но не выше экрана. svh — чтобы высота не прыгала с адресной строкой
-        box.style.height = `min(calc(100svh - ${HEAD}px), max(406px, 56.25vw))`;
+        // Иван, 21.12: на телефоне видео мельче, в кадр влезает больше; OSTRAL ролика — по центру
+        box.style.height = mode === "m"
+          ? "clamp(300px, 80vw, 450px)"
+          : `min(calc(100svh - ${HEAD}px), max(406px, 56.25vw))`;
       } else {
         box.style.height = `calc(100vh - ${HEAD}px)`;
         box.style.paddingBottom = "64px";   // подпись у нижнего края, ниже строки HUD из трейлера
@@ -117,8 +120,7 @@ function setup(mode: Mode): () => void {
       const still = touch && saveData;
       if (!still) video.src = VIDEO;
       video.setAttribute("aria-hidden", "true");
-      // на узком экране кадр сдвинут вправо: в окне и надпись OSTRAL, и лицо героини
-      const pos = mode === "m" ? "60% 45%" : "50% 40%";
+      const pos = mode === "m" ? "50% 45%" : "50% 40%";
       Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, pointerEvents: "none" });
       bg.after(video);
       const flash = document.createElement("div");
@@ -204,12 +206,15 @@ function setup(mode: Mode): () => void {
       const prevBg = bg ? { l: bg.style.left, r: bg.style.right, w: bg.style.width } : null;
       const fit = () => {
         if (!bg) return;
-        if (mode === "m") {
+        if (touch) {
           // телефон: в Figma деталь за правым краем. Чертёж ~2,2 ширины экрана (и не ниже
-          // полосы), круглая деталь — у правого края, наполовину в кадре
+          // полосы), круглая деталь — у правого края, наполовину в кадре.
+          // Иван, 21.12: на 768 деталь огромная, на 1024 хорошо. Чертёж не шире 825 px (как на 375),
+          // но не уже 1,1 ширины полосы (как на 1024): деталь ~290–390 px, рисунка в кадре больше
           const sw = box.offsetWidth, sh = box.offsetHeight;
-          const w = Math.max(sw * 2.2, sh * (2432 / 1744) * 1.02);
-          Object.assign(bg.style, { width: `${w}px`, right: "auto", left: `${sw * 0.84 - FX * w}px` });
+          const at = mode === "m" ? 0.84 : 0.8;
+          const w = Math.max(Math.min(sw * 2.2, 825), sw * 1.1, sh * (2432 / 1744) * 1.02);
+          Object.assign(bg.style, { width: `${w}px`, right: "auto", left: `${sw * at - FX * w}px` });
         }
         const W = bg.offsetWidth, H = bg.offsetHeight, L = bg.offsetLeft, T = bg.offsetTop, R = FR * W;
         cx = L + FX * W; cy = T + FY * H;
@@ -271,14 +276,14 @@ function setup(mode: Mode): () => void {
       // sticky не работает внутри overflow: hidden
       const prevOv = wrap.style.overflow; wrap.style.overflow = "visible";
       // Иван, 15.12: текст оторван от экранов — отступ под текстом 80 → 24, над подписью 56 → 32
-      const GAP_TOP = touch ? 0 : 32;
+      const GAP_TOP = touch ? 24 : 32;
       const prevPad = intro.style.paddingBottom; if (!touch) intro.style.paddingBottom = "24px";
 
       const stage = document.createElement("div");
       const pin = document.createElement("div");
       const track = document.createElement("div");
       Object.assign(stage.style, { position: "relative", background: "#fdfdff" });
-      Object.assign(pin.style, { position: "sticky", top: `${HEAD}px`, overflow: "hidden", display: "flex", alignItems: touch ? "center" : "flex-start", paddingTop: `${GAP_TOP}px`, boxSizing: "border-box" });
+      Object.assign(pin.style, { position: "sticky", top: `${HEAD}px`, overflow: "hidden", display: "flex", alignItems: "flex-start", paddingTop: `${GAP_TOP}px`, boxSizing: "border-box" });
       Object.assign(track.style, { display: "flex", alignItems: "flex-start", willChange: "transform" });
       stage.appendChild(pin); pin.appendChild(track);
       intro.after(stage);
@@ -305,14 +310,26 @@ function setup(mode: Mode): () => void {
       // телефон и планшет: карточка шире (88 / 72 %), высота сцены по svh — адресная строка
       // не дёргает её; пересчёт только при смене ширины
       const FRAC = mode === "m" ? 0.88 : mode === "t" ? 0.72 : 0.62;
-      let itemW = 0, gap = 0, travel = 0, lastW = 0;
+      // Иван, 21.12: на тач-экранах сцена не на весь экран, а по ленте (без пустот над и под ней);
+      // встаёт посередине экрана
+      let itemW = 0, gap = 0, travel = 0, lastW = 0, pinTop = HEAD;
       const layout = () => {
         if (touch && innerWidth === lastW) return;
         lastW = innerWidth;
-        if (touch) pin.style.height = `calc(100svh - ${HEAD}px)`;
-        else pin.style.height = `${vh() - HEAD}px`;
-        const H = pin.offsetHeight;
-        const frameH = Math.min(H - GAP_TOP - 56 - 40, (innerWidth * FRAC) * 1024 / 1440);
+        let H: number, frameH: number;
+        if (touch) {
+          const avail = document.documentElement.clientHeight - HEAD;
+          const capH = mode === "m" ? 16 + 12 : 20 + 20;
+          frameH = Math.min(avail - GAP_TOP * 2 - capH - 24, (innerWidth * FRAC) * 1024 / 1440);
+          H = Math.round(frameH + capH + GAP_TOP * 2);
+          pinTop = HEAD + Math.max(0, Math.round((avail - H) / 2));
+          pin.style.height = `${H}px`;
+          pin.style.top = `${pinTop}px`;
+        } else {
+          pin.style.height = `${vh() - HEAD}px`;
+          H = pin.offsetHeight;
+          frameH = Math.min(H - GAP_TOP - 56 - 40, (innerWidth * FRAC) * 1024 / 1440);
+        }
         itemW = Math.round(frameH * 1440 / 1024);
         gap = Math.round(touch ? Math.max(16, innerWidth * 0.04) : Math.max(48, innerWidth * 0.04));
         travel = (items.length - 1) * (itemW + gap);
@@ -326,7 +343,7 @@ function setup(mode: Mode): () => void {
 
       let x = 0, vel = 0, lastT = performance.now(), lastX = 0, loop = 0;
       const render = () => {
-        const p = clamp((HEAD - stage.getBoundingClientRect().top) / Math.max(1, travel));
+        const p = clamp((pinTop - stage.getBoundingClientRect().top) / Math.max(1, travel));
         x = -p * travel;
         track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
         const now = performance.now(), dt = Math.max(1, now - lastT) / 1000;
