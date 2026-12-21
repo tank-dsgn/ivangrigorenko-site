@@ -270,12 +270,17 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
 }
 
 /* «Смотрите также» на телефоне и планшете, все кейсы (Иван, 18.12; RelatedCard):
-   телефон — карточки во всю ширину колонки с полями 16 px; от 560 px (768 и т. п.) — по две в ряд;
+   телефон — одна в ряд, по центру; от 560 px (768 и т. п.) — по две в ряд;
    планшет — по две в ряд, от 1000 px — по три; сетка резиновая, во всю ширину текста */
 @media (max-width: 799.98px) {
   /* края — по тексту страницы (20 px на телефоне и до 800), Иван 18.12: «отступы не соблюдены» */
   div:has(> div > div > [data-related-card="mobile"]) { padding-left: 20px !important; padding-right: 20px !important; }
   div:has(> [data-related-card="mobile"]) { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 24px 16px; }
+}
+/* телефон: карточка чуть меньше колонки и по центру, под заголовком — во всю ширину была слишком
+   большой (Иван, 20.12) */
+@media (max-width: 559.98px) {
+  [data-related-card="mobile"] { width: min(84%, 300px) !important; justify-self: center; }
 }
 @media (min-width: 560px) and (max-width: 799.98px) {
   div:has(> [data-related-card="mobile"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
