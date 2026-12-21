@@ -13,12 +13,13 @@ import { useEffect } from "react";
  * keep their places from the 1440 frame: the left one to the left edge, the two right ones
  * to the right edge.
  *
- * Phone and tablet (18.12): the same ride-in and leaves; the leaves shrink with the window
- * (to 45 % at most), so they stay a background and don't cover the text. Rebuilt when the
- * window crosses a breakpoint and another band (phone / tablet / desktop) is on screen.
+ * Phone and tablet (Ivan, 21.12): one leaf at each side, upright, from the band's top to its
+ * bottom, half past the edge; at most a third of the width each, so the text stays clear.
+ * Rebuilt when the width changes.
  */
 const BG = "linear-gradient(-3.588586deg, rgba(28, 79, 28, 0.6) 34.023%, rgba(91, 224, 91, 0.6) 123.5%), linear-gradient(90deg, #000 0%, #000 100%)";
 const PALM = "/a/pot-bg/palm.webp";
+const PALM_RATIO = 838 / 1024;          // the picture's height to width
 const FRAME = 1440;
 // box (left, top, w, h) in the 1440 frame; the picture inside (w, h) turned by deg
 const LEAVES = [
@@ -39,7 +40,6 @@ export default function PotBands() {
     let built: HTMLElement[] = [];
     const setup = () => {
     const pages = visible();
-    const k = Math.max(0.45, Math.min(1, window.innerWidth / FRAME));
 
     for (const [re, side] of NAMES) {
       const sec = pages.find((p) => re.test((p.innerText || "").trim()));
@@ -57,20 +57,38 @@ export default function PotBands() {
       for (const l of LEAVES) {
         const box = document.createElement("div");
         Object.assign(box.style, {
-          position: "absolute", top: `${l.top * k}px`, width: `${l.w * k}px`, height: `${l.h * k}px`,
+          position: "absolute", top: `${l.top}px`, width: `${l.w}px`, height: `${l.h}px`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          [l.side]: `${(l.side === "left" ? l.left : FRAME - l.left - l.w) * k}px`,
+          [l.side]: `${l.side === "left" ? l.left : FRAME - l.left - l.w}px`,
         });
         const img = document.createElement("img");
         img.src = PALM; img.alt = ""; img.decoding = "async"; img.draggable = false;
         Object.assign(img.style, {
-          flex: "none", width: `${l.iw * k}px`, height: `${l.ih * k}px`, maxWidth: "none",
+          flex: "none", width: `${l.iw}px`, height: `${l.ih}px`, maxWidth: "none",
           objectFit: "cover", opacity: "0.1", transform: `rotate(${l.deg}deg)`,
         });
         box.append(img);
         deco.append(box);
       }
       band.prepend(deco);
+      // desktop: as drawn. Phone and tablet: one leaf at each side, turned upright and as tall
+      // as the band, so it runs from top to bottom; half of it past the edge, at most a third of
+      // the width visible, so the text in the middle stays clear
+      if (window.innerWidth < 1280) {
+        const W = band.offsetWidth, H = band.offsetHeight;
+        const lw = H * 1.12, lh = lw * PALM_RATIO;      // the picture before turning; upright it is lh wide
+        const show = Math.min(lh * 0.55, W * 0.33);
+        deco.replaceChildren(...(["left", "right"] as const).map((side) => {
+          const img = document.createElement("img");
+          img.src = PALM; img.alt = ""; img.decoding = "async"; img.draggable = false;
+          Object.assign(img.style, {
+            position: "absolute", top: `${(H - lh) / 2}px`, width: `${lw}px`, height: `${lh}px`, maxWidth: "none",
+            [side]: `${show - (lw + lh) / 2}px`,            // the turned leaf's outer part goes past the edge
+            opacity: "0.1", transform: side === "left" ? "rotate(90deg)" : "rotate(-90deg) scaleY(-1)",
+          });
+          return img;
+        }));
+      }
       // the text stays above the leaves
       const kids = [...band.children].filter((c) => c !== deco) as HTMLElement[];
       kids.forEach((k) => { if (!k.style.position) k.style.position = "relative"; });
@@ -114,12 +132,12 @@ export default function PotBands() {
     };
     setup();
     // another layout on screen (phone ↔ tablet ↔ desktop): build again for it
-    let timer = 0;
+    let timer = 0, w0 = window.innerWidth;
     const onResize = () => {
       clearTimeout(timer);
       timer = window.setTimeout(() => {
-        const now = visible();
-        if (built.every((b) => now.includes(b)) && built.length) return;
+        if (window.innerWidth === w0) return;          // the mobile address bar: height only
+        w0 = window.innerWidth;
         cleanups.forEach((f) => f()); cleanups = []; built = [];
         setup();
       }, 150);

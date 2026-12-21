@@ -14,7 +14,7 @@ import { useEffect } from "react";
  * Screens (public/a/pot-scenarios): 1 and 2 from the Figma frames, 3 and 4 from the Pot prototype.
  *
  * Tablet (800–1279, 18.12): the same row, the gap to the phone narrower, the row scaled to the
- * card's width and the window's height. Phone (<800): the row doesn't fit, so the scenarios
+ * card's width and the window's height; from 640 (768, Ivan 21.12) the phone layout uses it too. Below 640: the row doesn't fit, so the scenarios
  * become a stepper over the phone — four numbered dots joined by the same dotted lines, the
  * active scenario's name under them, the phone below, as large as the window allows. The page
  * scrolls natively all the time: the block only sticks under the header (position: sticky).
@@ -57,7 +57,7 @@ export default function PotScenarios() {
     const cleanups: (() => void)[] = [];
     const vh = () => window.innerHeight;
     const desk = window.innerWidth >= 1280;
-    const phoneLayout = window.innerWidth < 800;
+    const phoneLayout = window.innerWidth < 640;   // 768 has room for the desktop row (Ivan, 21.12)
     const HEAD = desk ? 80 : 56;
 
     // ancestors with overflow:hidden break sticky: the same cut with clip
