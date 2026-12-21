@@ -4,8 +4,8 @@ import { useEffect } from "react";
 import { glideTo } from "@/components/SmoothScroll";
 
 /**
- * Autotor case: scenes on the scroll (Ivan, 12.12). The bands are desktop only; the
- * Play button with the trailer works on every size (Ivan, 20.12).
+ * Autotor case: scenes on the scroll (Ivan, 12.12; phone and tablet since 17.12 — the
+ * scroll stays native, nothing here holds it).
  *
  * 1. "Task description" and "Conclusion" — the two green bands come in from the side
  *    as the page brings them up, as on EazyChange (components/proto/ScrollStory, 0б):
@@ -67,7 +67,7 @@ function scenes(): (() => void) | undefined {
 
     // ── 1. the green bands come in from the side ──────────────────────────
     const main = sections[0]?.parentElement;
-    if (main && desk) {
+    if (main) {
       const prev = main.style.overflowX;
       main.style.overflowX = "clip";   // a band off to the side must not widen the page
       cleanups.push(() => { main.style.overflowX = prev; });
@@ -77,7 +77,7 @@ function scenes(): (() => void) | undefined {
       [sections.find((s) => starts(s, "conclusion", "заключение")), 1],
     ];
     for (const [sec, side] of bands) {
-      if (!sec || !desk) continue;   // the bands ride in on desktop only
+      if (!sec) continue;
       sec.style.willChange = "translate";
       let cur = -1, target = 0, last = 0, loop = 0;
       // the wheel only rides with its band and never turns (Ivan, 16.12: the turning "looks awful")
@@ -226,24 +226,35 @@ function scenes(): (() => void) | undefined {
  *  centre. Tied to the band's right edge (101 px past it, as in the 1280 frame), not to
  *  the centre, so on a wide screen it stays at the edge; 4.5 % opacity, not Figma's 8 %
  *  (Ivan, 12.12: too visible) */
-function wheels(): (() => void) | undefined {
-    if (innerWidth < 1280) return;
+function wheels(): () => void {
     const bands = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((s) => {
       const t = (s.innerText || "").trim().toLowerCase();
       return s.offsetParent && ["task description", "описание задачи", "conclusion", "заключение"].some((n) => t.startsWith(n));
     });
     const added: HTMLElement[] = [];
+    const undoPad: (() => void)[] = [];
     for (const sec of bands) {
       const band = sec.firstElementChild as HTMLElement | null;
       if (!band) continue;
       if (getComputedStyle(band).position === "static") band.style.position = "relative";
       band.style.overflow = "hidden";
+      // phone and tablet (Ivan, 21.12): more air above and below the text — 32 px at 375,
+      // 56 at 768, 72 at 1024, fluid in between (the side paddings stay as in Figma)
+      const pad0 = [band.style.paddingTop, band.style.paddingBottom];
+      if (innerWidth < 1280) {
+        const v = innerWidth < 800 ? "max(32px, calc(32px + (100vw - 375px) * 24 / 393))" : "calc(56px + (100vw - 768px) / 16)";
+        band.style.paddingTop = band.style.paddingBottom = v;
+      }
+      undoPad.push(() => { [band.style.paddingTop, band.style.paddingBottom] = pad0; });
       const wheel = document.createElement("div");
       wheel.setAttribute("aria-hidden", "true");
       Object.assign(wheel.style, {
         position: "absolute", right: "-101px", top: "calc(50% + 107.47px)", width: "411px", height: "603px",
         translate: "0 -50%", scale: "-1 1", opacity: ".045", pointerEvents: "none", zIndex: "0",
       });
+      // phone and tablet (Ivan, 20–21.12): the wheel is as tall as the band, half of it past the
+      // right edge; it follows the band's height as the window changes (375 → 768 → 1024 → 1279)
+      if (innerWidth < 1280) Object.assign(wheel.style, { right: "0", top: "0", height: "100%", width: "auto", aspectRatio: "411 / 603", translate: "50% 0" });
       const img = document.createElement("img");
       img.src = WHEEL; img.alt = ""; img.decoding = "async";
       Object.assign(img.style, { position: "absolute", left: "0", top: "-5.67%", width: "107.09%", height: "109.88%", maxWidth: "none" });
@@ -253,5 +264,5 @@ function wheels(): (() => void) | undefined {
       [...band.children].forEach((c) => { if (c !== wheel && getComputedStyle(c as HTMLElement).position === "static") (c as HTMLElement).style.position = "relative"; });
       added.push(wheel);
     }
-    return () => added.forEach((w) => w.remove());
+    return () => { added.forEach((w) => w.remove()); undoPad.forEach((f) => f()); };
 }
