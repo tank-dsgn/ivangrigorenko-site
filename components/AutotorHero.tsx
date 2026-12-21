@@ -34,7 +34,7 @@ import { useEffect } from "react";
  * the trailer's light "Przyspiesz sprzedaż" screen fitted onto the laptop picture
  * pixel for pixel, transparent around the screen.
  *
- * Desktop only. Waits for the card → case flight to land. Reduced motion: the
+ * All sizes (phone and tablet since 17.12). Waits for the card → case flight to land. Reduced motion: the
  * light screen at once.
  */
 const LIGHT = "/a/autotor-hero-light.webp";
@@ -59,18 +59,51 @@ const TITLE_IN = { clipPath: "inset(0 0 -20% 0)", transform: "translateY(0)" };
 
 type Side = "R" | "L";   // R: the light theme comes in from the right; L: from the left
 
+// Phone and tablet (17.12): their Figma hero is one wider picture (1384 × 798) with the
+// AUTOTOR word baked in; the laptop sits in it at x 114, y 27, 1150 px wide (found by
+// matching the desktop laptop picture against it). The wipe runs over that laptop.
+const M_W = 1384, M_H = 798, M_X = 114, M_Y = 27, M_LW = 1150;
+const visible = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].find((e) => e.offsetParent);
+
 export default function AutotorHero() {
   useEffect(() => {
-    const shot = document.querySelector<HTMLElement>("[data-hero-shot]");
-    const title = document.querySelector<HTMLElement>("[data-hero-title]");
+    // each size has its own hero in the page; when the window crosses 800 / 1280 the
+    // hero is set up again on the one in sight, then without the wipe (end state)
+    let undo: (() => void) | undefined;
+    let first = true;
+    const setup = () => { undo?.(); undo = init(first); first = false; };
+    const mqs = ["(min-width: 800px)", "(min-width: 1280px)"].map((q) => matchMedia(q));
+    mqs.forEach((m) => m.addEventListener("change", setup));
+    setup();
+    return () => { mqs.forEach((m) => m.removeEventListener("change", setup)); undo?.(); };
+  }, []);
+
+  // until the script takes over, the title waits hidden; if the script never comes,
+  // it shows up by itself after 4 s
+  return (
+    <style>{`@media (prefers-reduced-motion: no-preference) {
+  [data-hero-title] { clip-path: inset(0 0 100% 0); animation: autotor-title-late 0s 4s forwards; }
+}
+@keyframes autotor-title-late { to { clip-path: none; } }`}</style>
+  );
+}
+
+function init(arrival: boolean): (() => void) | undefined {
+    const shot = visible("[data-hero-shot]");
+    const title = visible("[data-hero-title]") ?? null;
     const dark = shot?.querySelector("img");
     if (!shot || !dark) return;
-    if (!window.matchMedia("(min-width: 1280px)").matches) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // where the laptop picture lies in the hero box, in % of it
+    const pct = (v: string, d: number) => (v ? parseFloat(v) : d);
+    const L = pct(dark.style.left, 0), T = pct(dark.style.top, 0), PW = pct(dark.style.width, 100), PH = pct(dark.style.height, 100);
+    const wide = shot.dataset.heroShot === "m";
     const box = {
-      position: "absolute", left: dark.style.left || "0%", top: dark.style.top || "0%",
-      width: dark.style.width || "100%", height: dark.style.height || "100%", pointerEvents: "none",
+      position: "absolute", pointerEvents: "none",
+      ...(wide
+        ? { left: `${L + (PW * M_X) / M_W}%`, top: `${T + (PH * M_Y) / M_H}%`, width: `${(PW * M_LW) / M_W}%`, height: `${(PH * M_LW * IH) / IW / M_H}%` }
+        : { left: `${L}%`, top: `${T}%`, width: `${PW}%`, height: `${PH}%` }),
     };
     const light = document.createElement("img");
     light.src = LIGHT; light.alt = ""; light.setAttribute("aria-hidden", "true"); light.decoding = "async";
@@ -78,11 +111,11 @@ export default function AutotorHero() {
     const wrap = document.createElement("div");      // holds the light screen, cut along the edge
     wrap.append(light);
 
-    if (still) {
+    if (still || !arrival) {
       Object.assign(wrap.style, box);
       shot.append(wrap);
       if (title) Object.assign(title.style, { animation: "none", clipPath: "none" });
-      return () => { wrap.remove(); if (title) title.style.animation = ""; };
+      return () => { wrap.remove(); if (title) Object.assign(title.style, { animation: "", clipPath: "" }); };
     }
 
     // the title: out of sight until the wipe, then it rises out of its mask
@@ -223,14 +256,4 @@ export default function AutotorHero() {
       screen.remove();
       if (title) Object.assign(title.style, { animation: "", clipPath: "", transform: "", translate: "", opacity: "" });
     };
-  }, []);
-
-  // until the script takes over, the title waits hidden on desktop; if the script never
-  // comes, it shows up by itself after 4 s
-  return (
-    <style>{`@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
-  [data-hero-title] { clip-path: inset(0 0 100% 0); animation: autotor-title-late 0s 4s forwards; }
-}
-@keyframes autotor-title-late { to { clip-path: none; } }`}</style>
-  );
 }
