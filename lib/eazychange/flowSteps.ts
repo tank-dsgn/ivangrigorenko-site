@@ -6,10 +6,7 @@
  * идёт по времени. Поэтому застрять посередине нельзя, где бы страница ни остановилась.
  *
  * Сцена стоит (sticky), и место внутри её дорожки глазу не видно. Этим и пользуемся:
- *  - палец (Иван, 20.12, с телефона: «один свайп — один экран, дальше не должно ехать»): пока сцена
- *    стоит, свайп не прокручивает страницу, а листает ровно один шаг — инерции взяться неоткуда.
- *    На крайнем шаге свайп наружу нативный, страница едет дальше. Инерция, с которой подъехали к
- *    сцене, гаснет в её запасе. Во всех остальных местах страницы прокрутка нативная;
+ *  - палец — один свайп, один шаг: страница на сцене стоит, см. «Тач-экраны» ниже;
  *  - колесо и тачпад (Lenis): пока сцена стоит, движение колеса — это команда «следующий» или
  *    «предыдущий». Хвост того же жеста (инерция тачпада) гасится. Крутят без остановки — шаги идут
  *    один за другим, а после последнего страница едет дальше;
@@ -22,6 +19,18 @@ const TRIGGER = 24;        // палец: столько px — уже шаг
 const MIN_HOLD = 450;      // колесо: раньше этого следующий шаг не начнётся, мс
 const MAX_HOLD = 1100;     // колесо крутят непрерывно: столько держится шаг, мс
 const IDLE = 140;          // столько без прокрутки — страница встала, мс
+/*
+ * Тач-экраны (Иван, 21.12, три записи экрана с iPhone): пока страница едет, iPhone забирает каждое
+ * новое касание себе и сайту его не показывает — за 20 секунд листания сайт получил одно касание.
+ * Поэтому шаги нельзя ловить, пока страница катится. Как только страница доезжает до сцены, прокрутка
+ * выключается (overflow: hidden — это гасит и инерцию), страница стоит, и каждое касание доходит
+ * до кода: свайп — ровно один шаг. После крайнего шага свайп наружу включает прокрутку обратно
+ * и сам отвозит страницу на полэкрана дальше.
+ */
+// Ноутбук с сенсорным экраном остаётся на колесе: главный указатель у него — мышь
+export const SNAP = () => navigator.maxTouchPoints > 0 && (innerWidth < 1280 || matchMedia("(pointer: coarse)").matches);
+/** запаса у сцены на тач-экране нет: она стоит, потому что стоит страница */
+export const SNAP_STEP = 1;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
@@ -62,6 +71,7 @@ export function stableHeight() {
 
 export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto = false, onScroll, cleanups }: Opts): FlowSteps {
   const LAST = count - 1;
+  const snap = SNAP();
   const first = () => Math.round(track.getBoundingClientRect().top + scrollY - pin());
   const rest = (k: number) => first() + k * step();
   const u = () => (scrollY - first()) / step();
@@ -96,7 +106,7 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
 
   // ── палец ──
   // spot — место шага: у крайних это самый край запаса, чтобы свайп наружу сразу вёз страницу;
-  // park — середина запаса: здесь пережидаем инерцию и переход, отсюда до обоих краёв далеко
+  // park — середина запаса: по ней видно, с какой стороны въехали
   const edgeY = () => first() + LAST * step() + tail();
   const spot = (k: number) => (k === LAST ? edgeY() : rest(k));
   const park = () => Math.round((first() + edgeY()) / 2);
@@ -105,12 +115,14 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
   type Touch = { x: number; y: number; base: number; inside: boolean; mode: "" | "step" | "native"; done: boolean };
   let t: Touch | null = null, finger = false, fling = false, within = inRoom();   // finger — последним двигал палец
   const settle = () => {
-    if (down) return;
+    if (down || snap) return;
     g = null;
     if (finger) {
-      if (inRoom() && busy()) { arm(); return; }
+      // сцена стоит и на самом краю запаса: шаг сменили, не прокручивая, — место тоже надо поправить
+      const zone = scrollY >= first() - 1 && scrollY <= edgeY() + 1;
+      if (zone && busy()) { arm(); return; }
       fling = false;
-      if (inRoom()) shift(spot(cur));
+      if (zone) shift(spot(cur));
       return;
     }
     const at = u();
@@ -126,7 +138,7 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
       && document.documentElement.style.overflow !== "hidden";          // открыт просмотр картинки (holdPage)
     t = { x: f.clientX, y: f.clientY, base: cur, inside, mode: "", done: false };
     finger = true; g = null;
-    if (inside && inRoom()) { within = true; shift(busy() ? park() : spot(cur)); }
+    if (inside && inRoom()) within = true;
   };
   const onMove = (e: TouchEvent) => {
     if (!t?.inside || e.touches.length !== 1) return;
@@ -146,12 +158,13 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
     if (down) return;
     const f = e.changedTouches[0];
     fling = !t || !f || Math.hypot(f.clientX - t.x, f.clientY - t.y) > 6;     // тап страницу не катит
-    if (t?.mode === "step") shift(busy() ? park() : spot(cur));
     t = null; arm();
   };
-  addEventListener("touchstart", onStart, { passive: true });
-  addEventListener("touchend", onEnd, { passive: true });
-  addEventListener("touchcancel", onEnd, { passive: true });
+  if (!snap) {
+    addEventListener("touchstart", onStart, { passive: true });
+    addEventListener("touchend", onEnd, { passive: true });
+    addEventListener("touchcancel", onEnd, { passive: true });
+  }
   // слушатель, который может остановить прокрутку, висит только рядом со сценой: в остальных местах
   // браузер катит страницу, никого не спрашивая
   let near = false;
@@ -159,6 +172,7 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
     const y = scrollY, want = y > first() - innerHeight && y < edgeY() + innerHeight;
     if (want === near) return;
     near = want;
+    if (snap) return;
     if (near) addEventListener("touchmove", onMove, { passive: false }); else removeEventListener("touchmove", onMove);
   };
   watch();
@@ -177,12 +191,65 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
       const above = from < park();
       go(above === auto ? LAST : 0);
     }
-    if (!down) shift(park());                            // инерция гаснет здесь, наружу не выносит
     return true;
+  };
+
+  // ── тач-экран: страница встаёт на сцене, касания листают шаги ──
+  let locked = false, lockedAt = 0, free = false, ty = 0, tdone = false, tmove = false, touching = false;
+  const root = document.documentElement;
+  const tStart = (e: TouchEvent) => { touching = true; ty = e.touches[0]?.clientY ?? 0; tdone = false; tmove = e.touches.length === 1; };
+  const tEnd = (e: TouchEvent) => { touching = e.touches.length > 0; };
+  const tMove = (e: TouchEvent) => {
+    if (e.cancelable) e.preventDefault();
+    if (!tmove || tdone || e.touches.length !== 1) return;
+    const dy = ty - e.touches[0].clientY;               // > 0 — вперёд
+    if (Math.abs(dy) < TRIGGER) return;
+    tdone = true;
+    const s = Math.sign(dy);
+    // крайний шаг доиграл — свайп наружу отпускает страницу; свайп во время перехода — ещё один шаг
+    if ((s > 0 && cur === LAST) || (s < 0 && cur === 0)) { if (!busy()) unlock(s); return; }
+    go(cur + s);
+  };
+  const lock = (fromTop: boolean) => {
+    locked = true; lockedAt = performance.now();
+    root.style.overflow = "hidden";
+    jumpTo(first()); prevY = scrollY;
+    addEventListener("touchstart", tStart, { passive: true });
+    addEventListener("touchmove", tMove, { passive: false });
+    addEventListener("touchend", tEnd, { passive: true }); addEventListener("touchcancel", tEnd, { passive: true });
+    go(fromTop === auto ? LAST : 0);
+  };
+  const unlock = (s: number) => {
+    locked = false; free = true;
+    root.style.overflow = "";
+    removeEventListener("touchstart", tStart); removeEventListener("touchmove", tMove);
+    removeEventListener("touchend", tEnd); removeEventListener("touchcancel", tEnd); touching = false;
+    if (s) scrollTo({ top: first() + s * innerHeight * 0.5, behavior: "smooth" });
+  };
+  // кнопка «наверх»: едем мимо всех сцен, ни одна не останавливает
+  let passUntil = 0;
+  const pass = () => { passUntil = performance.now() + 2000; if (locked) unlock(0); };
+  if (snap) { addEventListener("ss-free", pass); cleanups.push(() => { removeEventListener("ss-free", pass); if (locked) unlock(0); }); }
+  const byLock = () => {
+    const y = scrollY, f = first(), from = prevY; prevY = y;
+    if (locked) {
+      // страницу везёт не палец (кнопка «наверх», якорь) — сцену отпускаем; сразу после остановки
+      // это ещё может быть хвост инерции, его возвращаем
+      if (Math.abs(y - f) > 1 && !touching && performance.now() - lockedAt > 500) unlock(0);
+      else if (Math.abs(y - f) > 1) { jumpTo(f); prevY = scrollY; }
+      return;
+    }
+    const far = Math.abs(y - f) > innerHeight;
+    // страницу переставили разом (восстановили место, якорь) — это не проезд мимо сцены
+    const jumped = Math.abs(y - from) > innerHeight * 2.5 || performance.now() < passUntil;
+    if (free) { if (Math.abs(y - f) > innerHeight * 0.3) free = false; }
+    else if (!jumped && ((from < f && y >= f) || (from > f && y <= f))) { lock(from < f); return; }
+    if (y < f) go(0, far); else if (y > f) go(LAST, far);
   };
 
   onScroll.push(() => {
     watch();
+    if (snap) { byLock(); return; }
     const y = scrollY, dy = y - prevY, from = prevY; prevY = y;
     if (Math.abs(y - quiet) < 2) { quiet = NaN; return; }
     quiet = NaN;
@@ -271,7 +338,7 @@ export function flowSteps({ track, count, pin, step, tail, draw, dur = DUR, auto
     removeEventListener("touchend", onEnd); removeEventListener("touchcancel", onEnd);
   });
   arm();
-  return { wheel, first, refit: () => { draw(shown); watch(); arm(); } };
+  return { wheel, first, refit: () => { draw(shown); watch(); if (locked) jumpTo(first()); arm(); } };
 }
 
 /**
@@ -292,7 +359,8 @@ export function pinScene({ box, pin, draw, dur, onScroll, cleanups }: { box: HTM
   let STEP = 0;
   const layout = () => {
     // запас большой: в нём гаснет инерция резкого взмаха, с которой подъехали
-    STEP = Math.round(navigator.maxTouchPoints > 0 ? Math.max(1600, stableHeight() * 1.6) : innerHeight * 0.9);
+    // на тач-экране сцену держит точка остановки, запас не нужен
+    STEP = SNAP() ? 1 : Math.round(innerHeight * 0.9);
     box.style.position = "sticky"; box.style.top = `${pin()}px`;
     room.style.height = `${STEP}px`;
   };

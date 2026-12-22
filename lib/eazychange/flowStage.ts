@@ -8,7 +8,7 @@
  */
 
 import { walletTap } from "@/lib/eazychange/tap";
-import { flowSteps, type FlowSteps } from "@/lib/eazychange/flowSteps";
+import { flowSteps, SNAP, SNAP_STEP, type FlowSteps } from "@/lib/eazychange/flowSteps";
 
 type Ctx = {
   head: number;                                             // высота шапки
@@ -135,8 +135,8 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   let H = 0, STEP = 0, END = 0, scale = 1, phoneLeft = 0;
   const layout = () => {
     H = vh() - ctx.head;
-    STEP = Math.round(vh() * 0.7);
-    END = Math.round(vh() * 0.3);
+    STEP = SNAP() ? SNAP_STEP : Math.round(vh() * 0.7);   // большой планшет: страница стоит сама, запас не нужен
+    END = SNAP() ? 0 : Math.round(vh() * 0.3);
     stage.style.top = `${ctx.head}px`;
     stage.style.height = `${H}px`;
     track.style.height = `${H + (N - 1) * STEP + END}px`;
