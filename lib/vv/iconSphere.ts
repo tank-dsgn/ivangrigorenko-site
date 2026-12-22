@@ -29,7 +29,7 @@ export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement) {
    *  violet, the violet ground spreads with the same front out to `reach` px (CSS) from the centre */
   // мягкий спад без видимой границы: много точек по плавной кривой вместо двух (Иван, 12.12)
   const fade = (g: CanvasGradient, rgb: string, a = 1) => { for (let i = 0; i <= 12; i++) { const u = i / 12, e = u * u * (3 - 2 * u); g.addColorStop(u, `rgba(${rgb},${(a * (1 - e)).toFixed(4)})`); } };
-  function paint(T: number, opt?: { reach?: number; feather?: number; dark?: boolean }) {
+  function paint(T: number, opt?: { reach?: number; feather?: number; dark?: boolean; ground?: boolean }) {
     const dk = opt?.dark ? opt : undefined, FE = opt?.feather ?? 0;
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
     if (!im.complete || !im.naturalWidth || !cv.width || !cv.height) return;   // скрытая секция (смена брейкпоинта) — нечего рисовать
@@ -38,7 +38,7 @@ export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement) {
     const t = Math.max(0, T), S = pic.w / 1108;          // the trailer drew the set 1108 px wide
     const W = pic.w, H = pic.h, cx = pic.x + W / 2, cy = pic.y + H / 2;
     const kr = eOut(cl((t - 0.05) / 0.95)), rv = kr * (opt?.reach ?? 1050 * S), FEA = 140 * S, zoom = lerp(1.12, 1, kr);
-    if (dk && kr > 0) {   // the violet ground under the front covers the light set
+    if (dk && kr > 0 && opt?.ground !== false) {   // the violet ground under the front covers the light set
       c.save(); c.setTransform(k, 0, 0, k, 0, 0);
       const gg = c.createRadialGradient(cx, cy, Math.max(0, rv - FE), cx, cy, Math.max(1, rv));   // мягкий край
       fade(gg, "31,14,63");

@@ -26,7 +26,7 @@
  * пересобирается заново.
  */
 import { useEffect, useState } from "react";
-import { glideTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
+import { glideTo, holdPage, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
 import { makeWhale, type Box } from "@/lib/vv/whale";
 
 let HEAD = 80;   // высота шапки: 80 на десктопе, 56 на телефоне и планшете
@@ -251,7 +251,7 @@ export default function VVStory() {
         const slot = document.createElement("div");
         // обе полосы въезжают по тёмному — заезд почти не заметен (Иван, 11.12: «на белом сильно заметно»)
         void pageBg;
-        Object.assign(slot.style, { position: "absolute", left: "0", right: "0", top: "100%", background: "#1f0e3f", pointerEvents: "none" });
+        Object.assign(slot.style, { position: "absolute", left: "0", right: "0", top: TOUCH ? "calc(100% - 1px)" : "100%", background: "#1f0e3f", pointerEvents: "none" });
         const fit = () => { slot.style.height = `${sec.offsetHeight}px`; };
         fit(); prev.appendChild(added(slot));
         const ro = new ResizeObserver(fit); ro.observe(sec); cleanups.push(() => ro.disconnect());
@@ -287,7 +287,10 @@ export default function VVStory() {
         // Иван, 11.12: кит Заключения — «то, что надо»; на Описании задачи тот же кит, зеркально
         // телефон, планшет: полоса узкая и высокая — кит в том же масштабе по обеим осям, крупнее
         const t = TOUCH ? Math.max(s, 0.42) * 1.25 : 1;
-        const b: Box = TOUCH ? { x: W + 1185 * t * 0.75, y: -1520 * t + H * 0.15, w: -2784 * t, h: 2985 * t } : { x: W + 1185 * s, y: -1310 - 210, w: -2784 * s, h: 2985 };
+        const hb = PHONE && innerWidth < 640 && side < 0 && whaleSpan ? whaleSpan.getBoundingClientRect() : null, hr = heroRoot.getBoundingClientRect();
+        // телефон, «Описание задачи»: кит как в герое, линиями на всю полосу — без яркого пятна за текстом (Иван, 22.12)
+        const q = H / (hr.height || 1);
+        const b: Box = hb ? { x: (hb.left - hr.left) * q, y: (hb.top - hr.top) * q, w: hb.width * q, h: hb.height * q } : TOUCH ? { x: W + 1185 * t * 0.75, y: -1520 * t + H * 0.15, w: -2784 * t, h: 2985 * t } : { x: W + 1185 * s, y: -1310 - 210, w: -2784 * s, h: 2985 };
         w.size(W, H, b);
       };
       fit();
@@ -321,7 +324,7 @@ export default function VVStory() {
     // ── 3. Сцены, как Final screens в EazyChange: секция доезжает до шапки, страница встаёт,
     // сцена играет сама (по времени) и только потом пускает дальше. Вверх — так же: страница
     // встаёт на том же месте, сцена играет назад, потом едет выше ──
-    type Scene = { sec: HTMLElement; cv: number; want: number; lead: number; scrub?: boolean; hold?: boolean; stick?: { wrap: HTMLElement; extra: () => number }; dirty?: boolean; mid?: number; midAt?: number; midGest?: number; span?: number; go: (w: number) => void; redraw: () => void };
+    type Scene = { sec: HTMLElement; cv: number; want: number; lead: number; scrub?: boolean; hold?: boolean; stick?: { wrap: HTMLElement; extra: () => number }; dirty?: boolean; lock?: boolean; rate?: number; mid?: number; midAt?: number; midGest?: number; span?: number; go: (w: number) => void; redraw: () => void };
     const scenes: Scene[] = [];
     // высокая секция встаёт, когда её низ дошёл до низа окна, но заголовок остаётся виден
     const stickOf = (sec: HTMLElement) => Math.round(cl(vh() - sec.offsetHeight, HEAD - 90, HEAD));
@@ -345,7 +348,7 @@ export default function VVStory() {
           sc.cv += Math.max(-vmax, Math.min(vmax, dv));
           if (Math.abs(sc.cv - sc.want) < 0.0015) sc.cv = sc.want;
         } else {
-          sc.cv = cl(sc.cv + Math.sign(sc.want - sc.cv) * dt / play * (sc.want < sc.cv ? 1.6 : 1));   // назад — быстрее
+          sc.cv = cl(sc.cv + Math.sign(sc.want - sc.cv) * dt / play * (sc.rate ?? 1) * (sc.want < sc.cv ? 1.6 : 1));   // назад — быстрее
           if (Math.abs(sc.cv - sc.want) < 0.004) sc.cv = sc.want;
         }
         if (sc.mid !== undefined) sc.midAt = sc.cv === sc.mid ? sc.midAt || now : 0;   // когда встала на середине
@@ -368,20 +371,6 @@ export default function VVStory() {
     // Внахлёст: следующая секция наезжает поверх сыгранной сцены, пока та ещё стоит
     const pinScene = (sc: Scene, screens: number, over = 0.55) => {
       const sec = sc.sec;
-      // телефон, планшет (Иван, 21.12): отступы сцен — как у остальных секций (32/40 px), без растяжки
-      // на экран. Поэтому секция не залипает, если она заметно ниже экрана (иначе под ней пусто) или
-      // выше экрана — сцена играет по положению секции на экране. Залипает только та, что почти во весь экран
-      const room = vh() - HEAD, h0 = sec.offsetHeight;
-      if (TOUCH && (h0 > room - 8 || h0 < room * 0.85)) { sc.scrub = true; return; }
-      // телефон, планшет: секция ниже экрана — пока стоит, растянута на весь экран под шапкой,
-      // содержимое посередине (иначе под ней пустая полоса страницы)
-      if (TOUCH) {
-        const rt = sec.firstElementChild as HTMLElement, row = getComputedStyle(rt).flexDirection.startsWith("row");
-        setStyle(sec, { display: "flex", flexDirection: "column" });
-        setStyle(rt, { flex: "1 0 auto", ...(row ? { alignItems: "center" } : { justifyContent: "center" }) });
-        const fill = () => { sec.style.minHeight = `${vh() - HEAD}px`; };
-        fill(); addEventListener("resize", fill); cleanups.push(() => removeEventListener("resize", fill));
-      }
       const wrap = document.createElement("div"), next = sections[sections.indexOf(sec) + 1] ?? null;
       sec.before(wrap); wrap.appendChild(sec); wrap.dataset.pin = "1";
       if (sec.style.marginTop) { wrap.style.marginTop = sec.style.marginTop; sec.style.marginTop = ""; }   // наезд предыдущей — на обёртку
@@ -406,6 +395,103 @@ export default function VVStory() {
     const scrubEnd = (sec: HTMLElement) => TOUCH
       ? Math.round(sec.offsetHeight <= vh() - HEAD ? HEAD + (vh() - HEAD - sec.offsetHeight) / 2 : vh() - sec.offsetHeight)
       : Math.min(HEAD, vh() - sec.offsetHeight);
+    // ── Телефон, планшет: сцена держит страницу (Иван, 22.12; так же устроены EazyChange и Ostral) ──
+    // Доехали до секции сверху — прокрутка выключается: это гасит инерцию, и сильный свайп секцию
+    // не проскакивает. Сцена играет сама (auto) или по свайпу (Иконки: тёмная тема). Пока играет, свайп вниз
+    // её ускоряет — каждый свайп виден; доиграла — свайп вниз везёт страницу дальше. Вверх страница
+    // не держит никогда. Секция ушла под нижний край — сцена взведена заново
+    const lockScene = (sc: Scene, auto: boolean) => {
+      const sec = sc.sec;
+      sc.lock = true;
+      let locked = false, asked = false, done = sc.cv === 1, from = scrollY;
+      const lockY = () => Math.round(pageTop(sec) - scrubEnd(sec));
+      // остановленный Lenis не видит, что страницу сдвинула инерция, и считает её уже на месте — ставим и сами
+      const put = () => { const L = lockY(); jumpTo(L); if (Math.abs(scrollY - L) > 1) window.scrollTo({ top: L, behavior: "instant" }); from = scrollY; };
+      const play = () => { asked = true; sc.go(1); };
+      const free = (dir: number) => {
+        if (!locked) return;
+        locked = false; sc.rate = 1;
+        if (sc.cv === 1) done = true;
+        removeEventListener("touchmove", onMove);
+        holdPage(false);
+        from = scrollY;
+        if (dir) glideTo(scrollY + dir * (vh() - HEAD) * 0.5, 0.6);
+      };
+      const act = (dir: number) => {
+        if (dir < 0) { free(-1); return; }
+        if (!asked) play();
+        else if (sc.cv < 1) sc.rate = 2.5;
+        else free(1);
+      };
+      let t0: { x: number; y: number; done: boolean } | null = null;
+      const onStart = (e: TouchEvent) => {
+        if (!locked || e.touches.length !== 1) { t0 = null; return; }
+        t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, done: false };
+      };
+      function onMove(e: TouchEvent) {
+        if (e.touches.length !== 1) return;            // два пальца — масштаб, не трогаем
+        if (e.cancelable) e.preventDefault();
+        if (!t0 || t0.done) return;
+        const dy = t0.y - e.touches[0].clientY;
+        if (Math.abs(dy) < 24) return;
+        t0.done = true; act(Math.sign(dy));
+      }
+      // колесо (планшет с мышью, узкое окно): новый жест — одно действие
+      let lastEvt = 0, lastAct = 0;
+      const onWheel = (e: WheelEvent) => {
+        if (!locked || e.ctrlKey) return;
+        if (e.cancelable) e.preventDefault();
+        const now = performance.now(), fresh = now - lastEvt > 160; lastEvt = now;
+        if (Math.abs(e.deltaY) < 2 || (!fresh && now - lastAct < 900)) return;
+        lastAct = now; act(Math.sign(e.deltaY));
+      };
+      const onKey = (e: KeyboardEvent) => {
+        if (!locked || e.metaKey || e.ctrlKey || e.altKey) return;
+        const d = ["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) || e.key === " " ? -1 : 0;
+        if (!d || (e.key === " " && (e.target as Element | null)?.closest?.("a, button"))) return;
+        e.preventDefault(); if (!e.repeat) act(d);
+      };
+      // кнопка «наверх» и ссылки сами везут страницу — сцена её отпускает
+      const onClick = (e: MouseEvent) => { if ((e.target as Element | null)?.closest?.("a[href], .back-to-top")) free(0); };
+      const onResize = () => { if (locked) put(); };
+      addEventListener("touchstart", onStart, { passive: true });
+      addEventListener("wheel", onWheel, { passive: false });
+      addEventListener("keydown", onKey); addEventListener("resize", onResize);
+      document.addEventListener("click", onClick, true);
+      cleanups.push(() => {
+        free(0);
+        removeEventListener("touchstart", onStart); removeEventListener("wheel", onWheel);
+        removeEventListener("keydown", onKey); removeEventListener("resize", onResize);
+        document.removeEventListener("click", onClick, true);
+      });
+      onFrame.push(() => {
+        const y = scrollY, was = from, L = lockY(); from = y;
+        if (locked) { if (Math.abs(y - L) > 1) put(); return false; }
+        const t = top(sec);
+        if (t > vh()) { if (done || asked) { done = asked = false; sc.want = sc.cv = 0; sc.dirty = true; } return false; }
+        if (done) return false;
+        // страницу везут кодом (ссылка, восстановили место) — мимо, без остановки
+        const carried = Math.abs(y - was) > vh() * 1.2 || Math.abs(scrollTarget() - y) > vh() * 0.8;
+        if (was < L && y >= L && !carried) {
+          locked = true; sc.rate = 1; asked = false; t0 = null; lastEvt = performance.now();
+          holdPage(true); put();
+          addEventListener("touchmove", onMove, { passive: false });
+          if (auto) play();
+          return false;
+        }
+        if (y > L + vh() * 0.3) { done = true; sc.go(1); }
+        // подъезжает — по скроллу выходит начало сцены (заголовок, текст)
+        else if (!asked) sc.go(sc.lead * cl((vh() * 0.9 - t) / (vh() * 0.9 - scrubEnd(sec))));
+        return false;
+      });
+    };
+    // чуть больше воздуха у трёх сцен: сверху, снизу и между текстом и картинкой (Иван, 22.12)
+    const air = (sec: HTMLElement, textBlock: HTMLElement | null | undefined) => {
+      const root = sec.firstElementChild as HTMLElement, col = textBlock?.parentElement, pad = PHONE ? "48px" : "64px";
+      setStyle(root, { paddingTop: pad, paddingBottom: pad });
+      if (col && col !== root) setStyle(col, { gap: `${(parseFloat(getComputedStyle(col).rowGap) || 0) + 16}px` });
+      else if (col) root.style.gap = `${(parseFloat(getComputedStyle(root).rowGap) || 0) + 16}px`;
+    };
     let prevY = scrollY, wheelDir = 1, exitBusy = 0;
     // вверх: сцена разобралась целиком (и текст, и фон) — секция сама уезжает вниз, к предыдущей
     let exitRaf = 0;
@@ -431,6 +517,7 @@ export default function VVStory() {
         // она встаёт под шапку, всё уже на месте. Назад — только когда секция ушла почти за низ экрана
         // (запас, чтобы мелкое движение тачпада не откатывало сцену)
         void down; void st;
+        if (sc.lock) continue;           // телефон, планшет — ведёт lockScene
         if (sc.stick) {   // прогресс = доля проеханной лишней высоты; сглаживает сам скролл (Lenis)
           const wt = top(sc.stick.wrap), sk = stickOf(sc.sec);
           const w = wt > sk ? sc.lead * cl((vh() * 0.85 - wt) / (vh() * 0.85 - sk)) : sc.lead + (1 - sc.lead) * cl((sk - wt) / sc.stick.extra());
@@ -477,6 +564,7 @@ export default function VVStory() {
         const textBlock = col.firstElementChild as HTMLElement;
         const [title, desc] = [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")];
         [title, desc].forEach((e) => e && setStyle(e, {}));
+        if (TOUCH) air(arch, textBlock);
         // линии кита на фоне — 62 отдельных контура; по ним проходит волна света
         // фон оживает одним мягким пятном света, которое проходит по линиям кита за сцену.
         // Раньше мигали сами 62 контура — каждый на всю секцию, видеокарта не успевала (Иван, 11.12: лаги)
@@ -486,13 +574,16 @@ export default function VVStory() {
         col.before(added(glow));
         const gl = document.createElement("canvas"), ov = document.createElement("canvas");
         for (const c of [gl, ov]) { Object.assign(c.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", pointerEvents: "none" }); col.before(added(c)); }
-        setStyle(picSpan, { visibility: "hidden" });
+        // телефон: пирамида чуть меньше и левее — подписи на неё не заходят (Иван, 22.12)
+        const small = TOUCH && zk() < 0.7;
+        setStyle(picSpan, { visibility: "hidden", ...(small ? { scale: "0.9", transformOrigin: "0 100%", translate: "-19px 0" } : {}) });
         setStyle(arrow, { visibility: "hidden" });
         const parts = groups.map((g) => {
           setStyle(g, {});
           const chipP = g.querySelector<HTMLElement>("div > div > p")!, nameP = [...g.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => p !== chipP)!, line = g.querySelector<HTMLElement>(":scope > span")!;
           const code = chipP.textContent || "";
           cleanups.push(() => { chipP.textContent = code; });
+          if (TOUCH) setStyle(line, { visibility: "hidden" });
           return { g, chip: chipP.parentElement as HTMLElement, chipP, nameP, line, code };
         });
         type Pyr = { fit: (w: number, h: number, b: { x: number; y: number; w: number; h: number }) => void; paint: (s: number) => void; marks: () => { right: [number, number][]; apex: [number, number]; left: [number, number] }; dispose: () => void };
@@ -501,7 +592,7 @@ export default function VVStory() {
         const octx = ov.getContext("2d")!;
         const dash = (x0: number, y0: number, x1: number, y1: number, k: number) => {
           if (k <= 0) return;
-          octx.save(); octx.setLineDash([6, 7]); octx.strokeStyle = "rgba(214,206,255,.75)"; octx.lineWidth = 1.4;
+          octx.save(); octx.setLineDash(TOUCH ? [4, 4] : [6, 7]); octx.strokeStyle = TOUCH ? "rgba(165,180,252,.85)" : "rgba(214,206,255,.75)"; octx.lineWidth = TOUCH ? 1 : 1.4;
           octx.beginPath(); octx.moveTo(x0, y0); octx.lineTo(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k); octx.stroke(); octx.restore();
         };
         // как обложка Final screens в EazyChange (Иван, 11.12): заголовок и текст уже на месте, пока
@@ -532,10 +623,19 @@ export default function VVStory() {
           const kk = ov.width / (ov.getBoundingClientRect().width || 1);
           octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, ov.width, ov.height); octx.setTransform(kk, 0, 0, kk, 0, 0);
           if (s > 0) {
-            const mk = pyr.marks(), ka = sm(LAND[0], LAND[2] + 0.5, s), off = 44 * zk();
+            const mk = pyr.marks(), ka = sm(LAND[0], LAND[2] + 0.5, s), off = (small ? 30 : 44) * zk();
             const ax0 = mk.apex[0] - off * 0.55, ay0 = mk.apex[1], ax1 = mk.left[0] - off, ay1 = mk.left[1] + 6;
             dash(ax0, ay0, ax1, ay1, ka);
-            if (ka > 0.97) {
+            // телефон, планшет: пунктиры подписей рисуем здесь же — у всех один размер и один цвет (Иван, 22.12)
+            if (TOUCH) {
+              const or = ov.getBoundingClientRect();
+              parts.forEach((pt, i) => { const [cx, cy] = mk.right[2 - i]; dash(cx, cy, box.getBoundingClientRect().right - or.left, cy, eOut(cl((s - LAND[2 - i] - 0.02) / 0.45))); });
+              if (ka > 0.97) {
+                const ang = Math.atan2(ay1 - ay0, ax1 - ax0);
+                octx.save(); octx.strokeStyle = "rgba(165,180,252,.85)"; octx.lineWidth = 1; octx.beginPath();
+                octx.moveTo(ax1 - 6 * Math.cos(ang - 0.45), ay1 - 6 * Math.sin(ang - 0.45)); octx.lineTo(ax1, ay1); octx.lineTo(ax1 - 6 * Math.cos(ang + 0.45), ay1 - 6 * Math.sin(ang + 0.45)); octx.stroke(); octx.restore();
+              }
+            } else if (ka > 0.97) {
               const ang = Math.atan2(ay1 - ay0, ax1 - ax0);
               octx.save(); octx.strokeStyle = "rgba(214,206,255,.75)"; octx.lineWidth = 1.4; octx.beginPath();
               octx.moveTo(ax1 - 11 * Math.cos(ang - 0.45), ay1 - 11 * Math.sin(ang - 0.45)); octx.lineTo(ax1, ay1); octx.lineTo(ax1 - 11 * Math.cos(ang + 0.45), ay1 - 11 * Math.sin(ang + 0.45)); octx.stroke(); octx.restore();
@@ -546,7 +646,7 @@ export default function VVStory() {
         // Секция стоит под шапкой (sticky), под ней страница честно едет ещё ~1,8 экрана; сколько из
         // них проехал — столько сыграла пирамида. Колесо никто не держит, назад отматывается само.
         // Внахлёст: следующая секция наезжает поверх собранной пирамиды, пока та ещё стоит
-        if (room) pinScene(room, TOUCH ? (PHONE ? 1.3 : 1.7) : 3);
+        if (room) { if (TOUCH) lockScene(room, true); else pinScene(room, 3); }
         import("@/lib/vv/pyramid").then((m) => {
           if (dead) return;
           LAND = m.LAND; END = m.END;
@@ -558,7 +658,7 @@ export default function VVStory() {
             const R = root.getBoundingClientRect(), b = picSpan.getBoundingClientRect();
             const top0 = Math.round(textBlock.getBoundingClientRect().bottom - R.top + 12);
             const z = zk();
-            const L = Math.max(0, Math.round(b.left - R.left - 160 * z)), Rt = Math.min(Math.round(R.width), Math.round(b.right - R.left + 40 * z));
+            const L = Math.max(0, Math.round(b.left - R.left - 160 * z)), Rt = TOUCH ? Math.round(R.width) : Math.min(Math.round(R.width), Math.round(b.right - R.left + 40 * z));
             const H = Math.round(Math.min(R.height, b.bottom - R.top + 30 * z)) - top0;
             for (const c of [gl, ov]) Object.assign(c.style, { left: `${L}px`, top: `${top0}px`, width: `${Rt - L}px`, height: `${H}px` });
             const r = { left: R.left + L, top: R.top + top0, width: Rt - L, height: H };
@@ -575,7 +675,7 @@ export default function VVStory() {
               pt.g.style.width = `${Math.max(120, (bb.right - (cx + r.left) - 10 * z) / z)}px`;
               pt.g.style.translate = `0 ${((cy + r.top - gr.bottom) / z).toFixed(1)}px`;
               // телефон: блок уменьшен вдвое с лишним — подписи крупнее, чтобы читались
-              const up = z < 0.7 ? String(Math.min(1.9, 0.72 / z)) : "";
+              const up = z < 0.7 ? String(Math.min(1.9, 0.66 / z)) : "";
               for (const e of [pt.chip, pt.nameP]) { e.style.scale = up; e.style.transformOrigin = "100% 100%"; }
             });
             room?.redraw();
@@ -604,6 +704,7 @@ export default function VVStory() {
       if (card && box) {
         const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")] : [];
         [title, desc].forEach((e) => e && setStyle(e, {}));
+        if (TOUCH) air(usage, textBlock);
         const inner = [...card.children] as HTMLElement[];
         inner.forEach((e) => setStyle(e, {}));
         const calls = ([...box.children] as HTMLElement[]).filter((c) => c !== card).sort((a, b) => a.offsetTop - b.offsetTop);
@@ -641,7 +742,7 @@ export default function VVStory() {
             pt.chip.style.translate = kp >= 1 ? "" : `${((1 - e) * 14 * (pt.lineFirst ? -1 : 1)).toFixed(1)}px 0`;
           });
         }, 0);
-        if (uroom) { uroom.lead = 0.35; pinScene(uroom, TOUCH ? (PHONE ? 1.2 : 1.6) : 3); }
+        if (uroom) { uroom.lead = 0.35; if (TOUCH) lockScene(uroom, true); else pinScene(uroom, 3); }
       }
     }
 
@@ -657,6 +758,7 @@ export default function VVStory() {
       if (frame && pic && url) {
         const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")] : [];
         [title, desc].forEach((e) => e && setStyle(e, {}));
+        if (TOUCH) air(icons, textBlock);
         if (vignette) setStyle(vignette, {});
         setStyle(pic, {});
         const cv = document.createElement("canvas");
@@ -678,10 +780,10 @@ export default function VVStory() {
           e.style.color = k <= 0 ? "" : `rgb(${m.slice(0, 3).map((v, i) => Math.round(v + (to[i] - v) * k)).join(",")})`;
         };
         type Box = { x: number; y: number; w: number; h: number };
-        type Sph = { size: (w: number, h: number, p: Box, b?: Box) => void; paint: (t: number, o?: { reach?: number; feather?: number; dark?: boolean }) => void };
+        type Sph = { size: (w: number, h: number, p: Box, b?: Box) => void; paint: (t: number, o?: { reach?: number; feather?: number; dark?: boolean; ground?: boolean }) => void };
         let sphere: Sph | null = null, END = 1.4;
         const rad0 = frame.style.borderRadius;
-        const room = addScene(icons, 2.2, (p) => {
+        const room = addScene(icons, TOUCH ? 1.7 : 2.2, (p) => {
           // Иван, 12.12: светлый набор без эффекта — секция подъезжает уже готовой (текст и иконки на месте);
           // по пути под шапкой играет только тёмная тема
           maskIn(title, 1);
@@ -689,7 +791,7 @@ export default function VVStory() {
           if (!sphere) { pic.style.visibility = ""; return; }
           // светлая тема и тёмная — одно и то же движение (Иван, 11.12): набор выходит из купола,
           // фронт света расходится из центра; у тёмной вместе с фронтом идёт фиолетовый фон секции
-          const tl = END, td = (TOUCH ? cl((p - 0.55) / 0.45) : cl((p - 0.25) / 0.622)) * END, kd = td / END;   // запас до тёмной такой же, как после неё (Иван, 12.12)
+          const tl = END, td = (TOUCH ? p : cl((p - 0.25) / 0.622)) * END, kd = td / END;   // запас до тёмной такой же, как после неё (Иван, 12.12)
           const flat = tl >= END && td <= 0;
           pic.style.visibility = flat ? "" : "hidden";      // развернулся — снова сама картинка, она резче
           if (td > 0) pic.style.visibility = "";            // под тёмным фронтом остаётся светлый набор
@@ -706,7 +808,15 @@ export default function VVStory() {
           const r0 = Math.max(0, rv - FE), gm = `radial-gradient(circle at ${cx.toFixed(1)}px ${cy.toFixed(1)}px, ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => { const u = i / 10, e = u * u * (3 - 2 * u); return `rgba(0,0,0,${(1 - e).toFixed(3)}) ${(r0 + (rv - r0) * u).toFixed(1)}px`; }).join(", ")})`;
           ground.style.maskImage = gm; ground.style.setProperty("-webkit-mask-image", gm);
           // светлая тема разлетается так же на всю секцию — холст теперь на всю секцию
-          if (td > 0) sphere.paint(td, { reach: R, feather: FE, dark: true });
+          if (TOUCH) {
+            // тёмный фон один на всю секцию: светлый набор умножается на него (белое исчезает) и гаснет под
+            // тем же фронтом — иначе вокруг набора проступала тёмная рамка (Иван, 22.12)
+            const fr = frame.getBoundingClientRect(), on = td > 0;
+            const inv = on ? gm.replace(/at [^,]+,/, `at ${(cx + sr.left - fr.left).toFixed(1)}px ${(cy + sr.top - fr.top).toFixed(1)}px,`).replace(/rgba\(0,0,0,([\d.]+)\)/g, (_, a) => `rgba(0,0,0,${(1 - Number(a)).toFixed(3)})`) : "";
+            frame.style.mixBlendMode = on ? "multiply" : "";
+            frame.style.maskImage = inv; frame.style.setProperty("-webkit-mask-image", inv);
+          }
+          if (td > 0) sphere.paint(td, { reach: R, feather: FE, dark: true, ground: !TOUCH });
           else if (!flat) sphere.paint(Math.max(0, tl), { reach: R, feather: FE });
           else sphere.paint(0);   // пусто: видна сама картинка
           if (vignette) vignette.style.opacity = "0";   // белая виньетка выбеливала весь набор на стыке светлой и тёмной (Иван, 12.12: «выцветание») — набор чёткий, как в движении   // белые края набора проявляются к концу светлой — без белой рамки поверх свечения и без щелчка в конце   // белые края светлого набора уходят, когда волна до них дошла
@@ -719,7 +829,7 @@ export default function VVStory() {
         // Иван, 12.12: та же логика, что у Архитектуры и Применения — на подъезде выходит текст,
         // первый скролл докатывает секцию и играет всю сцену (светлый набор, потом тёмный), колесо ждёт;
         // вверх — назад целиком и секция уезжает
-        if (room) { room.lead = 0; pinScene(room, TOUCH ? (PHONE ? 1.5 : 1.9) : 2.7, 0); }   // по пути — только тёмная; «Заключение» не наезжает, идёт следом (Иван, 12.12)
+        if (room) { room.lead = 0; if (TOUCH) lockScene(room, false); else pinScene(room, 2.7, 0); }   // по пути — только тёмная; «Заключение» не наезжает, идёт следом (Иван, 12.12)
         Promise.all([new Promise((res) => { if (im.complete) res(0); else { im.onload = res; im.onerror = res; } }), import("@/lib/vv/iconSphere")]).then(([, m]) => {
           if (dead) return;
           END = m.END; sphere = m.makeIconSphere(cv, im);
