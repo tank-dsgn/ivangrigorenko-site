@@ -120,6 +120,9 @@ function init(arrival: boolean): (() => void) | undefined {
 
     // the title: out of sight until the wipe, then it rises out of its mask
     let titleAnim: Animation | null = null;
+    // the script came later than 4 s and the title has already shown up by itself: it stays, it
+    // doesn't hide to rise again (22.12, as in PotHero)
+    const late = !!title && getComputedStyle(title).clipPath === "none";
     const titleOut = () => {
       if (!title) return;
       titleAnim?.cancel(); titleAnim = null;
@@ -128,7 +131,7 @@ function init(arrival: boolean): (() => void) | undefined {
     };
     /** the title rises out of its mask (or, reversed, sinks back into it) with the wipe */
     const titleMove = (delay: number, back: boolean) => {
-      if (!title) return;
+      if (!title || late) return;
       titleAnim?.cancel();
       const a = title.animate([TITLE_OUT, TITLE_IN], {
         duration: WIPE_MS, delay, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both", direction: back ? "reverse" : "normal",
@@ -141,7 +144,7 @@ function init(arrival: boolean): (() => void) | undefined {
         a.cancel(); titleAnim = null;
       }).catch(() => {});
     };
-    titleOut();
+    if (late) Object.assign(title!.style, { animation: "none", clipPath: "none" }); else titleOut();
 
     // everything of the wipe stays inside the screen
     const screen = document.createElement("div");
@@ -254,6 +257,6 @@ function init(arrival: boolean): (() => void) | undefined {
       cancelled = true;
       stop(); titleAnim?.cancel();
       screen.remove();
-      if (title) Object.assign(title.style, { animation: "", clipPath: "", transform: "", translate: "", opacity: "" });
+      if (title && !late) Object.assign(title.style, { animation: "", clipPath: "", transform: "", translate: "", opacity: "" });
     };
 }

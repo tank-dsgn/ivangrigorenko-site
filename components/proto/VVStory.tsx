@@ -91,6 +91,11 @@ export default function VVStory() {
     const cleanups: (() => void)[] = [];
     let dead = false;
     cleanups.push(() => { dead = true; });
+    // скрипт пришёл позже 2.5 с, и надпись героя уже показалась сама (VVHeroPre): она остаётся на месте,
+    // не гаснет и не загорается второй раз (22.12, так же в Pot и Autotor)
+    const seen = [...document.querySelectorAll<HTMLElement>("main > .figma-page h1, main > .figma-page p")].find((e) => e.offsetParent);
+    const late = !document.documentElement.classList.contains("vvs") && performance.now() > 2500 && !!seen
+      && seen.getAnimations().some((a) => (a as CSSAnimation).animationName === "vvs-show") && Number(getComputedStyle(seen).opacity) > 0;
     document.documentElement.classList.add("vvs");
     cleanups.push(() => document.documentElement.classList.remove("vvs"));
 
@@ -166,11 +171,11 @@ export default function VVStory() {
         setStyle(p, { whiteSpace: "nowrap" });   // буквы по отдельности не должны переносить слово (телефон)
         const txt = p.textContent || ""; const orig = p.innerHTML;
         p.textContent = "";
-        [...txt].forEach((ch) => { const s = document.createElement("span"); s.textContent = ch; s.style.display = "inline-block"; s.style.opacity = "0"; p.appendChild(s); letters.push(s); });
+        [...txt].forEach((ch) => { const s = document.createElement("span"); s.textContent = ch; s.style.display = "inline-block"; if (!late) s.style.opacity = "0"; p.appendChild(s); letters.push(s); });
         cleanups.push(() => { p.innerHTML = orig; });
       });
     }
-    if (subtitle) setStyle(subtitle, { clipPath: "inset(0 0 100% 0)", translate: "0 24px" });
+    if (subtitle) setStyle(subtitle, late ? {} : { clipPath: "inset(0 0 100% 0)", translate: "0 24px" });
     if (heroText) setStyle(heroText, {});
     let whale: ReturnType<typeof makeWhale> | null = null;
     if (whaleSpan) {
@@ -193,7 +198,7 @@ export default function VVStory() {
         cleanups.push(() => clearTimeout(hideAt));
       }
     }
-    let t0 = performance.now();
+    let t0 = performance.now() - (late ? 2200 : 0);   // надпись уже горит — вступление играет один кит, с конца
     // вернулись к герою — вступление играет заново, как в трейлере: кит вздрагивает, надпись загорается
     let heroAway = false;
     const replayHero = () => {
