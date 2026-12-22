@@ -145,6 +145,13 @@ body {
   opacity: 0.75;
   transition: opacity 150ms ease-out, color 150ms ease-out;
 }
+/* On a phone or tablet there is no hover: the mark is indigo from the start (Ivan, 2026-12-21) */
+@media not ((hover: hover) and (pointer: fine)) {
+  .lightbox-close {
+    color: var(--color-accent-light);
+    opacity: 1;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .lightbox-close:hover,
   .lightbox-close:focus-visible {
