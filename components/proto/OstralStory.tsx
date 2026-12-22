@@ -15,11 +15,14 @@
  * чертёж сдвинут так, чтобы круглая деталь была в кадре. Лента экранов — та же липкая сцена,
  * карточка шире (88 % на телефоне, 72 % на планшете), лента по центру по высоте;
  * по тапу экран открывается крупно (общий Lightbox: щипок, двойной тап).
+ * Иван, 22.12: на тач-экранах лента не липкая сцена, а шаги — страница встаёт на секции (текст
+ * и лента целиком в экране), один свайп — один экран; после крайнего свайп наружу везёт страницу дальше.
  * При смене ширины (поворот, DevTools) сценарий собирается заново под свой брейкпоинт.
  *
  * Отключается при prefers-reduced-motion: остаётся свёрстанная страница.
  */
 import { useEffect } from "react";
+import { glideTo, holdPage, jumpTo, scrollTarget } from "@/components/SmoothScroll";
 
 type Mode = "m" | "t" | "d";
 const modeNow = (): Mode => (innerWidth >= 1280 ? "d" : innerWidth >= 800 ? "t" : "m");
@@ -84,7 +87,7 @@ function setup(mode: Mode): () => void {
     if (problem) cleanups.push(band(problem, -1));
     if (conclusion) cleanups.push(band(conclusion, 1));
     const design = find("экраны ключевых", "key screens");
-    if (design) cleanups.push(screens(design));
+    if (design) cleanups.push(touch ? stepScreens(design) : screens(design));
     req();
 
     return () => cleanups.forEach((f) => f());
@@ -252,6 +255,166 @@ function setup(mode: Mode): () => void {
       return () => {
         cancelAnimationFrame(loop); ro.disconnect(); disk.remove(); sec.style.translate = ""; sec.style.willChange = "";
         if (bg && prevBg) Object.assign(bg.style, { left: prevBg.l, right: prevBg.r, width: prevBg.w });
+      };
+    }
+
+    // ── 3т. Экраны на тач-экранах: один свайп — один экран (Иван, 22.12) ──
+    // Текст секции и лента целиком в экране. Страница доезжает до секции — прокрутка выключается
+    // (так же, как в EazyChange: пока iPhone катит страницу, касания до сайта не доходят, поэтому
+    // страницу останавливаем, и тогда каждый свайп доходит). Свайп вверх/вниз или вбок — соседний
+    // экран, переход по времени. На крайнем экране свайп наружу включает прокрутку и сам отвозит
+    // страницу на полэкрана дальше.
+    function stepScreens(sec: HTMLElement) {
+      const wrap = sec.firstElementChild as HTMLElement;
+      const blocks = [...wrap.children] as HTMLElement[];
+      const intro = blocks[0];
+      const rest = blocks.slice(1);
+      const items: { label: string; url: string }[] = [];
+      for (const b of rest) for (const p of b.querySelectorAll<HTMLElement>("p, h1, h2, h3")) {
+        const pic = p.nextElementSibling as HTMLElement | null;
+        const src = pic && [pic, ...pic.querySelectorAll<HTMLElement>("*")].map((e) => e.style.backgroundImage).find((u) => u && u.includes("url("));
+        if (src) items.push({ label: p.textContent || "", url: src });
+      }
+      if (items.length < 2) return () => {};
+      rest.forEach((b) => { b.style.display = "none"; });
+      const LAST = items.length - 1;
+      const DUR = 600, EASE = "cubic-bezier(.65,0,.35,1)";
+      const small = mode === "m";
+
+      const stage = document.createElement("div");
+      const track = document.createElement("div");
+      Object.assign(stage.style, { position: "relative", background: "#fdfdff", overflow: "hidden", padding: "24px 0", boxSizing: "border-box" });
+      Object.assign(track.style, { display: "flex", alignItems: "flex-start", willChange: "transform", transition: `transform ${DUR}ms ${EASE}` });
+      stage.appendChild(track);
+      intro.after(stage);
+
+      const els = items.map((it) => {
+        const fig = document.createElement("figure");
+        Object.assign(fig.style, { margin: "0", flex: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: small ? "12px" : "20px", transformOrigin: "50% 40%", transition: `transform ${DUR}ms ${EASE}, opacity ${DUR}ms ${EASE}` });
+        const cap = document.createElement("figcaption");
+        Object.assign(cap.style, { fontSize: small ? "12px" : "14px", lineHeight: small ? "16px" : "20px", textTransform: "uppercase", letterSpacing: ".02em", color: "#64748b", textAlign: "center", whiteSpace: "nowrap" });
+        cap.appendChild(document.createTextNode(it.label));
+        const frame = document.createElement("div");
+        Object.assign(frame.style, { position: "relative", width: "100%", borderRadius: small ? "6px" : "12px", overflow: "hidden", boxShadow: small ? "0 0 0 1px #cdd0f6, 0 16px 32px -18px rgba(13,18,46,.28)" : "0 0 0 1px #cdd0f6, 0 30px 60px -30px rgba(13,18,46,.28)", background: "#fff", cursor: "zoom-in" });
+        frame.setAttribute("data-lightbox", ""); frame.setAttribute("role", "button"); frame.setAttribute("aria-label", it.label);
+        const pic = document.createElement("div");
+        Object.assign(pic.style, { position: "absolute", inset: "0", backgroundImage: it.url, backgroundSize: "100% 100%", backgroundRepeat: "no-repeat" });
+        frame.appendChild(pic);
+        fig.append(cap, frame);
+        track.appendChild(fig);
+        return { fig, frame };
+      });
+
+      // высота окна без строки адреса: не меняется, когда та прячется
+      const stableH = () => {
+        const e = document.createElement("div");
+        e.style.cssText = "position:fixed;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
+        document.body.append(e); const h = e.offsetHeight; e.remove();
+        return h || innerHeight;
+      };
+      const FRAC = small ? 0.88 : 0.72;
+      let i = 0, itemW = 0, gap = 0, avail = 0, blockH = 0, lastW = 0;
+      const show = () => {
+        track.style.transform = `translate3d(${-i * (itemW + gap)}px, 0, 0)`;
+        els.forEach(({ fig }, k) => {
+          const on = k === i;
+          fig.style.transform = `scale(${on ? 1 : 0.9})`;
+          fig.style.opacity = on ? "1" : "0.55";
+        });
+      };
+      const layout = () => {
+        if (innerWidth === lastW) return;
+        lastW = innerWidth;
+        avail = stableH() - HEAD;
+        const capH = small ? 16 + 12 : 20 + 20;
+        const introH = intro.offsetHeight;
+        // текст и лента вместе влезают в экран; карточка сужается, если места по высоте мало
+        const frameH = Math.max(140, Math.min((innerWidth * FRAC) * 1024 / 1440, avail - introH - capH - 48 - 16));
+        itemW = Math.round(frameH * 1440 / 1024);
+        gap = Math.round(Math.max(16, innerWidth * 0.04));
+        blockH = introH + capH + frameH + 48;
+        track.style.gap = `${gap}px`;
+        track.style.paddingLeft = `${(innerWidth - itemW) / 2}px`;
+        els.forEach(({ fig, frame }) => { fig.style.width = `${itemW}px`; frame.style.height = `${frameH}px`; });
+        track.style.transition = "none"; show(); void track.offsetWidth; track.style.transition = `transform ${DUR}ms ${EASE}`;
+      };
+      layout();
+      const onResize = () => layout();
+      addEventListener("resize", onResize);
+
+      // где страница стоит, пока листаются экраны: блок «текст + лента» посередине под шапкой
+      const lockY = () => Math.round(intro.getBoundingClientRect().top + scrollY - HEAD - Math.max(0, (avail - blockH) / 2));
+
+      let locked = false, busyUntil = 0, prevY = scrollY;
+      const html = document.documentElement;
+      const lock = () => {
+        locked = true;
+        jumpTo(lockY());
+        holdPage(true);
+        addEventListener("touchmove", onMove, { passive: false });
+      };
+      const release = (dir: number) => {
+        locked = false;
+        removeEventListener("touchmove", onMove);
+        holdPage(false);
+        prevY = scrollY;
+        glideTo(scrollY + dir * avail * 0.5, 0.6);
+      };
+      const step = (dir: number) => {
+        const now = performance.now();
+        if (now < busyUntil) return;
+        const k = i + dir;
+        if (k < 0 || k > LAST) { release(dir); return; }
+        i = k; busyUntil = now + DUR * 0.85; show();
+      };
+
+      // доехали до секции (сверху или снизу) — встаём. Пролёт к верху по кнопке «наверх» не держим
+      onScroll.push(() => {
+        const y = scrollY, from = prevY; prevY = y;
+        if (locked || y === from) return;
+        const L = lockY();
+        const crossed = (from < L && y >= L) || (from > L && y <= L);
+        if (!crossed) return;
+        if (Math.abs(scrollTarget() - y) > avail) return;   // страницу везут кодом далеко — мимо
+        lock();
+      });
+
+      // палец: один свайп — один экран; ось — та, по которой провели больше
+      let t0: { x: number; y: number; done: boolean } | null = null;
+      const onStart = (e: TouchEvent) => {
+        if (!locked || e.touches.length !== 1) { t0 = null; return; }
+        if (html.style.overflow !== "hidden") holdPage(true);   // просмотр картинки закрылся и вернул прокрутку
+        t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, done: false };
+      };
+      function onMove(e: TouchEvent) {
+        if (!locked) return;
+        if (e.cancelable) e.preventDefault();
+        if (!t0 || t0.done || e.touches.length !== 1) return;
+        const dx = t0.x - e.touches[0].clientX, dy = t0.y - e.touches[0].clientY;   // > 0 — вперёд
+        const d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+        if (Math.abs(d) < 24) return;
+        t0.done = true; step(Math.sign(d));
+      }
+      addEventListener("touchstart", onStart, { passive: true });
+
+      // колесо (планшет с мышью, DevTools): новый жест — шаг; держат колесо — шаги не чаще раза в 0,9 с
+      let lastEvt = 0, lastStep = 0;
+      const onWheel = (e: WheelEvent) => {
+        if (!locked) return;
+        if (e.cancelable) e.preventDefault();
+        if (html.style.overflow !== "hidden") holdPage(true);
+        const now = performance.now(), fresh = now - lastEvt > 160;
+        lastEvt = now;
+        if (Math.abs(e.deltaY) < 2 || (!fresh && now - lastStep < 900)) return;
+        lastStep = now; step(Math.sign(e.deltaY));
+      };
+      addEventListener("wheel", onWheel, { passive: false });
+
+      return () => {
+        if (locked) { holdPage(false); locked = false; }
+        removeEventListener("touchmove", onMove); removeEventListener("touchstart", onStart);
+        removeEventListener("wheel", onWheel); removeEventListener("resize", onResize);
+        stage.remove(); rest.forEach((b) => { b.style.display = ""; });
       };
     }
 
