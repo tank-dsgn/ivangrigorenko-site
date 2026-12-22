@@ -42,9 +42,10 @@ export default function MenuToggle({
     window.setTimeout(() => router.push(href), reduce ? 0 : MS);
   };
 
+  // after: a tap area of 48px around the 24px icon on a phone or tablet, nothing visible (2026-12-22)
   const bar = "absolute left-0.5 h-0.5 w-5 rounded-full bg-[#6366F1] transition-[translate,rotate,scale,opacity] ease-figma motion-reduce:transition-none";
   return (
-    <Link href={href} aria-label={label} onClick={onClick} className={`relative flex h-6 w-6 items-center justify-center ${className}`}>
+    <Link href={href} aria-label={label} onClick={onClick} className={`relative flex h-6 w-6 items-center justify-center max-xl:after:absolute max-xl:after:-inset-3 max-xl:after:content-[''] ${className}`}>
       <span aria-hidden="true" className={`${bar} top-1 ${shown ? "translate-y-[7px] rotate-45" : ""}`} style={{ transitionDuration: `${MS}ms` }} />
       <span aria-hidden="true" className={`${bar} top-[11px] ${shown ? "scale-x-0 opacity-0" : ""}`} style={{ transitionDuration: `${MS}ms` }} />
       <span aria-hidden="true" className={`${bar} top-[18px] ${shown ? "-translate-y-[7px] -rotate-45" : ""}`} style={{ transitionDuration: `${MS}ms` }} />

@@ -35,10 +35,20 @@ import type { TrailerCut } from "@/lib/trailers";
  */
 export const phoneOnly = () =>
   !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+/** The lightest file this browser says it can play smoothly: HEVC in Safari, AV1 elsewhere, else H.264.
+ *  "probably" only: a browser that answers "maybe" gets H.264 (2026-12-22) */
+const fileFor = (video: HTMLVideoElement, cut: TrailerCut) => {
+  const can = (codec: string) => video.canPlayType(`video/mp4; codecs="${codec}"`) === "probably";
+  const safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent) || /iphone|ipad/i.test(navigator.userAgent);
+  if (safari) return can("hvc1.1.6.L93.B0") ? cut.hevc : cut.video;
+  return can("av01.0.05M.08") ? cut.av1 : cut.video;
+};
 export default function CardTrailer({ cuts, first, scrollPlay = false, priority = false, alt = "" }: { cuts: TrailerCut[]; first: number; scrollPlay?: boolean; priority?: boolean; alt?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(first);
+  const cut = useRef(cuts[first]);
+  useEffect(() => { cut.current = cuts[i]; }, [cuts, i]);
 
   // the cut closest to the window's proportions
   useEffect(() => {
@@ -60,7 +70,7 @@ export default function CardTrailer({ cuts, first, scrollPlay = false, priority 
   // cut follows it if it is already set
   useEffect(() => {
     const video = ref.current;
-    if (video?.getAttribute("src")) video.src = cuts[i].video;
+    if (video?.getAttribute("src")) video.src = fileFor(video, cuts[i]);
   }, [cuts, i]);
 
   // scrollPlay (the home page cards, desktop; 2026-12-10, Ivan's request after lusion.co):
@@ -75,7 +85,8 @@ export default function CardTrailer({ cuts, first, scrollPlay = false, priority 
 
     const show = () => (video.dataset.on = "");
     const arm = () => {
-      if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src;
+      if (video.getAttribute("src")) return;
+      video.src = fileFor(video, cut.current);
     };
     const start = () => {
       arm();
@@ -161,6 +172,15 @@ export default function CardTrailer({ cuts, first, scrollPlay = false, priority 
     };
   }, [scrollPlay]);
 
+  // the light file failed after all: the H.264 one, once
+  const fall = () => {
+    const video = ref.current;
+    if (!video?.src || video.src.endsWith(cuts[i].video)) return;
+    const on = "on" in video.dataset || !video.paused;
+    video.src = cuts[i].video;
+    if (on) video.play().catch(() => {});
+  };
+
   // the poster is hidden while the clip plays over it: otherwise its dark edge showed through
   // the clip's antialiased rounded corners as a rim (Ivan, 17.12)
   return (
@@ -176,7 +196,7 @@ export default function CardTrailer({ cuts, first, scrollPlay = false, priority 
       />
       <video
         ref={ref}
-        data-src={cuts[i].video}
+        onError={fall}
         muted
         loop
         playsInline

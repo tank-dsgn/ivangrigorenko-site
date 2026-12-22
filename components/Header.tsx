@@ -61,7 +61,7 @@ export default function Header({
   return (
     // a soft shadow below (shadow-header), matched to Ivan's sample on 2026-10-22, on every page
     <header className="shadow-header fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between bg-white px-5 md:px-10 xl:h-20 xl:px-14">
-      <Link href={homeHref(lang)} onClick={toTop(homeHref(lang))} aria-label={s.toHome} className="flex items-center">
+      <Link href={homeHref(lang)} onClick={toTop(homeHref(lang))} aria-label={s.toHome} className="flex items-center max-xl:relative max-xl:after:absolute max-xl:after:-inset-3 max-xl:after:content-['']">
         <Logo className="w-8 xl:w-10" />
       </Link>
 

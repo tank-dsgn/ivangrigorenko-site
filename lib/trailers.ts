@@ -18,7 +18,11 @@
  * poorly.
  */
 export type TrailerCut = {
+  /** H.264, plays everywhere */
   video: string;
+  /** the same clip encoded from the master in AV1 and HEVC, 2 to 3 times lighter (2026-12-22) */
+  av1: string;
+  hevc: string;
   poster: string;
   /** width / height of the clip */
   aspect: number;
@@ -31,8 +35,8 @@ export type Trailer = {
 };
 
 const cuts = (project: string): TrailerCut[] => [
-  { video: `/video/cards/${project}.mp4`, poster: `/video/cards/${project}-poster.webp`, aspect: 1096 / 800 },
-  { video: `/video/cards/${project}-sq.mp4`, poster: `/video/cards/${project}-sq-poster.webp`, aspect: 640 / 598 },
+  { video: `/video/cards/${project}.mp4`, av1: `/video/cards/${project}.av1.mp4`, hevc: `/video/cards/${project}.hevc.mp4`, poster: `/video/cards/${project}-poster.webp`, aspect: 1096 / 800 },
+  { video: `/video/cards/${project}-sq.mp4`, av1: `/video/cards/${project}-sq.av1.mp4`, hevc: `/video/cards/${project}-sq.hevc.mp4`, poster: `/video/cards/${project}-sq-poster.webp`, aspect: 640 / 598 },
 ];
 
 const projects = ["eazychange", "autotor", "pot", "ostral", "vv", "mikulich"];

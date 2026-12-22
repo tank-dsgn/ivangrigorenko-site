@@ -33,7 +33,7 @@ export default function Footer({ lang }: { lang: Lang }) {
               rel="noopener noreferrer"
               aria-label={x.name}
               // the icon is a mask and takes its colour from the text: grey, indigo on hover
-              className="text-faint hover:text-accent focus-visible:text-accent ease-figma flex h-6 w-6 items-center justify-center transition-colors duration-200 md:h-7 md:w-7 xl:h-8 xl:w-8"
+              className="max-xl:relative max-xl:after:absolute max-xl:after:-inset-2.5 max-xl:after:content-[''] text-faint hover:text-accent focus-visible:text-accent ease-figma flex h-6 w-6 items-center justify-center transition-colors duration-200 md:h-7 md:w-7 xl:h-8 xl:w-8"
             >
               <span
                 aria-hidden="true"

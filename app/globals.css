@@ -316,3 +316,8 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
 @media (min-width: 1000px) and (max-width: 1279.98px) {
   div:has(> [data-related-card="tablet"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* телефон и планшет: в подписях по центру последнее слово не остаётся одно в строке (22.12).
+   Десктоп не трогаем: там строки как в макете */
+@media (max-width: 1279.98px) {
+  main :is(p, h1):is([style*="text-align:center"], [style*="text-align: center"]) { text-wrap: pretty; }
+}
