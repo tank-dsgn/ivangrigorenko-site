@@ -12,12 +12,13 @@ import { useEffect } from "react";
  *    overlap, as on desktop, instead of one.
  *  The pairs are copied from the tablet layout of the same page (it already has them), scaled
  *  down only if the window is narrower than the pair.
- *  - rows of phones that swipe sideways stand in the centre when they fit (Pot AI: two phones).
+ *  - «Помощь Pot AI» / «Pot AI Assistance»: the same overlap, in the centre (22.12).
+ * Rows of phones that swipe sideways stand in the centre when they fit (tablet: three phones).
  *
  * Tablet (800–1279): «UI-реализация» band gets more air (72 px above and below, as the
  * Autotor bands on the same widths).
  */
-const PAIRS = [/^(тёплый старт|warm start)$/i, /^(информативная карточка растения|informative plant card)$/i];
+const PAIRS = [/^(тёплый старт|warm start)$/i, /^(информативная карточка растения|informative plant card)$/i, /^(помощь pot ai|pot ai assistance)$/i];
 const UI = /^(ui-реализация|ui implementation)$/i;
 
 const titled = (page: Element, re: RegExp) =>
@@ -37,6 +38,20 @@ export default function PotTouch() {
     const tablet = pages.filter((p) => p.classList.contains("md:block") && p.classList.contains("xl:hidden"));
     let undo: (() => void)[] = [];
 
+    // rows of phones that swipe sideways, marked for the CSS below and in PotHero (the style
+    // attribute is no good for that: the browser rewrites it once a script touches the style)
+    const rows = [...document.querySelectorAll<HTMLElement>(".figma-page div")].filter((d) => d.style.overflowX === "auto");
+    rows.forEach((r) => {
+      r.setAttribute("data-pot-row", "");
+      // tablet: part of the left margin is the section's own padding, which put the heading and the
+      // row off the middle of the screen; the whole margin goes to the row (Ivan, 22.12)
+      const sec = r.parentElement!, p = parseFloat(getComputedStyle(sec).paddingLeft) || 0;
+      if (p && tablet.some((t) => t.contains(r))) {
+        r.style.paddingLeft = `${p + (parseFloat(getComputedStyle(r).paddingLeft) || 0)}px`;
+        sec.style.paddingLeft = "0";
+      }
+    });
+
     const build = () => {
       undo.forEach((f) => f()); undo = [];
       const w = window.innerWidth;
@@ -52,9 +67,9 @@ export default function PotTouch() {
             && [...d.children].every((c) => (c as HTMLElement).style.position === "absolute" && (c as HTMLElement).style.borderRadius));
           if (!pair) continue;
           // what it replaces in the phone layout: the switch and the single phones (warm start),
-          // or the one phone with the video (plant card)
+          // the one phone with the video (plant card) or the row of two (Pot AI)
           const kids = [...msec.querySelectorAll<HTMLElement>("[data-toggle], span[class^='sn-'], div")]
-            .filter((d) => d.matches("[data-toggle]") || (d.tagName === "SPAN" && parseFloat(d.style.height) > 400)
+            .filter((d) => d.matches("[data-toggle], [data-pot-row]") || (d.tagName === "SPAN" && parseFloat(d.style.height) > 400)
               || (d.tagName === "DIV" && d.style.position === "relative" && parseFloat(d.style.height) > 400));
           const anchor = kids[kids.length - 1];
           if (!anchor) continue;
@@ -83,10 +98,8 @@ export default function PotTouch() {
     };
     build();
 
-    // rows of phones that swipe sideways: they start from the left edge, also after the window has
-    // changed its width (a row swiped on the phone width stayed at its right end; Ivan, 22.12).
-    // The resting spot of a phone is the row's own left margin
-    const rows = [...document.querySelectorAll<HTMLElement>(".figma-page div")].filter((d) => d.style.overflowX === "auto");
+    // they start from the left edge, also after the window has changed its width (a row swiped on the
+    // phone width stayed at its right end; Ivan, 22.12). The resting spot is the row's own left margin
     const toStart = () => rows.forEach((r) => {
       r.style.scrollPaddingLeft = getComputedStyle(r).paddingLeft;
       r.scrollTo({ left: 0, behavior: "instant" });
@@ -116,8 +129,8 @@ export default function PotTouch() {
 
   // rows of phones that swipe sideways: in the centre when they fit, from the left edge when not
   return (
-    <style>{`@media (min-width: 560px) and (max-width: 799.98px) {
-  .figma-page div:is([style*="overflow-x: auto"], [style*="overflow-x:auto"]) { justify-content: safe center; }
+    <style>{`@media (min-width: 560px) and (max-width: 1279.98px) {
+  [data-pot-row] { justify-content: safe center; }
 }`}</style>
   );
 }

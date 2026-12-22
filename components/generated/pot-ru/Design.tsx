@@ -611,7 +611,7 @@ export default function Design() {
           </div>
         </VariantGroup>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", alignItems: "flex-start", padding: "40px 0 40px 20px", backgroundImage: "linear-gradient(180deg, rgba(2, 153, 68, 0.04) 0%, rgba(252, 252, 252, 0.04) 100%)", overflow: "hidden" }}>
-          <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "43px", alignItems: "flex-end", padding: "0 0 0 20px" }}>
+          <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "43px", alignItems: "flex-end", padding: "0 40px 0 40px" }}>
             <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <h3 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a", whiteSpace: "nowrap" }}>{`Онбординг`}</h3>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#64748b" }}>{`Короткие вопросы помогают настроить приложение под опыт, условия дома и цели пользователя`}</p>

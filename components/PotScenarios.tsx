@@ -96,7 +96,7 @@ export default function PotScenarios() {
     let row: HTMLElement;
     let rowW = 0;
     // phone layout: stepper + name + phone, stacked; sizes in css px of the card
-    const M = { pad: 20, dot: 32, gap1: 8, name: 36, gap2: 8 };
+    const M = { pad: 20, top: 16, bottom: 12, dot: 32, gap1: 14, name: 36, gap2: 14 };
     if (!phoneLayout) {
     // the row (scenarios + phone) at its Figma size; scaled as a whole to fit the window
     const ROW_GAP = desk ? ROW_GAP_MAX : Math.max(96, Math.min(ROW_GAP_MAX, width - 48 - COL_W - PW));
@@ -131,14 +131,14 @@ export default function PotScenarios() {
     } else {
     // ── phone: a stepper over the phone ──
     const inner = width - M.pad * 2;
-    const bar = el("div", { position: "absolute", left: `${M.pad}px`, top: `${M.pad}px`, width: `${inner}px`, height: `${M.dot}px` }, box);
+    const bar = el("div", { position: "absolute", left: `${M.pad}px`, top: `${M.top}px`, width: `${inner}px`, height: `${M.dot}px` }, box);
     const xs = steps.slice(0, N).map((_, i) => (i * (inner - M.dot)) / (N - 1));
     lines = steps.slice(0, N - 1).map((_, i) => {
       const x0 = xs[i] + M.dot + 6, x1 = xs[i + 1] - 6;
       const l = el("div", { position: "absolute", left: `${x0}px`, top: `${M.dot / 2 - 1}px`, width: `${x1 - x0}px`, height: "2px", color: "rgba(7,130,61,.25)", backgroundImage: dots }, bar);
       return el("div", { position: "absolute", inset: "0", color: GREEN, backgroundImage: dots, clipPath: "inset(0 100% 0 0)" }, l);
     });
-    const names = el("div", { position: "absolute", left: `${M.pad}px`, top: `${M.pad + M.dot + M.gap1}px`, width: `${inner}px`, height: `${M.name}px` }, box);
+    const names = el("div", { position: "absolute", left: `${M.pad}px`, top: `${M.top + M.dot + M.gap1}px`, width: `${inner}px`, height: `${M.name}px` }, box);
     pills = steps.slice(0, N).map((s, i) => {
       const num = String(i + 1).padStart(2, "0");
       const badge = el("div", { position: "absolute", left: `${xs[i]}px`, top: "0", width: `${M.dot}px`, height: `${M.dot}px`, borderRadius: "50%", background: "#fff", boxShadow: "0 0 0 1px rgba(7,130,61,.25) inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#94a3b8" }, bar, num);
@@ -176,13 +176,13 @@ export default function PotScenarios() {
       if (phoneLayout) {
         // the card fills the window under the header; the phone is as wide as the steps above it.
         // On a short window it keeps that width and its bottom goes under the card's edge
-        const boxH = H - 16;
-        const top = M.pad + M.dot + M.gap1 + M.name + M.gap2;
-        const wide = Math.min((width - M.pad * 2) / PW, 1), fit = (boxH - top - M.pad) / PH;
+        const boxH = H - 12;
+        const top = M.top + M.dot + M.gap1 + M.name + M.gap2;
+        const wide = Math.min((width - M.pad * 2) / PW, 1), fit = (boxH - top - M.bottom) / PH;
         const s = fit >= wide * 0.94 ? Math.min(wide, fit) : wide;
         box.style.height = `${boxH}px`;
         row.style.transform = `scale(${s})`;
-        row.style.top = `${top + Math.max(0, (boxH - top - M.pad - PH * s) / 2)}px`;
+        row.style.top = `${top + Math.max(0, (boxH - top - M.bottom - PH * s) / 2)}px`;
         stage.style.height = `${CAP_H + CAP_GAP + boxH}px`;
         track.style.height = `${CAP_H + CAP_GAP + boxH + (N - 1) * STEP + END}px`;
         return;
