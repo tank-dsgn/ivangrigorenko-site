@@ -30,6 +30,39 @@ const VIDEO = "/video/ostral-hero.mp4";
 const POSTER = "/video/ostral-hero-poster.webp";
 const FLASH = "rgb(255, 237, 209)";   // средний цвет последнего кадра ролика (пик вспышки)
 
+const POS_M = "50% 45%", POS_T = "50% 40%";   // какая часть кадра видна: телефон; планшет и десктоп
+
+/*
+ * Телефон и планшет (Иван, 22.12: «скачок» Hero при загрузке). Картинка из макета выше и крупнее
+ * ролика: при перезагрузке мелькала она, потом код менял высоту и кадр. Теперь высота и первый
+ * кадр ролика стоят сразу, стилями, до запуска кода; надпись OSTRAL уже есть в кадре.
+ * Высота: телефон — видео мельче, в кадр влезает больше (Иван, 21.12); планшет — 16:9 по ширине,
+ * не выше экрана; svh — чтобы не прыгало с адресной строкой.
+ */
+const HERO = "main > .figma-page:is(:nth-of-type(1), :nth-of-type(2)) > div";
+const PRE = `@media (max-width: 1279.98px) and (prefers-reduced-motion: no-preference) {
+  ${HERO} { height: min(calc(100svh - 56px), max(406px, 56.25vw)) !important; }
+  ${HERO} > div:first-child {
+    inset: 0 !important; transform: none !important; aspect-ratio: auto !important;
+    background-image: url(${POSTER}) !important; background-position: ${POS_T} !important;
+  }
+  ${HERO} > div p:first-child { opacity: 0; }
+}
+@media (max-width: 799.98px) and (prefers-reduced-motion: no-preference) {
+  ${HERO} { height: clamp(300px, 80vw, 450px) !important; }
+  ${HERO} > div:first-child { background-position: ${POS_M} !important; }
+}`;
+
+/** Ставится перед секциями, чтобы успеть до первой отрисовки героя */
+export function OstralHeroPre() {
+  return (
+    <>
+      <link rel="preload" as="image" href={POSTER} fetchPriority="high" media="(max-width: 1279.98px)" />
+      <style>{PRE}</style>
+    </>
+  );
+}
+
 export default function OstralStory() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -101,18 +134,12 @@ function setup(mode: Mode): () => void {
       const [title, sub] = [...(box?.querySelectorAll<HTMLElement>("p, h1, h2, h3") ?? [])];
       if (!bg || !title) return () => {};
       const prev = { h: box.style.height, pad: box.style.paddingBottom };
-      if (touch) {
-        // телефон и планшет: высота как в Figma (406 / 454), дальше растёт с шириной 16:9,
-        // но не выше экрана. svh — чтобы высота не прыгала с адресной строкой
-        // Иван, 21.12: на телефоне видео мельче, в кадр влезает больше; OSTRAL ролика — по центру
-        box.style.height = mode === "m"
-          ? "clamp(300px, 80vw, 450px)"
-          : `min(calc(100svh - ${HEAD}px), max(406px, 56.25vw))`;
-      } else {
+      if (!touch) {
         box.style.height = `calc(100vh - ${HEAD}px)`;
         box.style.paddingBottom = "64px";   // подпись у нижнего края, ниже строки HUD из трейлера
       }
-      bg.style.visibility = "hidden";
+      // на тач-экранах под роликом тот же первый кадр (OstralHeroPre) — не прячем, чтобы не мигало
+      if (!touch) bg.style.visibility = "hidden";
       // надпись OSTRAL уже есть в кадре трейлера; своя остаётся для поиска и чтения с экрана
       title.style.opacity = "0";
 
@@ -123,7 +150,7 @@ function setup(mode: Mode): () => void {
       const still = touch && saveData;
       if (!still) video.src = VIDEO;
       video.setAttribute("aria-hidden", "true");
-      const pos = mode === "m" ? "50% 45%" : "50% 40%";
+      const pos = mode === "m" ? POS_M : POS_T;
       Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, pointerEvents: "none" });
       bg.after(video);
       const flash = document.createElement("div");
