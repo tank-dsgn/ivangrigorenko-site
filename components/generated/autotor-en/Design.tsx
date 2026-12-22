@@ -503,7 +503,7 @@ export default function Design() {
                             </div>
                             <p style={{ fontSize: "10.01px", lineHeight: "17.16px", fontWeight: 500, fontFamily: "\"Work Sans\", var(--font-open-sans), sans-serif", color: "#e16a15", whiteSpace: "nowrap" }}>{`Ogłoszenie w moderacji`}</p>
                           </div>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14.3px", lineHeight: "22.87px", fontWeight: 700, fontFamily: "\"Work Sans\", var(--font-open-sans), sans-serif", color: "#0b2307" }}>{`Mercedes Benz, Sedan, 1990`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14.3px", lineHeight: "22.87px", fontWeight: 700, fontFamily: "\"Work Sans\", var(--font-open-sans), sans-serif", color: "#0b2307", whiteSpace: "nowrap" }}>{`Mercedes Benz, Sedan, 1990`}</p>
                           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "7.15px", justifyContent: "center", alignItems: "center", padding: "2.86px 8.58px 2.86px 8.58px", background: "#f4f7f9", borderRadius: "714.08px" }}>
                             <p style={{ fontSize: "11.44px", lineHeight: "17.16px", fontWeight: 400, fontFamily: "\"Work Sans\", var(--font-open-sans), sans-serif", color: "#58627b", whiteSpace: "nowrap" }}>{`VIN: W09235667894WYY789`}</p>
                           </div>

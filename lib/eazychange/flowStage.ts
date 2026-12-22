@@ -115,7 +115,7 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
     const pill = el("div", { position: "relative", width: `${CW}px`, height: "76px", borderRadius: "38px" }, cardBox);
     const base = el("div", { position: "absolute", inset: "0", borderRadius: "38px", background: "#f8fafc", boxShadow: "0 0 0 1px #e2e8f0 inset" }, pill);
     const on = el("div", { position: "absolute", inset: "0", borderRadius: "38px", background: "rgba(72,174,255,.09)", boxShadow: `0 0 0 1.5px ${BLUE} inset, 0 18px 40px -22px rgba(0,82,254,.45)`, opacity: "0" }, pill);
-    el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 28px", textAlign: "center", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#0f172a" }, pill, s.act);
+    const act = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 28px", textAlign: "center", fontSize: "16px", lineHeight: "22px", fontWeight: "600", color: "#0f172a" }, pill, s.act);
     // пунктир карточка → номер → телефон
     // Иван, 11.12: отступ от пилюли до пунктира и от стрелки до телефона одинаковый, GAP
     const lineL = el("div", { position: "absolute", left: `${CARD_L + CW + SHIFT + GAP}px`, width: `${AX - 22 - (CARD_L + CW + SHIFT + GAP)}px`, top: "-1px", height: "2px", color: "#cbd5e1", backgroundImage: dots }, r);
@@ -128,7 +128,7 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
     const num = String(i + 1).padStart(2, "0");
     const badge = el("div", { position: "absolute", left: `${AX - 22}px`, top: "-16px", width: "44px", height: "32px", borderRadius: "9px", background: "#fff", boxShadow: "0 0 0 1px #e2e8f0 inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "600", color: "#94a3b8" }, r, num);
     const badgeOn = el("div", { position: "absolute", inset: "0", borderRadius: "9px", background: BLUE, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", opacity: "0" }, badge, num);
-    return { r, cardBox, t, pill, base, on, lineLOn, lineR, arrow, badgeOn };
+    return { r, cardBox, t, act, pill, base, on, lineLOn, lineR, arrow, badgeOn };
   });
 
   // ── геометрия ────────────────────────────────────────────────────────
@@ -140,7 +140,12 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
     stage.style.top = `${ctx.head}px`;
     stage.style.height = `${H}px`;
     track.style.height = `${H + (N - 1) * STEP + END}px`;
-    const boxH = H - BOX_TOP - 24, innerH = boxH - PAD * 2;
+    const boxH = H - BOX_TOP - 24;
+    // низкое окно (ноутбук на Windows: 1366×768, масштаб 150 %): при обычных отступах подпись шага
+    // ложилась на соседнюю пилюлю — поля карточки, подписи и пилюли становятся плотнее
+    const low = (boxH - PAD * 2 - 120) / (N - 1) < 92;
+    const pad = low ? 20 : PAD, innerH = boxH - pad * 2;
+    inner.style.top = `${pad}px`;
     scale = Math.min(0.82, innerH / PH);                     // телефон во всю высоту карточки
     const ph = PH * scale, pw = PW * scale;
     box.style.height = `${boxH}px`;
@@ -151,13 +156,19 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
     phone.style.transform = `scale(${scale})`;
     phoneLeft = W - pw;
     // строки делят высоту телефона поровну
-    const top = cy - ph / 2 + 74, bottom = cy + ph / 2 - 46;   // карточка: 66 над осью строки, 38 под ней
+    // обычная карточка: 66 над осью строки, 38 под ней; плотная: подпись 16 + 4 и пилюля 44–56
+    const capH = low ? 16 : 20, capGap = low ? 4 : 8;
+    const lowPill = Math.round(Math.max(44, Math.min(56, (innerH - capH - capGap) / N - capH - capGap - 8)));
+    const top = low ? capH + capGap + lowPill / 2 : cy - ph / 2 + 74, bottom = low ? innerH - lowPill / 2 : cy + ph / 2 - 46;
     const pitch = (bottom - top) / (N - 1);
     // на низких экранах пилюля ниже, чтобы между строками оставался воздух (подпись 20 + 8 + пилюля + 16)
-    const pillH = Math.round(Math.max(56, Math.min(76, pitch - 44)));
+    const pillH = low ? lowPill : Math.round(Math.max(56, Math.min(76, pitch - 44)));
     rows.forEach((x, i) => {
       x.r.style.top = `${top + i * pitch}px`;
-      x.cardBox.style.top = `${-(28 + pillH / 2)}px`;
+      x.cardBox.style.top = `${-(capH + capGap + pillH / 2)}px`;
+      x.cardBox.style.gap = `${capGap}px`;
+      Object.assign(x.t.style, { fontSize: low ? "12px" : "14px", lineHeight: `${capH}px` });
+      x.act.style.lineHeight = low ? "20px" : "22px";
       for (const e of [x.pill, x.base, x.on]) { e.style.height = `${pillH}px`; e.style.borderRadius = `${pillH / 2}px`; }
       const w = Math.max(0, phoneLeft - GAP - (AX + 22));
       x.lineR.style.width = `${w - 2}px`;

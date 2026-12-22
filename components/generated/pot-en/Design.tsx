@@ -211,7 +211,7 @@ export default function Design() {
                         <div style={{ width: "198.12px", display: "flex", flexDirection: "column", gap: "4.13px", alignItems: "center" }}>
                           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "center" }}>
                             <div style={{ width: "162.74px", height: "162.74px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a007d234ae94adf960030c5ebd6d07313ea00ef2.webp)" }} />
-                            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20.05px", lineHeight: "24.18px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917" }}>{`Sign in with your email`}</p>
+                            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20.05px", lineHeight: "24.18px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Sign in with your email`}</p>
                           </div>
                         </div>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "flex-start" }}>
@@ -531,7 +531,7 @@ export default function Design() {
                         <div style={{ width: "198.12px", display: "flex", flexDirection: "column", gap: "4.13px", alignItems: "center" }}>
                           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "center" }}>
                             <div style={{ width: "162.74px", height: "162.74px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a007d234ae94adf960030c5ebd6d07313ea00ef2.webp)" }} />
-                            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20.05px", lineHeight: "24.18px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917" }}>{`Sign in with your email`}</p>
+                            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20.05px", lineHeight: "24.18px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Sign in with your email`}</p>
                           </div>
                         </div>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "flex-start" }}>
@@ -888,7 +888,7 @@ export default function Design() {
                           <div style={{ width: "211.59px", display: "flex", flexDirection: "column", gap: "4.41px", alignItems: "center" }}>
                             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "center" }}>
                               <div style={{ width: "173.8px", height: "173.8px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a007d234ae94adf960030c5ebd6d07313ea00ef2.webp)" }} />
-                              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "21.41px", lineHeight: "25.82px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917" }}>{`Sign in with your email`}</p>
+                              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "21.41px", lineHeight: "25.82px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Sign in with your email`}</p>
                             </div>
                           </div>
                           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "flex-start" }}>
@@ -987,7 +987,7 @@ export default function Design() {
                           <div style={{ width: "211.59px", display: "flex", flexDirection: "column", gap: "4.41px", alignItems: "center" }}>
                             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "center" }}>
                               <div style={{ width: "173.8px", height: "173.8px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a007d234ae94adf960030c5ebd6d07313ea00ef2.webp)" }} />
-                              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "21.41px", lineHeight: "25.82px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917" }}>{`Sign in with your email`}</p>
+                              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "21.41px", lineHeight: "25.82px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Sign in with your email`}</p>
                             </div>
                           </div>
                           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "flex-start" }}>
