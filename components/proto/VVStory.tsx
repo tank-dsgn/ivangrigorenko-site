@@ -51,8 +51,19 @@ const NAMES: Record<string, string[]> = {
 // герой в разметке — три варианта подряд: телефон, планшет, десктоп
 const PRE = `@media (prefers-reduced-motion: no-preference) {
   @keyframes vvs-show { to { opacity: 1; } }
-  html:not(.vvs) main > .figma-page:is(:nth-child(1), :nth-child(2), :nth-child(3)) :is(p, h1) { opacity: 0; animation: vvs-show .3s 2.5s forwards; }
+  html:not(.vvs) main > .figma-page:is(:nth-of-type(1), :nth-of-type(2), :nth-of-type(3)) :is(p, h1) { opacity: 0; animation: vvs-show .3s 2.5s forwards; }
+}
+/* телефон, планшет (Иван, 22.12: «скачок картинки» при загрузке): плоская картинка кита из макета
+   крупнее и стоит иначе, чем живой кит. До запуска сценария её не показываем — первым сразу
+   проявляется живой. Сценарий не запустился — картинка появится сама */
+@media (max-width: 1279.98px) and (prefers-reduced-motion: no-preference) {
+  html:not(.vvs) main > .figma-page:is(:nth-of-type(1), :nth-of-type(2)) span:has(> svg image) { opacity: 0; animation: vvs-show .3s 2.5s forwards; }
 }`;
+
+/** Стили до запуска сценария. Ставится перед секциями, чтобы успеть до первой отрисовки героя */
+export function VVHeroPre() {
+  return <style>{PRE}</style>;
+}
 
 const bpOf = () => (innerWidth < 800 ? 0 : innerWidth < 1280 ? 1 : 2);
 
@@ -174,8 +185,12 @@ export default function VVStory() {
       };
       fit();
       const ro = new ResizeObserver(fit); ro.observe(heroRoot); cleanups.push(() => ro.disconnect());
-      const hideAt = window.setTimeout(() => setStyle(whaleSpan, { visibility: "hidden" }), 400);
-      cleanups.push(() => clearTimeout(hideAt));
+      // телефон, планшет: картинка не совпадает с живым китом — прячем сразу, без наложения
+      if (TOUCH) setStyle(whaleSpan, { visibility: "hidden" });
+      else {
+        const hideAt = window.setTimeout(() => setStyle(whaleSpan, { visibility: "hidden" }), 400);
+        cleanups.push(() => clearTimeout(hideAt));
+      }
     }
     let t0 = performance.now();
     // вернулись к герою — вступление играет заново, как в трейлере: кит вздрагивает, надпись загорается
@@ -828,5 +843,5 @@ export default function VVStory() {
     return () => cleanups.reverse().forEach((f) => f());
   }, [bp]);
 
-  return <style>{PRE}</style>;
+  return null;
 }
