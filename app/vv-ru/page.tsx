@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import SitePage from "@/components/SitePage";
 import ReadProgress from "@/components/ReadProgress";
 import BackToTop from "@/components/BackToTop";
-import VVStory from "@/components/proto/VVStory";
+import VVStory, { VVHeroPre } from "@/components/proto/VVStory";
 import Body, { shell } from "@/components/generated/vv-ru";
 
 export const metadata = pageMetadata({ path: "/vv-ru", title: "Дизайн-система" });
@@ -10,6 +10,7 @@ export const metadata = pageMetadata({ path: "/vv-ru", title: "Дизайн-си
 export default function Page() {
   return (
     <SitePage lang="ru" shell={shell}>
+      <VVHeroPre />
       <Body />
       <VVStory />
       <BackToTop />

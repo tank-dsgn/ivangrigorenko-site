@@ -10,10 +10,10 @@ export default function Hero() {
         <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", background: "#251048", overflow: "hidden" }}>
           <div style={{ position: "absolute", left: "-69px", right: "-271px", top: "-91px", bottom: "-262.72px" }}>
             <span style={{ position: "absolute", left: "0", top: "0", width: "112.62px", height: "165.43px" }}>
-              <img src="/a/56134c3fa0cb822396eaf5916ecf4702907dea13.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-148.75%", width: "397.51%", top: "-101.27%", height: "302.53%", maxWidth: "none" }} />
+              <img src="/a/56134c3fa0cb822396eaf5916ecf4702907dea13.svg" alt="" aria-hidden="true" loading="eager" decoding="async" style={{ position: "absolute", left: "-148.75%", width: "397.51%", top: "-101.27%", height: "302.53%", maxWidth: "none" }} />
             </span>
             <span style={{ position: "absolute", left: "2.04px", bottom: "247.57px", width: "74.99px", height: "110.15px" }}>
-              <img src="/a/02d7de2b615c660f6250e3dd6fe94093e3a67536.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-223.41%", width: "546.82%", top: "-152.09%", height: "404.18%", maxWidth: "none" }} />
+              <img src="/a/02d7de2b615c660f6250e3dd6fe94093e3a67536.svg" alt="" aria-hidden="true" loading="eager" decoding="async" style={{ position: "absolute", left: "-223.41%", width: "546.82%", top: "-152.09%", height: "404.18%", maxWidth: "none" }} />
             </span>
             <div style={{ position: "absolute", left: "calc(50% + -170.33px)", top: "calc(50% + -153.68px)", width: "520.38px", height: "378.36px", background: "#5dccef", borderRadius: "8.38px", filter: "blur(76.85px)", opacity: 0.300000011920929, transform: "rotate(-40.3deg)" }} />
           </div>
@@ -39,10 +39,10 @@ export default function Hero() {
         <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", background: "#251048", overflow: "hidden" }}>
           <div style={{ position: "absolute", left: "-36px", right: "-130px", top: "-61px", bottom: "-375px" }}>
             <span style={{ position: "absolute", left: "0", top: "0", width: "100.22px", height: "193.59px" }}>
-              <img src="/a/9b35d880489e29a5b460acdf8818d36e21708662.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-167.17%", width: "434.33%", top: "-86.54%", height: "273.08%", maxWidth: "none" }} />
+              <img src="/a/9b35d880489e29a5b460acdf8818d36e21708662.svg" alt="" aria-hidden="true" loading="eager" decoding="async" style={{ position: "absolute", left: "-167.17%", width: "434.33%", top: "-86.54%", height: "273.08%", maxWidth: "none" }} />
             </span>
             <span style={{ position: "absolute", left: "1.82px", bottom: "289.7px", width: "66.73px", height: "128.89px" }}>
-              <img src="/a/a86b800fc22a067ded10f91437174e3ab55923ba.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-251.07%", width: "602.13%", top: "-129.97%", height: "359.95%", maxWidth: "none" }} />
+              <img src="/a/a86b800fc22a067ded10f91437174e3ab55923ba.svg" alt="" aria-hidden="true" loading="eager" decoding="async" style={{ position: "absolute", left: "-251.07%", width: "602.13%", top: "-129.97%", height: "359.95%", maxWidth: "none" }} />
             </span>
             <div style={{ position: "absolute", left: "calc(50% + -19.66px)", top: "calc(50% + -173.49px)", width: "529.01px", height: "430.07px", background: "#5dccef", borderRadius: "8.38px", filter: "blur(76.85px)", opacity: 0.300000011920929, transform: "rotate(-48.12deg)" }} />
           </div>
@@ -68,10 +68,10 @@ export default function Hero() {
         <div style={{ position: "absolute", left: "0", right: "-93.33px", top: "0", bottom: "0", background: "#251048", overflow: "hidden" }}>
           <div style={{ position: "absolute", left: "-142.48px", top: "-215.44px", width: "2357.32px", height: "1499.02px" }}>
             <span style={{ position: "absolute", left: "0", top: "0", width: "339.04px", height: "339.04px" }}>
-              <img src="/a/dfdeb49d99475525f73d3e8e27b499fe07a330ab.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-101.27%", width: "302.53%", top: "-101.27%", height: "302.53%", maxWidth: "none" }} />
+              <img src="/a/dfdeb49d99475525f73d3e8e27b499fe07a330ab.svg" alt="" aria-hidden="true" loading="eager" decoding="async" style={{ position: "absolute", left: "-101.27%", width: "302.53%", top: "-101.27%", height: "302.53%", maxWidth: "none" }} />
             </span>
             <span style={{ position: "absolute", left: "45.49px", top: "875.5px", width: "225.74px", height: "225.74px" }}>
-              <img src="/a/b055b80997c81446ddfe7d2657d9d273e64e5d16.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-152.09%", width: "404.18%", top: "-152.09%", height: "404.18%", maxWidth: "none" }} />
+              <img src="/a/b055b80997c81446ddfe7d2657d9d273e64e5d16.svg" alt="" aria-hidden="true" loading="eager" decoding="async" style={{ position: "absolute", left: "-152.09%", width: "404.18%", top: "-152.09%", height: "404.18%", maxWidth: "none" }} />
             </span>
             <div style={{ position: "absolute", left: "861.8px", top: "376.63px", width: "1379.6px", height: "833.31px", background: "#5dccef", borderRadius: "17.17px", filter: "blur(157.5px)", opacity: 0.300000011920929, transform: "rotate(-30deg)" }} />
           </div>
