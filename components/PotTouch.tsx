@@ -83,13 +83,35 @@ export default function PotTouch() {
     };
     build();
 
+    // rows of phones that swipe sideways: they start from the left edge, also after the window has
+    // changed its width (a row swiped on the phone width stayed at its right end; Ivan, 22.12).
+    // The resting spot of a phone is the row's own left margin
+    const rows = [...document.querySelectorAll<HTMLElement>(".figma-page div")].filter((d) => d.style.overflowX === "auto");
+    const toStart = () => rows.forEach((r) => {
+      r.style.scrollPaddingLeft = getComputedStyle(r).paddingLeft;
+      r.scrollTo({ left: 0, behavior: "instant" });
+    });
+    if (window.innerWidth < 1280) toStart();
+
+    // Light/Dark: the other theme's pictures are hidden and lazy, so the first switch showed empty
+    // phones; they load once the block comes near
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
+    }), { rootMargin: "100% 0px" });
+    document.querySelectorAll(".figma-page [data-toggle]").forEach((t) => {
+      const g = t.closest("[data-state]") ?? t.closest("[data-variant]")?.parentElement;
+      if (g) io.observe(g);
+    });
+
     let timer = 0, w0 = window.innerWidth;
     const onResize = () => {
       clearTimeout(timer);
-      timer = window.setTimeout(() => { if (window.innerWidth !== w0) { w0 = window.innerWidth; build(); } }, 150);
+      timer = window.setTimeout(() => { if (window.innerWidth !== w0) { w0 = window.innerWidth; build(); if (w0 < 1280) toStart(); } }, 150);
     };
     addEventListener("resize", onResize);
-    return () => { clearTimeout(timer); removeEventListener("resize", onResize); undo.forEach((f) => f()); };
+    return () => { clearTimeout(timer); removeEventListener("resize", onResize); io.disconnect(); undo.forEach((f) => f()); };
   }, []);
 
   // rows of phones that swipe sideways: in the centre when they fit, from the left edge when not

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { setWheelFilter } from "@/components/SmoothScroll";
+import { flowSteps, SNAP, SNAP_STEP, stableHeight } from "@/lib/eazychange/flowSteps";
 
 /**
  * Pot case, «Основные сценарии» / «Core Scenarios» (Ivan, 12.12): a timeline on the scroll, as
@@ -8,16 +10,20 @@ import { useEffect } from "react";
  * 68:8189): on the white card the four scenarios stand in a column, joined by short lines, the
  * iPhone on the right. The block stops under the header and the scroll walks it step by step:
  * the active scenario turns green, the line to the next one fills, and in the phone the screen
- * gives way to the next (push from the right, as in iOS). Everything is a function of one
- * progress u (0…N−1), smoothed in time, so scrolling back unwinds it exactly. Desktop only.
+ * gives way to the next. Everything is a function of one progress u (0…N−1).
+ *
+ * One scroll, one step (Ivan, 22.12), at every width, down and up, however hard the flick: the
+ * scroll only picks the step and the move plays by itself. The same player as in EazyChange
+ * (lib/eazychange/flowSteps.ts): on a touch screen the page stops at the block and each swipe is
+ * exactly one step; with a wheel or a trackpad one gesture is one step.
  *
  * Screens (public/a/pot-scenarios): 1 and 2 from the Figma frames, 3 and 4 from the Pot prototype.
  *
  * Tablet (800–1279, 18.12): the same row, the gap to the phone narrower, the row scaled to the
  * card's width and the window's height; from 640 (768, Ivan 21.12) the phone layout uses it too. Below 640: the row doesn't fit, so the scenarios
  * become a stepper over the phone — four numbered dots joined by the same dotted lines, the
- * active scenario's name under them, the phone below, as large as the window allows. The page
- * scrolls natively all the time: the block only sticks under the header (position: sticky).
+ * active scenario's name under them, the phone below, from margin to margin of
+ * the card (Ivan, 22.12). The label slides under the header there, to leave the phone more room.
  * Rebuilt when the window crosses a breakpoint.
  */
 const SCREENS = [1, 2, 3, 4].map((i) => `/a/pot-scenarios/step${i}.webp`);
@@ -55,10 +61,13 @@ export default function PotScenarios() {
     const N = Math.min(steps.length, SCREENS.length);
     if (N < 2) return () => {};
     const cleanups: (() => void)[] = [];
-    const vh = () => window.innerHeight;
+    const touch = SNAP();
+    const vh = () => (touch ? stableHeight() : window.innerHeight);
     const desk = window.innerWidth >= 1280;
     const phoneLayout = window.innerWidth < 640;   // 768 has room for the desktop row (Ivan, 21.12)
     const HEAD = desk ? 80 : 56;
+    // where the block stops; on the phone its label goes under the header, the card stands 8px below it
+    const PIN = phoneLayout ? HEAD + 8 - CAP_H - CAP_GAP : HEAD;
 
     // ancestors with overflow:hidden break sticky: the same cut with clip
     for (let e: HTMLElement | null = card.parentElement; e && e !== document.body; e = e.parentElement) {
@@ -72,7 +81,7 @@ export default function PotScenarios() {
     // ── markup ──────────────────────────────────────────────────────────
     const width = card.offsetWidth;
     const track = el("div", { position: "relative", width: `${width}px`, alignSelf: "stretch" });
-    const stage = el("div", { position: "sticky", top: `${HEAD}px`, width: `${width}px` }, track);
+    const stage = el("div", { position: "sticky", top: `${PIN}px`, width: `${width}px` }, track);
     card.style.display = "none"; label.style.display = "none";
     card.after(track);
     cleanups.push(() => { track.remove(); card.style.display = ""; label.style.display = ""; });
@@ -87,7 +96,7 @@ export default function PotScenarios() {
     let row: HTMLElement;
     let rowW = 0;
     // phone layout: stepper + name + phone, stacked; sizes in css px of the card
-    const M = { pad: 20, dot: 32, gap1: 14, name: 40, gap2: 16 };
+    const M = { pad: 20, dot: 32, gap1: 8, name: 36, gap2: 8 };
     if (!phoneLayout) {
     // the row (scenarios + phone) at its Figma size; scaled as a whole to fit the window
     const ROW_GAP = desk ? ROW_GAP_MAX : Math.max(96, Math.min(ROW_GAP_MAX, width - 48 - COL_W - PW));
@@ -134,7 +143,7 @@ export default function PotScenarios() {
       const num = String(i + 1).padStart(2, "0");
       const badge = el("div", { position: "absolute", left: `${xs[i]}px`, top: "0", width: `${M.dot}px`, height: `${M.dot}px`, borderRadius: "50%", background: "#fff", boxShadow: "0 0 0 1px rgba(7,130,61,.25) inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#94a3b8" }, bar, num);
       const badgeOn = el("div", { position: "absolute", inset: "0", borderRadius: "50%", background: GREEN, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", opacity: "0" }, badge, num);
-      const t = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontSize: "15px", lineHeight: "20px", fontWeight: "600", color: GREEN, opacity: i === 0 ? "1" : "0" }, names, s);
+      const t = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontSize: "15px", lineHeight: "18px", fontWeight: "600", color: GREEN, opacity: i === 0 ? "1" : "0" }, names, s);
       return { on: null, t, badgeOn, ray: null, arrow: null };
     });
     rowW = PW;
@@ -159,16 +168,18 @@ export default function PotScenarios() {
     el("div", { position: "absolute", left: "-3px", top: "232px", width: "4px", height: "54px", borderRadius: "3px 0 0 3px", background: "#2c3036" }, phone);
 
     // ── geometry ────────────────────────────────────────────────────────
-    let STEP = 0;
+    let STEP = 0, END = 0;
     const layout = () => {
       const H = vh() - HEAD;
-      STEP = Math.round(vh() * 0.7);
-      const END = Math.round(vh() * 0.3);
+      STEP = touch ? SNAP_STEP : Math.round(vh() * 0.7);   // on touch the page itself stands still, no room needed
+      END = touch ? 0 : Math.round(vh() * 0.3);
       if (phoneLayout) {
-        // the card fills the window under the header; the phone takes what the stepper leaves
-        const boxH = H - CAP_H - CAP_GAP - 16;
+        // the card fills the window under the header; the phone is as wide as the steps above it.
+        // On a short window it keeps that width and its bottom goes under the card's edge
+        const boxH = H - 16;
         const top = M.pad + M.dot + M.gap1 + M.name + M.gap2;
-        const s = Math.min((boxH - top - M.pad) / PH, (width - M.pad * 2) / PW, 1);
+        const wide = Math.min((width - M.pad * 2) / PW, 1), fit = (boxH - top - M.pad) / PH;
+        const s = fit >= wide * 0.94 ? Math.min(wide, fit) : wide;
         box.style.height = `${boxH}px`;
         row.style.transform = `scale(${s})`;
         row.style.top = `${top + Math.max(0, (boxH - top - M.pad - PH * s) / 2)}px`;
@@ -187,9 +198,8 @@ export default function PotScenarios() {
     };
     layout();
 
-    // u: 0 — the block stands under the header; i — screen i at rest; the move i → i+1 takes
-    // most of a step, on a sine; the parts of a step come one after another
-    const uNow = () => (HEAD - track.getBoundingClientRect().top) / STEP;
+    // u: the step number, whole at rest; the move i → i+1 takes most of a step, on a sine; the
+    // parts of a step come one after another
     const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
     const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
     // the screens are not tied to the scroll (Ivan, 15.12): once the dotted line reaches the next
@@ -241,29 +251,22 @@ export default function PotScenarios() {
       }
     };
 
-    // smoothed in time: the wheel's jerks reach the scene softly, the same at 60 and 120 Hz
-    const TAU = 0.2;
-    let uS = NaN, rafId = 0, last = 0;
-    const loop = (now: number) => {
-      rafId = 0;
-      const target = uNow();
-      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-      if (Number.isNaN(uS) || Math.abs(target - uS) > 3) uS = target;
-      else uS += (target - uS) * (1 - Math.exp(-dt / TAU));
-      if (Math.abs(target - uS) < 0.0005) uS = target;
-      draw(uS);
-      if (uS !== target) rafId = requestAnimationFrame(loop); else last = 0;
+    const onScroll: (() => void)[] = [];
+    const player = flowSteps({ track, count: N, pin: () => PIN, step: () => STEP, tail: () => END, draw, onScroll, cleanups });
+    const paint = () => onScroll.forEach((f) => f());
+    const onResize = () => { layout(); player.refit(); };
+    // "back to top" and links ride past the block: it lets the page go
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as Element | null)?.closest?.(".back-to-top, a[href]")) dispatchEvent(new Event("ss-free"));
     };
-    const paint = () => {
-      const r = track.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh() + 200) return;
-      if (!rafId) rafId = requestAnimationFrame(loop);
-    };
-    const onResize = () => { layout(); paint(); };
     addEventListener("scroll", paint, { passive: true });
     addEventListener("resize", onResize);
-    cleanups.push(() => { removeEventListener("scroll", paint); removeEventListener("resize", onResize); cancelAnimationFrame(rafId); });
-    draw(uNow());
+    document.addEventListener("click", onClick, true);
+    setWheelFilter(player.wheel);
+    cleanups.push(() => {
+      removeEventListener("scroll", paint); removeEventListener("resize", onResize);
+      document.removeEventListener("click", onClick, true); setWheelFilter(null);
+    });
     screen.querySelectorAll("img").forEach((im) => (im as HTMLImageElement).decode?.().catch(() => {}));
 
     return () => cleanups.forEach((f) => f());
