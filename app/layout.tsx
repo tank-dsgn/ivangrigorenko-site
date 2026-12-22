@@ -32,7 +32,12 @@ export const metadata: Metadata = {
   title: "IvanGrigorenko",
   description:
     "Иван Григоренко — UX/UI дизайнер. Создаю понятные, эстетичные и продуманные цифровые продукты.",
-  icons: { icon: "/favicon.png" },
+  icons: {
+    icon: [
+      { url: "/favicon-dark.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/favicon.png", media: "(prefers-color-scheme: light)" },
+    ],
+  },
   openGraph: {
     title: "IvanGrigorenko",
     description:
