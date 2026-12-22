@@ -66,8 +66,10 @@ export default function PotHero() {
     // the title waits under its mask until the flight has landed, then rises out of it
     // (the same move as the headings of EazyChange); once per page
     let titleAnim: Animation | null = null;
-    let titleDone = false;
-    titles.forEach((t) => { t.style.animation = "none"; Object.assign(t.style, TITLE_OUT); });
+    // the script came later than 4 s and the title has already shown up by itself: it stays, it
+    // doesn't hide to rise again (22.12)
+    let titleDone = titles.some((t) => t.getClientRects().length > 0 && getComputedStyle(t).clipPath === "none");
+    titles.forEach((t) => { t.style.animation = "none"; Object.assign(t.style, titleDone ? { clipPath: "none" } : TITLE_OUT); });
 
     // wait for the card → case flight to land (the html carries .card-dive meanwhile)
     const landed = () => new Promise<void>((res) => {
