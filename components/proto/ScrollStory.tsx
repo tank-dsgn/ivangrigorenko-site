@@ -461,6 +461,7 @@ export default function ScrollStory() {
       Object.assign(curtain.style, { position: "fixed", left: "0", right: "0", top: "80px", bottom: "0", background: "#fff", zIndex: "48", opacity: "0", pointerEvents: "none", transition: "opacity .18s ease-out" });
       document.body.appendChild(curtain); cleanups.push(() => curtain.remove());
       btn.addEventListener("click", () => {
+        dispatchEvent(new Event("ss-free"));             // сцена, на которой стоит страница, её отпускает (flowSteps)
         const near = Math.round(vh() * 1.5);
         if (scrollY <= near) { freeUntil = performance.now() + 1100; glideTo(0, 0.9, true); return; }
         freeUntil = performance.now() + 1600;
