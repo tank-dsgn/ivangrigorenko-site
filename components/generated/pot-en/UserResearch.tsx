@@ -19,7 +19,7 @@ export default function UserResearch() {
                 <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start" }}>
                     <div style={{ width: "78px", height: "97px", flexShrink: 0, background: "#fafaf9", borderRadius: "6.93px", overflow: "hidden", position: "relative" }}>
-                      <div style={{ position: "absolute", left: "0", right: "0.19px", top: "calc(50% + 10.61px)", transform: "translateY(-50%)", aspectRatio: "1024 / 1536", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a5bbeea235b3126f2fedf01249e855db47358eac.webp)" }} />
+                      <div style={{ position: "absolute", left: "0", right: "0.19px", top: "calc(50% + 10.61px)", transform: "translateY(-50%)", aspectRatio: "1024 / 1536", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/a5bbeea235b3126f2fedf01249e855db47358eac.webp)" }} />
                     </div>
                     <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>
                       <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 600, color: "#0f172a" }}>{`Anna, 28 years old`}</p>
@@ -33,7 +33,7 @@ export default function UserResearch() {
                 <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start" }}>
                     <div style={{ width: "78px", height: "97px", flexShrink: 0, background: "#fafaf9", borderRadius: "8px", overflow: "hidden", position: "relative" }}>
-                      <div style={{ position: "absolute", left: "-2px", right: "-2.39px", top: "calc(50% + 5.75px)", transform: "translateY(-50%)", aspectRatio: "614 / 840", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/b552ec7fc4a540218410c285b4e70e02cb41aae5.webp)" }} />
+                      <div style={{ position: "absolute", left: "-2px", right: "-2.39px", top: "calc(50% + 5.75px)", transform: "translateY(-50%)", aspectRatio: "614 / 840", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/b552ec7fc4a540218410c285b4e70e02cb41aae5.webp)" }} />
                     </div>
                     <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>
                       <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 600, color: "#0f172a" }}>{`Dmitry, 36 years old`}</p>
@@ -47,7 +47,7 @@ export default function UserResearch() {
                 <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start" }}>
                     <div style={{ width: "78px", height: "97px", flexShrink: 0, background: "#fafaf9", borderRadius: "8px", overflow: "hidden", position: "relative" }}>
-                      <div style={{ position: "absolute", left: "calc(50% + -0.87px)", top: "0", bottom: "-12px", transform: "translateX(-50%)", aspectRatio: "634 / 838", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/b06b568375c9cf24eef26c6888d6f209f9d3886a.webp)" }} />
+                      <div style={{ position: "absolute", left: "calc(50% + -0.87px)", top: "0", bottom: "-12px", transform: "translateX(-50%)", aspectRatio: "634 / 838", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/b06b568375c9cf24eef26c6888d6f209f9d3886a.webp)" }} />
                     </div>
                     <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>
                       <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 600, color: "#0f172a" }}>{`Olga, 45 years old`}</p>

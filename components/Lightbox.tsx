@@ -29,6 +29,9 @@ const FILL = 0.94;
 
 type Shot = { html: string; width: number; height: number };
 
+/** /m/a/x.webp, the phone copy of a picture → /a/x.webp, the picture itself */
+const fullSize = (src: string) => src.replace(/^\/m\//, "/");
+
 /** The copy that gets shown: no page position, and none of the layers hidden in the current state */
 const capture = (opener: HTMLElement): Shot => {
   // the caption above the image is not wanted in the enlarged view, only the image itself
@@ -56,6 +59,18 @@ const capture = (opener: HTMLElement): Shot => {
     width: `${el.offsetWidth}px`, height: `${el.offsetHeight}px`,
   });
   copy.querySelectorAll("img").forEach((img) => img.setAttribute("loading", "eager"));
+  // a clip that starts by itself on the page (components/BgRelease.tsx) starts here too
+  copy.querySelectorAll<HTMLVideoElement>("video[data-near-src]").forEach((v) => { v.setAttribute("src", v.dataset.nearSrc!); v.setAttribute("autoplay", ""); v.setAttribute("muted", ""); });
+  // phone blocks hold smaller pictures (/m/…, tools/phone-pictures.mjs): zoomed in, the full one
+  // loads over the small one, which is already here
+  copy.querySelectorAll<HTMLImageElement>("img[src^='/m/']").forEach((img) => {
+    const small = img.getAttribute("src")!;
+    img.style.background = `url(${small}) 0 0 / 100% 100% no-repeat`;
+    img.setAttribute("src", fullSize(small));
+  });
+  for (const b of [copy, ...copy.querySelectorAll<HTMLElement>("[style*='/m/']")]) {
+    if (b.tagName !== "IMG") b.style.backgroundImage = b.style.backgroundImage.replace(/url\(["']?(\/m\/[^"')]+)["']?\)/g, (_, u) => `url(${fullSize(u)}), url(${u})`);
+  }
   return { html: copy.outerHTML, width: el.offsetWidth, height: el.offsetHeight };
 };
 
@@ -73,9 +88,9 @@ const mirrorZoom = () => {
     let v = memo.get(el);
     if (v == null) {
       // images, video and background images from the design file
-      const srcs = [...el.querySelectorAll("img, video")].map((m) => m.getAttribute("src") || m.getAttribute("poster") || "");
+      const srcs = [...el.querySelectorAll("img, video")].map((m) => fullSize(m.getAttribute("poster") || m.getAttribute("src") || ""));
       for (const b of [el, ...el.querySelectorAll<HTMLElement>("[style*='url(']")]) {
-        for (const m of (b as HTMLElement).style.backgroundImage.matchAll(/url\(["']?([^"')]+)/g)) srcs.push(m[1]);
+        for (const m of (b as HTMLElement).style.backgroundImage.matchAll(/url\(["']?([^"')]+)/g)) srcs.push(fullSize(m[1]));
       }
       v = [...new Set(srcs)].filter(Boolean).sort().join("|");
       memo.set(el, v);
@@ -199,6 +214,11 @@ export default function Lightbox() {
 
   useEffect(() => {
     mirrorZoom();
+    // a zoomable block of pictures only has no name of its own for a screen reader
+    const label = document.documentElement.lang === "ru" ? "Увеличить изображение" : "Enlarge image";
+    document.querySelectorAll<HTMLElement>("[data-lightbox]").forEach((el) => {
+      if (!el.hasAttribute("aria-label") && !el.innerText.trim()) el.setAttribute("aria-label", label);
+    });
     const activate = (target: EventTarget | null) => {
       const el = (target as HTMLElement | null)?.closest<HTMLElement>("[data-lightbox]");
       if (!el) return false;

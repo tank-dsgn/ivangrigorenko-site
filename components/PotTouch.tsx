@@ -79,7 +79,7 @@ export default function PotTouch() {
           const s = Math.min(1, (w - 40) / pw);
           if (s < 1) copy.style.zoom = String(s);
           copy.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
-          copy.querySelectorAll("video").forEach((v) => { v.muted = true; v.play?.().catch(() => {}); });
+          copy.querySelectorAll("video").forEach((v) => { v.muted = true; v.src ||= v.dataset.nearSrc ?? ""; v.play?.().catch(() => {}); });
           anchor.after(copy);
           const hidden = kids.map((k) => { const prev = k.style.getPropertyValue("display"), pr = k.style.getPropertyPriority("display"); k.style.setProperty("display", "none", "important"); return () => k.style.setProperty("display", prev, pr); });
           undo.push(() => { copy.remove(); hidden.forEach((f) => f()); });

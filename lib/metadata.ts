@@ -17,6 +17,13 @@ export const SITE_DESCRIPTION =
 /** Link-preview image, the same as the original: 1200×630 */
 const OG_IMAGE = { url: `${DEPLOY_URL}/og.png`, width: 1200, height: 630, alt: SITE_NAME };
 
+/** The cases have their own (22.12): the cover of the home page card, cut to 1200×630 (public/og) */
+const OG_CASES = ["eazychange", "autotor", "pot", "ostral", "vv", "mikulich"];
+export function ogImage(path: string, alt = SITE_NAME) {
+  const slug = path.slice(1).replace(/-(ru|en)$/, "");
+  return OG_CASES.includes(slug) ? { ...OG_IMAGE, url: `${DEPLOY_URL}/og/${slug}.jpg`, alt } : OG_IMAGE;
+}
+
 export function pageMetadata({ path, title }: { path: string; title?: string }): Metadata {
   const page = findPage(path);
   const url = `${SITE_URL}${path}`;
@@ -29,6 +36,8 @@ export function pageMetadata({ path, title }: { path: string; title?: string }):
     ? {
         ru: `${SITE_URL}${page.lang === "ru" ? page.path : page.counterpart}`,
         en: `${SITE_URL}${page.lang === "en" ? page.path : page.counterpart}`,
+        // a reader of any other language gets the English page
+        "x-default": `${SITE_URL}${page.lang === "en" ? page.path : page.counterpart}`,
       }
     : undefined;
 
@@ -42,7 +51,7 @@ export function pageMetadata({ path, title }: { path: string; title?: string }):
       description,
       url,
       siteName: SITE_NAME,
-      images: [OG_IMAGE],
+      images: [ogImage(path, fullTitle)],
       type: "website",
       locale: page?.lang === "en" ? "en_US" : "ru_RU",
     },
@@ -50,7 +59,7 @@ export function pageMetadata({ path, title }: { path: string; title?: string }):
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [OG_IMAGE],
+      images: [ogImage(path, fullTitle)],
     },
   };
 }

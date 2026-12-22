@@ -22,7 +22,7 @@ export default function Users() {
                 <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start" }}>
                     <div style={{ width: "78px", height: "96px", flexShrink: 0, background: "#ffffff", borderRadius: "4px", overflow: "hidden", position: "relative" }}>
-                      <div style={{ position: "absolute", left: "-15px", right: "-0.43px", top: "calc(50% + -6.5px)", transform: "translateY(-50%)", aspectRatio: "1920 / 2240", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/96d317046e142ab164bd66ae259f3b32c5c8c9de.webp)" }} />
+                      <div style={{ position: "absolute", left: "-15px", right: "-0.43px", top: "calc(50% + -6.5px)", transform: "translateY(-50%)", aspectRatio: "1920 / 2240", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/96d317046e142ab164bd66ae259f3b32c5c8c9de.webp)" }} />
                     </div>
                     <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
                       <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 600, color: "#0f172a" }}>{`Марк, 42`}</p>
@@ -59,7 +59,7 @@ export default function Users() {
                 <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start" }}>
                     <div style={{ width: "78px", height: "96px", flexShrink: 0, background: "#ffffff", borderRadius: "4px", overflow: "hidden", position: "relative" }}>
-                      <div style={{ position: "absolute", left: "-93.67px", right: "-49.19px", top: "calc(50% + 0px)", transform: "translateY(-50%)", aspectRatio: "3092 / 1344", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7404a9ad3d166627d95a8019e558c428b2fa63b8.webp)" }} />
+                      <div style={{ position: "absolute", left: "-93.67px", right: "-49.19px", top: "calc(50% + 0px)", transform: "translateY(-50%)", aspectRatio: "3092 / 1344", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/7404a9ad3d166627d95a8019e558c428b2fa63b8.webp)" }} />
                     </div>
                     <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
                       <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 600, color: "#0f172a" }}>{`Анна, 38`}</p>
@@ -97,7 +97,7 @@ export default function Users() {
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start" }}>
                     <div style={{ width: "78px", height: "96px", flexShrink: 0, background: "#ffffff", borderRadius: "4px", overflow: "hidden", position: "relative" }}>
                       <div style={{ position: "absolute", left: "-17px", right: "-26.89px", top: "calc(50% + 1.05px)", transform: "translateY(-50%)", aspectRatio: "210 / 169", overflow: "hidden" }}>
-                        <img src="/a/adce442e1fbb055b8b5e3032cbc4c22905df28c9.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-89.52%", top: "0%", width: "266.47%", height: "149.09%", maxWidth: "none" }} />
+                        <img src="/m/a/adce442e1fbb055b8b5e3032cbc4c22905df28c9.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-89.52%", top: "0%", width: "266.47%", height: "149.09%", maxWidth: "none" }} />
                       </div>
                     </div>
                     <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>

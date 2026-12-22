@@ -16,7 +16,7 @@ export default function Research() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`конкурентный анализ`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "24px" }}>
               <div style={{ alignSelf: "stretch", aspectRatio: "960 / 444", position: "relative", overflow: "hidden" }}>
-                <img src="/a/558e209c749e114825e08802f2530447fa0125a2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "100%", height: "99.77%", maxWidth: "none" }} />
+                <img src="/m/a/558e209c749e114825e08802f2530447fa0125a2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "100%", height: "99.77%", maxWidth: "none" }} />
               </div>
             </div>
           </div>

@@ -13,7 +13,7 @@ export default function FinalDesign() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#94a3b8" }}>{`Точно выверенный контур силуэта внутри инициалов перекликается с ювелирной работой хирурга, его скрупулёзностью и умением формировать идеальные линии женской красоты`}</p>
           </div>
           <div style={{ alignSelf: "stretch", aspectRatio: "335 / 138.41", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#06181e", borderRadius: "25.51px", overflow: "hidden" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "3904 / 1613", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/c58881612f8b017f319e29743225c4c256aff9c5.webp)" }} />
+            <div style={{ alignSelf: "stretch", aspectRatio: "3904 / 1613", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/c58881612f8b017f319e29743225c4c256aff9c5.webp)" }} />
           </div>
         </div>
       </div>

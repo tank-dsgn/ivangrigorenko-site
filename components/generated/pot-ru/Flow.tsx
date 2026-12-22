@@ -16,7 +16,7 @@ export default function Flow() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Диаграмма флоу`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#ffffff", borderRadius: "12px" }}>
               <div style={{ alignSelf: "stretch", aspectRatio: "3572 / 2850", position: "relative", overflow: "hidden" }}>
-                <img src="/images/pot-flow-ru.webp" alt="Диаграмма флоу приложения Pot" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+                <img src="/m/images/pot-flow-ru.webp" alt="Диаграмма флоу приложения Pot" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
               </div>
             </div>
           </div>

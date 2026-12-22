@@ -59,8 +59,12 @@ html.lenis {
 }
 
 /* Until the scripts are in, only the hero (the first three blocks: phone, tablet, desktop)
-   loads its background pictures (app/layout.tsx) */
-html[data-bg-wait] main > .figma-page:nth-of-type(n + 4) [style*="background-image:url("] {
+   loads its background pictures (app/layout.tsx); after that each section waits until the
+   reader comes near it (data-bg-far, components/BgRelease.tsx) */
+html[data-bg-wait] main > .figma-page:nth-of-type(n + 4) [style*="background-image:url("],
+html[data-bg-wait] [data-bg-sections] > div:nth-child(n + 3) [style*="background-image:url("],
+[data-bg-far] [style*="background-image:url("],
+[data-bg-far] [style*="background-image: url("] {
   background-image: none !important;
 }
 

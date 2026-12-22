@@ -13,7 +13,7 @@ export default function Komponents() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Компоненты построены на токенах и переменных и управляются параметрически. Это позволяет поддерживать консистентность интерфейса и масштабировать дизайн-систему без усложнения структуры`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f8f7fe", borderRadius: "12px" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "932 / 611.38", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)", borderRadius: "8px" }} />
+            <div style={{ alignSelf: "stretch", aspectRatio: "932 / 611.38", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)", borderRadius: "8px" }} />
           </div>
         </div>
         <span style={{ position: "absolute", left: "-3.73%", right: "-16.8%", top: "32px", height: "501.91px", flexShrink: 0 }}>

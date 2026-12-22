@@ -9,7 +9,7 @@ export default function Content() {
     <>
       {/* Mobile */}
       <div className="figma-page md:hidden">
-      <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#ffffff", overflow: "hidden" }}>
+      <div data-bg-sections="" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#ffffff", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", height: "418px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
           <div style={{ position: "absolute", left: "50%", top: "169px", width: "max(1106px, 100%)", aspectRatio: "2044 / 1022", translate: "-50% -50%", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", height: "426px", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.434) 100%)" }} />
@@ -100,7 +100,7 @@ export default function Content() {
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
                     <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start" }}>
                       <div style={{ width: "102.08px", height: "126px", flexShrink: 0, background: "#fafaf9", borderRadius: "8px", overflow: "hidden", position: "relative" }}>
-                        <div style={{ position: "absolute", left: "calc(50% + 0px)", top: "-0.93px", bottom: "-0.22px", transform: "translateX(-50%)", aspectRatio: "1024 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/3cadd980f593b53c4c8fdfab958c51bb63972073.webp)" }} />
+                        <div style={{ position: "absolute", left: "calc(50% + 0px)", top: "-0.93px", bottom: "-0.22px", transform: "translateX(-50%)", aspectRatio: "1024 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/3cadd980f593b53c4c8fdfab958c51bb63972073.webp)" }} />
                       </div>
                       <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
@@ -149,7 +149,7 @@ export default function Content() {
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
                     <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start" }}>
                       <div style={{ width: "101.27px", height: "125px", flexShrink: 0, background: "#fafaf9", borderRadius: "8px", overflow: "hidden", position: "relative" }}>
-                        <div style={{ position: "absolute", left: "calc(50% + -50.63px)", top: "calc(50% + -75.93px)", width: "101.27px", height: "151.9px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/242f49189a154397cdc8de0e3037aed1fa2819ba.webp)" }} />
+                        <div style={{ position: "absolute", left: "calc(50% + -50.63px)", top: "calc(50% + -75.93px)", width: "101.27px", height: "151.9px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/242f49189a154397cdc8de0e3037aed1fa2819ba.webp)" }} />
                       </div>
                       <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
@@ -249,7 +249,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", borderRadius: "24px" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Site map`}</p>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", padding: "8px 8px 8px 8px", background: "#ffffff", borderRadius: "12px", overflow: "hidden" }}>
-                <div style={{ alignSelf: "stretch", aspectRatio: "3848 / 2144", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8a094f3b11029365a0d7dc6c4bb1639c12564aa5.webp)" }} />
+                <div style={{ alignSelf: "stretch", aspectRatio: "3848 / 2144", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/8a094f3b11029365a0d7dc6c4bb1639c12564aa5.webp)" }} />
               </div>
             </div>
           </div>
@@ -263,7 +263,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Iteration 1.0`}</p>
               <div style={{ alignSelf: "stretch", aspectRatio: "335 / 179", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
-                <div style={{ position: "absolute", left: "calc(50% + -2.28px)", top: "-0.7px", bottom: "-10.3px", transform: "translateX(-50%)", aspectRatio: "4096 / 2286", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/67bd9892e132372e22b9b12f20ef9b4c97ff9aa8.webp)" }} />
+                <div style={{ position: "absolute", left: "calc(50% + -2.28px)", top: "-0.7px", bottom: "-10.3px", transform: "translateX(-50%)", aspectRatio: "4096 / 2286", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/67bd9892e132372e22b9b12f20ef9b4c97ff9aa8.webp)" }} />
               </div>
             </div>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`Paper prototypes became the foundation of the entire application structure and helped define the exchange logic early on, based on real usage scenarios`}</p>
@@ -431,8 +431,8 @@ export default function Content() {
               <RelatedCard size="mobile" href="/autotor-en" label="E-COMMERCE PLATFORM" image={{"src":"/a/e98473730bd7ba636f2c90415354b864ed9e5f4d.webp","style":{"position":"absolute","left":"calc(50% + -190.26px)","top":"calc(50% + -139px)","width":"380.86px","height":"278px"}}} frame={{"height":"278px","boxShadow":"0 1.96px 5.89px 0 rgba(13, 18, 46, 0.3)"}} />
               <RelatedCard size="mobile" href="/pot-en" label="Mobile application" image={{"src":"/a/1d621dde2d3ee6c492ec78611e84ee8bfa38a74f.webp","style":{"position":"absolute","left":"calc(50% + 0.17px)","top":"-1.79px","bottom":"-2.82px","transform":"translateX(-50%)","aspectRatio":"1216 / 1132"}}} frame={{"boxShadow":"0 1.98px 5.94px 0 rgba(13, 18, 46, 0.3)"}} />
               <RelatedCard size="mobile" href="/ostral-en" label="Inspection Platform" image={{"src":"/a/4baa3b25cdf0b7626f677ae4c993a74c012364f6.webp","style":{"position":"absolute","left":"-88.61px","right":"-90.11px","top":"calc(50% + 0px)","transform":"translateY(-50%)","aspectRatio":"1280 / 746"}}} frame={{"height":"279px","boxShadow":"0 1.97px 5.91px 0 rgba(13, 18, 46, 0.3)"}} />
-              <RelatedCard size="mobile" href="/vv-en" label="Design system" image={{"src":"/a/996483337ecf68f87010b9184eb74478e98ccbf8.webp","style":{"position":"absolute","left":"calc(50% + -241.68px)","top":"calc(50% + -155.29px)","width":"483.58px","height":"311.33px"}}} frame={{"height":"279px","boxShadow":"0 1.97px 5.91px 0 rgba(13, 18, 46, 0.3)"}} />
-              <RelatedCard size="mobile" href="/mikulich-en" label="Brand identity & logo" image={{"src":"/a/0d1a450fec69d52e6ec1b4ae9b9da7dd2c9961c2.webp","style":{"position":"absolute","left":"calc(50% + -191.45px)","top":"calc(50% + -139.64px)","width":"382.61px","height":"279.28px"}}} frame={{"height":"279.28px","boxShadow":"0 1.97px 5.92px 0 rgba(13, 18, 46, 0.3)"}} />
+              <RelatedCard size="mobile" href="/vv-en" label="Design system" image={{"src":"/m/a/996483337ecf68f87010b9184eb74478e98ccbf8.webp","style":{"position":"absolute","left":"calc(50% + -241.68px)","top":"calc(50% + -155.29px)","width":"483.58px","height":"311.33px"}}} frame={{"height":"279px","boxShadow":"0 1.97px 5.91px 0 rgba(13, 18, 46, 0.3)"}} />
+              <RelatedCard size="mobile" href="/mikulich-en" label="Brand identity & logo" image={{"src":"/m/a/0d1a450fec69d52e6ec1b4ae9b9da7dd2c9961c2.webp","style":{"position":"absolute","left":"calc(50% + -191.45px)","top":"calc(50% + -139.64px)","width":"382.61px","height":"279.28px"}}} frame={{"height":"279.28px","boxShadow":"0 1.97px 5.92px 0 rgba(13, 18, 46, 0.3)"}} />
             </div>
           </div>
         </div>
@@ -440,7 +440,7 @@ export default function Content() {
       </div>
       {/* Tablet */}
       <div className="figma-page hidden md:block xl:hidden">
-      <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#ffffff", overflow: "hidden" }}>
+      <div data-bg-sections="" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", background: "#ffffff", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", height: "398px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
           <div style={{ position: "absolute", left: "50%", top: "169px", width: "max(1106px, 100%)", aspectRatio: "2044 / 1022", translate: "-50% -50%", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", height: "426px", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.434) 100%)" }} />

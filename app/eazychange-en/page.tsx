@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
+import JsonLd from "@/components/JsonLd";
 import SitePage from "@/components/SitePage";
 import ScrollStory from "@/components/proto/ScrollStory";
 import Body, { shell } from "@/components/generated/eazychange-en";
@@ -8,6 +9,7 @@ export const metadata = pageMetadata({ path: "/eazychange-en", title: "Eazychang
 export default function Page() {
   return (
     <SitePage lang="en" shell={shell}>
+      <JsonLd path="/eazychange-en" />
       <Body />
       <ScrollStory />
     </SitePage>

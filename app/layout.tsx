@@ -62,11 +62,13 @@ export default function RootLayout({
         />
         {/* Background pictures below the hero wait for the scripts (globals.css, data-bg-wait).
             Otherwise a case asks for up to 70 pictures at once and on a phone network its scripts,
-            which the browser ranks lower, came seconds late. BgRelease lets them go as soon as the
-            page is alive; if that never happens, the load event or 5 s do */}
+            which the browser ranks lower, came seconds late. BgRelease takes over as soon as the page
+            is alive and loads each section's pictures as the reader comes near; if that never
+            happens, 2 s after the load event or 5 s after the start everything is let go. Not at the
+            load event itself: on a fast network it comes before BgRelease */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement,f=function(){d.removeAttribute("data-bg-wait")};d.setAttribute("data-bg-wait","");addEventListener("load",f);setTimeout(f,5000)})()`,
+            __html: `(function(){var d=document.documentElement,f=function(){d.removeAttribute("data-bg-wait")};d.setAttribute("data-bg-wait","");addEventListener("load",function(){setTimeout(f,2000)});setTimeout(f,5000)})()`,
           }}
         />
       </head>

@@ -18,7 +18,7 @@ export default function Research() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Инсайты`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "8px 8px 8px 8px", background: "#edf4fa", borderRadius: "12px", overflow: "hidden" }}>
               <div style={{ alignSelf: "stretch", aspectRatio: "931 / 606", borderRadius: "8px", position: "relative", overflow: "hidden" }}>
-                <img src="/a/2f8acd5bce24d6ac4f77c7db7404bd2300b65fec.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.33%", top: "-14.6%", width: "104.73%", height: "114.36%", maxWidth: "none" }} />
+                <img src="/m/a/2f8acd5bce24d6ac4f77c7db7404bd2300b65fec.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.33%", top: "-14.6%", width: "104.73%", height: "114.36%", maxWidth: "none" }} />
               </div>
             </div>
           </div>

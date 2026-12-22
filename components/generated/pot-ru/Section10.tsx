@@ -28,10 +28,10 @@ export default function Section10() {
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "8px 8px 8px 8px", background: "#e4ebe3", borderRadius: "8px", overflow: "hidden" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "4000 / 2440", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/3862147c2b4db453cc083cd1e6d53799a88569e3.webp)", borderRadius: "4px" }} />
+            <div style={{ alignSelf: "stretch", aspectRatio: "4000 / 2440", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/3862147c2b4db453cc083cd1e6d53799a88569e3.webp)", borderRadius: "4px" }} />
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "8px 8px 8px 8px", background: "#e4ebe3", borderRadius: "8px", overflow: "hidden" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "3968 / 2472", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/cd2138f177b8811d98063fcbe01b59b1db233963.webp)", borderRadius: "4px" }} />
+            <div style={{ alignSelf: "stretch", aspectRatio: "3968 / 2472", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/cd2138f177b8811d98063fcbe01b59b1db233963.webp)", borderRadius: "4px" }} />
           </div>
         </div>
       </div>

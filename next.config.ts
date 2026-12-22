@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:dir(a|images|icons|proto|video|cv|cursor|fonts)/:path*",
+        source: "/:dir(a|m|images|icons|proto|video|cv|cursor|fonts|og)/:path*",
         headers: [{ key: "Cache-Control", value: CACHE }],
       },
       { source: "/:file(og\\.png|favicon\\.png)", headers: [{ key: "Cache-Control", value: CACHE }] },
