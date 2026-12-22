@@ -26,7 +26,7 @@ export default function FinalDesign() {
             <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#f1f5f9" }}>{`Final Concept`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#94a3b8" }}>{`The precisely refined silhouette contour integrated within the initials echoes the surgeon’s meticulous, almost jewelry-like approach to work, reflecting his attention to detail and ability to shape ideal lines of feminine beauty`}</p>
           </div>
-          <div style={{ width: "720px", height: "297.48px", flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", background: "#06181e", borderRadius: "25.51px", overflow: "hidden" }}>
+          <div style={{ alignSelf: "stretch", maxWidth: "1000px", margin: "0 auto", width: "100%", flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", background: "#06181e", borderRadius: "25.51px", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", aspectRatio: "3904 / 1613", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/c58881612f8b017f319e29743225c4c256aff9c5.webp)" }} />
           </div>
         </div>

@@ -6,8 +6,7 @@
  * переставляет, только навешивает стили, слои и canvas. Движение — из трейлера карточки
  * (Animation/mikulich/02-trailer/mik-trailer.html).
  *
- *  1. Герой — на прибытии (после полёта из карточки), один раз: подпись поднимается из
- *     маски; камера ныряет в просвет-силуэт между D и M (×24 за 1,3 с, как в трейлере),
+ *  1. Герой — на прибытии (после полёта из карточки), один раз: подпись на месте; камера ныряет в просвет-силуэт между D и M (×24 за 1,3 с, как в трейлере),
  *     в просвете оживает операционная (ролик Seedance), ролик отыгрывает, камера
  *     отъезжает обратно — герой остаётся в исходном виде.
  *  2. Метафоры, Эскизы, Финальная концепция — «липкие сцены», как Final screens в
@@ -16,20 +15,18 @@
  *     секция наезжает на вставшую.
  *     - Метафоры: на обеих карточках одновременно прорисовываются белый контур силуэта и
  *       инициалы DM (линия бежит от начала штриха к концу, все штрихи вместе).
- *     - Эскизы: 9 вариантов из трейлера в стиле сайта (серые линии без карточек, сетка 3×3
- *       в порядке трейлера); курсор трейлера без плашек Figma: наводится на девушку с
- *       подписью → круглую эмблему → DM с подписью, наведённый вариант темнеет и
- *       приподнимается; на последнем — клик, остальные гаснут.
+ *     - Эскизы: 9 вариантов проступают по рядам, восемь бледнеют, выбранный — в рамке.
  *     - Финальная концепция: построение, как в начале трейлера: сетка, метки 1x / X,
  *       обводка DM, заливка, затем имя и подпись поднимаются из маски.
  *  3. Заключение въезжает справа, как в EazyChange и Autotor.
  * Типографика и «Использование в контексте» — без изменений (Иван, 12.12).
  */
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { LOGO, LOGO_W, SIL_L, SIL_R, WAIST } from "@/lib/mikulich/logo";
-import { holdPage, jumpTo } from "@/components/SmoothScroll";
 
-const HEAD = 80;
+/** ширина окна: d — десктоп от 1280, t — планшет 800–1279, m — телефон */
+type Mode = "d" | "t" | "m";
+const modeNow = (): Mode => (innerWidth >= 1280 ? "d" : innerWidth >= 800 ? "t" : "m");
 const P = "/proto/mikulich/";
 const VIDEO = "/video/case/mikulich-or.mp4";
 const STILL = "/proto/mikulich/hero-frame.webp";   // первый кадр ролика — фон героя до запуска
@@ -39,14 +36,7 @@ const REST = 0.8;   // тон поверх фона героя в покое, к
 const cl = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sm = (a: number, b: number, x: number) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const smooth = (x: number) => x * x * (3 - 2 * x);
-const eOut = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3));
 const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-// трейлер: cubic-bezier(.3, 0, .05, 1) — мягкий старт, быстрый ход, долгое торможение
-const curEase = (x: number) => {
-  let lo = 0, hi = 1, u = x;
-  for (let k = 0; k < 24; k++) { u = (lo + hi) / 2; const bx = 3 * u * (1 - u) ** 2 * 0.3 + 3 * u * u * (1 - u) * 0.05 + u ** 3; if (bx < x) lo = u; else hi = u; }
-  return 3 * u * u * (1 - u) + u ** 3;
-};
 
 const NAMES: Record<string, string[]> = {
   metafor: ["метафоры", "metaphors"],
@@ -56,19 +46,13 @@ const NAMES: Record<string, string[]> = {
   context: ["использование в контексте", "use in context"],
 };
 
-// до запуска сценария подпись героя спрятана, иначе мелькнёт перед появлением из маски.
-// Если скрипт не запустится, подпись покажется сама через 4 с
-const PRE = `@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
-  [data-hero-title] { clip-path: inset(0 0 100% 0); animation: mks-title-late 0s 4s forwards; }
-}
-@keyframes mks-title-late { to { clip-path: none; } }`;
-
-/** строка текста поднимается из своей маски: k 0 — спрятана ниже, 1 — на месте */
-const maskIn = (el: HTMLElement | null | undefined, k: number) => {
+/** подпись героя: k 0 — нет, 1 — на месте. Иван, 22.12: выезд из-под маски читался как грань — теперь
+ *  мягко растворяется с лёгким сдвигом */
+const fade = (el: HTMLElement | null | undefined, k: number) => {
   if (!el) return;
-  const e = eOut(k);
-  el.style.clipPath = e >= 1 ? "none" : `inset(-20% -5% ${(100 * (1 - e)).toFixed(1)}% -5%)`;
-  el.style.translate = e >= 1 ? "" : `0 ${(28 * (1 - e)).toFixed(1)}px`;
+  const e = smooth(cl(k));
+  el.style.opacity = e >= 1 ? "" : e.toFixed(3);
+  el.style.translate = e >= 1 ? "" : `0 ${(8 * (1 - e)).toFixed(1)}px`;
 };
 
 /** точки контура SVG-пути в единицах логотипа */
@@ -114,8 +98,75 @@ const paintStroke = (s: Stroke, k: number, F = 0.05) => {
   s.ctx.putImageData(s.img, 0, 0);
 };
 
+// файлы концепций по клеткам (клетка = кадр 312 × 176 со знаком по центру)
+const ORDER = [2, 1, 3, 4, 7, 6, 8, 5, 9];
+const DM_OUT: Record<number, [number, number, number]> = { 7: [309, 80, 0.8466], 8: [53.8, 194.5, 0.5347], 9: [386, 196, 0.5247] };
+const BOX: Record<number, [number, number, number, number]> = {
+  1: [119, 93, 904, 412], 2: [138, 128, 886, 383], 3: [206, 128, 816, 383], 4: [133, 128, 890, 383], 5: [107, 27, 917, 453],
+  6: [65, 87, 955, 422], 7: [98, 80, 926, 426], 8: [54, 194, 966, 317], 9: [305, 48, 718, 454],
+};
+const CW = 312, CH = 176, BW = 264, BH = 124, AREA = 264 * 104;
+/** эскиз n, вписанный в кадр CW × CH; цвет линий — currentColor */
+const conceptArt = (n: number) => {
+  const [x0, y0, x1, y1] = BOX[n], w = x1 - x0, h = y1 - y0;
+  const k = Math.min(BW / w, BH / h, Math.sqrt(AREA / (w * h)));
+  const art = document.createElement("div");
+  Object.assign(art.style, { position: "absolute", left: "0", top: "0", width: "1024px", height: "512px", transformOrigin: "0 0",
+    transform: `translate(${(CW / 2 - k * (x0 + w / 2)).toFixed(1)}px, ${(CH / 2 - k * (y0 + h / 2)).toFixed(1)}px) scale(${k.toFixed(4)})` });
+  const ink = document.createElement("div");
+  const m = `url(${P}concept-${n}.png) center / 100% 100% no-repeat`;
+  Object.assign(ink.style, { position: "absolute", inset: "0", background: "currentColor", mask: m, WebkitMask: m });
+  art.appendChild(ink);
+  const dm = DM_OUT[n];
+  if (dm) {
+    const NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg");
+    sv.setAttribute("viewBox", "0 0 1024 512");
+    sv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;overflow:visible";
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", `translate(${dm[0]} ${dm[1]}) scale(${dm[2]})`);
+    LOGO.forEach((p) => {
+      const e = document.createElementNS(NS, "path");
+      e.setAttribute("d", p.d); e.setAttribute("fill", "none"); e.setAttribute("stroke", "currentColor");
+      e.setAttribute("stroke-width", String(1.1 / k / dm[2])); e.setAttribute("stroke-linejoin", "round");
+      g.appendChild(e);
+    });
+    sv.appendChild(g); art.appendChild(sv);
+  }
+  return art;
+};
+/** выделение, как в Figma: белая плашка, пунктир цвета проекта, квадратики по углам.
+ *  Возвращает draw(k): 0 — ничего, 1 — рамка обведена целиком (по часовой от левого верхнего угла) */
+const selection = (el: HTMLElement) => {
+  const bg = document.createElement("div"), line = document.createElement("div");
+  Object.assign(bg.style, { position: "absolute", inset: "0", background: "#fff" });
+  Object.assign(line.style, { position: "absolute", inset: "0", border: "1px dashed #7893a8", boxSizing: "border-box" });
+  el.append(bg, line);
+  const marks = ([["left", "top"], ["right", "top"], ["right", "bottom"], ["left", "bottom"]] as const).map(([hx, vy]) => {
+    const hd = document.createElement("div");
+    Object.assign(hd.style, { position: "absolute", [hx]: "-5px", [vy]: "-5px", width: "9px", height: "9px",
+      background: "#fff", border: "1px solid #7893a8", boxSizing: "border-box" });
+    el.appendChild(hd);
+    return hd;
+  });
+  return (k: number) => {
+    const w = el.offsetWidth || 1, h = el.offsetHeight || 1, P2 = 2 * (w + h);
+    bg.style.opacity = String(sm(0, 0.5, k));
+    // где сейчас карандаш: точка на периметре → угол от центра, по нему открываем обводку
+    const d = cl(k) * P2;
+    const [x, y] = d <= w ? [d, 0] : d <= w + h ? [w, d - w] : d <= 2 * w + h ? [2 * w + h - d, h] : [0, P2 - d];
+    const ang = (px: number, py: number) => (Math.atan2(px - w / 2, h / 2 - py) * 180) / Math.PI;
+    const a0 = ang(0, 0), a = k >= 1 ? 360 : (ang(x, y) - a0 + 360) % 360;
+    const m = k >= 1 ? "" : `conic-gradient(from ${a0.toFixed(2)}deg, #000 ${a.toFixed(2)}deg, transparent ${a.toFixed(2)}deg)`;
+    line.style.maskImage = m; line.style.webkitMaskImage = m;
+    marks.forEach((e, i) => {
+      const at = [0, w, w + h, 2 * w + h][i] / P2;
+      e.style.scale = String(sm(at, at + 0.08, k));
+    });
+  };
+};
+
 /** ролик визитки с кнопкой Play перед визитками; d — десктоп, t — планшет, m — телефон */
-const mountPlayer = (ctx: HTMLElement, mode: "d" | "t" | "m"): (() => void) => {
+const mountPlayer = (ctx: HTMLElement, mode: Mode): (() => void) => {
   const D = mode === "d", M = mode === "m";
   const cardsLabel = [...ctx.querySelectorAll<HTMLElement>("p, h1, h2, h3")].find((p) => getComputedStyle(p).textTransform === "uppercase");
   const cardsGroup = cardsLabel?.parentElement;
@@ -178,25 +229,24 @@ const mountPlayer = (ctx: HTMLElement, mode: "d" | "t" | "m"): (() => void) => {
 };
 
 export default function MikulichStory() {
-  // Иван, 20.12: плеер работает и на телефоне с планшетом; остальные сцены ниже 1280 пока не играют
+  // Иван, 17.12: телефон и планшет — та же история, что на десктопе. Сцены перестраиваются,
+  // когда окно переходит через 800 или 1280
+  const [mode, setMode] = useState<Mode | null>(null);
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let off = () => {};
-    const build = () => {
-      off(); off = () => {};
-      if (innerWidth >= 1280) return;
-      const ctx = [...document.querySelectorAll<HTMLElement>(".figma-page")].find((e) => e.offsetParent && NAMES.context.some((n) => e.innerText.trim().toLowerCase().startsWith(n)));
-      if (ctx) off = mountPlayer(ctx, innerWidth >= 800 ? "t" : "m");
-    };
-    build();
+    const upd = () => setMode(modeNow());
+    upd();
     const qs = [matchMedia("(min-width: 800px)"), matchMedia("(min-width: 1280px)")];
-    qs.forEach((q) => q.addEventListener("change", build));
-    return () => { qs.forEach((q) => q.removeEventListener("change", build)); off(); };
+    qs.forEach((q) => q.addEventListener("change", upd));
+    return () => qs.forEach((q) => q.removeEventListener("change", upd));
   }, []);
 
   useEffect(() => {
+    if (!mode) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (innerWidth < 1280) return;
+    const D = mode === "d", M = mode === "m";
+    const HEAD = D ? 80 : 56;
+    // телефон с экономией трафика: ролик героя не грузим
+    const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const cleanups: (() => void)[] = [];
     let dead = false;
     cleanups.push(() => { dead = true; });
@@ -235,7 +285,8 @@ export default function MikulichStory() {
       const logo = hero.querySelector<HTMLElement>("[data-hero-logo]");
       const title = hero.querySelector<HTMLElement>("[data-hero-title]");
       const photo = root?.firstElementChild as HTMLElement | null;
-      if (root && logo && photo) {
+      if (title) cleanups.push(() => { title.style.opacity = ""; title.style.translate = ""; });
+      if (root && logo && photo && !saveData) {
         const win = document.createElement("div");   // окно в операционную: сначала по форме просвета, потом на весь кадр
         Object.assign(win.style, { position: "absolute", inset: "0", opacity: "0", pointerEvents: "none", overflow: "hidden" });
         const video = document.createElement("video");
@@ -258,8 +309,12 @@ export default function MikulichStory() {
         // секунды от начала: подпись, наезд в просвет, ролик, отъезд обратно
         // ролик 4 с играет целиком, как в трейлере: лампа, доктор поворачивается и возвращается
         // к работе. Отъезд начинается под его конец, а фон героя к этому времени уже его последний кадр
-        const DIVE0 = 0.55, ZD = 1.3, SMAX = 24, BACK0 = DIVE0 + 3.2, ZB = 0.85, FADE = 0.25;   // Иван, 16.12: возврат чуть быстрее (было 1.2 и 0.3)
-        const END = BACK0 + ZB + FADE;
+        const DIVE0 = 1.1, ZD = 1.3, SMAX = 24, BACK0 = DIVE0 + 3.2, ZB = 0.85, FADE = 0.25;   // Иван, 16.12: возврат чуть быстрее (было 1.2 и 0.3)
+        // подпись (Иван, 22.12, все ширины): на входе она на месте; камера пошла в знак — подпись
+        // растворяется; знак вернулся и встал — проявляется снова.
+        // DIVE0 1.1 (было 0.55) — чтобы на входе её успели прочитать
+        const TOUT = DIVE0 - 0.25, ODUR = 0.5, TIN = BACK0 + ZB, TDUR = 0.7;
+        const END = Math.max(BACK0 + ZB + FADE, TIN + TDUR);
         let t0 = 0, loop = 0, started = false, ended = false;
         new Image().src = STILL_END;
         const geo = () => {
@@ -274,7 +329,7 @@ export default function MikulichStory() {
         };
         const frame = (now: number) => {
           const t = (now - t0) / 1000;
-          maskIn(title, t / 0.7);
+          fade(title, t < TIN ? 1 - cl((t - TOUT) / ODUR) : (t - TIN) / TDUR);
           if (t >= DIVE0 - 0.05 && video.paused && !video.ended && t < BACK0) { video.currentTime = Math.max(0, t - DIVE0); video.play().catch(() => {}); }
           if (t < DIVE0) { at(1); win.style.opacity = "0"; }
           else if (t < BACK0) {
@@ -304,9 +359,9 @@ export default function MikulichStory() {
           video.pause();
           win.style.opacity = "0"; win.style.clipPath = ""; tone.style.opacity = String(REST);
           logo.style.scale = ""; logo.style.transformOrigin = ""; logo.style.visibility = "";
-          maskIn(title, 1);
+          fade(title, 1);
         };
-        cleanups.push(() => { cancelAnimationFrame(loop); video.pause(); video.removeAttribute("src"); logo.style.scale = ""; logo.style.transformOrigin = ""; logo.style.visibility = ""; if (title) { title.style.clipPath = ""; title.style.translate = ""; } });
+        cleanups.push(() => { cancelAnimationFrame(loop); video.pause(); video.removeAttribute("src"); logo.style.scale = ""; logo.style.transformOrigin = ""; logo.style.visibility = ""; });
 
         // прибытие: полёт из карточки приземлился и ролик готов (или прошло 1,5 с)
         const landed = () => new Promise<void>((res) => {
@@ -324,22 +379,55 @@ export default function MikulichStory() {
         Promise.all([landed(), ready]).then(() => {
           if (dead || started) return;
           started = true;
-          if (scrollY > 40) { maskIn(title, 1); return; }   // открыли ниже героя — сразу исходный вид
+          if (scrollY > 40) { fade(title, 1); return; }   // открыли ниже героя — сразу исходный вид
           t0 = performance.now();
           loop = requestAnimationFrame(frame);
         });
-      } else maskIn(title, 1);
+      } else fade(title, 1);
     }
 
     // ── 2. Липкие сцены ──────────────────────────────────────────────────
     // Секция встаёт под шапкой (sticky); под ней страница едет ещё `screens` экранов; сколько
     // проехал — столько сыграла сцена. Колесо никто не держит, назад отматывается само,
     // клавиши и полоса прокрутки — так же. Следующая секция наезжает поверх вставшей (`over`).
-    type Room = { sec: HTMLElement; wrap: HTMLElement; extra: () => number; draw: (p: number) => void; cur: number };
+    type Room = { sec: HTMLElement; wrap: HTMLElement; extra: () => number; draw: (p: number) => void; cur: number; toEnd: boolean };
     const rooms: Room[] = [];
     // высокая секция встаёт, когда её низ дошёл до низа окна, но заголовок остаётся виден
-    const stickOf = (sec: HTMLElement) => Math.round(cl(vh() - sec.offsetHeight, HEAD - 90, HEAD));
-    const pin = (sec: HTMLElement | undefined, screens: number, draw: (p: number) => void, over = 0) => {   // Иван, 15.12: без наезда секций друг на друга
+    // toEnd (Иван, 22.12, метафоры): встаёт только когда низ секции дошёл до низа окна, при любой высоте окна
+    const stickOf = (sec: HTMLElement, toEnd = false) => Math.round(Math.min(HEAD, Math.max(vh() - sec.offsetHeight, toEnd ? -Infinity : HEAD - 90)));
+    // телефон и планшет (Иван, 22.12): секция встаёт под шапкой целиком, с заголовком и текстом, и ждёт
+    // `screens` экранов прокрутки, пока сцена играет. Встаёт вместе со всем, что ниже: под ней не пустота,
+    // а продолжение, которое ждёт своей очереди. atEnd — встать, когда низ секции дошёл до низа окна
+    // (если секция выше окна). Всё на sticky: прокрутка своя, нативная, назад отматывается само
+    const probe = added(document.createElement("div"));   // высота окна без адресной строки — не скачет по ходу
+    Object.assign(probe.style, { position: "fixed", top: "0", width: "0", height: "100svh", visibility: "hidden", pointerEvents: "none" });
+    document.body.appendChild(probe);
+    const svh = () => probe.offsetHeight || vh();
+    type Stop = { wrap: HTMLElement; extra: () => number; top: () => number; draw: (p: number) => void; cur: number };
+    const stops: Stop[] = [];
+    const stop = (sec: HTMLElement, screens: number, atEnd: boolean, draw: (p: number) => void) => {
+      const wrap = document.createElement("div"), body = document.createElement("div"), gap = document.createElement("div");
+      sec.before(wrap);
+      // только секции кейса: «Наверх», полоса чтения и прочие React-узлы остаются на своих местах
+      for (let n: Element | null = sec; n?.classList.contains("figma-page");) { const next: Element | null = n.nextElementSibling; body.appendChild(n); n = next; }
+      wrap.append(body, gap);
+      cleanups.push(() => { wrap.before(...body.childNodes); wrap.remove(); });
+      const extra = () => Math.round(svh() * screens);
+      const top = () => (atEnd ? Math.min(HEAD, svh() - sec.offsetHeight) : HEAD);
+      const size = () => { body.style.top = `${top()}px`; gap.style.height = `${extra()}px`; };
+      body.style.position = "sticky";
+      size();
+      const ro = new ResizeObserver(size); ro.observe(sec); ro.observe(probe);
+      cleanups.push(() => ro.disconnect());
+      stops.push({ wrap, extra, top, draw, cur: -1 });
+    };
+    onFrame.push(() => {
+      for (const r of stops) {
+        const p = cl((r.top() - r.wrap.getBoundingClientRect().top) / r.extra());
+        if (Math.abs(p - r.cur) > 1e-4) { r.cur = p; r.draw(p); }
+      }
+    });
+    const pin = (sec: HTMLElement | undefined, screens: number, draw: (p: number) => void, over = 0, toEnd = false) => {   // Иван, 15.12: без наезда секций друг на друга
       if (!sec) return null;
       const wrap = document.createElement("div"), next = sections[sections.indexOf(sec) + 1] ?? null;
       sec.before(wrap); wrap.appendChild(sec); wrap.dataset.pin = "1";
@@ -347,7 +435,7 @@ export default function MikulichStory() {
       cleanups.push(() => { wrap.before(sec); wrap.remove(); });
       const extra = () => Math.round(vh() * screens), ov = () => Math.round(vh() * over);
       const size = () => {
-        sec.style.top = `${stickOf(sec)}px`;
+        sec.style.top = `${stickOf(sec, toEnd)}px`;
         wrap.style.height = `${sec.offsetHeight + extra() + ov()}px`;
         const nt = next && (next.parentElement?.dataset.pin ? next.parentElement : next);
         if (nt && ov()) nt.style.marginTop = `${-ov()}px`;
@@ -357,13 +445,13 @@ export default function MikulichStory() {
       const ro = new ResizeObserver(size); ro.observe(sec);
       addEventListener("resize", size);
       cleanups.push(() => { ro.disconnect(); removeEventListener("resize", size); });
-      const room: Room = { sec, wrap, extra, draw, cur: -1 };
+      const room: Room = { sec, wrap, extra, draw, cur: -1, toEnd };
       rooms.push(room);
       return room;
     };
     onFrame.push(() => {
       for (const r of rooms) {
-        const wt = r.wrap.getBoundingClientRect().top, sk = stickOf(r.sec);
+        const wt = r.wrap.getBoundingClientRect().top, sk = stickOf(r.sec, r.toEnd);
         const p = cl((sk - wt) / r.extra());
         const b = r.sec.getBoundingClientRect();
         if (b.bottom < -50 || b.top > vh() + 50) continue;   // за краем экрана — не рисуем
@@ -375,35 +463,43 @@ export default function MikulichStory() {
     const met = find("metafor");
     if (met) {
       const cards = [
-        { img: met.querySelector<HTMLImageElement>("img[src*='mikulich-silhouette-desktop']"), photo: P + "silhouette-photo.webp", base: P + "silhouette-base.webp", line: P + "silhouette-line.png" },
-        { img: met.querySelector<HTMLImageElement>("img[src*='mikulich-initials-desktop']"), photo: P + "initials-photo.webp", base: P + "initials-base.webp", line: P + "initials-line.png" },
+        { img: met.querySelector<HTMLImageElement>("img[src*='mikulich-silhouette-']"), photo: P + "silhouette-photo.webp", base: P + "silhouette-base.webp", line: P + "silhouette-line.png" },
+        { img: met.querySelector<HTMLImageElement>("img[src*='mikulich-initials-']"), photo: P + "initials-photo.webp", base: P + "initials-base.webp", line: P + "initials-line.png" },
       ];
       const strokes: (Stroke | null)[] = [null, null];
       const dims: (HTMLImageElement | null)[] = [null, null];
-      let prog = 0;
-      const draw = (p: number) => {
-        prog = p;
-        // Иван, 16.12: на входе — исходные фото; как секция встала, они затемняются (0–10 % комнаты),
-        // и уже потом рисуется обводка (от 12 % до 88 %)
-        const dk = sm(0, 0.1, p);
-        dims.forEach((d) => d && (d.style.opacity = String(dk)));
-        const k = io(cl((p - 0.12) / 0.76));
-        strokes.forEach((s) => s && paintStroke(s, k));
+      const prog = [0, 0];
+      // Иван, 16.12: на входе — исходные фото; секция встала — они затемняются, и уже потом рисуется обводка
+      // Иван, 21.12, телефон и планшет: карточка встала — сначала цветное фото (первые 18 %),
+      // потом затемнение и прорисовка
+      // Иван, 22.12, десктоп: докрутили до низа секции — ещё чуть-чуть цветное фото (12 %), потом затемнение
+      const [D0, D1, S0, S1] = D ? [0.12, 0.22, 0.24, 0.9] : [0.18, 0.34, 0.36, 0.92];
+      const drawOne = (i: number, p: number) => {
+        prog[i] = p;
+        const d = dims[i], s = strokes[i];
+        if (d) d.style.opacity = String(sm(D0, D1, p));
+        if (s) paintStroke(s, io(cl((p - S0) / (S1 - S0))));
       };
+      const draw = (p: number) => { drawOne(0, p); drawOne(1, p); };
       cards.forEach((c, i) => {
-        const img = c.img, box = img?.offsetParent as HTMLElement | null;
+        const img = c.img;
+        // на десктопе карточка — абсолютный блок; на телефоне и планшете слой кладём в родителя картинки
+        const box = (D ? img?.offsetParent : img?.parentElement) as HTMLElement | null;
         if (!img || !box) return;
+        if (!D && getComputedStyle(box).position === "static") setStyle(box, { position: "relative" });
         loadStroke(c.line).then((s) => {
           if (!s || dead) return;
           const pre = new Image(); pre.src = c.photo; new Image().src = c.base;
           pre.decode().catch(() => {}).then(() => {
             if (dead) return;
-            Object.assign(s.cv.style, { position: "absolute", pointerEvents: "none" });
+            // object-fit: на телефоне карточка квадратная, кадр 880 × 964 вписывается так же, как фото
+            Object.assign(s.cv.style, { position: "absolute", pointerEvents: "none", objectFit: "cover" });
+            if (!D) setStyle(img, { objectFit: "cover" });
             // затемнённый кадр — отдельным слоем поверх исходного фото, прозрачность по скроллу
             const dim = document.createElement("img");
             dim.src = c.base; dim.alt = ""; dim.setAttribute("aria-hidden", "true");
             const ci = getComputedStyle(img);
-            Object.assign(dim.style, { position: "absolute", pointerEvents: "none", opacity: "0", objectFit: ci.objectFit, objectPosition: ci.objectPosition, borderRadius: ci.borderRadius, maxWidth: "none" });
+            Object.assign(dim.style, { position: "absolute", pointerEvents: "none", opacity: "0", objectFit: D ? ci.objectFit : "cover", objectPosition: ci.objectPosition, borderRadius: ci.borderRadius, maxWidth: "none" });
             // картинка во флекс-колонке: её место относительно рамки считаем по экрану
             const fitAll = () => {
               const bi = img.getBoundingClientRect(), bb = box.getBoundingClientRect();
@@ -420,33 +516,129 @@ export default function MikulichStory() {
             cleanups.push(() => img.setAttribute("src", src0));
             dims[i] = dim;
             strokes[i] = s;
-            s.last = -1; draw(prog);
+            s.last = -1; drawOne(i, prog[i]);
           });
         });
       });
-      pin(met, 1.3, draw);
+      // Иван, 22.12: запас прокрутки как у финальной концепции — два резких скролла пролетали секцию
+      if (D) pin(met, 2.6, draw, 0, true);
+      // планшет: карточки в ряд — играют обе
+      else if (!M) stop(met, 1.3, true, draw);
+      // телефон: сначала секция стоит под шапкой и играет девушка; потом доезжаем до низа секции —
+      // девушка ещё видна сверху, и играет доктор
+      else { stop(met, 1.1, false, (p) => drawOne(0, p)); stop(met, 1.1, true, (p) => drawOne(1, p)); }
     }
 
-    // ── 2б. Эскизы: 9 вариантов, курсор выбирает ─────────────────────────
-    // Иван, 15.12 (вечер, макет в Figma 70:3266): раскладка и размеры логотипов — как в макете.
-    // Докатились — секция сама встаёт под шапку; влетает курсор из трейлера, наводится на 2
-    // варианта (под ними плашка, как у выбранного в макете), потом на центральный, жмёт — он
-    // прожимается и летит на камеру, а страница сама уезжает к следующей секции. После сцены
-    // и без анимации — сразу итог: центральный на плашке
+    // ── 2б. Эскизы: 9 вариантов, отбор ───────────────────────────────────
+    // Иван, 15.12 (макет в Figma 70:3266): раскладка и размеры логотипов — как в макете
+    // Иван, 22.12: отбор по скроллу. Низ секции дошёл до низа окна — она
+    // стоит и ждёт, пока отбор доиграет (на десктопе тоже). Эскизы проступают ряд за рядом слева направо,
+    // как из-под карандаша; когда видны все девять, восемь бледнеют, а у выбранного обводится рамка.
+    // Назад — отматывается. Итог тот же, что был без анимации
+    type Cell = { el: HTMLElement; col: number; chosen: boolean };
+    const sketchScene = (cells: Cell[], frame: (k: number) => void, room: HTMLElement) => {
+      const REST_C = [115, 123, 127], DARK_C = [6, 24, 30];
+      const ink = (h: number) => `rgb(${REST_C.map((v, i) => Math.round(v + (DARK_C[i] - v) * h)).join(", ")})`;
+      const cur = cells.map(() => -1); let pick = -1, loop = 0, last = 0;
+      const goal = cells.map(() => 0); let pickGoal = 0;
+      const paint = () => {
+        cells.forEach((c, i) => {
+          const k = cur[i], e = -12 + 112 * k;   // мягкий край 12 % ширины
+          const m = k >= 1 ? "" : `linear-gradient(90deg, #000 ${e.toFixed(1)}%, transparent ${(e + 12).toFixed(1)}%)`;
+          c.el.style.maskImage = m; c.el.style.webkitMaskImage = m;
+          c.el.style.color = ink(c.chosen ? 0.55 + 0.45 * pick : 0.55 * (1 - pick));
+        });
+        frame(cl((pick - 0.15) / 0.85));
+      };
+      const step = (now: number) => {
+        const f = 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) / 0.16); last = now;
+        let rest = true;
+        const go = (v: number, to: number) => { const n = v + (to - v) * f; if (Math.abs(to - n) < 0.002) return to; rest = false; return n; };
+        cells.forEach((_, i) => { cur[i] = go(cur[i], goal[i]); });
+        // рамка ждёт, пока проступят все: после резкого скролла порядок тот же
+        pick = go(pick, Math.min(...cur) > 0.9 ? pickGoal : Math.min(pickGoal, pick));
+        if (pick !== pickGoal) rest = false;
+        paint();
+        loop = rest ? 0 : requestAnimationFrame(step);
+      };
+      let held = 0;
+      const hold = (p: number) => { held = p; };
+      if (D) pin(room, 2.6, hold, 0, true);   // Иван, 22.12: запас как у метафор и финальной концепции
+      else stop(room, 1.2, true, hold);
+      onFrame.push(() => {
+        const H = vh(), tops = cells.map((c) => c.el.getBoundingClientRect().top);
+        cells.forEach((c, i) => { goal[i] = Math.max(cl((0.98 * H - tops[i] - c.col * 0.04 * H) / (0.12 * H)), cl(held / 0.06)); });
+        pickGoal = cl((held - 0.08) / 0.5);
+        if (pick < 0) { goal.forEach((g, i) => { cur[i] = g; }); pick = pickGoal; paint(); return; }
+        if (!loop && (pick !== pickGoal || cur.some((v, i) => v !== goal[i]))) { last = performance.now(); loop = requestAnimationFrame(step); }
+      });
+      cleanups.push(() => cancelAnimationFrame(loop));
+    };
     const sk = find("sketch");
-    const skBox = sk && [...sk.querySelectorAll<HTMLElement>("div")].find((d) => d.style.flexDirection === "column" && d.style.gap === "80px");
+    const skBox = sk && D ? [...sk.querySelectorAll<HTMLElement>("div")].find((d) => d.style.flexDirection === "column" && d.style.gap === "80px") : null;
+    // телефон и планшет (Иван, 17.12): те же 9 эскизов, что на десктопе, сеткой по ширине — на планшете
+    // 3 × 3 с выбранным в центре, на телефоне по два в ряд и выбранный последним, крупно. Как на
+    // десктопе — без анимации, сразу итог: выбранный тёмный, на плашке выделения
+    const pic = sk && !D ? sk.querySelector<HTMLElement>("div[style*='8a24d2f566bd']") : null;
+    const skOld = pic && (M ? pic.parentElement : pic.parentElement?.parentElement);
+    if (sk && skOld) {
+      setStyle(skOld, { display: "none" });
+      const CHOSEN = 7;
+      // Иван, 21.12: на телефоне выбранный — посередине, между четырьмя сверху и четырьмя снизу
+      const others = ORDER.filter((n) => n !== CHOSEN);
+      const order = M ? [...others.slice(0, 4), CHOSEN, ...others.slice(4)] : ORDER;
+      const grid = document.createElement("div");
+      Object.assign(grid.style, { alignSelf: "stretch", width: "100%", maxWidth: M ? "480px" : "860px", margin: "0 auto",
+        display: "grid", gridTemplateColumns: M ? "1fr 1fr" : "1fr 1fr 1fr", columnGap: M ? "12px" : "24px", rowGap: M ? "20px" : "28px" });
+      const inners: { el: HTMLElement; chosen: boolean }[] = [], scene: Cell[] = [];
+      let frame: (k: number) => void = () => {};
+      order.forEach((n, i) => {
+        const chosen = n === CHOSEN;
+        const cell = document.createElement("div");
+        Object.assign(cell.style, { position: "relative", aspectRatio: `${CW} / ${CH}` });
+        if (chosen && M) Object.assign(cell.style, { gridColumn: "1 / -1" });   // Иван, 22.12: выбранный — во всю ширину, вровень с боковыми отступами
+        if (chosen) {
+          const plate = document.createElement("div");
+          Object.assign(plate.style, { position: "absolute", inset: M ? "0" : "-2px -6px", pointerEvents: "none" });
+          const outline = selection(plate);
+          // на телефоне выбранный ещё и подрастает до полной ширины
+          frame = (k) => { outline(k); if (M) cell.style.scale = String(0.8 + 0.2 * smooth(k)); };
+          cell.appendChild(plate);
+        }
+        const inner = document.createElement("div");
+        Object.assign(inner.style, { position: "absolute", left: "0", top: "0", width: `${CW}px`, height: `${CH}px`, transformOrigin: "0 0" });
+        inner.appendChild(conceptArt(n));
+        cell.appendChild(inner); inners.push({ el: inner, chosen });
+        grid.appendChild(cell);
+        // на телефоне выбранный занимает свой ряд — пятый по счёту
+        scene.push({ el: inner, col: M ? (chosen ? 0 : (i > 4 ? i - 1 : i) % 2) : i % 3, chosen });
+      });
+      skOld.after(added(grid));
+      // Иван, 22.12: от 560 до 799 (768) варианты крупнее, поля вокруг них меньше, и всё вместе с заголовком —
+      // в один экран: ширину сетки G считаем от свободной высоты (высота сетки ≈ 1.179 G + 52)
+      const fit = () => {
+        const avail = (grid.parentElement as HTMLElement).clientWidth, big = M && innerWidth >= 560;
+        if (M) {
+          const free = svh() - HEAD - (sk.offsetHeight - grid.offsetHeight);
+          Object.assign(grid.style, { maxWidth: big ? `${Math.floor(Math.min(avail, Math.max(480, (free - 52) / 1.179)))}px` : "480px",
+            columnGap: big ? "24px" : "12px", rowGap: big ? "18px" : "20px" });
+        }
+        inners.forEach(({ el, chosen }) => {
+          const cell = el.parentElement as HTMLElement, ch = big ? (chosen ? 140 : 128) : CH;
+          Object.assign(cell.style, { aspectRatio: `${CW} / ${ch}` });
+          if (M && chosen) Object.assign(cell.style, { width: big ? "80%" : "100%", justifySelf: "center" });
+          const k = cell.offsetWidth / CW;
+          el.style.transform = `translate(0, ${(-k * (CH - ch) / 2).toFixed(2)}px) scale(${k.toFixed(4)})`;
+        });
+      };
+      fit();
+      const ro = new ResizeObserver(fit); ro.observe(sk); ro.observe(probe); cleanups.push(() => ro.disconnect());
+      sketchScene(scene, frame, sk);
+    }
     if (sk && skBox) {
       const rootSk = sk.firstElementChild as HTMLElement;
       setStyle(rootSk, { height: "auto", padding: "80px 128px 88px 128px" });
       setStyle(skBox, { display: "none" });
-      // файлы концепций по клеткам (клетка = кадр 312 × 176 со знаком по центру)
-      const ORDER = [2, 1, 3, 4, 7, 6, 8, 5, 9];
-      const DM_OUT: Record<number, [number, number, number]> = { 7: [309, 80, 0.8466], 8: [53.8, 194.5, 0.5347], 9: [386, 196, 0.5247] };
-      const BOX: Record<number, [number, number, number, number]> = {
-        1: [119, 93, 904, 412], 2: [138, 128, 886, 383], 3: [206, 128, 816, 383], 4: [133, 128, 890, 383], 5: [107, 27, 917, 453],
-        6: [65, 87, 955, 422], 7: [98, 80, 926, 426], 8: [54, 194, 966, 317], 9: [305, 48, 718, 454],
-      };
-      const CW = 312, CH = 176, BW = 264, BH = 124, AREA = 264 * 104;
       // из макета: где стоит кадр клетки [x, y, масштаб] и видимая рамка знака [x, y, w, h] — в сетке 1024 × 603
       const PLACE: [number, number, number][] = [
         [-1, 208, 1], [0.1, 435, 0.993], [750, 11, 0.872], [-1, 0, 1], [347 + 9, 208, 1],
@@ -459,120 +651,30 @@ export default function MikulichStory() {
       const GW = 1024, GH = 632, C = 4;   // 632: круглый знак снизу выходит за 603 макета
       const grid = document.createElement("div");
       Object.assign(grid.style, { position: "relative", width: `${GW}px`, height: `${GH}px`, marginTop: "-16px" });   // верхний ряд в макете начинается с отступом
-      const plates: HTMLElement[] = [];
-      const cells = ORDER.map((n, i) => {
-        // плашка выбранного эскиза: белая, рамка выделения как в Figma
-        const [vx, vy, vw, vh2] = VIS[i];
-        const pw = Math.max(332, vw + 24), ph = Math.max(178, vh2 + 4);
-        const plate = document.createElement("div");
-        Object.assign(plate.style, {
-          position: "absolute", left: `${vx + vw / 2 - pw / 2}px`, top: `${vy + vh2 / 2 - ph / 2}px`, width: `${pw}px`, height: `${ph}px`,
-          // Иван, 16.12: выделение как в Figma — прямоугольник без скругления и тени, пунктир цвета проекта, квадратики по углам
-          background: "#fff", border: "1px dashed #7893a8", boxSizing: "border-box", opacity: "0", pointerEvents: "none",
-        });
-        [["left", "top"], ["right", "top"], ["left", "bottom"], ["right", "bottom"]].forEach(([hx, vy2]) => {
-          const hd = document.createElement("div");
-          Object.assign(hd.style, { position: "absolute", [hx]: "-5px", [vy2]: "-5px", width: "9px", height: "9px",
-            background: "#fff", border: "1px solid #7893a8", boxSizing: "border-box" });
-          plate.appendChild(hd);
-        });
-        grid.appendChild(plate); plates.push(plate);
-        const [px, py, ps] = PLACE[i];
-        const c = document.createElement("div");
-        Object.assign(c.style, { position: "absolute", left: `${px}px`, top: `${py}px`, width: `${CW}px`, height: `${CH}px`, transformOrigin: "0 0", transform: `scale(${ps})`, color: "rgb(115, 123, 127)" });
-        const [x0, y0, x1, y1] = BOX[n], w = x1 - x0, h = y1 - y0;
-        const k = Math.min(BW / w, BH / h, Math.sqrt(AREA / (w * h)));
-        const art = document.createElement("div");
-        Object.assign(art.style, { position: "absolute", left: "0", top: "0", width: "1024px", height: "512px", transformOrigin: "0 0",
-          transform: `translate(${(CW / 2 - k * (x0 + w / 2)).toFixed(1)}px, ${(CH / 2 - k * (y0 + h / 2)).toFixed(1)}px) scale(${k.toFixed(4)})` });
-        c.appendChild(art);
-        const ink = document.createElement("div");
-        const m = `url(${P}concept-${n}.png) center / 100% 100% no-repeat`;
-        Object.assign(ink.style, { position: "absolute", inset: "0", background: "currentColor", mask: m, WebkitMask: m });
-        art.appendChild(ink);
-        const dm = DM_OUT[n];
-        if (dm) {
-          const NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg");
-          sv.setAttribute("viewBox", "0 0 1024 512");
-          sv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;overflow:visible";
-          const g = document.createElementNS(NS, "g");
-          g.setAttribute("transform", `translate(${dm[0]} ${dm[1]}) scale(${dm[2]})`);
-          LOGO.forEach((p) => {
-            const e = document.createElementNS(NS, "path");
-            e.setAttribute("d", p.d); e.setAttribute("fill", "none"); e.setAttribute("stroke", "currentColor");
-            e.setAttribute("stroke-width", String(1.1 / k / dm[2])); e.setAttribute("stroke-linejoin", "round");
-            g.appendChild(e);
-          });
-          sv.appendChild(g); art.appendChild(sv);
-        }
+      // плашка выбранного эскиза: белая, рамка выделения как в Figma. Иван, 16.12: прямоугольник без
+      // скругления и тени. 0.973 — масштаб выбранного со знаком, согласован 15.12
+      const [vx, vy, vw, vh2] = VIS[C], SC = 0.973;
+      const pw = Math.max(332, vw + 24), ph = Math.max(178, vh2 + 4);
+      const plate = document.createElement("div");
+      Object.assign(plate.style, { position: "absolute", left: `${vx + vw / 2 - pw / 2}px`, top: `${vy + vh2 / 2 - ph / 2}px`,
+        width: `${pw}px`, height: `${ph}px`, pointerEvents: "none", transform: `scale(${SC})` });
+      grid.appendChild(plate);
+      const scene = ORDER.map((n, i): Cell => {
+        const [px, py, ps] = PLACE[i], c = document.createElement("div");
+        Object.assign(c.style, { position: "absolute", left: `${px}px`, top: `${py}px`, width: `${CW}px`, height: `${CH}px`,
+          transformOrigin: i === C ? `${vx + vw / 2 - px}px ${vy + vh2 / 2 - py}px` : "0 0", transform: `scale(${i === C ? ps * SC : ps})` });
+        c.appendChild(conceptArt(n));
         grid.appendChild(c);
-        return c;
+        return { el: c, col: i % 3, chosen: i === C };
       });
-      const cur = document.createElement("img");
-      cur.src = P + "cursor.png"; cur.alt = ""; cur.setAttribute("aria-hidden", "true");
-      Object.assign(cur.style, { position: "absolute", left: "0", top: "0", width: "30px", height: "auto", pointerEvents: "none", zIndex: "6", opacity: "0", filter: "drop-shadow(0 6px 9px rgba(70, 50, 190, .28))", transformOrigin: "4.3px 4.3px", willChange: "transform, opacity" });
       skBox.after(added(grid));
-
-      const REST = [115, 123, 127], DARK = [6, 24, 30];
-      const mix = (h: number) => `rgb(${REST.map((v, i) => Math.round(v + (DARK[i] - v) * h)).join(", ")})`;
-      const pt = (i: number, fx: number, fy: number): [number, number] => { const [x, y, w, h] = VIS[i]; return [x + w * fx, y + h * fy]; };
-      // курсор: справа снизу → правый средний → верхний средний → центральный (секунды)
-      const A = 7, B = 6;
-      const KEYS: [number, number, [number, number], [number, number]][] = [
-        [0.05, 0.6, [GW + 90, GH + 60], pt(A, 0.55, 0.6)],
-        [0.6, 0.95, pt(A, 0.55, 0.6), pt(A, 0.64, 0.52)],
-        [0.95, 1.5, pt(A, 0.64, 0.52), pt(B, 0.5, 0.62)],
-        [1.5, 1.85, pt(B, 0.5, 0.62), pt(B, 0.62, 0.55)],
-        [1.85, 2.4, pt(B, 0.62, 0.55), pt(C, 0.6, 0.7)],
-      ];
-      const HOV: [number, number, number][] = [[A, 0.5, 1.1], [B, 1.4, 2.0], [C, 2.3, 99]];
-      const CLICK = 2.55, FLY = 3.0, FLY_D = 0.95, END = FLY + FLY_D;
-      let fly = { dx: 0, dy: 0 };
-      const draw = (t: number) => {
-        let x = KEYS[0][2][0], y = KEYS[0][2][1];
-        for (const [a, b, f, to] of KEYS) {
-          if (t < a) break;
-          const u = curEase(cl((t - a) / (b - a)));
-          x = f[0] + (to[0] - f[0]) * u; y = f[1] + (to[1] - f[1]) * u;
-        }
-        const press = Math.sin(Math.PI * cl((t - CLICK) / 0.18));
-        cur.style.opacity = String(sm(0.0, 0.2, t) * (1 - sm(2.75, 2.95, t)));
-        cur.style.transform = `translate(${(x - 4.3).toFixed(1)}px, ${(y - 4.3).toFixed(1)}px) scale(${1 - 0.16 * press})`;
-        const f = io(cl((t - FLY) / FLY_D));
-        cells.forEach((c, i) => {
-          let h = 0;
-          for (const [kk, a, b] of HOV) if (kk === i) h = Math.max(h, sm(a, a + 0.15, t) * (1 - sm(b, b + 0.15, t)));
-          c.style.color = mix(h);
-          const pl = plates[i];
-          pl.style.opacity = String(h);
-          if (i === C) {
-            // нажатие: плашка со знаком прожимается; потом летят на камеру — к центру экрана и крупно
-            const sc = (1 - 0.035 * press) * (1 + 3.2 * f * f);
-            const tr = f ? `translate(${(fly.dx * f).toFixed(1)}px, ${(fly.dy * f).toFixed(1)}px) ` : "";
-            const o = String(1 - sm(0.55, 1, f));
-            pl.style.transform = `${tr}scale(${sc})`; pl.style.opacity = String(h * Number(o));
-            c.style.transform = `${tr}scale(${PLACE[i][2] * sc})`; c.style.opacity = o;
-            c.style.zIndex = pl.style.zIndex = f ? "5" : "";
-          }
-        });
-      };
-      // покой — итог сцены: центральный на плашке, как в макете
-      const rest = () => { draw(2.6); cur.style.opacity = "0"; };
-      // масштаб клетки центрального — от её левого верхнего угла; плашки — от центра
-      cells[C].style.transformOrigin = "0 0";
-      {
-        // чтобы клетка и плашка летели вместе, клетке задаём ту же точку опоры, что и плашке
-        const [vx, vy, vw, vh2] = VIS[C];
-        const [px, py] = PLACE[C];
-        cells[C].style.transformOrigin = `${vx + vw / 2 - px}px ${vy + vh2 / 2 - py}px`;
-      }
-      // Иван, 15.12 (вечер): анимацию убрали — обычный скролл, сразу итог как в макете
-      rest();
+      sketchScene(scene, selection(plate), sk);
     }
 
     // ── 2в. Финальная концепция: построение, как в начале трейлера ────────
     const fin = find("final");
-    const finBox = fin?.querySelector<HTMLElement>("[data-lightbox] > div");
+    // телефон и планшет: картинка концепции — блок с фоном c58881…
+    const finBox = D ? fin?.querySelector<HTMLElement>("[data-lightbox] > div") : fin?.querySelector<HTMLElement>("div[style*='c58881612f8b']");
     if (fin && finBox) {
       const IW = 3000, IH = 1239;
       if (getComputedStyle(finBox).position === "static") setStyle(finBox, { position: "relative" });
@@ -657,7 +759,9 @@ export default function MikulichStory() {
       };
       draw(0);
       addEventListener("resize", fitStroke); cleanups.push(() => removeEventListener("resize", fitStroke));
-      pin(fin, 2.6, draw);
+      if (D) pin(fin, 2.6, draw);
+      // Иван, 22.12: секция встаёт под шапкой, заголовок и текст остаются, под ними строится знак
+      else stop(fin, 2, true, draw);
     }
 
     // ── 2г. Использование в контексте: ролик визитки из трейлера по кнопке ──
@@ -665,7 +769,7 @@ export default function MikulichStory() {
     // тёмный знак DM; нажал — визитка, QR, переход к Инстаграму и до конца трейлера (13 с); в конце
     // 0,4 с на последнем кадре и обратно к кадру покоя с Play
     const ctx = find("context");
-    if (ctx) cleanups.push(mountPlayer(ctx, "d"));
+    if (ctx) cleanups.push(mountPlayer(ctx, mode));
 
     // ── 3. Заключение въезжает справа ────────────────────────────────────
     const concl = find("conclusion");
@@ -761,24 +865,30 @@ export default function MikulichStory() {
             if (!W || !H) return;
             sv.setAttribute("viewBox", `0 0 ${W} ${H}`);
             sv.replaceChildren();
+            const fade = W < 600 ? "linear-gradient(#000 40%, transparent 86%)" : "";
+            sv.style.maskImage = fade; sv.style.setProperty("-webkit-mask-image", fade);
             const el = (tag: string, at: Record<string, string | number>, parent: Element = sv) => {
               const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, String(v))); parent.appendChild(e); return e;
             };
-            const k = H / 520;
+            // Иван, 22.12: рисунок прижат к верхнему краю секции — линия над грудью в макете кончается ровно там,
+            // дорисовывать её не надо. Телефон: пропорции как на десктопе, чуть правее, книзу растворяется
+            const phone = W < 600, k = H / 520, kr = phone ? (H * 0.88) / 597 : k, dy = D ? 0 : -3 * kr;
             const rr = root.getBoundingClientRect();
             const ls = texts.filter((t) => t.offsetHeight).map((t) => t.getBoundingClientRect().left - rr.left);
             const tl = ls.length ? Math.min(...ls) : 339.5 * k;
-            const dash = { fill: "none", stroke: "#788591", "stroke-opacity": 0.33, "stroke-linecap": "round",
+            const dash = { fill: "none", stroke: phone ? "#a3b3c1" : "#788591", "stroke-opacity": phone ? 0.42 : 0.33, "stroke-linecap": "round",
               "stroke-width": (1.8 / k).toFixed(3), "stroke-dasharray": `${(9 / k).toFixed(2)} ${(7 / k).toFixed(2)}` };
-            const put = (list: V[], x: number, extra: Record<string, string | number> = {}) => {
-              const g = el("g", { transform: `translate(${x.toFixed(1)} 0) scale(${k.toFixed(4)})`, ...extra });
+            const put = (list: V[], at: string, extra: Record<string, string | number> = {}) => {
+              const g = el("g", { transform: at, ...extra });
               list.forEach(([m, d]) => el("path", { d, transform: `matrix(${m.join(" ")})`, ...dash }, g));
             };
-            put(LEFT, tl - 297 * k, { opacity: 0.64 });   // Иван, 16.12: центр круга с крестом — на левом крае текста
-            put(RIGHT, W - 1703 * k);
-            const ga = el("g", { transform: `translate(${(W - 1703 * k).toFixed(1)} 0) scale(${k.toFixed(4)})` });
+            // Иван, 21.12: на узком телефоне — только пунктирный силуэт со стрелками; от 600 — весь рисунок, как на десктопе
+            if (!phone) put(LEFT, `translate(${(tl - 297 * k).toFixed(1)} 0) scale(${k.toFixed(4)})`, { opacity: 0.64 });   // Иван, 16.12: центр круга с крестом — на левом крае текста
+            const right = `translate(${(W - (phone ? 1672 : 1703) * kr).toFixed(1)} ${dy.toFixed(1)}) scale(${kr.toFixed(4)})`;
+            put(RIGHT, right);
+            const ga = el("g", { transform: right });
             ARROWS.forEach(([m, c, L, bd, h1, h2, a1, a2], i) => el("path", { d: arrowPath(L, bd, h1, h2, a1, a2, i + 1), transform: `matrix(${m.join(" ")})`,
-              fill: `rgb(${c})`, stroke: "none" }, ga));
+              fill: phone ? "rgba(163, 179, 193, .5)" : `rgb(${c})`, stroke: "none" }, ga));
           };
           build();
           const ro = new ResizeObserver(build); ro.observe(root);
@@ -797,7 +907,8 @@ export default function MikulichStory() {
       };
       onFrame.push(() => {
         // 0 — верх полосы у нижнего края окна, 1 — поднялась на 60 % окна
-        target = cl((vh() - concl.getBoundingClientRect().top) / (vh() * 0.6));
+        // на телефоне и планшете полоса въезжает быстрее — к 40 % окна, чтобы текст не читался обрезанным
+        target = cl((vh() - concl.getBoundingClientRect().top) / (vh() * (D ? 0.6 : 0.4)));
         if (cur < 0) { cur = target; paint(); return; }
         if (!loop) { last = performance.now(); loop = requestAnimationFrame(step); }
       });
@@ -806,7 +917,7 @@ export default function MikulichStory() {
 
     kick();
     return () => cleanups.reverse().forEach((f) => f());
-  }, []);
+  }, [mode]);
 
-  return <style>{PRE}</style>;
+  return null;
 }
