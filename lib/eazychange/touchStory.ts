@@ -6,7 +6,7 @@
  */
 
 import { walletTap } from "@/lib/eazychange/tap";
-import { flowSteps, pinScene, stableHeight, type FlowSteps } from "@/lib/eazychange/flowSteps";
+import { flowSteps, pinScene, SNAP, SNAP_STEP, stableHeight, type FlowSteps } from "@/lib/eazychange/flowSteps";
 import { BLUE, SCREENS, STATUS_ICONS, TOPS } from "@/lib/eazychange/flowStage";
 
 type Ctx = {
@@ -138,7 +138,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const layout = () => {
     const VH = stableHeight(), H = VH - ctx.head, W = track.offsetWidth;
     const PAD = wide ? 32 : 16, CAP = 16 + 16 + 8, BOTTOM = 16;
-    STEP = Math.round(VH * 0.6);
+    STEP = SNAP() ? SNAP_STEP : Math.round(VH * 0.6);           // тач-экран: шаги держат точки остановки (flowSteps)
     const maxH = H - CAP - BOTTOM;
     // Иван, 19.12: карточка — по содержимому, а не на весь экран (сверху и снизу оставалась пустота).
     // Сцена стоит посередине между шапкой и низом окна
@@ -146,7 +146,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       const boxH = Math.min(maxH, Math.ceil(contentH) + PAD * 2), stageH = CAP + boxH + BOTTOM;
       pinTop = ctx.head + Math.max(0, Math.round((H - stageH) / 2));
       stage.style.height = `${stageH}px`;
-      TAIL = Math.round(VH * 0.25);
+      TAIL = SNAP() ? 0 : Math.round(VH * 0.25);
       room.style.height = `${(N - 1) * STEP + TAIL}px`;
       box.style.top = `${CAP}px`; box.style.height = `${boxH}px`;
       inner.style.height = `${boxH - PAD * 2}px`;
