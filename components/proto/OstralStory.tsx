@@ -25,6 +25,9 @@ import { useEffect } from "react";
 import { glideTo, holdPage, jumpTo, scrollTarget } from "@/components/SmoothScroll";
 
 type Mode = "m" | "t" | "d";
+/** Листают пальцем. Ноутбук с сенсорным экраном и узкое окно с мышью — нет: там главный указатель мышь,
+ *  и колесо крутит страницу как обычно (22.12, как в EazyChange) */
+const COARSE = "(pointer: coarse)";
 const modeNow = (): Mode => (innerWidth >= 1280 ? "d" : innerWidth >= 800 ? "t" : "m");
 const VIDEO = "/video/ostral-hero.mp4";
 const POSTER = "/video/ostral-hero-poster.webp";
@@ -77,16 +80,20 @@ export default function OstralStory() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let mode = modeNow();
-    let stop = setup(mode);
+    let stop = setup(mode), raf = 0;
     // смена брейкпоинта: видна другая вёрстка из Figma — разбираем и собираем заново
     const onResize = () => {
       const m = modeNow();
-      if (m === mode) return;
-      stop(); mode = m;
-      requestAnimationFrame(() => { stop = setup(mode); });
+      if (m !== mode) rebuild(m);
     };
-    addEventListener("resize", onResize);
-    return () => { removeEventListener("resize", onResize); stop(); };
+    const rebuild = (m: Mode) => {
+      stop(); stop = () => {}; mode = m;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { stop = setup(mode); });
+    };
+    // сменился главный указатель (подключили мышь, включили эмуляцию в DevTools)
+    const mq = matchMedia(COARSE), onPointer = () => rebuild(modeNow());
+    addEventListener("resize", onResize); mq.addEventListener("change", onPointer);
+    return () => { removeEventListener("resize", onResize); mq.removeEventListener("change", onPointer); cancelAnimationFrame(raf); stop(); };
   }, []);
 
   return null;
@@ -130,7 +137,7 @@ function setup(mode: Mode): () => void {
     if (problem) cleanups.push(band(problem, -1));
     if (conclusion) cleanups.push(band(conclusion, 1));
     const design = find("экраны ключевых", "key screens");
-    if (design) cleanups.push(touch ? stepScreens(design) : screens(design));
+    if (design) cleanups.push(touch && matchMedia(COARSE).matches ? stepScreens(design) : screens(design));
     req();
 
     return () => cleanups.forEach((f) => f());
@@ -381,7 +388,7 @@ function setup(mode: Mode): () => void {
       // где страница стоит, пока листаются экраны: блок «текст + лента» посередине под шапкой
       const lockY = () => Math.round(intro.getBoundingClientRect().top + scrollY - HEAD - Math.max(0, (avail - blockH) / 2));
 
-      let locked = false, busyUntil = 0, prevY = scrollY;
+      let locked = false, busyUntil = 0, prevY = scrollY, passUntil = 0;
       const html = document.documentElement;
       const lock = () => {
         locked = true;
@@ -394,8 +401,15 @@ function setup(mode: Mode): () => void {
         removeEventListener("touchmove", onMove);
         holdPage(false);
         prevY = scrollY;
-        glideTo(scrollY + dir * avail * 0.5, 0.6);
+        if (dir) glideTo(scrollY + dir * avail * 0.5, 0.6);
       };
+      // «наверх», логотип, ссылки меню: сначала отпускаем страницу, потом едем мимо, не вставая на ленте
+      const onLink = (e: MouseEvent) => {
+        if (!(e.target as Element | null)?.closest?.(".back-to-top, a[href]")) return;
+        passUntil = performance.now() + 2000;
+        if (locked) release(0);
+      };
+      document.addEventListener("click", onLink, true);
       const step = (dir: number) => {
         const now = performance.now();
         if (now < busyUntil) return;
@@ -411,7 +425,8 @@ function setup(mode: Mode): () => void {
         const L = lockY();
         const crossed = (from < L && y >= L) || (from > L && y <= L);
         if (!crossed) return;
-        if (Math.abs(scrollTarget() - y) > avail) return;   // страницу везут кодом далеко — мимо
+        // страницу везут кодом далеко или переставили разом (обновили, якорь) — мимо
+        if (performance.now() < passUntil || Math.abs(y - from) > innerHeight * 2.5 || Math.abs(scrollTarget() - y) > avail) return;
         lock();
       });
 
@@ -448,6 +463,7 @@ function setup(mode: Mode): () => void {
 
       return () => {
         if (locked) { holdPage(false); locked = false; }
+        document.removeEventListener("click", onLink, true);
         removeEventListener("touchmove", onMove); removeEventListener("touchstart", onStart);
         removeEventListener("wheel", onWheel); removeEventListener("resize", onResize);
         stage.remove(); rest.forEach((b) => { b.style.display = ""; });
