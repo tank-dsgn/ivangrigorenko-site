@@ -210,8 +210,8 @@ export default function PotHero() {
 @keyframes pot-title-late { to { clip-path: none; } }
 /* phone and tablet: the rows of screens that swipe sideways stop on a screen, gently */
 @media (max-width: 1279.98px) {
-  .figma-page div[style*="overflow-x: auto"] { scroll-snap-type: x proximity; scroll-padding-inline: 20px; }
-  .figma-page div[style*="overflow-x: auto"] > * { scroll-snap-align: start; }
+  .figma-page div:is([style*="overflow-x: auto"], [style*="overflow-x:auto"]) { scroll-snap-type: x proximity; scroll-padding-inline: 20px; }
+  .figma-page div:is([style*="overflow-x: auto"], [style*="overflow-x:auto"]) > * { scroll-snap-align: start; }
 }`}</style>
   );
 }

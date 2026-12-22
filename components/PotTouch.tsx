@@ -95,7 +95,7 @@ export default function PotTouch() {
   // rows of phones that swipe sideways: in the centre when they fit, from the left edge when not
   return (
     <style>{`@media (min-width: 560px) and (max-width: 799.98px) {
-  .figma-page div[style*="overflow-x: auto"] { justify-content: safe center; }
+  .figma-page div:is([style*="overflow-x: auto"], [style*="overflow-x:auto"]) { justify-content: safe center; }
 }`}</style>
   );
 }
