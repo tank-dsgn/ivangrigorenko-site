@@ -40,6 +40,7 @@ const POS_M = "50% 45%", POS_T = "50% 40%";   // какая часть кадр�
  * не выше экрана; svh — чтобы не прыгало с адресной строкой.
  */
 const HERO = "main > .figma-page:is(:nth-of-type(1), :nth-of-type(2)) > div";
+const HERO_D = "main > .figma-page:nth-of-type(3) > div";
 const PRE = `@media (max-width: 1279.98px) and (prefers-reduced-motion: no-preference) {
   ${HERO} { height: min(calc(100svh - 56px), max(406px, 56.25vw)) !important; }
   ${HERO} > div:first-child {
@@ -51,13 +52,22 @@ const PRE = `@media (max-width: 1279.98px) and (prefers-reduced-motion: no-prefe
 @media (max-width: 799.98px) and (prefers-reduced-motion: no-preference) {
   ${HERO} { height: clamp(300px, 80vw, 450px) !important; }
   ${HERO} > div:first-child { background-position: ${POS_M} !important; }
+}
+/* десктоп (22.12): тот же скачок, те же размеры, что ставит сценарий: экран минус шапка, подпись у нижнего края */
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  ${HERO_D} { height: calc(100vh - 80px) !important; padding-bottom: 64px !important; }
+  ${HERO_D} > div:first-child {
+    inset: 0 !important; transform: none !important; aspect-ratio: auto !important;
+    background-image: url(${POSTER}) !important; background-position: ${POS_T} !important;
+  }
+  ${HERO_D} > div p:first-child { opacity: 0; }
 }`;
 
 /** Ставится перед секциями, чтобы успеть до первой отрисовки героя */
 export function OstralHeroPre() {
   return (
     <>
-      <link rel="preload" as="image" href={POSTER} fetchPriority="high" media="(max-width: 1279.98px)" />
+      <link rel="preload" as="image" href={POSTER} fetchPriority="high" />
       <style>{PRE}</style>
     </>
   );
@@ -138,8 +148,7 @@ function setup(mode: Mode): () => void {
         box.style.height = `calc(100vh - ${HEAD}px)`;
         box.style.paddingBottom = "64px";   // подпись у нижнего края, ниже строки HUD из трейлера
       }
-      // на тач-экранах под роликом тот же первый кадр (OstralHeroPre) — не прячем, чтобы не мигало
-      if (!touch) bg.style.visibility = "hidden";
+      // под роликом тот же первый кадр (OstralHeroPre) — не прячем, чтобы не мигало
       // надпись OSTRAL уже есть в кадре трейлера; своя остаётся для поиска и чтения с экрана
       title.style.opacity = "0";
 
