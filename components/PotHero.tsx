@@ -68,8 +68,9 @@ export default function PotHero() {
     let titleAnim: Animation | null = null;
     // the script came later than 4 s and the title has already shown up by itself: it stays, it
     // doesn't hide to rise again (22.12)
-    let titleDone = titles.some((t) => t.getClientRects().length > 0 && getComputedStyle(t).clipPath === "none");
-    titles.forEach((t) => { t.style.animation = "none"; Object.assign(t.style, titleDone ? { clipPath: "none" } : TITLE_OUT); });
+    const late = titles.some((t) => t.getClientRects().length > 0 && getComputedStyle(t).clipPath === "none");
+    let titleDone = late;
+    titles.forEach((t) => { t.style.animation = "none"; Object.assign(t.style, late ? { clipPath: "none" } : TITLE_OUT); });
 
     // wait for the card → case flight to land (the html carries .card-dive meanwhile)
     const landed = () => new Promise<void>((res) => {
@@ -197,7 +198,7 @@ export default function PotHero() {
       removeEventListener("resize", onResize);
       drop();
       titleAnim?.cancel();
-      titles.forEach((t) => Object.assign(t.style, { animation: "", clipPath: "", translate: "" }));
+      if (!late) titles.forEach((t) => Object.assign(t.style, { animation: "", clipPath: "", translate: "" }));
     };
   }, []);
 
