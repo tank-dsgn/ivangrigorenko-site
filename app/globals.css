@@ -58,6 +58,12 @@ html.lenis {
   word-break: break-word;
 }
 
+/* Until the scripts are in, only the hero (the first three blocks: phone, tablet, desktop)
+   loads its background pictures (app/layout.tsx) */
+html[data-bg-wait] main > .figma-page:nth-of-type(n + 4) [style*="background-image:url("] {
+  background-image: none !important;
+}
+
 body {
   background: #fff;
   -webkit-font-smoothing: antialiased;

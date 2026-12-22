@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./figma-fonts.css";
 import Analytics from "@/components/Analytics";
+import BgRelease from "@/components/BgRelease";
 import { DEPLOY_URL } from "@/lib/pages";
 
 // The same Open Sans files the original on Figma Sites serves. The Google Fonts
@@ -54,9 +55,19 @@ export default function RootLayout({
             __html: `(function(){var p=location.pathname;if(p==="/"||/-en\\/?$/.test(p))document.documentElement.lang="en"})()`,
           }}
         />
+        {/* Background pictures below the hero wait for the scripts (globals.css, data-bg-wait).
+            Otherwise a case asks for up to 70 pictures at once and on a phone network its scripts,
+            which the browser ranks lower, came seconds late. BgRelease lets them go as soon as the
+            page is alive; if that never happens, the load event or 5 s do */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement,f=function(){d.removeAttribute("data-bg-wait")};d.setAttribute("data-bg-wait","");addEventListener("load",f);setTimeout(f,5000)})()`,
+          }}
+        />
       </head>
       <body className={`${openSans.className} antialiased`}>
         {children}
+        <BgRelease />
         <Analytics />
       </body>
     </html>
