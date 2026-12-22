@@ -10,20 +10,99 @@
  * 3. «Экраны» — горизонтальная лента, как lusion.co/projects/ddd_2024 (Иван, 15.12): встаёт на
  *    «Авторизации», прокрутка ведёт экраны вбок, соседи видны по бокам.
  *
- * Отключается при prefers-reduced-motion и на узких экранах: остаётся свёрстанная страница.
+ * Телефон (<800) и планшет (800–1279), 18.12: те же три оживления, скролл всегда нативный.
+ * Герой — по высоте Figma, растёт с шириной; повтор ролика — по тапу. Полосы те же; на телефоне
+ * чертёж сдвинут так, чтобы круглая деталь была в кадре. Лента экранов — та же липкая сцена,
+ * карточка шире (88 % на телефоне, 72 % на планшете), лента по центру по высоте;
+ * по тапу экран открывается крупно (общий Lightbox: щипок, двойной тап).
+ * Иван, 22.12: на тач-экранах лента не липкая сцена, а шаги — страница встаёт на секции (текст
+ * и лента целиком в экране), один свайп — один экран; после крайнего свайп наружу везёт страницу дальше.
+ * При смене ширины (поворот, DevTools) сценарий собирается заново под свой брейкпоинт.
+ *
+ * Отключается при prefers-reduced-motion: остаётся свёрстанная страница.
  */
 import { useEffect } from "react";
+import { glideTo, holdPage, jumpTo, scrollTarget } from "@/components/SmoothScroll";
 
-const HEAD = 80;
+type Mode = "m" | "t" | "d";
+/** Листают пальцем. Ноутбук с сенсорным экраном и узкое окно с мышью — нет: там главный указатель мышь,
+ *  и колесо крутит страницу как обычно (22.12, как в EazyChange) */
+const COARSE = "(pointer: coarse)";
+const modeNow = (): Mode => (innerWidth >= 1280 ? "d" : innerWidth >= 800 ? "t" : "m");
 const VIDEO = "/video/ostral-hero.mp4";
 const POSTER = "/video/ostral-hero-poster.webp";
 const FLASH = "rgb(255, 237, 209)";   // средний цвет последнего кадра ролика (пик вспышки)
 
+const POS_M = "50% 45%", POS_T = "50% 40%";   // какая часть кадра видна: телефон; планшет и десктоп
+
+/*
+ * Телефон и планшет (Иван, 22.12: «скачок» Hero при загрузке). Картинка из макета выше и крупнее
+ * ролика: при перезагрузке мелькала она, потом код менял высоту и кадр. Теперь высота и первый
+ * кадр ролика стоят сразу, стилями, до запуска кода; надпись OSTRAL уже есть в кадре.
+ * Высота: телефон — видео мельче, в кадр влезает больше (Иван, 21.12); планшет — 16:9 по ширине,
+ * не выше экрана; svh — чтобы не прыгало с адресной строкой.
+ */
+const HERO = "main > .figma-page:is(:nth-of-type(1), :nth-of-type(2)) > div";
+const HERO_D = "main > .figma-page:nth-of-type(3) > div";
+const PRE = `@media (max-width: 1279.98px) and (prefers-reduced-motion: no-preference) {
+  ${HERO} { height: min(calc(100svh - 56px), max(406px, 56.25vw)) !important; }
+  ${HERO} > div:first-child {
+    inset: 0 !important; transform: none !important; aspect-ratio: auto !important;
+    background-image: url(${POSTER}) !important; background-position: ${POS_T} !important;
+  }
+  ${HERO} > div p:first-child { opacity: 0; }
+}
+@media (max-width: 799.98px) and (prefers-reduced-motion: no-preference) {
+  ${HERO} { height: clamp(300px, 80vw, 450px) !important; }
+  ${HERO} > div:first-child { background-position: ${POS_M} !important; }
+}
+/* десктоп (22.12): тот же скачок, те же размеры, что ставит сценарий: экран минус шапка, подпись у нижнего края */
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  ${HERO_D} { height: calc(100vh - 80px) !important; padding-bottom: 64px !important; }
+  ${HERO_D} > div:first-child {
+    inset: 0 !important; transform: none !important; aspect-ratio: auto !important;
+    background-image: url(${POSTER}) !important; background-position: ${POS_T} !important;
+  }
+  ${HERO_D} > div p:first-child { opacity: 0; }
+}`;
+
+/** Ставится перед секциями, чтобы успеть до первой отрисовки героя */
+export function OstralHeroPre() {
+  return (
+    <>
+      <link rel="preload" as="image" href={POSTER} fetchPriority="high" />
+      <style>{PRE}</style>
+    </>
+  );
+}
+
 export default function OstralStory() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (innerWidth < 1280) return;
+    let mode = modeNow();
+    let stop = setup(mode), raf = 0;
+    // смена брейкпоинта: видна другая вёрстка из Figma — разбираем и собираем заново
+    const onResize = () => {
+      const m = modeNow();
+      if (m !== mode) rebuild(m);
+    };
+    const rebuild = (m: Mode) => {
+      stop(); stop = () => {}; mode = m;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { stop = setup(mode); });
+    };
+    // сменился главный указатель (подключили мышь, включили эмуляцию в DevTools)
+    const mq = matchMedia(COARSE), onPointer = () => rebuild(modeNow());
+    addEventListener("resize", onResize); mq.addEventListener("change", onPointer);
+    return () => { removeEventListener("resize", onResize); mq.removeEventListener("change", onPointer); cancelAnimationFrame(raf); stop(); };
+  }, []);
 
+  return null;
+}
+
+function setup(mode: Mode): () => void {
+    const HEAD = mode === "d" ? 80 : 56;   // шапка: h-14 до 1280, h-20 на десктопе
+    const touch = mode !== "d";
+    const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const cleanups: (() => void)[] = [];
     const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -58,7 +137,7 @@ export default function OstralStory() {
     if (problem) cleanups.push(band(problem, -1));
     if (conclusion) cleanups.push(band(conclusion, 1));
     const design = find("экраны ключевых", "key screens");
-    if (design) cleanups.push(screens(design));
+    if (design) cleanups.push(touch && matchMedia(COARSE).matches ? stepScreens(design) : screens(design));
     req();
 
     return () => cleanups.forEach((f) => f());
@@ -72,16 +151,23 @@ export default function OstralStory() {
       const [title, sub] = [...(box?.querySelectorAll<HTMLElement>("p, h1, h2, h3") ?? [])];
       if (!bg || !title) return () => {};
       const prev = { h: box.style.height, pad: box.style.paddingBottom };
-      box.style.height = `calc(100vh - ${HEAD}px)`;
-      box.style.paddingBottom = "64px";   // подпись у нижнего края, ниже строки HUD из трейлера
-      bg.style.visibility = "hidden";
+      if (!touch) {
+        box.style.height = `calc(100vh - ${HEAD}px)`;
+        box.style.paddingBottom = "64px";   // подпись у нижнего края, ниже строки HUD из трейлера
+      }
+      // под роликом тот же первый кадр (OstralHeroPre) — не прячем, чтобы не мигало
       // надпись OSTRAL уже есть в кадре трейлера; своя остаётся для поиска и чтения с экрана
       title.style.opacity = "0";
 
       const video = document.createElement("video");
-      video.muted = true; video.playsInline = true; video.preload = "auto"; video.src = VIDEO; video.poster = POSTER;
+      video.muted = true; video.playsInline = true; video.preload = "auto"; video.poster = POSTER;
+      video.setAttribute("playsinline", ""); video.setAttribute("muted", "");
+      // Save-Data на телефоне/планшете: только первый кадр, без ролика
+      const still = touch && saveData;
+      if (!still) video.src = VIDEO;
       video.setAttribute("aria-hidden", "true");
-      Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", pointerEvents: "none" });
+      const pos = mode === "m" ? POS_M : POS_T;
+      Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, pointerEvents: "none" });
       bg.after(video);
       const flash = document.createElement("div");
       Object.assign(flash.style, { position: "absolute", inset: "0", background: FLASH, opacity: "0", pointerEvents: "none" });
@@ -100,7 +186,7 @@ export default function OstralStory() {
 
       let run = 0, loop = 0, playing = false;
       const play = () => {
-        if (playing) return;
+        if (playing || still) return;
         const id = ++run;
         playing = true;
         video.currentTime = 0;
@@ -132,13 +218,14 @@ export default function OstralStory() {
         mo.observe(root, { attributes: true, attributeFilter: ["class"] });
       } else kick();
 
-      // повтор — только по наведению на героя, и только когда ролик уже стоит
+      // повтор — только по наведению на героя (на тач-экране — по тапу), и только когда ролик уже стоит
       const onEnter = () => play();
-      sec.addEventListener("mouseenter", onEnter);
+      const evt = touch ? "click" : "mouseenter";
+      sec.addEventListener(evt, onEnter);
 
       return () => {
         run++; cancelAnimationFrame(loop); clearTimeout(startTimer); mo?.disconnect();
-        sec.removeEventListener("mouseenter", onEnter);
+        sec.removeEventListener(evt, onEnter);
         video.pause(); video.remove(); flash.remove(); reset();
         box.style.height = prev.h; box.style.paddingBottom = prev.pad; bg.style.visibility = ""; title.style.opacity = "";
       };
@@ -162,8 +249,19 @@ export default function OstralStory() {
       });
       if (bg && url) bg.after(disk);
       let cx = 0, cy = 0;
+      const prevBg = bg ? { l: bg.style.left, r: bg.style.right, w: bg.style.width } : null;
       const fit = () => {
         if (!bg) return;
+        if (touch) {
+          // телефон: в Figma деталь за правым краем. Чертёж ~2,2 ширины экрана (и не ниже
+          // полосы), круглая деталь — у правого края, наполовину в кадре.
+          // Иван, 21.12: на 768 деталь огромная, на 1024 хорошо. Чертёж не шире 825 px (как на 375),
+          // но не уже 1,1 ширины полосы (как на 1024): деталь ~290–390 px, рисунка в кадре больше
+          const sw = box.offsetWidth, sh = box.offsetHeight;
+          const at = mode === "m" ? 0.84 : 0.8;
+          const w = Math.max(Math.min(sw * 2.2, 825), sw * 1.1, sh * (2432 / 1744) * 1.02);
+          Object.assign(bg.style, { width: `${w}px`, right: "auto", left: `${sw * at - FX * w}px` });
+        }
         const W = bg.offsetWidth, H = bg.offsetHeight, L = bg.offsetLeft, T = bg.offsetTop, R = FR * W;
         cx = L + FX * W; cy = T + FY * H;
         Object.assign(disk.style, {
@@ -172,7 +270,7 @@ export default function OstralStory() {
         });
       };
       fit();
-      const ro = new ResizeObserver(fit); if (bg) ro.observe(bg);
+      const ro = new ResizeObserver(fit); if (bg) ro.observe(bg); if (box) ro.observe(box);
 
       let cur = -1, target = 0, last = 0, loop = 0, absTop = 0;
       const paint = () => {
@@ -197,7 +295,179 @@ export default function OstralStory() {
         if (!loop) { last = performance.now(); loop = requestAnimationFrame(step); }
         else paint();
       });
-      return () => { cancelAnimationFrame(loop); ro.disconnect(); disk.remove(); sec.style.translate = ""; sec.style.willChange = ""; };
+      return () => {
+        cancelAnimationFrame(loop); ro.disconnect(); disk.remove(); sec.style.translate = ""; sec.style.willChange = "";
+        if (bg && prevBg) Object.assign(bg.style, { left: prevBg.l, right: prevBg.r, width: prevBg.w });
+      };
+    }
+
+    // ── 3т. Экраны на тач-экранах: один свайп — один экран (Иван, 22.12) ──
+    // Текст секции и лента целиком в экране. Страница доезжает до секции — прокрутка выключается
+    // (так же, как в EazyChange: пока iPhone катит страницу, касания до сайта не доходят, поэтому
+    // страницу останавливаем, и тогда каждый свайп доходит). Свайп вверх/вниз или вбок — соседний
+    // экран, переход по времени. На крайнем экране свайп наружу включает прокрутку и сам отвозит
+    // страницу на полэкрана дальше.
+    function stepScreens(sec: HTMLElement) {
+      const wrap = sec.firstElementChild as HTMLElement;
+      const blocks = [...wrap.children] as HTMLElement[];
+      const intro = blocks[0];
+      const rest = blocks.slice(1);
+      const items: { label: string; url: string }[] = [];
+      for (const b of rest) for (const p of b.querySelectorAll<HTMLElement>("p, h1, h2, h3")) {
+        const pic = p.nextElementSibling as HTMLElement | null;
+        const src = pic && [pic, ...pic.querySelectorAll<HTMLElement>("*")].map((e) => e.style.backgroundImage).find((u) => u && u.includes("url("));
+        if (src) items.push({ label: p.textContent || "", url: src });
+      }
+      if (items.length < 2) return () => {};
+      rest.forEach((b) => { b.style.display = "none"; });
+      const LAST = items.length - 1;
+      const DUR = 600, EASE = "cubic-bezier(.65,0,.35,1)";
+      const small = mode === "m";
+
+      const stage = document.createElement("div");
+      const track = document.createElement("div");
+      Object.assign(stage.style, { position: "relative", background: "#fdfdff", overflow: "hidden", padding: "24px 0", boxSizing: "border-box" });
+      Object.assign(track.style, { display: "flex", alignItems: "flex-start", willChange: "transform", transition: `transform ${DUR}ms ${EASE}` });
+      stage.appendChild(track);
+      intro.after(stage);
+
+      const els = items.map((it) => {
+        const fig = document.createElement("figure");
+        Object.assign(fig.style, { margin: "0", flex: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: small ? "12px" : "20px", transformOrigin: "50% 40%", transition: `transform ${DUR}ms ${EASE}, opacity ${DUR}ms ${EASE}` });
+        const cap = document.createElement("figcaption");
+        Object.assign(cap.style, { fontSize: small ? "12px" : "14px", lineHeight: small ? "16px" : "20px", textTransform: "uppercase", letterSpacing: ".02em", color: "#64748b", textAlign: "center", whiteSpace: "nowrap" });
+        cap.appendChild(document.createTextNode(it.label));
+        const frame = document.createElement("div");
+        Object.assign(frame.style, { position: "relative", width: "100%", borderRadius: small ? "6px" : "12px", overflow: "hidden", boxShadow: small ? "0 0 0 1px #cdd0f6, 0 16px 32px -18px rgba(13,18,46,.28)" : "0 0 0 1px #cdd0f6, 0 30px 60px -30px rgba(13,18,46,.28)", background: "#fff", cursor: "zoom-in" });
+        frame.setAttribute("data-lightbox", ""); frame.setAttribute("role", "button"); frame.setAttribute("aria-label", it.label);
+        const pic = document.createElement("div");
+        Object.assign(pic.style, { position: "absolute", inset: "0", backgroundImage: it.url, backgroundSize: "100% 100%", backgroundRepeat: "no-repeat" });
+        frame.appendChild(pic);
+        fig.append(cap, frame);
+        track.appendChild(fig);
+        return { fig, frame };
+      });
+
+      // высота окна без строки адреса: не меняется, когда та прячется
+      const stableH = () => {
+        const e = document.createElement("div");
+        e.style.cssText = "position:fixed;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
+        document.body.append(e); const h = e.offsetHeight; e.remove();
+        return h || innerHeight;
+      };
+      const FRAC = small ? 0.88 : 0.72;
+      let i = 0, itemW = 0, gap = 0, avail = 0, blockH = 0, lastW = 0;
+      const show = () => {
+        track.style.transform = `translate3d(${-i * (itemW + gap)}px, 0, 0)`;
+        els.forEach(({ fig }, k) => {
+          const on = k === i;
+          fig.style.transform = `scale(${on ? 1 : 0.9})`;
+          fig.style.opacity = on ? "1" : "0.55";
+        });
+      };
+      const layout = () => {
+        if (innerWidth === lastW) return;
+        lastW = innerWidth;
+        avail = stableH() - HEAD;
+        const capH = small ? 16 + 12 : 20 + 20;
+        const introH = intro.offsetHeight;
+        // текст и лента вместе влезают в экран; карточка сужается, если места по высоте мало
+        const frameH = Math.max(140, Math.min((innerWidth * FRAC) * 1024 / 1440, avail - introH - capH - 48 - 16));
+        itemW = Math.round(frameH * 1440 / 1024);
+        gap = Math.round(Math.max(16, innerWidth * 0.04));
+        blockH = introH + capH + frameH + 48;
+        track.style.gap = `${gap}px`;
+        track.style.paddingLeft = `${(innerWidth - itemW) / 2}px`;
+        els.forEach(({ fig, frame }) => { fig.style.width = `${itemW}px`; frame.style.height = `${frameH}px`; });
+        track.style.transition = "none"; show(); void track.offsetWidth; track.style.transition = `transform ${DUR}ms ${EASE}`;
+      };
+      layout();
+      const onResize = () => layout();
+      addEventListener("resize", onResize);
+
+      // где страница стоит, пока листаются экраны: блок «текст + лента» посередине под шапкой
+      const lockY = () => Math.round(intro.getBoundingClientRect().top + scrollY - HEAD - Math.max(0, (avail - blockH) / 2));
+
+      let locked = false, busyUntil = 0, prevY = scrollY, passUntil = 0;
+      const html = document.documentElement;
+      const lock = () => {
+        locked = true;
+        jumpTo(lockY());
+        holdPage(true);
+        addEventListener("touchmove", onMove, { passive: false });
+      };
+      const release = (dir: number) => {
+        locked = false;
+        removeEventListener("touchmove", onMove);
+        holdPage(false);
+        prevY = scrollY;
+        if (dir) glideTo(scrollY + dir * avail * 0.5, 0.6);
+      };
+      // «наверх», логотип, ссылки меню: сначала отпускаем страницу, потом едем мимо, не вставая на ленте
+      const onLink = (e: MouseEvent) => {
+        if (!(e.target as Element | null)?.closest?.(".back-to-top, a[href]")) return;
+        passUntil = performance.now() + 2000;
+        if (locked) release(0);
+      };
+      document.addEventListener("click", onLink, true);
+      const step = (dir: number) => {
+        const now = performance.now();
+        if (now < busyUntil) return;
+        const k = i + dir;
+        if (k < 0 || k > LAST) { release(dir); return; }
+        i = k; busyUntil = now + DUR * 0.85; show();
+      };
+
+      // доехали до секции (сверху или снизу) — встаём. Пролёт к верху по кнопке «наверх» не держим
+      onScroll.push(() => {
+        const y = scrollY, from = prevY; prevY = y;
+        if (locked || y === from) return;
+        const L = lockY();
+        const crossed = (from < L && y >= L) || (from > L && y <= L);
+        if (!crossed) return;
+        // страницу везут кодом далеко или переставили разом (обновили, якорь) — мимо
+        if (performance.now() < passUntil || Math.abs(y - from) > innerHeight * 2.5 || Math.abs(scrollTarget() - y) > avail) return;
+        lock();
+      });
+
+      // палец: один свайп — один экран; ось — та, по которой провели больше
+      let t0: { x: number; y: number; done: boolean } | null = null;
+      const onStart = (e: TouchEvent) => {
+        if (!locked || e.touches.length !== 1) { t0 = null; return; }
+        if (html.style.overflow !== "hidden") holdPage(true);   // просмотр картинки закрылся и вернул прокрутку
+        t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, done: false };
+      };
+      function onMove(e: TouchEvent) {
+        if (!locked) return;
+        if (e.cancelable) e.preventDefault();
+        if (!t0 || t0.done || e.touches.length !== 1) return;
+        const dx = t0.x - e.touches[0].clientX, dy = t0.y - e.touches[0].clientY;   // > 0 — вперёд
+        const d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+        if (Math.abs(d) < 24) return;
+        t0.done = true; step(Math.sign(d));
+      }
+      addEventListener("touchstart", onStart, { passive: true });
+
+      // колесо (планшет с мышью, DevTools): новый жест — шаг; держат колесо — шаги не чаще раза в 0,9 с
+      let lastEvt = 0, lastStep = 0;
+      const onWheel = (e: WheelEvent) => {
+        if (!locked) return;
+        if (e.cancelable) e.preventDefault();
+        if (html.style.overflow !== "hidden") holdPage(true);
+        const now = performance.now(), fresh = now - lastEvt > 160;
+        lastEvt = now;
+        if (Math.abs(e.deltaY) < 2 || (!fresh && now - lastStep < 900)) return;
+        lastStep = now; step(Math.sign(e.deltaY));
+      };
+      addEventListener("wheel", onWheel, { passive: false });
+
+      return () => {
+        if (locked) { holdPage(false); locked = false; }
+        document.removeEventListener("click", onLink, true);
+        removeEventListener("touchmove", onMove); removeEventListener("touchstart", onStart);
+        removeEventListener("wheel", onWheel); removeEventListener("resize", onResize);
+        stage.remove(); rest.forEach((b) => { b.style.display = ""; });
+      };
     }
 
     // ── 3. Экраны: горизонтальная лента (как lusion.co/projects/ddd_2024) ──
@@ -221,8 +491,8 @@ export default function OstralStory() {
       // sticky не работает внутри overflow: hidden
       const prevOv = wrap.style.overflow; wrap.style.overflow = "visible";
       // Иван, 15.12: текст оторван от экранов — отступ под текстом 80 → 24, над подписью 56 → 32
-      const GAP_TOP = 32;
-      const prevPad = intro.style.paddingBottom; intro.style.paddingBottom = "24px";
+      const GAP_TOP = touch ? 24 : 32;
+      const prevPad = intro.style.paddingBottom; if (!touch) intro.style.paddingBottom = "24px";
 
       const stage = document.createElement("div");
       const pin = document.createElement("div");
@@ -235,29 +505,49 @@ export default function OstralStory() {
 
       const els = items.map((it) => {
         const fig = document.createElement("figure");
-        Object.assign(fig.style, { margin: "0", flex: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px", transformOrigin: "50% 40%", willChange: "transform" });
+        Object.assign(fig.style, { margin: "0", flex: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: mode === "m" ? "12px" : "20px", transformOrigin: "50% 40%", willChange: "transform" });
         const cap = document.createElement("figcaption");
-        Object.assign(cap.style, { fontSize: "14px", lineHeight: "20px", textTransform: "uppercase", letterSpacing: ".02em", color: "#64748b", textAlign: "center", whiteSpace: "nowrap" });
+        Object.assign(cap.style, { fontSize: mode === "m" ? "12px" : "14px", lineHeight: mode === "m" ? "16px" : "20px", textTransform: "uppercase", letterSpacing: ".02em", color: "#64748b", textAlign: "center", whiteSpace: "nowrap" });
         cap.appendChild(document.createTextNode(it.label));
         const frame = document.createElement("div");
-        Object.assign(frame.style, { position: "relative", width: "100%", borderRadius: "12px", overflow: "hidden", boxShadow: "0 0 0 1px #cdd0f6, 0 30px 60px -30px rgba(13,18,46,.28)", background: "#fff" });
+        Object.assign(frame.style, { position: "relative", width: "100%", borderRadius: mode === "m" ? "6px" : "12px", overflow: "hidden", boxShadow: mode === "m" ? "0 0 0 1px #cdd0f6, 0 16px 32px -18px rgba(13,18,46,.28)" : "0 0 0 1px #cdd0f6, 0 30px 60px -30px rgba(13,18,46,.28)", background: "#fff" });
         const pic = document.createElement("div");
         Object.assign(pic.style, { position: "absolute", inset: "0", backgroundImage: it.url, backgroundSize: "100% 100%", backgroundRepeat: "no-repeat" });
         frame.appendChild(pic);
+        // телефон и планшет: экран мелкий — по тапу открывается крупно в общем Lightbox
+        if (touch) { frame.setAttribute("data-lightbox", ""); frame.setAttribute("role", "button"); frame.setAttribute("aria-label", it.label); frame.style.cursor = "zoom-in"; }
         fig.append(cap, frame);
         track.appendChild(fig);
         return { fig, frame, cap };
       });
 
       // карточка ~62 % ширины окна: по бокам видно соседей, экран целиком влезает по высоте
-      let itemW = 0, gap = 0, travel = 0;
+      // телефон и планшет: карточка шире (88 / 72 %), высота сцены по svh — адресная строка
+      // не дёргает её; пересчёт только при смене ширины
+      const FRAC = mode === "m" ? 0.88 : mode === "t" ? 0.72 : 0.62;
+      // Иван, 21.12: на тач-экранах сцена не на весь экран, а по ленте (без пустот над и под ней);
+      // встаёт посередине экрана
+      let itemW = 0, gap = 0, travel = 0, lastW = 0, pinTop = HEAD;
       const layout = () => {
-        const H = vh() - HEAD;
-        const frameH = Math.min(H - GAP_TOP - 56 - 40, (innerWidth * 0.62) * 1024 / 1440);
+        if (touch && innerWidth === lastW) return;
+        lastW = innerWidth;
+        let H: number, frameH: number;
+        if (touch) {
+          const avail = document.documentElement.clientHeight - HEAD;
+          const capH = mode === "m" ? 16 + 12 : 20 + 20;
+          frameH = Math.min(avail - GAP_TOP * 2 - capH - 24, (innerWidth * FRAC) * 1024 / 1440);
+          H = Math.round(frameH + capH + GAP_TOP * 2);
+          pinTop = HEAD + Math.max(0, Math.round((avail - H) / 2));
+          pin.style.height = `${H}px`;
+          pin.style.top = `${pinTop}px`;
+        } else {
+          pin.style.height = `${vh() - HEAD}px`;
+          H = pin.offsetHeight;
+          frameH = Math.min(H - GAP_TOP - 56 - 40, (innerWidth * FRAC) * 1024 / 1440);
+        }
         itemW = Math.round(frameH * 1440 / 1024);
-        gap = Math.round(Math.max(48, innerWidth * 0.04));
+        gap = Math.round(touch ? Math.max(16, innerWidth * 0.04) : Math.max(48, innerWidth * 0.04));
         travel = (items.length - 1) * (itemW + gap);
-        pin.style.height = `${H}px`;
         stage.style.height = `${H + travel}px`;
         track.style.gap = `${gap}px`;
         track.style.paddingLeft = `${(innerWidth - itemW) / 2}px`;
@@ -268,7 +558,7 @@ export default function OstralStory() {
 
       let x = 0, vel = 0, lastT = performance.now(), lastX = 0, loop = 0;
       const render = () => {
-        const p = clamp((HEAD - stage.getBoundingClientRect().top) / Math.max(1, travel));
+        const p = clamp((pinTop - stage.getBoundingClientRect().top) / Math.max(1, travel));
         x = -p * travel;
         track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
         const now = performance.now(), dt = Math.max(1, now - lastT) / 1000;
@@ -285,7 +575,7 @@ export default function OstralStory() {
           // Иван, 15.12 (как у Lusion DDD): соседний экран меньше и плавно расширяется,
           // пока доезжает до центра; уходящий так же сжимается
           const g = 1 - io(clamp(Math.abs(d) / 0.62));
-          const grow = 0.8 + 0.2 * g;
+          const grow = touch ? 0.9 + 0.1 * g : 0.8 + 0.2 * g;
           fig.style.transform = `scale(${(grow * (1 - 0.05 * k)).toFixed(4)}) skewX(${skew.toFixed(2)}deg)`;
           fig.style.opacity = String(1 - 0.35 * clamp(Math.abs(d) - 0.35));
         });
@@ -299,7 +589,4 @@ export default function OstralStory() {
         wrap.style.overflow = prevOv; intro.style.paddingBottom = prevPad;
       };
     }
-  }, []);
-
-  return null;
 }
