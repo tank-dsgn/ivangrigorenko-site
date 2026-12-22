@@ -14,15 +14,15 @@ export default function Metafor() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`The silhouette, the plasticity of surgical lines, and the doctor’s initials formed the basis of the concept. Their combination created an image in which the natural beauty of the body is united with the precision of the surgeon’s work`}</p>
             </div>
           </div>
-          <div style={{ width: "335px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center", overflow: "hidden" }}>
-            <div style={{ width: "335px", height: "335px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "12px", overflow: "hidden" }}>
+          <div style={{ alignSelf: "stretch", maxWidth: "480px", margin: "0 auto", width: "100%", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center", overflow: "hidden" }}>
+            <div style={{ alignSelf: "stretch", aspectRatio: "1 / 1", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
               <img
                 src="/images/mikulich-silhouette-mobile.webp"
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
                 decoding="async"
-                style={{ width: "335px", height: "335px", flexShrink: 0 }}
+                style={{ width: "100%", height: "100%", flexShrink: 0, objectFit: "cover" }}
               />
             </div>
             <img
@@ -33,8 +33,8 @@ export default function Metafor() {
               decoding="async"
               style={{ width: "40px", height: "40px", flexShrink: 0 }}
             />
-            <div style={{ width: "335px", height: "335px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "12px", overflow: "hidden" }}>
-              <span style={{ alignSelf: "stretch", height: "335px", flexShrink: 0, position: "relative" }}>
+            <div style={{ alignSelf: "stretch", aspectRatio: "1 / 1", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
+              <span style={{ alignSelf: "stretch", height: "100%", flexShrink: 0, position: "relative" }}>
                 <img src="/images/mikulich-initials-mobile.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
               </span>
             </div>
@@ -52,8 +52,8 @@ export default function Metafor() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#475569" }}>{`The silhouette, the plasticity of surgical lines, and the doctor’s initials formed the basis of the concept. Their combination created an image in which the natural beauty of the body is united with the precision of the surgeon’s work`}</p>
             </div>
           </div>
-          <div style={{ width: "720px", display: "flex", flexDirection: "row", gap: "15.75px", alignItems: "center", overflow: "hidden" }}>
-            <div style={{ width: "325.07px", height: "334.52px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "16px", overflow: "hidden" }}>
+          <div style={{ alignSelf: "stretch", maxWidth: "1000px", margin: "0 auto", width: "100%", display: "flex", flexDirection: "row", gap: "16px", alignItems: "center", overflow: "hidden" }}>
+            <div style={{ flex: "1 1 0", minWidth: "0", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "16px", overflow: "hidden" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Silhouette`}</p>
               <img
                 src="/images/mikulich-silhouette-tablet.webp"
@@ -61,7 +61,7 @@ export default function Metafor() {
                 aria-hidden="true"
                 loading="lazy"
                 decoding="async"
-                style={{ width: "325px", height: "310px", flexShrink: 0 }}
+                style={{ width: "100%", height: "auto", aspectRatio: "325 / 310", flexShrink: 0, objectFit: "cover", borderRadius: "16px" }}
               />
             </div>
             <img
@@ -72,9 +72,9 @@ export default function Metafor() {
               decoding="async"
               style={{ width: "38.81px", height: "39.94px", flexShrink: 0 }}
             />
-            <div style={{ width: "325.07px", height: "334.52px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "16px", overflow: "hidden" }}>
+            <div style={{ flex: "1 1 0", minWidth: "0", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "16px", overflow: "hidden" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Initials`}</p>
-              <span style={{ alignSelf: "stretch", height: "310px", flexShrink: 0, position: "relative" }}>
+              <span style={{ alignSelf: "stretch", aspectRatio: "325 / 310", flexShrink: 0, position: "relative", borderRadius: "16px", overflow: "hidden" }}>
                 <img src="/images/mikulich-initials-tablet.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
               </span>
             </div>

@@ -12,9 +12,14 @@ import { useEffect } from "react";
  * at −3.59° over black and three palm leaves at 10 % (public/a/pot-bg/palm.webp). The leaves
  * keep their places from the 1440 frame: the left one to the left edge, the two right ones
  * to the right edge.
+ *
+ * Phone and tablet (Ivan, 21.12): one leaf at each side, upright, from the band's top to its
+ * bottom, half past the edge; at most a third of the width each, so the text stays clear.
+ * Rebuilt when the width changes.
  */
 const BG = "linear-gradient(-3.588586deg, rgba(28, 79, 28, 0.6) 34.023%, rgba(91, 224, 91, 0.6) 123.5%), linear-gradient(90deg, #000 0%, #000 100%)";
 const PALM = "/a/pot-bg/palm.webp";
+const PALM_RATIO = 838 / 1024;          // the picture's height to width
 const FRAME = 1440;
 // box (left, top, w, h) in the 1440 frame; the picture inside (w, h) turned by deg
 const LEAVES = [
@@ -29,15 +34,18 @@ const io = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3)
 
 export default function PotBands() {
   useEffect(() => {
-    if (!window.matchMedia("(min-width: 1280px)").matches) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cleanups: (() => void)[] = [];
-    const pages = [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
+    const visible = () => [...document.querySelectorAll<HTMLElement>(".figma-page")].filter((e) => e.offsetParent);
+    let cleanups: (() => void)[] = [];
+    let built: HTMLElement[] = [];
+    const setup = () => {
+    const pages = visible();
 
     for (const [re, side] of NAMES) {
       const sec = pages.find((p) => re.test((p.innerText || "").trim()));
       const band = sec?.firstElementChild as HTMLElement | null;
       if (!sec || !band) continue;
+      built.push(sec);
 
       // the background from Figma
       const prev = { bg: band.style.backgroundImage, pos: band.style.position };
@@ -63,6 +71,24 @@ export default function PotBands() {
         deco.append(box);
       }
       band.prepend(deco);
+      // desktop: as drawn. Phone and tablet: one leaf at each side, turned upright and as tall
+      // as the band, so it runs from top to bottom; half of it past the edge, at most a third of
+      // the width visible, so the text in the middle stays clear
+      if (window.innerWidth < 1280) {
+        const W = band.offsetWidth, H = band.offsetHeight;
+        const lw = H * 1.12, lh = lw * PALM_RATIO;      // the picture before turning; upright it is lh wide
+        const show = Math.min(lh * 0.55, W * 0.33);
+        deco.replaceChildren(...(["left", "right"] as const).map((side) => {
+          const img = document.createElement("img");
+          img.src = PALM; img.alt = ""; img.decoding = "async"; img.draggable = false;
+          Object.assign(img.style, {
+            position: "absolute", top: `${(H - lh) / 2}px`, width: `${lw}px`, height: `${lh}px`, maxWidth: "none",
+            [side]: `${show - (lw + lh) / 2}px`,            // the turned leaf's outer part goes past the edge
+            opacity: "0.1", transform: side === "left" ? "rotate(90deg)" : "rotate(-90deg) scaleY(-1)",
+          });
+          return img;
+        }));
+      }
       // the text stays above the leaves
       const kids = [...band.children].filter((c) => c !== deco) as HTMLElement[];
       kids.forEach((k) => { if (!k.style.position) k.style.position = "relative"; });
@@ -103,7 +129,21 @@ export default function PotBands() {
         mainEl.style.overflowX = prevOv;
       });
     }
-    return () => cleanups.forEach((f) => f());
+    };
+    setup();
+    // another layout on screen (phone ↔ tablet ↔ desktop): build again for it
+    let timer = 0, w0 = window.innerWidth;
+    const onResize = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (window.innerWidth === w0) return;          // the mobile address bar: height only
+        w0 = window.innerWidth;
+        cleanups.forEach((f) => f()); cleanups = []; built = [];
+        setup();
+      }, 150);
+    };
+    addEventListener("resize", onResize);
+    return () => { clearTimeout(timer); removeEventListener("resize", onResize); cleanups.forEach((f) => f()); };
   }, []);
 
   return null;

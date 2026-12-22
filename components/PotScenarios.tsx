@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { setWheelFilter } from "@/components/SmoothScroll";
+import { flowSteps, SNAP, SNAP_STEP, stableHeight } from "@/lib/eazychange/flowSteps";
 
 /**
  * Pot case, «Основные сценарии» / «Core Scenarios» (Ivan, 12.12): a timeline on the scroll, as
@@ -8,17 +10,27 @@ import { useEffect } from "react";
  * 68:8189): on the white card the four scenarios stand in a column, joined by short lines, the
  * iPhone on the right. The block stops under the header and the scroll walks it step by step:
  * the active scenario turns green, the line to the next one fills, and in the phone the screen
- * gives way to the next (push from the right, as in iOS). Everything is a function of one
- * progress u (0…N−1), smoothed in time, so scrolling back unwinds it exactly. Desktop only.
+ * gives way to the next. Everything is a function of one progress u (0…N−1).
+ *
+ * One scroll, one step (Ivan, 22.12), at every width, down and up, however hard the flick: the
+ * scroll only picks the step and the move plays by itself. The same player as in EazyChange
+ * (lib/eazychange/flowSteps.ts): on a touch screen the page stops at the block and each swipe is
+ * exactly one step; with a wheel or a trackpad one gesture is one step.
  *
  * Screens (public/a/pot-scenarios): 1 and 2 from the Figma frames, 3 and 4 from the Pot prototype.
+ *
+ * Tablet (800–1279, 18.12): the same row, the gap to the phone narrower, the row scaled to the
+ * card's width and the window's height; from 640 (768, Ivan 21.12) the phone layout uses it too. Below 640: the row doesn't fit, so the scenarios
+ * become a stepper over the phone — four numbered dots joined by the same dotted lines, the
+ * active scenario's name under them, the phone below, from margin to margin of
+ * the card (Ivan, 22.12). The label slides under the header there, to leave the phone more room.
+ * Rebuilt when the window crosses a breakpoint.
  */
 const SCREENS = [1, 2, 3, 4].map((i) => `/a/pot-scenarios/step${i}.webp`);
-const HEAD = 80;
 const GREEN = "#07823d";
 const INK = "#0f172a";
 // Figma: card padding 32 / 149, scenarios 293 × 96 (radius 32), 58 apart, lines 40, phone 72 to the right
-const PILL_W = 293, PILL_H = 96, PILL_GAP = 58, LINE = 40, COL_W = 296, ROW_GAP = 200;   // Figma 72; wider so the arrow to the phone reads (Ivan, 12.12)
+const PILL_W = 293, PILL_H = 96, PILL_GAP = 58, LINE = 40, COL_W = 296, ROW_GAP_MAX = 200;   // Figma 72; wider so the arrow to the phone reads (Ivan, 12.12)
 const SW = 338, SH = 734, BZ = 9, PW = SW + BZ * 2, PH = SH + BZ * 2;
 const PAD_Y = 32, CAP_H = 20, CAP_GAP = 8;
 
@@ -37,17 +49,25 @@ const el = (tag: string, style: Partial<CSSStyleDeclaration> = {}, parent?: HTML
 
 export default function PotScenarios() {
   useEffect(() => {
-    if (!window.matchMedia("(min-width: 1280px)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const label = [...document.querySelectorAll<HTMLElement>(".figma-page :is(p, h1, h2, h3)")]
-      .find((p) => p.offsetParent && /^(основные сценарии|core scenarios)$/i.test((p.textContent || "").trim()));
+    const find = () => [...document.querySelectorAll<HTMLElement>(".figma-page :is(p, h1, h2, h3)")]
+      .find((p) => p.offsetParent && /^(основные сценарии|core scenarios)$/i.test((p.textContent || "").trim())) ?? null;
+    let teardown = () => {};
+    const build = () => {
+    const label = find();
     const card = label?.nextElementSibling as HTMLElement | null;
-    if (!label || !card) return;
+    if (!label || !card) return () => {};
     const steps = [...card.querySelectorAll<HTMLElement>("p, h1, h2, h3")].map((p) => p.textContent || "");
     const N = Math.min(steps.length, SCREENS.length);
-    if (N < 2) return;
+    if (N < 2) return () => {};
     const cleanups: (() => void)[] = [];
-    const vh = () => window.innerHeight;
+    const touch = SNAP();
+    const vh = () => (touch ? stableHeight() : window.innerHeight);
+    const desk = window.innerWidth >= 1280;
+    const phoneLayout = window.innerWidth < 640;   // 768 has room for the desktop row (Ivan, 21.12)
+    const HEAD = desk ? 80 : 56;
+    // where the block stops; on the phone its label goes under the header, the card stands 8px below it
+    const PIN = phoneLayout ? HEAD + 8 - CAP_H - CAP_GAP : HEAD;
 
     // ancestors with overflow:hidden break sticky: the same cut with clip
     for (let e: HTMLElement | null = card.parentElement; e && e !== document.body; e = e.parentElement) {
@@ -61,22 +81,31 @@ export default function PotScenarios() {
     // ── markup ──────────────────────────────────────────────────────────
     const width = card.offsetWidth;
     const track = el("div", { position: "relative", width: `${width}px`, alignSelf: "stretch" });
-    const stage = el("div", { position: "sticky", top: `${HEAD}px`, width: `${width}px` }, track);
+    const stage = el("div", { position: "sticky", top: `${PIN}px`, width: `${width}px` }, track);
     card.style.display = "none"; label.style.display = "none";
     card.after(track);
     cleanups.push(() => { track.remove(); card.style.display = ""; label.style.display = ""; });
 
     const capStyle = getComputedStyle(label);
     el("p", { margin: "0", height: `${CAP_H}px`, fontSize: capStyle.fontSize, lineHeight: capStyle.lineHeight, textTransform: "uppercase", color: capStyle.color, whiteSpace: "nowrap" }, stage, label.textContent || "");
-    const box = el("div", { position: "relative", marginTop: `${CAP_GAP}px`, width: `${width}px`, background: "#fff", borderRadius: "24px", overflow: "hidden" }, stage);
+    const box = el("div", { position: "relative", marginTop: `${CAP_GAP}px`, width: `${width}px`, background: "#fff", borderRadius: phoneLayout ? "16px" : "24px", overflow: "hidden" }, stage);
+    const dots = "repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px)";
+    type Pill = { on: HTMLElement | null; t: HTMLElement; badgeOn: HTMLElement; ray: HTMLElement | null; arrow: HTMLElement | null };
+    let pills: Pill[] = [];
+    let lines: HTMLElement[] = [];
+    let row: HTMLElement;
+    let rowW = 0;
+    // phone layout: stepper + name + phone, stacked; sizes in css px of the card
+    const M = { pad: 20, top: 16, bottom: 12, dot: 32, gap1: 14, name: 36, gap2: 14 };
+    if (!phoneLayout) {
     // the row (scenarios + phone) at its Figma size; scaled as a whole to fit the window
-    const rowW = COL_W + ROW_GAP + PW;
-    const row = el("div", { position: "absolute", left: "50%", top: `${PAD_Y}px`, width: `${rowW}px`, height: `${PH}px`, marginLeft: `${-rowW / 2}px`, transformOrigin: "50% 0" }, box);
+    const ROW_GAP = desk ? ROW_GAP_MAX : Math.max(96, Math.min(ROW_GAP_MAX, width - 48 - COL_W - PW));
+    rowW = COL_W + ROW_GAP + PW;
+    row = el("div", { position: "absolute", left: "50%", top: `${PAD_Y}px`, width: `${rowW}px`, height: `${PH}px`, marginLeft: `${-rowW / 2}px`, transformOrigin: "50% 0" }, box);
 
     const colH = N * PILL_H + (N - 1) * PILL_GAP;
     const col = el("div", { position: "absolute", left: "0", top: `${(PH - colH) / 2}px`, width: `${COL_W}px`, height: `${colH}px` }, row);
-    const dots = "repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px)";
-    const pills = steps.slice(0, N).map((s, i) => {
+    pills = steps.slice(0, N).map((s, i) => {
       const top = i * (PILL_H + PILL_GAP);
       const p = el("div", { position: "absolute", left: "2px", top: `${top}px`, width: `${PILL_W}px`, height: `${PILL_H}px`, borderRadius: "32px", boxShadow: "0 0 0 1px rgba(7,130,61,.18) inset" }, col);
       const on = el("div", { position: "absolute", inset: "0", borderRadius: "32px", background: "rgba(2,153,68,.08)", boxShadow: `0 0 0 1px ${GREEN} inset, 0 18px 40px -24px rgba(7,130,61,.5)`, opacity: "0" }, p);
@@ -93,15 +122,36 @@ export default function PotScenarios() {
       return { on, t, badgeOn, ray, arrow };
     });
     // lines between the scenarios: grey track, green fill
-    const lines = steps.slice(0, N - 1).map((_, i) => {
+    lines = steps.slice(0, N - 1).map((_, i) => {
       const top = i * (PILL_H + PILL_GAP) + PILL_H + (PILL_GAP - LINE) / 2;
       const l = el("div", { position: "absolute", left: `${2 + PILL_W / 2 - 1}px`, top: `${top}px`, width: "2px", height: `${LINE}px`, backgroundImage: "repeating-linear-gradient(180deg, rgba(7,130,61,.25) 0 3px, transparent 3px 7px)" }, col);
       // dotted like the arrow to the phone (Ivan, 15.12); the fill is clipped, so the dots don't stretch
       return el("div", { position: "absolute", inset: "0", backgroundImage: `repeating-linear-gradient(180deg, ${GREEN} 0 3px, transparent 3px 7px)`, clipPath: "inset(0 0 100% 0)" }, l);
     });
+    } else {
+    // ── phone: a stepper over the phone ──
+    const inner = width - M.pad * 2;
+    const bar = el("div", { position: "absolute", left: `${M.pad}px`, top: `${M.top}px`, width: `${inner}px`, height: `${M.dot}px` }, box);
+    const xs = steps.slice(0, N).map((_, i) => (i * (inner - M.dot)) / (N - 1));
+    lines = steps.slice(0, N - 1).map((_, i) => {
+      const x0 = xs[i] + M.dot + 6, x1 = xs[i + 1] - 6;
+      const l = el("div", { position: "absolute", left: `${x0}px`, top: `${M.dot / 2 - 1}px`, width: `${x1 - x0}px`, height: "2px", color: "rgba(7,130,61,.25)", backgroundImage: dots }, bar);
+      return el("div", { position: "absolute", inset: "0", color: GREEN, backgroundImage: dots, clipPath: "inset(0 100% 0 0)" }, l);
+    });
+    const names = el("div", { position: "absolute", left: `${M.pad}px`, top: `${M.top + M.dot + M.gap1}px`, width: `${inner}px`, height: `${M.name}px` }, box);
+    pills = steps.slice(0, N).map((s, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      const badge = el("div", { position: "absolute", left: `${xs[i]}px`, top: "0", width: `${M.dot}px`, height: `${M.dot}px`, borderRadius: "50%", background: "#fff", boxShadow: "0 0 0 1px rgba(7,130,61,.25) inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#94a3b8" }, bar, num);
+      const badgeOn = el("div", { position: "absolute", inset: "0", borderRadius: "50%", background: GREEN, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", opacity: "0" }, badge, num);
+      const t = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontSize: "15px", lineHeight: "18px", fontWeight: "600", color: GREEN, opacity: i === 0 ? "1" : "0" }, names, s);
+      return { on: null, t, badgeOn, ray: null, arrow: null };
+    });
+    rowW = PW;
+    row = el("div", { position: "absolute", left: "50%", top: "0", width: `${PW}px`, height: `${PH}px`, marginLeft: `${-PW / 2}px`, transformOrigin: "50% 0" }, box);
+    }
 
     // the phone
-    const phone = el("div", { position: "absolute", left: `${COL_W + ROW_GAP}px`, top: "0", width: `${PW}px`, height: `${PH}px`, borderRadius: "52px", background: "#0b0c0e", boxShadow: "0 40px 80px -36px rgba(13,18,46,.45), 0 0 0 1.5px #2c3036 inset" }, row);
+    const phone = el("div", { position: "absolute", left: `${rowW - PW}px`, top: "0", width: `${PW}px`, height: `${PH}px`, borderRadius: "52px", background: "#0b0c0e", boxShadow: "0 40px 80px -36px rgba(13,18,46,.45), 0 0 0 1.5px #2c3036 inset" }, row);
     const screen = el("div", { position: "absolute", left: `${BZ}px`, top: `${BZ}px`, width: `${SW}px`, height: `${SH}px`, borderRadius: "43px", overflow: "hidden", clipPath: "inset(0 round 43px)", background: "#f2f1ee", isolation: "isolate" }, phone);
     const layers = SCREENS.slice(0, N).map((src, i) => {
       // no will-change: as its own layer the screen took the rounded clip of the display with it
@@ -118,14 +168,28 @@ export default function PotScenarios() {
     el("div", { position: "absolute", left: "-3px", top: "232px", width: "4px", height: "54px", borderRadius: "3px 0 0 3px", background: "#2c3036" }, phone);
 
     // ── geometry ────────────────────────────────────────────────────────
-    let STEP = 0;
+    let STEP = 0, END = 0;
     const layout = () => {
       const H = vh() - HEAD;
-      STEP = Math.round(vh() * 0.7);
-      const END = Math.round(vh() * 0.3);
+      STEP = touch ? SNAP_STEP : Math.round(vh() * 0.7);   // on touch the page itself stands still, no room needed
+      END = touch ? 0 : Math.round(vh() * 0.3);
+      if (phoneLayout) {
+        // the card fills the window under the header; the phone is as wide as the steps above it.
+        // On a short window it keeps that width and its bottom goes under the card's edge
+        const boxH = H - 12;
+        const top = M.top + M.dot + M.gap1 + M.name + M.gap2;
+        const wide = Math.min((width - M.pad * 2) / PW, 1), fit = (boxH - top - M.bottom) / PH;
+        const s = fit >= wide * 0.94 ? Math.min(wide, fit) : wide;
+        box.style.height = `${boxH}px`;
+        row.style.transform = `scale(${s})`;
+        row.style.top = `${top + Math.max(0, (boxH - top - M.bottom - PH * s) / 2)}px`;
+        stage.style.height = `${CAP_H + CAP_GAP + boxH}px`;
+        track.style.height = `${CAP_H + CAP_GAP + boxH + (N - 1) * STEP + END}px`;
+        return;
+      }
       // the card fills the window under the header, the row inside is scaled to fit
       const boxH = Math.min(PH + PAD_Y * 2, H - CAP_H - CAP_GAP - 24);
-      const s = Math.min(1, (boxH - PAD_Y * 2) / PH);
+      const s = Math.min(1, (boxH - PAD_Y * 2) / PH, (width - 48) / rowW);
       box.style.height = `${boxH}px`;
       row.style.transform = `scale(${s})`;
       row.style.top = `${(boxH - PH * s) / 2}px`;
@@ -134,9 +198,8 @@ export default function PotScenarios() {
     };
     layout();
 
-    // u: 0 — the block stands under the header; i — screen i at rest; the move i → i+1 takes
-    // most of a step, on a sine; the parts of a step come one after another
-    const uNow = () => (HEAD - track.getBoundingClientRect().top) / STEP;
+    // u: the step number, whole at rest; the move i → i+1 takes most of a step, on a sine; the
+    // parts of a step come one after another
     const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
     const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
     // the screens are not tied to the scroll (Ivan, 15.12): once the dotted line reaches the next
@@ -173,41 +236,54 @@ export default function PotScenarios() {
         const leave = i === N - 1 ? 0 : tr(u, i);
         const a = enter * (1 - leave);
         const glow = sub(a, 0, 0.7);
-        pills[i].on.style.opacity = glow.toFixed(3);
-        pills[i].t.style.color = mix(INK_RGB, GREEN_RGB, glow);
-        pills[i].badgeOn.style.opacity = sub(enter, 0.3, 0.8).toFixed(3);   // reached steps stay green
-        pills[i].ray.style.transform = `scaleX(${sub(a, 0.3, 0.8).toFixed(4)})`;
-        pills[i].arrow.style.opacity = sub(a, 0.75, 0.95).toFixed(3);
-        if (i < N - 1) lines[i].style.clipPath = `inset(0 0 ${((1 - tr(u, i)) * 100).toFixed(2)}% 0)`;
+        const P = pills[i];
+        if (P.on) P.on.style.opacity = glow.toFixed(3);
+        if (phoneLayout) {
+          // the name of the active scenario: the old one fades out first, then the new one in
+          P.t.style.opacity = sub(a, 0.5, 0.95).toFixed(3);
+          P.t.style.translate = `0 ${((1 - sub(a, 0.5, 0.95)) * 6).toFixed(2)}px`;
+        } else P.t.style.color = mix(INK_RGB, GREEN_RGB, glow);
+        P.badgeOn.style.opacity = sub(enter, 0.3, 0.8).toFixed(3);   // reached steps stay green
+        if (P.ray) P.ray.style.transform = `scaleX(${sub(a, 0.3, 0.8).toFixed(4)})`;
+        if (P.arrow) P.arrow.style.opacity = sub(a, 0.75, 0.95).toFixed(3);
+        const f = ((1 - (i < N - 1 ? tr(u, i) : 0)) * 100).toFixed(2);
+        if (i < N - 1) lines[i].style.clipPath = phoneLayout ? `inset(0 ${f}% 0 0)` : `inset(0 0 ${f}% 0)`;
       }
     };
 
-    // smoothed in time: the wheel's jerks reach the scene softly, the same at 60 and 120 Hz
-    const TAU = 0.2;
-    let uS = NaN, rafId = 0, last = 0;
-    const loop = (now: number) => {
-      rafId = 0;
-      const target = uNow();
-      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-      if (Number.isNaN(uS) || Math.abs(target - uS) > 3) uS = target;
-      else uS += (target - uS) * (1 - Math.exp(-dt / TAU));
-      if (Math.abs(target - uS) < 0.0005) uS = target;
-      draw(uS);
-      if (uS !== target) rafId = requestAnimationFrame(loop); else last = 0;
+    const onScroll: (() => void)[] = [];
+    const player = flowSteps({ track, count: N, pin: () => PIN, step: () => STEP, tail: () => END, draw, onScroll, cleanups });
+    const paint = () => onScroll.forEach((f) => f());
+    const onResize = () => { layout(); player.refit(); };
+    // "back to top" and links ride past the block: it lets the page go
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as Element | null)?.closest?.(".back-to-top, a[href]")) dispatchEvent(new Event("ss-free"));
     };
-    const paint = () => {
-      const r = track.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh() + 200) return;
-      if (!rafId) rafId = requestAnimationFrame(loop);
-    };
-    const onResize = () => { layout(); paint(); };
     addEventListener("scroll", paint, { passive: true });
     addEventListener("resize", onResize);
-    cleanups.push(() => { removeEventListener("scroll", paint); removeEventListener("resize", onResize); cancelAnimationFrame(rafId); });
-    draw(uNow());
+    document.addEventListener("click", onClick, true);
+    setWheelFilter(player.wheel);
+    cleanups.push(() => {
+      removeEventListener("scroll", paint); removeEventListener("resize", onResize);
+      document.removeEventListener("click", onClick, true); setWheelFilter(null);
+    });
     screen.querySelectorAll("img").forEach((im) => (im as HTMLImageElement).decode?.().catch(() => {}));
 
     return () => cleanups.forEach((f) => f());
+    };
+    teardown = build();
+    // another layout on screen (phone ↔ tablet ↔ desktop) or another card width: build again
+    let timer = 0, w0 = window.innerWidth;
+    const onResize = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (window.innerWidth === w0) return;      // the mobile address bar: height only, layout() handles it
+        w0 = window.innerWidth;
+        teardown(); teardown = build();
+      }, 150);
+    };
+    addEventListener("resize", onResize);
+    return () => { clearTimeout(timer); removeEventListener("resize", onResize); teardown(); };
   }, []);
 
   return null;

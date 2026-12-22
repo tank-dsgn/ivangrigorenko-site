@@ -352,22 +352,22 @@ export default function Design() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "center", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
             <span className="sn-15-4" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/b7bd5e9d15c94ec30918663523783b0539075e4d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-light-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-5" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/1af381e2b7dfca27ade2822fad2e59093360fa3c.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-dark-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-6" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/98d0dc2bfb1b680a6b3fce9810e4214a4f8ba19f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-light-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-7" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/024e1be887b36488bfc75dcde870ec5b6ad334a1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-dark-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-8" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/2745f199f23720df77211678dc0f82f68c1f79ed.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-light-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-9" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/5f039d44ada0ceab5493f60c78a3e9f78ab69ac3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-dark-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -694,22 +694,22 @@ export default function Design() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 40px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
             <span className="sn-16-4" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/b7bd5e9d15c94ec30918663523783b0539075e4d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-light-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-5" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/1af381e2b7dfca27ade2822fad2e59093360fa3c.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-dark-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-6" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/98d0dc2bfb1b680a6b3fce9810e4214a4f8ba19f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-light-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-7" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/024e1be887b36488bfc75dcde870ec5b6ad334a1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-dark-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-8" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/2745f199f23720df77211678dc0f82f68c1f79ed.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-light-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-9" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/5f039d44ada0ceab5493f60c78a3e9f78ab69ac3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-garden-dark-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
           </div>
         </div>

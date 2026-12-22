@@ -4,42 +4,47 @@
 export default function Hero() {
   return (
     <>
+      {/* верхняя картинка — сразу, с высоким приоритетом (Иван, 17.12) */}
+      <link rel="preload" as="image" href="/proto/mikulich/hero-frame.webp" fetchPriority="high" />
       {/* Mobile */}
       <div className="figma-page md:hidden">
       <div style={{ alignSelf: "stretch", height: "406px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
-        <div data-parallax="0.84" style={{ position: "absolute", left: "0", right: "-905px", top: "0", bottom: "-365px", overflow: "hidden", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }}>
-          <div style={{ position: "absolute", left: "-157px", right: "799.85px", top: "calc(50% + -184.95px)", transform: "translateY(-50%)", aspectRatio: "2693 / 4096", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/37c1e534ac6fc7faeccf8d80ac49543e307631e3.webp)" }} />
-          <div style={{ position: "absolute", left: "0", right: "905px", top: "0", bottom: "365px", background: "rgba(24, 41, 52, 0.8)" }} />
+        {/* Иван, 17.12: на телефоне и планшете фон — тот же первый кадр ролика, что на десктопе */}
+        <div data-parallax="0.84" style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", overflow: "hidden", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }}>
+          <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/proto/mikulich/hero-frame.webp)" }} />
+          <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", background: "rgba(24, 41, 52, 0.8)" }} />
         </div>
         <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "303px", backgroundImage: "linear-gradient(180deg, rgba(4, 13, 4, 0) 0%, #040d04 100%)" }} />
         <img
+          data-hero-logo
           src="/a/6f43d747c593ad86e6960c031d4d2e12448afb5e.svg"
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          loading="eager"
           decoding="async"
           style={{ position: "absolute", left: "calc(50% + -113.5px)", top: "calc(50% + -76px)", width: "227.7px", height: "103px" }}
         />
-        <h1 style={{ position: "absolute", left: "20px", right: "20px", top: "calc(50% + 95px)", transform: "translateY(-50%)", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Разработка Логотипа для Хирурга Дмитрия Микулича — Айдентика, Брендинг`}</h1>
+        <h1 data-hero-title style={{ position: "absolute", left: "20px", right: "20px", top: "calc(50% + 95px)", transform: "translateY(-50%)", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Разработка Логотипа для Хирурга Дмитрия Микулича — Айдентика, Брендинг`}</h1>
       </div>
       </div>
       {/* Tablet */}
       <div className="figma-page hidden md:block xl:hidden">
-      <div style={{ alignSelf: "stretch", height: "453px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
-        <div data-parallax="0.84" style={{ position: "absolute", left: "0", right: "-905px", top: "0", bottom: "-322px", overflow: "hidden", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }}>
-          <div style={{ position: "absolute", left: "-157px", right: "799.85px", top: "calc(50% + -54.74px)", transform: "translateY(-50%)", aspectRatio: "2693 / 4096", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/37c1e534ac6fc7faeccf8d80ac49543e307631e3.webp)" }} />
-          <div style={{ position: "absolute", left: "0", right: "905px", top: "0", bottom: "335px", background: "rgba(24, 41, 52, 0.8)" }} />
+      <div style={{ alignSelf: "stretch", height: "clamp(453px, calc(453px + (100vw - 800px) * 0.36), 626px)", flexShrink: 0, overflow: "hidden", position: "relative" }}>
+        <div data-parallax="0.84" style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", overflow: "hidden", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }}>
+          <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/proto/mikulich/hero-frame.webp)" }} />
+          <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", background: "rgba(24, 41, 52, 0.8)" }} />
         </div>
         <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "346px", backgroundImage: "linear-gradient(180deg, rgba(4, 13, 4, 0) 0%, #040d04 100%)" }} />
         <img
+          data-hero-logo
           src="/a/e495ae9e602b6fb70013c0d261cb43a23cd91748.svg"
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          loading="eager"
           decoding="async"
-          style={{ position: "absolute", left: "calc(50% + -151px)", top: "calc(50% + -86.5px)", width: "302.87px", height: "137px" }}
+          style={{ position: "absolute", left: "50%", top: "50%", width: "clamp(302.87px, calc(302.87px + (100vw - 800px) * 0.27), 432px)", height: "auto", aspectRatio: "302.87 / 137", marginLeft: "calc(clamp(302.87px, calc(302.87px + (100vw - 800px) * 0.27), 432px) / -2)", marginTop: "calc(clamp(302.87px, calc(302.87px + (100vw - 800px) * 0.27), 432px) * -0.2856)" }}
         />
-        <h1 style={{ position: "absolute", left: "40px", right: "40px", bottom: "80px", fontSize: "18px", lineHeight: "28px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Разработка Логотипа для Хирурга Дмитрия Микулича — Айдентика, Брендинг`}</h1>
+        <h1 data-hero-title style={{ position: "absolute", left: "40px", right: "40px", bottom: "80px", fontSize: "18px", lineHeight: "28px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Разработка Логотипа для Хирурга Дмитрия Микулича — Айдентика, Брендинг`}</h1>
       </div>
       </div>
       {/* Desktop */}
@@ -56,7 +61,7 @@ export default function Hero() {
           src="/a/7eb33213e5379fa0222974d724324980979006fe.svg"
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          loading="eager"
           decoding="async"
           style={{ position: "absolute", left: "calc(50% + -239px)", top: "calc(50% + -132px)", width: "478.39px", height: "229px" }}
         />
