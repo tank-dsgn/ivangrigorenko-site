@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { onScrollAway } from "@/lib/heroWatch";
+import { onReturn, onScrollAway } from "@/lib/heroWatch";
 
 /**
  * Pot case, desktop hero (Ivan, 12.12): the phones of the hero picture stand in
@@ -144,14 +144,14 @@ export default function PotHero() {
     /** the reader scrolls away: every column slides back to the first frame, by the shorter way
      *  round its loop (a whole loop on is the same picture) */
     const stopCols = () => {
-      on = false; unwatch();
-      const back = anims.map((a, i) => {
+      on = false; unwatch(); back.arm();
+      const home = anims.map((a, i) => {
         const { el, dir } = cols[i];
         const f = a.effect?.getComputedTiming().progress ?? 0;
         a.cancel();
         return el.animate([{ transform: `translateY(${dir * L * f}px)` }, { transform: `translateY(${f > 0.5 ? dir * L : 0}px)` }], { duration: HOME, easing: "cubic-bezier(.2,.7,.2,1)" });
       });
-      anims = back;
+      anims = home;
     };
     const startCols = () => {
       if (on) return;
@@ -178,12 +178,7 @@ export default function PotHero() {
     };
 
     // back at the Hero: the phones drift again
-    let last = scrollY;
-    const onScroll = () => {
-      const up = scrollY < last; last = scrollY;
-      if (ready && !on && up && scrollY < host.offsetHeight * 0.15) startCols();
-    };
-    addEventListener("scroll", onScroll, { passive: true });
+    const back = onReturn(host, () => { if (ready) startCols(); });
 
     Promise.all(first.map((i) => i.decode().catch(() => {}))).then(async () => {
       if (dead) return;
@@ -208,7 +203,7 @@ export default function PotHero() {
 
     return () => {
       dead = true; on = false;
-      unwatch(); removeEventListener("scroll", onScroll);
+      unwatch(); back.off();
       anims.forEach((a) => a.cancel());
       stage.remove();
     };

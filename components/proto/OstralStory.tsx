@@ -6,7 +6,8 @@
  *
  * 1. Герой на весь экран — видео, не скролл (Иван, 15.12): при входе один раз играет начало
  *    трейлера до вспышки солнца, из вспышки возвращается первый кадр и стоит. Повтор — по наведению.
- *    Начали скроллить вниз — ролик сразу убран, стоит первый кадр (Иван, 23.12; lib/heroWatch).
+ *    Начали скроллить вниз — ролик сразу убран, стоит первый кадр; вернулись к герою — играет
+ *    снова с начала (Иван, 23.12; lib/heroWatch).
  * 2. Тёмные полосы «Описание задачи» и «Заключение» въезжают сбоку, круглая деталь крутится.
  * 3. «Экраны» — горизонтальная лента, как lusion.co/projects/ddd_2024 (Иван, 15.12): встаёт на
  *    «Авторизации», прокрутка ведёт экраны вбок, соседи видны по бокам.
@@ -23,7 +24,7 @@
  * Отключается при prefers-reduced-motion: остаётся свёрстанная страница.
  */
 import { useEffect } from "react";
-import { onScrollAway } from "@/lib/heroWatch";
+import { onReturn, onScrollAway } from "@/lib/heroWatch";
 import { glideTo, holdPage, jumpTo, scrollTarget } from "@/components/SmoothScroll";
 
 type Mode = "m" | "t" | "d";
@@ -171,11 +172,13 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       video.muted = true; video.playsInline = true; video.preload = "auto"; video.poster = POSTER;
       video.setAttribute("playsinline", ""); video.setAttribute("muted", "");
       // Save-Data на телефоне/планшете: только первый кадр, без ролика
-      // Листают пальцем (Иван, 23.12, iPhone 13): ролик играет один раз за заход на страницу, без повтора
+      // Листают пальцем (Иван, 23.12, iPhone 13): ролик играет на входе и при возврате к герою, без повтора
       // по тапу и после поворота. На iPhone перемотка на начало после конца запускала его снова, по кругу,
-      // поэтому здесь ничего не перематываем: ролик уходит в темноту, под ним стоит первый кадр
+      // поэтому здесь не перематываем: для повтора ролик загружается заново (load), ролик уходит в темноту, под ним стоит первый кадр
       const once = touch || matchMedia(COARSE).matches;
-      const still = (touch && saveData) || (once && heroPlayed.current);
+      const still = touch && saveData;
+      const seen = once && heroPlayed.current;   // уже играл до поворота: ждёт возврата к герою
+      if (seen) { video.preload = "none"; video.style.opacity = "0"; }
       if (!still) video.src = VIDEO;
       video.setAttribute("aria-hidden", "true");
       const pos = mode === "m" ? POS_M : POS_T;
@@ -205,6 +208,7 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
         run++; cancelAnimationFrame(loop); playing = false; heroPlayed.current = true;
         video.style.opacity = "0"; video.pause();
         reset();
+        back.arm();
       };
       const watch = () => { unwatch(); unwatch = onScrollAway(leave); };
       const playOnce = () => {
@@ -213,7 +217,7 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
         playing = heroPlayed.current = true;
         let darkAt = 0;   // когда стало совсем темно: ролик убран, дальше по часам
         const hide = () => { video.style.opacity = "0"; video.pause(); };
-        const finish = () => { unwatch(); run++; cancelAnimationFrame(loop); hide(); reset(); };
+        const finish = () => { unwatch(); run++; playing = false; cancelAnimationFrame(loop); hide(); reset(); };
         const frame = (now: number) => {
           if (id !== run) return;
           if (!darkAt) {
@@ -268,15 +272,23 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       if (root.classList.contains("card-dive")) {
         mo = new MutationObserver(() => { if (!root.classList.contains("card-dive")) { mo?.disconnect(); mo = null; kick(); } });
         mo.observe(root, { attributes: true, attributeFilter: ["class"] });
-      } else kick();
-      if (!still) watch();
+      } else if (!seen) kick();
+      if (!still && !seen) watch();
+      const back = onReturn(sec, () => {
+        if (playing || still) return;
+        clearTimeout(startTimer);
+        // на iPhone перемотка после конца сама запускала ролик по кругу; load начинает его с чистого листа,
+        // а пока он грузится, виден постер — тот же первый кадр
+        if (once) { video.load(); video.style.opacity = ""; watch(); }
+        play();
+      });
 
       // повтор — только по наведению мыши на героя, и только когда ролик уже стоит
       const onEnter = () => play();
       if (!once) sec.addEventListener("mouseenter", onEnter);
 
       return () => {
-        unwatch(); run++; cancelAnimationFrame(loop); clearTimeout(startTimer); mo?.disconnect();
+        unwatch(); back.off(); run++; cancelAnimationFrame(loop); clearTimeout(startTimer); mo?.disconnect();
         sec.removeEventListener("mouseenter", onEnter);
         video.pause(); video.remove(); flash.remove(); reset();
         box.style.height = prev.h; box.style.paddingBottom = prev.pad; bg.style.visibility = ""; title.style.opacity = "";

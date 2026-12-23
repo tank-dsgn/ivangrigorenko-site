@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import { onScrollAway } from "@/lib/heroWatch";
+import { onReturn, onScrollAway } from "@/lib/heroWatch";
 
 /**
  * Autotor case, desktop hero (Ivan, 11–12.12): the diagonal wipe from the Autotor
  * card trailer crosses the laptop screen and turns the dark theme into the light
  * one, which stays.
  * - On arrival it runs right → left.
- * - Only then: no replay on the scroll (Ivan, 12.12). Opened mid-page, it shows the
+ * - Again each time the reader comes back to the Hero from below (Ivan, 23.12, instead of "no
+ *   replay" of 12.12); the dark screen is put back while the Hero is out of sight. Opened mid-page, it shows the
  *   light screen and the title at once.
  * The AUTOTOR word behind the laptop is left as it is (Ivan, 12.12: no animation).
  *
@@ -40,7 +41,7 @@ import { onScrollAway } from "@/lib/heroWatch";
  * pixel for pixel, transparent around the screen.
  *
  * The reader scrolls down before the wipe is over: it stops, the dark screen it started from is
- * back at once and stays, the title stands in its place (Ivan, 23.12; lib/heroWatch).
+ * back at once, the title stands in its place (Ivan, 23.12; lib/heroWatch).
  *
  * All sizes (phone and tablet since 17.12). Waits for the card → case flight to land. Reduced motion: the
  * light screen at once.
@@ -121,7 +122,7 @@ function init(arrival: boolean): (() => void) | undefined {
     const wrap = document.createElement("div");      // holds the light screen in place while the edge moves
     wrap.append(light);
 
-    if (still || !arrival) {
+    if (still) {
       Object.assign(wrap.style, box);
       shot.append(wrap);
       if (title) Object.assign(title.style, { animation: "none", clipPath: "none" });
@@ -132,7 +133,7 @@ function init(arrival: boolean): (() => void) | undefined {
     let titleAnim: Animation | null = null;
     // the script came later than 4 s and the title has already shown up by itself: it stays, it
     // doesn't hide to rise again (22.12, as in PotHero)
-    const late = !!title && getComputedStyle(title).clipPath === "none";
+    let late = !!title && getComputedStyle(title).clipPath === "none";
     const titleOut = () => {
       if (!title) return;
       titleAnim?.cancel(); titleAnim = null;
@@ -154,7 +155,7 @@ function init(arrival: boolean): (() => void) | undefined {
         a.cancel(); titleAnim = null;
       }).catch(() => {});
     };
-    if (late) Object.assign(title!.style, { animation: "none", clipPath: "none" }); else titleOut();
+    if (late || !arrival) Object.assign(title?.style ?? {}, { animation: "none", clipPath: "none" }); else titleOut();
 
     // everything of the wipe stays inside the screen
     const screen = document.createElement("div");
@@ -262,17 +263,28 @@ function init(arrival: boolean): (() => void) | undefined {
     ]);
     const titleTimer = setTimeout(() => landed().then(() => { if (!cancelled) titleMove(0); }), TITLE_WAIT);
     // scrolled away before the end: back to the dark screen
-    let left = false;
-    const unwatch = onScrollAway((jump) => {
+    let left = false, unwatch = () => {};
+    const watch = () => { unwatch(); unwatch = onScrollAway((jump) => {
       if (jump && !anims.length) return;                        // opened mid-page: see below
       left = true;
       clearTimeout(titleTimer);
       stop();
       edge.style.visibility = "hidden";
       titleStand();
-    });
-    // it plays once, on arrival; no replay on the scroll (Ivan, 12.12, 15:48)
-    Promise.all([landed(), drawn]).then(() => {
+      back.arm();
+    }); };
+    // back at the Hero: the same wipe from the start, the title rises with it
+    const back = onReturn(shot.closest<HTMLElement>(".figma-page") ?? shot, () => {
+      if (cancelled || !light.naturalWidth) return;
+      left = true;                                             // the arrival is over, if it was still waiting
+      clearTimeout(titleTimer);
+      risen = late = false;
+      watch();
+      play(ARRIVE_DELAY);
+    }, () => { stop(); edge.style.visibility = "hidden"; titleStand(); });
+    if (arrival) watch();
+    if (!arrival) { clearTimeout(titleTimer); toLight(); titleStand(); }   // set up again at another width: the end state
+    else Promise.all([landed(), drawn]).then(() => {
       clearTimeout(titleTimer);
       if (cancelled || left) return;
       if (!light.naturalWidth) { titleMove(0); return; }        // no light screen came: the dark one stays
@@ -287,7 +299,7 @@ function init(arrival: boolean): (() => void) | undefined {
 
     return () => {
       cancelled = true;
-      unwatch();
+      unwatch(); back.off();
       clearTimeout(titleTimer);
       stop(); titleAnim?.cancel();
       screen.remove();

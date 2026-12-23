@@ -24,7 +24,7 @@ import { pinScene, type FlowSteps } from "@/lib/eazychange/flowSteps";
 import { mountFlowStage } from "@/lib/eazychange/flowStage";
 import graph from "@/lib/eazychange/bandGraph.json";
 import scene from "@/lib/eazychange/heroScene.json";
-import { onScrollAway } from "@/lib/heroWatch";
+import { onReturn, onScrollAway } from "@/lib/heroWatch";
 import { mountTouchCover, mountTouchFlow } from "@/lib/eazychange/touchStory";
 import { useEffect, useState } from "react";
 import { glideTo, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
@@ -1156,25 +1156,21 @@ export default function ScrollStory() {
         }
         ctx.restore();
       };
-      let run = 0, away = false;
+      let run = 0;
       // Иван, 23.12: начали скроллить вниз — линии сразу исчезают, остаётся сам фон
       let unwatch = () => {};
-      cleanups.push(() => { run++; unwatch(); });
+      cleanups.push(() => { run++; unwatch(); back.off(); });
       const go = () => {
         unwatch();
-        unwatch = onScrollAway(() => { run++; ctx.clearRect(0, 0, cv.width, cv.height); });
+        unwatch = onScrollAway(() => { run++; ctx.clearRect(0, 0, cv.width, cv.height); back.arm(); });
         const id = ++run, t0 = clock() - SKIP * 1000;
         const frame = () => { if (id !== run) return; const t = (clock() - t0) / 1000; (window as any).__ssHeroT = t; cv.style.opacity = String(clamp((t - SKIP) / 0.2)); render(t); if (t < DUR) requestAnimationFrame(frame); else unwatch(); };
         requestAnimationFrame(frame);
       };
       const first = () => { if (scrollY <= 40) go(); };   // пока фон грузился, уже ушли ниже — не начинаем
       if (!(img instanceof HTMLImageElement) || img.complete) first(); else img.addEventListener("load", first, { once: true });
-      // вернулись наверх к герою — сеть проигрывается заново
-      onScroll.push(() => {
-        const H = hero!.offsetHeight;
-        if (scrollY > H * 0.8) away = true;
-        else if (away && scrollY < H * 0.15) { away = false; go(); }
-      });
+      // вернулись к герою и остановились — сеть проигрывается заново
+      const back = onReturn(hero!, () => go());
     }
 
     function bandNetwork(band: HTMLElement, graph: { nodes: number[][]; edges: number[][] }) {
