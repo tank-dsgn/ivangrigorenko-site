@@ -37,13 +37,25 @@ function sections(): HTMLElement[] {
   return list.filter((el) => el.getBoundingClientRect().height > 0);
 }
 
+/** The section's box where it belongs on the page. A sticky section stays on the screen, under the next ones,
+ *  long after the reader has passed it (EazyChange, the first section on desktop), so its box on the screen says nothing. */
+function placeOf(el: HTMLElement): DOMRect {
+  if (getComputedStyle(el).position !== "sticky") return el.getBoundingClientRect();
+  const was = el.style.position;
+  el.style.position = "static";
+  const box = el.getBoundingClientRect();
+  el.style.position = was;
+  return box;
+}
+
 /** Remember where the reader is, for the page `to` (the same page in the other language) */
 export function savePlace(to: string) {
   const y = window.scrollY;
   const list = sections();
-  let i = list.findIndex((el) => el.getBoundingClientRect().bottom > 0);
+  const boxes = list.map(placeOf);
+  let i = boxes.findIndex((b) => b.bottom > 0);
   if (i < 0) i = list.length - 1;
-  const box = list[i]?.getBoundingClientRect();
+  const box = boxes[i];
   const share = y > 0 && box ? Math.min(1, Math.max(0, -box.top / box.height)) : -1; // -1: the very top
   try {
     sessionStorage.setItem(KEY, JSON.stringify({ to, i, share, at: Date.now() } satisfies Place));
@@ -71,6 +83,21 @@ export function saveSpot() {
   spot = { path: location.pathname, y: window.scrollY, h: document.documentElement.scrollHeight };
 }
 
+/** Calls back when the reader takes the page over. A wheel that has been running since before the page
+ *  opened is the glide of the old gesture, not a new one: it counts only after a pause. */
+let wheelAt = -1e9, openedAt = 0;
+if (typeof window !== "undefined") window.addEventListener("wheel", (e) => {
+  const now = performance.now(), fresh = now - wheelAt > 120 && now - openedAt > 700;
+  wheelAt = now;
+  if (fresh && e.isTrusted) window.dispatchEvent(new Event("wheel-start"));
+}, { passive: true, capture: true });
+function onTouch(cb: () => void) {
+  openedAt = performance.now();
+  const events = ["touchstart", "wheel-start", "keydown", "pointerdown"];
+  events.forEach((n) => window.addEventListener(n, cb, { passive: true }));
+  return () => events.forEach((n) => window.removeEventListener(n, cb));
+}
+
 export default function KeepPlace() {
   const pathname = usePathname();
 
@@ -81,11 +108,11 @@ export default function KeepPlace() {
     if (performance.now() - poppedAt > 2000) return; // opened anew by a link: from the top
     const html = document.documentElement, t0 = performance.now();
     let raf = 0, calm = 0;
-    const events = ["touchstart", "wheel", "keydown", "pointerdown"] as const;
+    const off = onTouch(() => stop());
     const stop = () => {
       cancelAnimationFrame(raf);
       html.style.overflowAnchor = "";
-      events.forEach((n) => removeEventListener(n, stop));
+      off();
     };
     const hold = () => {
       html.style.overflowAnchor = "none";
@@ -98,7 +125,6 @@ export default function KeepPlace() {
       if (calm > 12 || performance.now() - t0 > 2500) return stop();
       raf = requestAnimationFrame(hold);
     };
-    events.forEach((n) => addEventListener(n, stop, { passive: true }));
     hold();
     return stop;
   }, [pathname]);
@@ -117,7 +143,7 @@ export default function KeepPlace() {
     const put = () => {
       const el = sections()[place.i];
       if (!el) return;
-      const box = el.getBoundingClientRect();
+      const box = placeOf(el);
       // inside a scene that stands while the page goes on (VV), a section is counted from where it moves on again
       const wrap = el.closest<HTMLElement>("[data-through]"), body = el.parentElement;
       const held = wrap && body && (place.share > 0 || el !== body.firstElementChild)
@@ -129,16 +155,15 @@ export default function KeepPlace() {
     // scenes make the page longer a moment later: put it there again each time its length changes,
     // unless the reader has already touched it
     const html = document.documentElement, t0 = performance.now();
-    const events = ["touchstart", "wheel", "keydown", "pointerdown"] as const;
     let raf = 0, h = -1;
-    const stop = () => { cancelAnimationFrame(raf); events.forEach((n) => removeEventListener(n, stop)); };
+    const off = onTouch(() => stop());
+    const stop = () => { cancelAnimationFrame(raf); off(); };
     const follow = () => {
       if (html.scrollHeight !== h) { h = html.scrollHeight; put(); }
       if (performance.now() - t0 > 2500) return stop();
       raf = requestAnimationFrame(follow);
     };
     raf = requestAnimationFrame(follow);
-    events.forEach((n) => addEventListener(n, stop, { passive: true }));
     return stop;
   }, [pathname]);
 
