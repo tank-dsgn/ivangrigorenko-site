@@ -23,7 +23,7 @@ export default function HeaderHide() {
 
   useEffect(() => {
     const root = document.documentElement;
-    let off = false, last = 0, run = 0;
+    let off = false, last = 0, run = 0, dir = 0, was = false, reader = false;
     const set = (v: boolean) => { if (v !== off) { off = v; root.toggleAttribute("data-head-off", v); } };
     /** d > 0: moving on, d < 0: moving back */
     const move = (d: number) => {
@@ -34,19 +34,32 @@ export default function HeaderHide() {
     // the rubber band past either end of the page is not scrolling
     const at = () => Math.min(Math.max(0, scrollY), Math.max(0, root.scrollHeight - innerHeight));
 
+    // the browser puts a page opened with Back on its old spot: until the reader touches it, the
+    // header stays, or the page would open without one
+    const READER = ["touchstart", "wheel", "keydown", "pointerdown"];
+    const onReader = () => { reader = true; };
+    READER.forEach((n) => addEventListener(n, onReader, { passive: true }));
+
     last = at();
     const onScroll = () => {
       const y = at(), d = y - last; last = y;
+      const stop = held(), entered = stop && !was; was = stop;
       if (y < 56) { run = 0; set(false); return; }          // the top of the page always has its header
       // put there by code in one go (language switch, "back to top"), or held by a section
-      if (!d || held() || Math.abs(d) > innerHeight) return;
+      if (!d || !reader || Math.abs(d) > innerHeight) return;
+      // a section has just stopped the page, perhaps before the swipe added up to DOWN or UP: the
+      // swipe still counts. Its way is taken from before the stop: d here may be the section's correction
+      if (entered) { set((dir || d) > 0); run = 0; return; }
+      if (stop) return;
+      dir = Math.sign(d);
       move(d);
     };
 
     let x0 = 0, y0 = 0, on = false;
     const onStart = (e: TouchEvent) => {
       on = e.touches.length === 1 && !(e.target as Element | null)?.closest?.('[role="dialog"]');
-      if (on) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; run = 0; }
+      if (on) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }
+      run = dir = 0;
     };
     const onMove = (e: TouchEvent) => {
       if (!on || !held() || e.touches.length !== 1) return;
@@ -60,6 +73,7 @@ export default function HeaderHide() {
     addEventListener("touchstart", onStart, { passive: true });
     addEventListener("touchmove", onMove, { passive: true });
     return () => {
+      READER.forEach((n) => removeEventListener(n, onReader));
       removeEventListener("scroll", onScroll);
       removeEventListener("touchstart", onStart);
       removeEventListener("touchmove", onMove);
