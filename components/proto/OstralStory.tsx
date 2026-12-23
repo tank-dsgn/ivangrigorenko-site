@@ -232,7 +232,8 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
           if (id !== run) return;
           const dur = video.duration || 5.125;
           let t: number;
-          if (!video.ended) t = video.currentTime;
+          // после перемотки на 0 ended снова false, поэтому конец помним сами (иначе свет обрывался, и повтор не работал)
+          if (!endedAt && !video.ended) t = video.currentTime;
           else {
             // пик вспышки: под светом ставим первый кадр — из света выходит исходная картинка
             if (!endedAt) { endedAt = now; video.currentTime = 0; }
