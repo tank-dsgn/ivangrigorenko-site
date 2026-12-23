@@ -398,8 +398,11 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
         avail = stableH() - HEAD;
         const capH = small ? 16 + 12 : 20 + 20;
         const introH = intro.offsetHeight;
-        // текст и лента вместе влезают в экран; карточка сужается, если места по высоте мало
-        const frameH = Math.max(140, Math.min((innerWidth * FRAC) * 1024 / 1440, avail - introH - capH - 48 - 16));
+        // планшет: текст и лента вместе влезают в экран; карточка сужается, если места по высоте мало.
+        // Телефон (Иван, 23.12): экран всегда крупный, соседей по бокам не видно, на RU и EN одинаково;
+        // длинный текст карточку не сужает, вместо этого под шапку уходит пустое поле над заголовком (lockY)
+        const room = small ? avail - capH - 32 : avail - introH - capH - 48 - 16;
+        const frameH = Math.max(140, Math.min((innerWidth * FRAC) * 1024 / 1440, room));
         itemW = Math.round(frameH * 1440 / 1024);
         gap = Math.round(Math.max(16, innerWidth * 0.04));
         blockH = introH + capH + frameH + 48;
@@ -413,7 +416,11 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       addEventListener("resize", onResize);
 
       // где страница стоит, пока листаются экраны: блок «текст + лента» посередине под шапкой
-      const lockY = () => Math.round(intro.getBoundingClientRect().top + scrollY - HEAD - Math.max(0, (avail - blockH) / 2));
+      // (на телефоне блок бывает выше экрана: тогда виден его низ, лента целиком, без 16 px нижнего поля)
+      const lockY = () => {
+        const over = blockH - avail;
+        return Math.round(intro.getBoundingClientRect().top + scrollY - HEAD + (over > 0 ? Math.max(0, over - 16) : over / 2));
+      };
 
       let locked = false, busyUntil = 0, prevY = scrollY, passUntil = 0;
       const html = document.documentElement;
