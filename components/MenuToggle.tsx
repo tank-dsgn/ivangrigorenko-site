@@ -3,9 +3,16 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { placeFor, saveSpot } from "@/components/KeepPlace";
 
 /** How long the burger takes to turn into a cross and back, in ms */
 const MS = 200;
+
+/** the page the burger was pressed on, as long as it is the step just before the menu in the history */
+const FROM = "ig-menu-from";
+const store = (v: string | null) => { try { if (v) sessionStorage.setItem(FROM, v); else sessionStorage.removeItem(FROM); } catch {} };
+export const forgetFrom = () => store(null);
+const stored = () => { try { return sessionStorage.getItem(FROM); } catch { return null; } };
 
 /**
  * The menu button on narrow screens: a burger in the header, a cross on the menu screen.
@@ -15,6 +22,10 @@ const MS = 200;
  * and only then does the link open. Ivan's request, 2026-10-22.
  * The bars are 20×2 at a 7px pitch, as in the design file's burger; the cross
  * they form is about 14×14, also as in the design file.
+ *
+ * The cross takes the reader back to where they were on the page (Ivan, 2026-12-23): it is a step
+ * back in the history, so the browser puts the page on its spot. If the language was switched in
+ * the menu, that step is another menu: then the page opens anew and KeepPlace finds the spot.
  */
 export default function MenuToggle({
   href,
@@ -54,8 +65,16 @@ export default function MenuToggle({
     e.preventDefault();
     onOpen?.();
     setShown(!open);
+    let go = () => router.push(href);
+    if (!open) { store(location.pathname); saveSpot(); }
+    else {
+      const path = new URL(href, location.href).pathname;
+      if (stored() === path) go = () => router.back();
+      else placeFor(path);
+      store(null);
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.setTimeout(() => router.push(href), reduce ? 0 : MS);
+    window.setTimeout(go, reduce ? 0 : MS);
   };
 
   // after: a tap area of 48px around the 24px icon on a phone or tablet, nothing visible (2026-12-22)
