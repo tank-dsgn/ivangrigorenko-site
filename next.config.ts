@@ -30,7 +30,7 @@ const short: Record<string, string> = {
  * under the same name (the paper-prototypes photo, 11.12), and a replaced file
  * should reach visitors within a day.
  */
-const CACHE = "public, max-age=86400, stale-while-revalidate=2592000";
+const CACHE = "no-cache"; // preview copy only, never publish: one fixed address, files must always be fresh
 
 const nextConfig: NextConfig = {
   async headers() {
