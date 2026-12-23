@@ -24,6 +24,7 @@ import { pinScene, type FlowSteps } from "@/lib/eazychange/flowSteps";
 import { mountFlowStage } from "@/lib/eazychange/flowStage";
 import graph from "@/lib/eazychange/bandGraph.json";
 import scene from "@/lib/eazychange/heroScene.json";
+import { onScrollAway } from "@/lib/heroWatch";
 import { mountTouchCover, mountTouchFlow } from "@/lib/eazychange/touchStory";
 import { useEffect, useState } from "react";
 import { glideTo, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
@@ -1163,12 +1164,18 @@ export default function ScrollStory() {
         ctx.restore();
       };
       let run = 0, away = false;
+      // Иван, 23.12: начали скроллить вниз — линии сразу исчезают, остаётся сам фон
+      let unwatch = () => {};
+      cleanups.push(() => { run++; unwatch(); });
       const go = () => {
+        unwatch();
+        unwatch = onScrollAway(() => { run++; ctx.clearRect(0, 0, cv.width, cv.height); });
         const id = ++run, t0 = clock() - SKIP * 1000;
-        const frame = () => { if (id !== run) return; const t = (clock() - t0) / 1000; (window as any).__ssHeroT = t; cv.style.opacity = String(clamp((t - SKIP) / 0.2)); render(t); if (t < DUR) requestAnimationFrame(frame); };
+        const frame = () => { if (id !== run) return; const t = (clock() - t0) / 1000; (window as any).__ssHeroT = t; cv.style.opacity = String(clamp((t - SKIP) / 0.2)); render(t); if (t < DUR) requestAnimationFrame(frame); else unwatch(); };
         requestAnimationFrame(frame);
       };
-      if (!(img instanceof HTMLImageElement) || img.complete) go(); else img.addEventListener("load", () => go(), { once: true });
+      const first = () => { if (scrollY <= 40) go(); };   // пока фон грузился, уже ушли ниже — не начинаем
+      if (!(img instanceof HTMLImageElement) || img.complete) first(); else img.addEventListener("load", first, { once: true });
       // вернулись наверх к герою — сеть проигрывается заново
       onScroll.push(() => {
         const H = hero!.offsetHeight;

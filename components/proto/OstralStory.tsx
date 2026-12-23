@@ -6,6 +6,7 @@
  *
  * 1. Герой на весь экран — видео, не скролл (Иван, 15.12): при входе один раз играет начало
  *    трейлера до вспышки солнца, из вспышки возвращается первый кадр и стоит. Повтор — по наведению.
+ *    Начали скроллить вниз — ролик сразу убран, стоит первый кадр (Иван, 23.12; lib/heroWatch).
  * 2. Тёмные полосы «Описание задачи» и «Заключение» въезжают сбоку, круглая деталь крутится.
  * 3. «Экраны» — горизонтальная лента, как lusion.co/projects/ddd_2024 (Иван, 15.12): встаёт на
  *    «Авторизации», прокрутка ведёт экраны вбок, соседи видны по бокам.
@@ -22,6 +23,7 @@
  * Отключается при prefers-reduced-motion: остаётся свёрстанная страница.
  */
 import { useEffect } from "react";
+import { onScrollAway } from "@/lib/heroWatch";
 import { glideTo, holdPage, jumpTo, scrollTarget } from "@/components/SmoothScroll";
 
 type Mode = "m" | "t" | "d";
@@ -195,13 +197,23 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       const reset = () => { flash.style.opacity = "0"; if (sub) { sub.style.opacity = ""; sub.style.translate = ""; } };
 
       let run = 0, loop = 0, playing = false;
+      // Иван, 23.12: начали скроллить вниз — ролик сразу убран, под ним тот же первый кадр. Именно
+      // убран, а не растворяется: двух картинок сразу быть не должно
+      let unwatch = () => {};
+      const leave = () => {
+        clearTimeout(startTimer); mo?.disconnect(); mo = null;
+        run++; cancelAnimationFrame(loop); playing = false; heroPlayed.current = true;
+        video.style.opacity = "0"; video.pause();
+        reset();
+      };
+      const watch = () => { unwatch(); unwatch = onScrollAway(leave); };
       const playOnce = () => {
         if (playing || still) return;
         const id = ++run;
         playing = heroPlayed.current = true;
         let darkAt = 0;   // когда стало совсем темно: ролик убран, дальше по часам
         const hide = () => { video.style.opacity = "0"; video.pause(); };
-        const finish = () => { run++; cancelAnimationFrame(loop); hide(); reset(); };
+        const finish = () => { unwatch(); run++; cancelAnimationFrame(loop); hide(); reset(); };
         const frame = (now: number) => {
           if (id !== run) return;
           if (!darkAt) {
@@ -226,7 +238,9 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
         if (playing || still) return;
         const id = ++run;
         playing = true;
+        watch();
         video.currentTime = 0;
+        video.style.opacity = "";
         let endedAt = 0;
         const frame = (now: number) => {
           if (id !== run) return;
@@ -241,27 +255,28 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
           }
           paint(t, dur);
           if (t < dur + 1.3) loop = requestAnimationFrame(frame);
-          else { reset(); playing = false; }
+          else { unwatch(); reset(); playing = false; }
         };
-        video.play().then(() => { if (id === run) loop = requestAnimationFrame(frame); }).catch(() => { reset(); playing = false; });
+        video.play().then(() => { if (id === run) loop = requestAnimationFrame(frame); }).catch(() => { if (id !== run) return; unwatch(); reset(); playing = false; });
       };
 
       // старт после перехода от карточки (пока он идёт, у <html> класс card-dive)
       const root = document.documentElement;
       let startTimer = 0;
-      const kick = () => { clearTimeout(startTimer); startTimer = window.setTimeout(play, 250); };
+      const kick = () => { clearTimeout(startTimer); startTimer = window.setTimeout(() => { if (scrollY <= 40) play(); }, 250); };
       let mo: MutationObserver | null = null;
       if (root.classList.contains("card-dive")) {
         mo = new MutationObserver(() => { if (!root.classList.contains("card-dive")) { mo?.disconnect(); mo = null; kick(); } });
         mo.observe(root, { attributes: true, attributeFilter: ["class"] });
       } else kick();
+      if (!still) watch();
 
       // повтор — только по наведению мыши на героя, и только когда ролик уже стоит
       const onEnter = () => play();
       if (!once) sec.addEventListener("mouseenter", onEnter);
 
       return () => {
-        run++; cancelAnimationFrame(loop); clearTimeout(startTimer); mo?.disconnect();
+        unwatch(); run++; cancelAnimationFrame(loop); clearTimeout(startTimer); mo?.disconnect();
         sec.removeEventListener("mouseenter", onEnter);
         video.pause(); video.remove(); flash.remove(); reset();
         box.style.height = prev.h; box.style.paddingBottom = prev.pad; bg.style.visibility = ""; title.style.opacity = "";

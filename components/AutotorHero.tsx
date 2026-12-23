@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { onScrollAway } from "@/lib/heroWatch";
 
 /**
  * Autotor case, desktop hero (Ivan, 11–12.12): the diagonal wipe from the Autotor
@@ -37,6 +38,9 @@ import { useEffect } from "react";
  * carries the mark data-hero-shot, the title data-hero-title. The light screen is public/a/autotor-hero-light.webp:
  * the trailer's light "Przyspiesz sprzedaż" screen fitted onto the laptop picture
  * pixel for pixel, transparent around the screen.
+ *
+ * The reader scrolls down before the wipe is over: it stops, the dark screen it started from is
+ * back at once and stays, the title stands in its place (Ivan, 23.12; lib/heroWatch).
  *
  * All sizes (phone and tablet since 17.12). Waits for the card → case flight to land. Reduced motion: the
  * light screen at once.
@@ -174,6 +178,12 @@ function init(arrival: boolean): (() => void) | undefined {
     let cancelled = false;
     let anims: Animation[] = [];
     const stop = () => { anims.forEach((a) => a.cancel()); anims = []; };
+    /** the title in its place, without the rise */
+    const titleStand = () => {
+      risen = true;
+      titleAnim?.cancel(); titleAnim = null;
+      if (title) Object.assign(title.style, { animation: "none", clipPath: "none", transform: "", translate: "" });
+    };
     /** the light screen, whole */
     const toLight = () => {
       Object.assign(edge.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", visibility: "" });
@@ -229,6 +239,7 @@ function init(arrival: boolean): (() => void) | undefined {
       ];
       wipe.finished.then(() => {
         if (cancelled) return;
+        unwatch();
         toLight();
         stop();
       }).catch(() => {});
@@ -250,15 +261,25 @@ function init(arrival: boolean): (() => void) | undefined {
       light.decode().catch(() => {}),
     ]);
     const titleTimer = setTimeout(() => landed().then(() => { if (!cancelled) titleMove(0); }), TITLE_WAIT);
+    // scrolled away before the end: back to the dark screen
+    let left = false;
+    const unwatch = onScrollAway((jump) => {
+      if (jump && !anims.length) return;                        // opened mid-page: see below
+      left = true;
+      clearTimeout(titleTimer);
+      stop();
+      edge.style.visibility = "hidden";
+      titleStand();
+    });
     // it plays once, on arrival; no replay on the scroll (Ivan, 12.12, 15:48)
     Promise.all([landed(), drawn]).then(() => {
       clearTimeout(titleTimer);
-      if (cancelled) return;
+      if (cancelled || left) return;
       if (!light.naturalWidth) { titleMove(0); return; }        // no light screen came: the dark one stays
       if (scrollY > 40) {                                       // opened mid-page: the end state, no wipe
+        unwatch();
         toLight();
-        titleAnim?.cancel(); titleAnim = null;
-        if (title) Object.assign(title.style, { animation: "none", clipPath: "none", transform: "", translate: "" });
+        titleStand();
         return;
       }
       play(ARRIVE_DELAY);
@@ -266,6 +287,7 @@ function init(arrival: boolean): (() => void) | undefined {
 
     return () => {
       cancelled = true;
+      unwatch();
       clearTimeout(titleTimer);
       stop(); titleAnim?.cancel();
       screen.remove();

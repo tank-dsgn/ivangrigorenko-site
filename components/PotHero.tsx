@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { onScrollAway } from "@/lib/heroWatch";
 
 /**
  * Pot case, desktop hero (Ivan, 12.12): the phones of the hero picture stand in
@@ -23,6 +24,8 @@ import { useEffect } from "react";
  * The flat picture stays until the tiles of the first frame are decoded, then they take
  * its place in the same frame (no fade: they are the same picture), so nothing shows
  * through during the card → case flight. The drift starts after the flight has landed.
+ * Scrolled down: the phones stop and slide back to the first frame; back at the Hero, they drift
+ * again (Ivan, 23.12; lib/heroWatch).
  * All widths (phone and tablet since 18.12): the same columns in the smaller hero of the
  * phone/tablet layouts; the drift speed and the shadows scale with the picture, so the phones
  * move as calmly as on desktop. Rebuilt when the window changes the hero's size (rotation).
@@ -38,6 +41,7 @@ const ORIG: Record<number, number[]> = { [-1]: [0, 1], 0: [0, 1], 1: [0, 1], 2: 
 const POOL = 16;
 const K = 6;                          // tiles in one loop of a column
 const SPEED = 30;                     // css px per second (faster, Ivan 12.12)
+const HOME = 300;                     // ms to slide back to the first frame
 const RAMP = 500;                     // ms to get up to speed: starts at once, no visible wait
 
 // the tiles hold the device only; the hero's own green stays one background for all of
@@ -71,6 +75,14 @@ export default function PotHero() {
     const late = titles.some((t) => t.getClientRects().length > 0 && getComputedStyle(t).clipPath === "none");
     let titleDone = late;
     titles.forEach((t) => { t.style.animation = "none"; Object.assign(t.style, late ? { clipPath: "none" } : TITLE_OUT); });
+
+    // scrolled away before the title has risen: it stands in its place at once
+    let titleStood = false;
+    const unwatchTitle = onScrollAway(() => {
+      titleStood = titleDone = true;
+      titleAnim?.cancel();
+      titles.forEach((t) => Object.assign(t.style, { clipPath: "none", translate: "" }));
+    });
 
     // wait for the card → case flight to land (the html carries .card-dive meanwhile)
     const landed = () => new Promise<void>((res) => {
@@ -126,9 +138,26 @@ export default function PotHero() {
     }
     host.append(stage);
 
-    const anims: Animation[] = [];
+    let anims: Animation[] = [];
+    let ready = false, on = false, unwatch = () => {};
 
+    /** the reader scrolls away: every column slides back to the first frame, by the shorter way
+     *  round its loop (a whole loop on is the same picture) */
+    const stopCols = () => {
+      on = false; unwatch();
+      const back = anims.map((a, i) => {
+        const { el, dir } = cols[i];
+        const f = a.effect?.getComputedTiming().progress ?? 0;
+        a.cancel();
+        return el.animate([{ transform: `translateY(${dir * L * f}px)` }, { transform: `translateY(${f > 0.5 ? dir * L : 0}px)` }], { duration: HOME, easing: "cubic-bezier(.2,.7,.2,1)" });
+      });
+      anims = back;
+    };
     const startCols = () => {
+      if (on) return;
+      on = true;
+      anims.forEach((a) => a.cancel()); anims = [];
+      unwatch = onScrollAway(stopCols);
       for (const { el, dir } of cols) {
         const a = el.animate([{ transform: "translateY(0)" }, { transform: `translateY(${dir * L}px)` }], {
           duration: (L / speed) * 1000, iterations: Infinity, easing: "linear",
@@ -139,7 +168,7 @@ export default function PotHero() {
       // start gently: from still to full speed
       const t0 = performance.now();
       const ramp = (now: number) => {
-        if (dead) return;
+        if (dead || !on) return;
         const u = Math.min(1, (now - t0) / RAMP);
         const r = u * u * (3 - 2 * u);
         anims.forEach((a) => { a.playbackRate = r; });
@@ -148,17 +177,26 @@ export default function PotHero() {
       requestAnimationFrame(ramp);
     };
 
+    // back at the Hero: the phones drift again
+    let last = scrollY;
+    const onScroll = () => {
+      const up = scrollY < last; last = scrollY;
+      if (ready && !on && up && scrollY < host.offsetHeight * 0.15) startCols();
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+
     Promise.all(first.map((i) => i.decode().catch(() => {}))).then(async () => {
       if (dead) return;
       // the phones fade in over the plain green; the picture with its own shadows is never shown
       stage.style.visibility = "visible";
       stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
       // the phones move at once; only the title waits for the card flight to land
-      startCols();
+      ready = true;
+      if (scrollY <= 40) startCols();
       if (titleDone) return;
       titleDone = true;
       await landed();
-      if (gone) return;
+      if (gone || titleStood) return;
       const title = shown("[data-hero-title]");
       titles.filter((t) => t !== title).forEach((t) => Object.assign(t.style, { clipPath: "none", translate: "" }));
       if (title) {
@@ -169,7 +207,8 @@ export default function PotHero() {
     });
 
     return () => {
-      dead = true;
+      dead = true; on = false;
+      unwatch(); removeEventListener("scroll", onScroll);
       anims.forEach((a) => a.cancel());
       stage.remove();
     };
@@ -194,6 +233,7 @@ export default function PotHero() {
 
     return () => {
       gone = true;
+      unwatchTitle();
       clearTimeout(timer);
       removeEventListener("resize", onResize);
       drop();

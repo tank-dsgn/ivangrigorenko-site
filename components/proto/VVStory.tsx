@@ -28,6 +28,7 @@
 import { useEffect, useState } from "react";
 import { glideTo, holdPage, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
 import { makeWhale, type Box } from "@/lib/vv/whale";
+import { onScrollAway } from "@/lib/heroWatch";
 
 let HEAD = 80;   // высота шапки: 80 на десктопе, 56 на телефоне и планшете
 const cl = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -178,6 +179,7 @@ export default function VVStory() {
     if (subtitle) setStyle(subtitle, late ? {} : { clipPath: "inset(0 0 100% 0)", translate: "0 24px" });
     if (heroText) setStyle(heroText, {});
     let whale: ReturnType<typeof makeWhale> | null = null;
+    let heroStill = false;   // вступление прервано прокруткой: кит и надпись стоят
     if (whaleSpan) {
       const wcv = document.createElement("canvas");
       // холст проявляется поверх неподвижной картинки кита, потом картинку прячем
@@ -188,6 +190,7 @@ export default function VVStory() {
       const fit = () => {
         const r = heroRoot.getBoundingClientRect(), b = whaleSpan.getBoundingClientRect();
         whale!.size(r.width, r.height, { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height });
+        if (heroStill) whale!.paint(0);   // смена размера стирает холст, а кадры уже не идут
       };
       fit();
       const ro = new ResizeObserver(fit); ro.observe(heroRoot); cleanups.push(() => ro.disconnect());
@@ -201,9 +204,25 @@ export default function VVStory() {
     let t0 = performance.now() - (late ? 2200 : 0);   // надпись уже горит — вступление играет один кит, с конца
     // вернулись к герою — вступление играет заново, как в трейлере: кит вздрагивает, надпись загорается
     let heroAway = false;
+    // Иван, 23.12: начали скроллить вниз — вступление сразу прерывается: кит как до касания,
+    // надпись и подпись на месте (дальше они гаснут вместе с уходящим героем, как и раньше)
+    let unwatch = () => {};
+    const watchHero = () => {
+      unwatch();
+      unwatch = onScrollAway(() => {
+        heroStill = true;
+        whale?.paint(0);
+        letters.forEach((l) => { l.style.opacity = "1"; l.style.textShadow = ""; });
+        if (titleBox) { titleBox.style.translate = ""; titleBox.style.filter = ""; }
+        if (subtitle) { subtitle.style.clipPath = ""; subtitle.style.translate = ""; }
+      });
+    };
+    watchHero();
+    cleanups.push(() => unwatch());
     const replayHero = () => {
       if (!heroAway) return;
-      heroAway = false; t0 = performance.now() + 250;
+      heroAway = false; heroStill = false; t0 = performance.now() + 250;
+      watchHero();
       letters.forEach((l) => { l.style.opacity = "0"; l.style.textShadow = ""; });
       if (subtitle) { subtitle.style.clipPath = "inset(0 0 100% 0)"; subtitle.style.translate = "0 24px"; }
       kick();
@@ -217,30 +236,31 @@ export default function VVStory() {
       // Иван, 12.12 (видео 14.52): кит играет только вступление и замирает — без постоянного «дыхания»
       // и волн света. Время после вступления плавно тормозит до остановки, без рывка
       const tw = t < 2.2 ? t : 2.2 + 1.2 * (1 - Math.exp(-(t - 2.2) / 1.2));
-      if (whale && visible && t < 9) whale.paint(tw);
+      if (t >= 3.5) unwatch();   // вступление доиграло: прокрутка его уже не трогает
+      if (!heroStill && whale && visible && t < 9) whale.paint(tw);
       // надпись: неоновая вывеска, буквы зажигаются сами, с неровными вспышками и ореолом
       const x = t + 0.25, glowEnd = 1 - sm(1.12, 1.45, x);
-      if (x < 2) letters.forEach((s, i) => {
+      if (!heroStill && x < 2) letters.forEach((s, i) => {
         const t1 = 0.8 + rnd(i) * 0.22, dur = 0.3 + rnd(i + 41) * 0.12, u = (x - t1) / dur;
         let o = 0; if (u >= 1) o = 1; else if (u >= 0) for (const [tt, vv] of NEON) if (u >= tt) o = vv;
         const g = o * (0.55 + 0.45 * (u > 0 && u < 1 ? 1 : glowEnd)) * Math.max(glowEnd, u < 1 ? 1 : 0);
         s.style.opacity = o.toFixed(3);
         s.style.textShadow = g > 0.01 ? `0 0 ${6 * g}px rgba(255,255,255,${0.9 * g}), 0 0 ${18 * g}px rgba(157,180,255,${0.8 * g}), 0 0 ${42 * g}px rgba(55,109,249,${0.75 * g})` : "";
       });
-      if (titleBox && x < 2) {
+      if (!heroStill && titleBox && x < 2) {
         const gq = Math.floor(x * 30), active = x > 0.8 && x < 1.15;
         const jit = active && rnd(gq) > 0.6 ? (rnd(gq + 7) - 0.5) * 6 : 0, ca = active && rnd(gq + 3) > 0.7;
         titleBox.style.translate = jit ? `${jit.toFixed(1)}px 0` : "";
         titleBox.style.filter = ca ? "drop-shadow(2px 0 0 rgba(255,60,120,.55)) drop-shadow(-2px 0 0 rgba(60,180,255,.55))" : "";
       }
-      if (subtitle && t < 2.2) { const k = eOut(cl((t - 1.35) / 0.6)); subtitle.style.clipPath = `inset(0 0 ${(100 * (1 - k)).toFixed(1)}% 0)`; subtitle.style.translate = `0 ${(24 * (1 - k)).toFixed(1)}px`; }
+      if (!heroStill && subtitle && t < 2.2) { const k = eOut(cl((t - 1.35) / 0.6)); subtitle.style.clipPath = `inset(0 0 ${(100 * (1 - k)).toFixed(1)}% 0)`; subtitle.style.translate = `0 ${(24 * (1 - k)).toFixed(1)}px`; }
       // герой уезжает вверх, надпись и подпись плавно гаснут чуть быстрее него
       if (heroText) {
         const y = Math.max(0, scrollY), k = cl(y / (hero.offsetHeight * 0.55));
         heroText.style.translate = `0 ${(-y * 0.35).toFixed(1)}px`;
         heroText.style.opacity = String(1 - io(k));
       }
-      return visible && t < 9;   // кит играет вступление и замирает; дальше кадры не нужны
+      return visible && !heroStill && t < 9;   // кит играет вступление и замирает; дальше кадры не нужны
     });
     const heroEnd = () => pageTop(overview) - HEAD;
 

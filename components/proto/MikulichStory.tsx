@@ -9,6 +9,7 @@
  *  1. Герой — на прибытии (после полёта из карточки), один раз: подпись на месте; камера ныряет в просвет-силуэт между D и M (×24 за 1,3 с, как в трейлере),
  *     в просвете оживает операционная (ролик Seedance), ролик отыгрывает, камера
  *     отъезжает обратно — герой остаётся в исходном виде.
+ *     Начали скроллить вниз — всё сразу встаёт в исходный вид (Иван, 23.12; lib/heroWatch).
  *  2. Метафоры, Эскизы, Финальная концепция — «липкие сцены», как Final screens в
  *     EazyChange и сцены VV: секция встаёт под шапкой, страница едет дальше по её
  *     «комнате», и сколько проехал — столько сыграла сцена (назад — обратно). Следующая
@@ -22,6 +23,7 @@
  * Типографика и «Использование в контексте» — без изменений (Иван, 12.12).
  */
 import { useEffect, useState } from "react";
+import { onScrollAway } from "@/lib/heroWatch";
 import { LOGO, LOGO_W, SIL_L, SIL_R, WAIST } from "@/lib/mikulich/logo";
 
 /** ширина окна: d — десктоп от 1280, t — планшет 800–1279, m — телефон */
@@ -356,6 +358,7 @@ export default function MikulichStory() {
           else finish();
         };
         const finish = () => {
+          unwatch();
           cancelAnimationFrame(loop);
           video.pause();
           win.style.opacity = "0"; win.style.clipPath = ""; tone.style.opacity = String(REST);
@@ -363,6 +366,15 @@ export default function MikulichStory() {
           fade(title, 1);
         };
         cleanups.push(() => { cancelAnimationFrame(loop); video.pause(); video.removeAttribute("src"); logo.style.scale = ""; logo.style.transformOrigin = ""; logo.style.visibility = ""; });
+
+        // начали скроллить вниз: знак, подпись и первый кадр на месте сразу, больше не играет
+        let left = false;
+        const unwatch = onScrollAway(() => {
+          left = started = true;
+          if (still && ended) still.style.backgroundImage = `url(${STILL})`;
+          finish();
+        });
+        cleanups.push(() => unwatch());
 
         // прибытие: полёт из карточки приземлился и ролик готов (или прошло 1,5 с)
         const landed = () => new Promise<void>((res) => {
@@ -375,7 +387,7 @@ export default function MikulichStory() {
         // телефон и планшет: ролик не ждём — под ним его же первый кадр, камера уже идёт в знак, пока он
         // догружается (iPhone сам заранее видео не грузит, и ожидание всегда длилось все 1,5 с).
         // Загрузку начинаем пробным запуском: пошло — сразу на паузу, до наезда
-        if (!D) video.play().then(() => { if (!loop || performance.now() - t0 < (DIVE0 - 0.05) * 1000) video.pause(); }).catch(() => {});
+        if (!D) video.play().then(() => { if (left || !loop || performance.now() - t0 < (DIVE0 - 0.05) * 1000) video.pause(); }).catch(() => {});
         const ready = !D ? Promise.resolve() : new Promise<void>((res) => {
           if (video.readyState >= 3) return res();
           video.addEventListener("canplaythrough", () => res(), { once: true });
@@ -384,7 +396,7 @@ export default function MikulichStory() {
         Promise.all([landed(), ready]).then(() => {
           if (dead || started) return;
           started = true;
-          if (scrollY > 40) { fade(title, 1); return; }   // открыли ниже героя — сразу исходный вид
+          if (scrollY > 40) { unwatch(); fade(title, 1); return; }   // открыли ниже героя — сразу исходный вид
           t0 = performance.now();
           loop = requestAnimationFrame(frame);
         });
