@@ -1,5 +1,6 @@
 import CaseHistoryMotion from "@/components/CaseHistoryMotion";
 import Header from "@/components/Header";
+import HeaderHide from "@/components/HeaderHide";
 import HtmlLang from "@/components/HtmlLang";
 import Footer from "@/components/Footer";
 import KeepPlace from "@/components/KeepPlace";
@@ -44,6 +45,7 @@ export default function SitePage({
       <Header lang={lang} active={active} />
       <main lang={lang} className="pt-14 xl:pt-20">{children}</main>
       {hasFooter && <Footer lang={lang} />}
+      <HeaderHide />
       <HtmlLang lang={lang} />
       <SmoothScroll />
       <KeepPlace />
