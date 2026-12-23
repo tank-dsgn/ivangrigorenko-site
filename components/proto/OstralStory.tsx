@@ -33,7 +33,10 @@ const VIDEO = "/video/ostral-hero.mp4";
 const POSTER = "/video/ostral-hero-poster.webp";
 const FLASH = "rgb(255, 237, 209)";   // средний цвет последнего кадра ролика (пик вспышки)
 
-const MELT = 4.4;   // с этой секунды ролик на тач-экранах тает; бежевый пик вспышки начинается с 5.0
+// Конец ролика на тач-экранах (Иван, 23.12: ни бежевого кадра, ни двух картинок сразу): закат гаснет
+// в темноту, и только из полной темноты выходит первый кадр. Засветка в ролике с 4.85, бежевый пик с 5.0
+const DUSK = 4.4, DARK = 4.75, DAWN = 0.6;   // начало и конец затемнения по времени ролика; выход из темноты, с
+const NIGHT = "rgb(10, 8, 6)";
 
 const POS_M = "50% 45%", POS_T = "50% 40%";   // какая часть кадра видна: телефон; планшет и десктоп
 
@@ -168,7 +171,7 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       // Save-Data на телефоне/планшете: только первый кадр, без ролика
       // Листают пальцем (Иван, 23.12, iPhone 13): ролик играет один раз за заход на страницу, без повтора
       // по тапу и после поворота. На iPhone перемотка на начало после конца запускала его снова, по кругу,
-      // поэтому здесь ничего не перематываем: до бежевого пика вспышки ролик тает, под ним стоит первый кадр
+      // поэтому здесь ничего не перематываем: ролик уходит в темноту, под ним стоит первый кадр
       const once = touch || matchMedia(COARSE).matches;
       const still = (touch && saveData) || (once && heroPlayed.current);
       if (!still) video.src = VIDEO;
@@ -177,7 +180,7 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, pointerEvents: "none" });
       bg.after(video);
       const flash = document.createElement("div");
-      Object.assign(flash.style, { position: "absolute", inset: "0", background: FLASH, opacity: "0", pointerEvents: "none" });
+      Object.assign(flash.style, { position: "absolute", inset: "0", background: once ? NIGHT : FLASH, opacity: "0", pointerEvents: "none" });
       video.after(flash);
 
       // подпись гаснет, когда она опускает взгляд, и возвращается из вспышки
@@ -196,20 +199,26 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
         if (playing || still) return;
         const id = ++run;
         playing = heroPlayed.current = true;
-        const finish = () => { run++; cancelAnimationFrame(loop); video.style.opacity = "0"; video.pause(); reset(); };
-        const frame = () => {
+        let darkAt = 0;   // когда стало совсем темно: ролик убран, дальше по часам
+        const hide = () => { video.style.opacity = "0"; video.pause(); };
+        const finish = () => { run++; cancelAnimationFrame(loop); hide(); reset(); };
+        const frame = (now: number) => {
           if (id !== run) return;
-          const t = video.currentTime, k = seg(t, MELT, MELT + 0.5);
-          if (k >= 1 || video.ended) return finish();
-          video.style.opacity = String(1 - k);
-          if (sub) {
-            sub.style.opacity = String(Math.max(1 - seg(t, 2.1, 2.6), k));
-            sub.style.translate = k > 0 ? `0 ${(1 - out(k)) * 14}px` : "";
+          if (!darkAt) {
+            const t = video.currentTime, k = seg(t, DUSK, DARK);
+            flash.style.opacity = String(k);
+            if (sub) sub.style.opacity = String(1 - seg(t, 2.1, 2.6));
+            if (k >= 1) { darkAt = now; hide(); }
+          } else {
+            const k = clamp((now - darkAt) / 1000 / DAWN);
+            if (k >= 1) return finish();
+            flash.style.opacity = String(1 - k);
+            if (sub) { sub.style.opacity = String(k); sub.style.translate = `0 ${(1 - out(k)) * 14}px`; }
           }
           loop = requestAnimationFrame(frame);
         };
         // конец ролика ловим и событием: кадры могут не идти, пока вкладка в фоне
-        video.addEventListener("ended", () => { if (id === run) finish(); }, { once: true });
+        video.addEventListener("ended", () => { if (id === run && !darkAt) finish(); }, { once: true });
         video.play().then(() => { if (id === run) loop = requestAnimationFrame(frame); }).catch(() => { if (id === run) finish(); });
       };
       const play = () => {
