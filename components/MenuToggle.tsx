@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -32,6 +32,16 @@ export default function MenuToggle({
 }) {
   const router = useRouter();
   const [shown, setShown] = useState(open);
+
+  // the menu screen always opens from its top: a page left mid-scroll could leave it shifted down
+  // on a phone, with the header out of sight (Ivan, 2026-12-23)
+  useEffect(() => {
+    if (!open) return;
+    const top = () => window.scrollTo({ top: 0, behavior: "instant" });
+    top();
+    const raf = requestAnimationFrame(top);
+    return () => cancelAnimationFrame(raf);
+  }, [open]);
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

@@ -738,7 +738,11 @@ export default function MikulichStory() {
       }));
       finBox.appendChild(added(stage));
       outl.forEach((o) => { o.L = o.e.getTotalLength(); o.e.style.strokeDasharray = `${o.L} ${o.L}`; });
-      const fitStroke = () => { const k = finBox.offsetWidth / IW * 2.219; outl.forEach((o) => o.e.setAttribute("stroke-width", String(1.6 / k))); };
+      // телефон (Иван, 23.12): знак как можно крупнее — имя почти во всю ширину экрана, линии сетки уходят
+      // за края; метки 1x по бокам на экран уже не помещаются, их срезаем, верхние остаются
+      const slot = finBox.parentElement as HTMLElement;
+      if (mode === "m") setStyle(slot, { alignSelf: "center", flexShrink: "0", width: "max(100%, min(calc((100vw - 28px) / 0.872), 620px))", borderRadius: "0" });
+      const fitStroke = () => { lab.el.style.clipPath = finBox.offsetWidth > innerWidth ? "inset(0 6.2%)" : ""; const k = finBox.offsetWidth / IW * 2.219; outl.forEach((o) => o.e.setAttribute("stroke-width", String(1.6 / k))); };
       fitStroke();
       const draw = (p: number) => {
         // Сцена укладывается в первые 80 % комнаты, остальное — запас: готовый знак стоит (Иван, 15.12).

@@ -15,7 +15,9 @@ const sm = (a: number, b: number, x: number) => { const t = cl((x - a) / (b - a)
 export const END = 1.4;
 
 /** cv covers the box w×h (css px); the picture is drawn at `pic` (its box inside, css px) */
-export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement) {
+/** lite (phone, tablet): a coarser mesh, and the dark set is made in advance at the size it is drawn,
+ *  not in the first frame of the move — on an iPhone the scene stuttered (Ivan, 23.12) */
+export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement, lite = false) {
   const c = cv.getContext("2d")!;
   const off = document.createElement("canvas");
   const o = off.getContext("2d")!;
@@ -24,6 +26,7 @@ export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement) {
   function size(cw: number, ch: number, p: typeof pic, b?: typeof pic) {
     k = Math.min(devicePixelRatio || 1, 2); w = cw; h = ch; pic = p; box = b ?? p;
     cv.width = off.width = Math.round(cw * k); cv.height = off.height = Math.round(ch * k);
+    if (lite) warm();
   }
   /** dark: the same unfolding, in the dark theme — the set comes out of the dome in light lines on
    *  violet, the violet ground spreads with the same front out to `reach` px (CSS) from the centre */
@@ -34,7 +37,7 @@ export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement) {
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
     if (!im.complete || !im.naturalWidth || !cv.width || !cv.height) return;   // скрытая секция (смена брейкпоинта) — нечего рисовать
     if (dk && !dark) dark = makeDark();
-    const src: CanvasImageSource = dk ? dark! : im;
+    const src = dk ? dark! : im;
     const t = Math.max(0, T), S = pic.w / 1108;          // the trailer drew the set 1108 px wide
     const W = pic.w, H = pic.h, cx = pic.x + W / 2, cy = pic.y + H / 2;
     const kr = eOut(cl((t - 0.05) / 0.95)), rv = kr * (opt?.reach ?? 1050 * S), FEA = 140 * S, zoom = lerp(1.12, 1, kr);
@@ -47,12 +50,12 @@ export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement) {
     o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, off.width, off.height); o.setTransform(k, 0, 0, k, 0, 0);
     o.globalCompositeOperation = "source-over"; o.imageSmoothingQuality = "high";
     o.save(); o.beginPath(); o.rect(box.x, box.y, box.w, box.h); o.clip();   // сам набор — в своей рамке, свечение — по всей секции
-    const iw = im.naturalWidth, ih = im.naturalHeight;
+    const iw = dk ? dark!.width : im.naturalWidth, ih = dk ? dark!.height : im.naturalHeight;
     // from a bulge to flat: at first the picture is stretched over a dome, then it straightens out
     const bl = 0.85 * (1 - ease(cl((t - 0.05) / 1.15)));
     if (bl < 0.004) o.drawImage(src, cx - (W / 2) * zoom, cy - (H / 2) * zoom, W * zoom, H * zoom);
     else {
-      const N = 72, M = 48, LAM = Math.PI * 0.5, PHI = (LAM * 1212) / 1788, Rs = ((W * 0.5) / Math.sin(LAM)) * zoom, Pp: number[][][] = [];
+      const N = lite ? 36 : 72, M = lite ? 24 : 48, LAM = Math.PI * 0.5, PHI = (LAM * 1212) / 1788, Rs = ((W * 0.5) / Math.sin(LAM)) * zoom, Pp: number[][][] = [];
       for (let j = 0; j <= M; j++) {
         const v = (j / M) * 2 - 1, row: number[][] = [];
         for (let i = 0; i <= N; i++) {
@@ -104,10 +107,19 @@ export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement) {
     }
   }
   // the dark theme of the set, as in the trailer's last scene: light lines on the violet of the poster
-  let dark: HTMLCanvasElement | null = null;
+  let dark: HTMLCanvasElement | ImageBitmap | null = null, warmW = 0;
+  function warm() {
+    const need = Math.round(pic.w * k);
+    if (!im.naturalWidth || need < 2 || need === warmW) return;
+    warmW = need;
+    const cnv = makeDark(); dark = cnv;
+    // a bitmap is drawn by the GPU; the canvas above is read back by the CPU and slow to draw from
+    if (typeof createImageBitmap === "function") createImageBitmap(cnv).then((b) => { if (dark === cnv) dark = b; }).catch(() => {});
+  }
   function makeDark() {
-    const cnv = document.createElement("canvas"); cnv.width = im.naturalWidth; cnv.height = im.naturalHeight;
-    const x = cnv.getContext("2d", { willReadFrequently: true })!; x.drawImage(im, 0, 0);
+    const q0 = lite ? Math.min(1, (pic.w * k * 1.12) / im.naturalWidth) : 1;
+    const cnv = document.createElement("canvas"); cnv.width = Math.round(im.naturalWidth * q0); cnv.height = Math.round(im.naturalHeight * q0);
+    const x = cnv.getContext("2d", { willReadFrequently: true })!; x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, cnv.width, cnv.height);
     const d = x.getImageData(0, 0, cnv.width, cnv.height), q = d.data;
     for (let i = 0; i < q.length; i += 4) {
       const r = q[i], g = q[i + 1], b = q[i + 2], a = 1 - Math.min(r, g, b) / 255;

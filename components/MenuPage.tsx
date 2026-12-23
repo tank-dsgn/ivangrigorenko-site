@@ -37,9 +37,10 @@ export default function MenuPage({
   ];
 
   return (
-    <div lang={lang} className="min-h-screen bg-[#fafaf9]">
+    <div lang={lang} className="min-h-svh bg-[#fafaf9]">
       <HtmlLang lang={lang} />
-      <header className="shadow-header flex h-14 items-center justify-between px-5 md:px-10">
+      {/* svh and sticky: the header is in sight however the page was opened (Ivan's iPhone, 2026-12-23) */}
+      <header className="shadow-header sticky top-0 z-10 flex h-14 items-center justify-between bg-[#fafaf9] px-5 md:px-10">
         <Link href={homeHref(lang)} aria-label={s.toHome} className="max-xl:relative max-xl:after:absolute max-xl:after:-inset-3 max-xl:after:content-['']">
           <Logo className="w-8" />
         </Link>
