@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -32,6 +32,22 @@ export default function MenuToggle({
 }) {
   const router = useRouter();
   const [shown, setShown] = useState(open);
+
+  // the menu screen always opens from its top: a page left mid-scroll could leave it shifted down
+  // on a phone, with the header out of sight (Ivan, 2026-12-23)
+  useEffect(() => {
+    if (!open) return;
+    const top = () => window.scrollTo({ top: 0, behavior: "instant" });
+    top();
+    const raf = requestAnimationFrame(top);
+    // the rubber band: a one-finger drag moves nothing, unless the menu is taller than the window
+    const onMove = (e: TouchEvent) => {
+      const m = document.querySelector<HTMLElement>("[data-menu-screen]");
+      if (e.touches.length === 1 && e.cancelable && m && m.scrollHeight <= m.clientHeight + 1) e.preventDefault();
+    };
+    document.addEventListener("touchmove", onMove, { passive: false });
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("touchmove", onMove); };
+  }, [open]);
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

@@ -174,12 +174,12 @@ export default function PotScenarios() {
       STEP = touch ? SNAP_STEP : Math.round(vh() * 0.7);   // on touch the page itself stands still, no room needed
       END = touch ? 0 : Math.round(vh() * 0.3);
       if (phoneLayout) {
-        // the card fills the window under the header; the phone is as wide as the steps above it.
-        // On a short window it keeps that width and its bottom goes under the card's edge
+        // the card fills the window under the header; the phone always fits into it whole, down to
+        // its bottom edge (Ivan on his iPhone, 23.12), and is never wider than the steps above it
         const boxH = H - 12;
         const top = M.top + M.dot + M.gap1 + M.name + M.gap2;
         const wide = Math.min((width - M.pad * 2) / PW, 1), fit = (boxH - top - M.bottom) / PH;
-        const s = fit >= wide * 0.94 ? Math.min(wide, fit) : wide;
+        const s = Math.min(wide, fit);
         box.style.height = `${boxH}px`;
         row.style.transform = `scale(${s})`;
         row.style.top = `${top + Math.max(0, (boxH - top - M.bottom - PH * s) / 2)}px`;

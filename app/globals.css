@@ -333,3 +333,6 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
 @media (max-width: 1279.98px) {
   main :is(p, h1):is([style*="text-align:center"], [style*="text-align: center"]) { text-wrap: pretty; }
 }
+
+/* The menu screen on phones and tablets: nothing to scroll, the page under it stands still (Ivan, 23.12.2026) */
+html:has([data-menu-screen]) { overflow: hidden; overscroll-behavior: none; }
