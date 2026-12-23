@@ -50,8 +50,58 @@ export function savePlace(to: string) {
   } catch {}
 }
 
+/** The saved place, wherever it was meant for, now belongs to the page `to`: the same page, either language */
+export function placeFor(to: string) {
+  try {
+    const place = JSON.parse(sessionStorage.getItem(KEY) || "null") as Place | null;
+    if (place) sessionStorage.setItem(KEY, JSON.stringify({ ...place, to }));
+  } catch {}
+}
+
+/**
+ * Back from the menu to the page (the cross or the browser's Back): the browser puts the page on its spot at once,
+ * but the scenes make the page longer a moment later, and a spot far down is lost (EazyChange, Mikulich).
+ * The burger remembers the exact spot; here the page is held on it until it has its full length again.
+ */
+type Spot = { path: string; y: number; h: number };
+let spot: Spot | null = null;
+let poppedAt = -1e9;
+if (typeof window !== "undefined") window.addEventListener("popstate", () => { poppedAt = performance.now(); }, true);
+export function saveSpot() {
+  spot = { path: location.pathname, y: window.scrollY, h: document.documentElement.scrollHeight };
+}
+
 export default function KeepPlace() {
   const pathname = usePathname();
+
+  useEffect(() => {
+    const s = spot;
+    if (!s || s.path !== pathname) return;
+    spot = null;
+    if (performance.now() - poppedAt > 2000) return; // opened anew by a link: from the top
+    const html = document.documentElement, t0 = performance.now();
+    let raf = 0, calm = 0;
+    const events = ["touchstart", "wheel", "keydown", "pointerdown"] as const;
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      html.style.overflowAnchor = "";
+      events.forEach((n) => removeEventListener(n, stop));
+    };
+    const hold = () => {
+      html.style.overflowAnchor = "none";
+      const full = Math.abs(html.scrollHeight - s.h) < 2;
+      if (Math.abs(window.scrollY - s.y) > 1 && html.scrollHeight - innerHeight >= s.y - 1) {
+        jumpTo(s.y);
+        if (Math.abs(window.scrollY - s.y) > 1) window.scrollTo({ top: s.y, behavior: "instant" }); // Lenis may not know the new length yet
+        calm = 0;
+      } else if (full) calm++;
+      if (calm > 12 || performance.now() - t0 > 2500) return stop();
+      raf = requestAnimationFrame(hold);
+    };
+    events.forEach((n) => addEventListener(n, stop, { passive: true }));
+    hold();
+    return stop;
+  }, [pathname]);
 
   useEffect(() => {
     let saved: Place | null = null;
@@ -76,14 +126,20 @@ export default function KeepPlace() {
       jumpTo(y);
       if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: "instant" }); // Lenis may not know the new length yet
     };
-    const frame = requestAnimationFrame(put);
-    // a scene that makes the page longer is built a moment later: put the page there once more,
+    // scenes make the page longer a moment later: put it there again each time its length changes,
     // unless the reader has already touched it
-    const stop = () => removeEventListener("sections-moved", put);
-    addEventListener("sections-moved", put, { once: true });
-    addEventListener("touchstart", stop, { once: true, passive: true });
-    const timer = window.setTimeout(stop, 3000);
-    return () => { cancelAnimationFrame(frame); clearTimeout(timer); stop(); removeEventListener("touchstart", stop); };
+    const html = document.documentElement, t0 = performance.now();
+    const events = ["touchstart", "wheel", "keydown", "pointerdown"] as const;
+    let raf = 0, h = -1;
+    const stop = () => { cancelAnimationFrame(raf); events.forEach((n) => removeEventListener(n, stop)); };
+    const follow = () => {
+      if (html.scrollHeight !== h) { h = html.scrollHeight; put(); }
+      if (performance.now() - t0 > 2500) return stop();
+      raf = requestAnimationFrame(follow);
+    };
+    raf = requestAnimationFrame(follow);
+    events.forEach((n) => addEventListener(n, stop, { passive: true }));
+    return stop;
   }, [pathname]);
 
   return null;

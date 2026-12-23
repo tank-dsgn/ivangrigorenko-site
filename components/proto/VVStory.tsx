@@ -548,7 +548,6 @@ export default function VVStory() {
       const size = () => { body.style.top = `${scrubEnd(sec)}px`; gap.style.height = `${extra()}px`; kick(); };
       size();
       if (short && leftY > y0) { jumpTo(leftY); window.scrollTo({ top: leftY, behavior: "instant" }); }   // Lenis ещё не знает новой длины
-      dispatchEvent(new Event("sections-moved"));   // KeepPlace: смена языка — поставить на место ещё раз
       const ro = new ResizeObserver(size); ro.observe(sec); addEventListener("resize", size);
       cleanups.push(() => { ro.disconnect(); removeEventListener("resize", size); });
       let last = 0;

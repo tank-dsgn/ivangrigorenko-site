@@ -2,6 +2,7 @@ import HtmlLang from "@/components/HtmlLang";
 import Image from "next/image";
 import Link from "next/link";
 import MenuToggle from "@/components/MenuToggle";
+import MenuLang from "@/components/MenuLang";
 import Logo from "@/components/Logo";
 import { aboutHref, asset, homeHref, t, type Lang } from "@/lib/site";
 
@@ -82,9 +83,7 @@ export default function MenuPage({
       <div className="mt-6 flex items-center pr-5 pl-4 text-[16px] leading-6 font-semibold md:pr-10 md:pl-9">
         {lang === "ru" ? (
           <>
-            <Link href={altMenu} className="text-muted hover:text-accent ease-figma px-1 py-2 transition-colors duration-200">
-              EN
-            </Link>
+            <MenuLang href={altMenu}>EN</MenuLang>
             <span className="text-muted px-1">/</span>
             <span className="text-accent px-1 py-2">RU</span>
           </>
@@ -92,9 +91,7 @@ export default function MenuPage({
           <>
             <span className="text-accent px-1 py-2">EN</span>
             <span className="text-muted px-1">/</span>
-            <Link href={altMenu} className="text-muted hover:text-accent ease-figma px-1 py-2 transition-colors duration-200">
-              RU
-            </Link>
+            <MenuLang href={altMenu}>RU</MenuLang>
           </>
         )}
       </div>
