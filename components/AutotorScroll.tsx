@@ -115,7 +115,12 @@ function scenes(): (() => void) | undefined {
         box.prepend(bgLayer);
       }
       const kids = [...box.children] as HTMLElement[];
-      const h0 = box.style.height;
+      const h0 = box.style.height, ar0 = box.style.aspectRatio, w0 = box.style.width;
+      // phone/tablet: the block's shape comes from its aspect-ratio. While its height is set by hand the
+      // ratio is off and the width is spelled out: Safari on iPhone otherwise takes the width from the
+      // height (256 px high → 431 wide, past the screen), so Play stood off centre, and every resize
+      // (the address bar) measured the wider block and grew the video again (Ivan's iPhone 13, 23.12)
+      const freeze = (on: boolean) => { if (!desk) { box.style.aspectRatio = on ? "auto" : ar0; box.style.width = on ? "100%" : w0; } };
       // the grey panel around it: on desktop fixed 880 px and clips, so it grows too;
       // on phone/tablet the panels take their height from the content
       const panel = desk ? box.parentElement?.parentElement ?? null : null;
@@ -161,11 +166,13 @@ function scenes(): (() => void) | undefined {
       box.style.transition = "height .6s cubic-bezier(.2,.7,.2,1)";
       if (panel) panel.style.transition = "height .6s cubic-bezier(.2,.7,.2,1)";
       const grow = () => { box.style.height = `${fullH()}px`; if (panel) panel.style.height = `${pH + fullH() - still}px`; };
-      let opened = false;
+      let opened = false, openW = 0;
       const open = () => {
         if (opened) return; opened = true;
         still = box.offsetHeight;
+        freeze(true);
         box.style.height = `${still}px`; if (panel) panel.style.height = `${pH}px`;
+        openW = innerWidth;
         requestAnimationFrame(grow);
         btn.style.top = `${fullH() / 2}px`;
         kids.forEach((k) => { k.style.transition = "opacity .35s ease"; k.style.opacity = "0"; });
@@ -190,7 +197,7 @@ function scenes(): (() => void) | undefined {
         box.style.height = `${still}px`; if (panel) panel.style.height = `${pH}px`;
         btn.style.top = `${still / 2}px`;
         // phone/tablet: once it has shrunk back, the block is fluid again
-        if (!desk) setTimeout(() => { if (!opened) { box.style.height = h0; btn.style.top = "50%"; } }, 650);
+        if (!desk) setTimeout(() => { if (!opened) { box.style.height = h0; freeze(false); btn.style.top = "50%"; } }, 650);
         kids.forEach((k) => (k.style.opacity = "1"));
         video.style.opacity = "0"; video.style.pointerEvents = "none";
         showBtn(true);
@@ -198,7 +205,9 @@ function scenes(): (() => void) | undefined {
       video.addEventListener("pause", () => { if (!video.ended) showBtn(true); });
       video.addEventListener("ended", () => { back = window.setTimeout(close, 400); });
       video.addEventListener("play", () => clearTimeout(back));
-      const onResize = () => { if (opened) { grow(); btn.style.top = `${fullH() / 2}px`; } };
+      // on phone/tablet only a new width counts (rotation): the address bar hiding and showing
+      // changes the height alone, and the video must not change size for that
+      const onResize = () => { if (opened && (desk || innerWidth !== openW)) { openW = innerWidth; grow(); btn.style.top = `${fullH() / 2}px`; } };
       addEventListener("resize", onResize);
 
       // the clip loads only once the page comes near the block
@@ -212,7 +221,7 @@ function scenes(): (() => void) | undefined {
         nearBy.disconnect(); removeEventListener("resize", onResize); clearTimeout(back);
         video.pause(); video.remove(); btn.remove();
         if (bgLayer) { box.style.backgroundImage = bgLayer.style.backgroundImage; bgLayer.remove(); }
-        box.style.height = h0; box.style.transition = "";
+        box.style.height = h0; freeze(false); box.style.transition = "";
         if (panel) { panel.style.height = p0; panel.style.transition = ""; }
         kids.forEach((k) => { k.style.opacity = ""; k.style.transition = ""; });
       });
