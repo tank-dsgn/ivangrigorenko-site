@@ -124,7 +124,7 @@ function scenes(): (() => void) | undefined {
       // the video as wide as the grid (1168 → 853 high), but never taller than the window
       // below the header, so all of it is in sight (Ivan, 12.12)
       const GAP = desk ? 24 : 12;
-      const head = () => document.querySelector("header")?.getBoundingClientRect().bottom ?? HEAD;
+      const head = () => document.querySelector<HTMLElement>("header")?.offsetHeight ?? HEAD;
       const fullH = () => Math.round(Math.min(box.offsetWidth / VIDEO_ASPECT, vh() - Math.max(0, head()) - 2 * GAP));
 
       const video = document.createElement("video");

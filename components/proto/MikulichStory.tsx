@@ -414,7 +414,12 @@ export default function MikulichStory() {
       cleanups.push(() => { wrap.before(...body.childNodes); wrap.remove(); });
       const extra = () => Math.round(svh() * screens);
       const top = () => (atEnd ? Math.min(HEAD, svh() - sec.offsetHeight) : HEAD);
-      const size = () => { body.style.top = `${top()}px`; gap.style.height = `${extra()}px`; };
+      // 23.12: на телефоне шапка уезжает вверх, и над стоящей секцией видна полоска 56 px — там
+      // продолжается фон самой секции (тёмная «Финальная концепция»), а не белая пустота
+      const inked = [sec, ...sec.querySelectorAll<HTMLElement>("div")].find((e) => e.offsetWidth >= innerWidth - 2 && !/^rgba\(.*, 0\)$/.test(getComputedStyle(e).backgroundColor));
+      const ink = inked && inked.getBoundingClientRect().top - sec.getBoundingClientRect().top < 2 ? getComputedStyle(inked).backgroundColor : "";
+      if (ink) Object.assign(wrap.style, { backgroundImage: `linear-gradient(${ink}, ${ink})`, backgroundRepeat: "no-repeat" });
+      const size = () => { body.style.top = `${top()}px`; gap.style.height = `${extra()}px`; if (ink) wrap.style.backgroundSize = `100% ${extra() + HEAD}px`; };
       body.style.position = "sticky";
       size();
       const ro = new ResizeObserver(size); ro.observe(sec); ro.observe(probe);
