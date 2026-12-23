@@ -179,7 +179,7 @@ export default function VVStory() {
     if (subtitle) setStyle(subtitle, late ? {} : { clipPath: "inset(0 0 100% 0)", translate: "0 24px" });
     if (heroText) setStyle(heroText, {});
     let whale: ReturnType<typeof makeWhale> | null = null;
-    let heroStill = false;   // вступление прервано прокруткой: кит и надпись стоят
+    let heroStill = false, stillAt = 0;   // вступление прервано прокруткой: кит и надпись стоят; stillAt — на каком кадре кит
     if (whaleSpan) {
       const wcv = document.createElement("canvas");
       // холст проявляется поверх неподвижной картинки кита, потом картинку прячем
@@ -190,7 +190,7 @@ export default function VVStory() {
       const fit = () => {
         const r = heroRoot.getBoundingClientRect(), b = whaleSpan.getBoundingClientRect();
         whale!.size(r.width, r.height, { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height });
-        if (heroStill) whale!.paint(0);   // смена размера стирает холст, а кадры уже не идут
+        if (heroStill) whale!.paint(stillAt);   // смена размера стирает холст, а кадры уже не идут
       };
       fit();
       const ro = new ResizeObserver(fit); ro.observe(heroRoot); cleanups.push(() => ro.disconnect());
@@ -206,11 +206,16 @@ export default function VVStory() {
     // Иван, 23.12: начали скроллить вниз — вступление сразу прерывается: кит как до касания,
     // надпись и подпись на месте (дальше они гаснут вместе с уходящим героем, как и раньше)
     let unwatch = () => {};
+    let lastTw = 0;   // последний нарисованный кадр кита
     const watchHero = () => {
       unwatch();
       unwatch = onScrollAway(() => {
         heroStill = true;
-        whale?.paint(0);
+        // надпись уже горит, кит только дотягивается до покоя — замирает где есть: возврат к первому
+        // кадру был бы рывком
+        const t = (performance.now() - t0) / 1000;
+        stillAt = t < 3.5 ? 0 : lastTw;
+        whale?.paint(stillAt);
         letters.forEach((l) => { l.style.opacity = "1"; l.style.textShadow = ""; });
         if (titleBox) { titleBox.style.translate = ""; titleBox.style.filter = ""; }
         if (subtitle) { subtitle.style.clipPath = ""; subtitle.style.translate = ""; }
@@ -235,8 +240,8 @@ export default function VVStory() {
       // Иван, 12.12 (видео 14.52): кит играет только вступление и замирает — без постоянного «дыхания»
       // и волн света. Время после вступления плавно тормозит до остановки, без рывка
       const tw = t < 2.2 ? t : 2.2 + 1.2 * (1 - Math.exp(-(t - 2.2) / 1.2));
-      if (t >= 3.5) unwatch();   // вступление доиграло: прокрутка его уже не трогает
-      if (!heroStill && whale && visible && t < 9) whale.paint(tw);
+      if (t >= 9) unwatch();   // кит встал сам: прокрутка его уже не трогает
+      if (!heroStill && whale && visible && t < 9) { lastTw = tw; whale.paint(tw); }
       // надпись: неоновая вывеска, буквы зажигаются сами, с неровными вспышками и ореолом
       const x = t + 0.25, glowEnd = 1 - sm(1.12, 1.45, x);
       if (!heroStill && x < 2) letters.forEach((s, i) => {
