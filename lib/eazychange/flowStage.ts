@@ -2,12 +2,12 @@
  * EazyChange, «Основной поток»: таймлайн на скролле (desktop ≥1280).
  * Иван, 11.12: вариант 2 из Figma (Animations, 54:6553) — карточки слева, линия посередине,
  * справа один iPhone. Блок встаёт под шапку, прокрутка ведёт по шагам: линия заполняется,
- * активный шаг подсвечивается, в телефоне экран сменяется следующим (push справа, как в iOS).
+ * активный шаг подсвечивается, экраны в телефоне сменяет lib/eazychange/phoneScreens.
  * Один скролл — один шаг, переход всегда доигрывает до конца (lib/eazychange/flowSteps).
  * Анимируются только transform, opacity и clip-path (заливка вертикали).
  */
 
-import { walletTap } from "@/lib/eazychange/tap";
+import { phoneScreens, SCREENS } from "@/lib/eazychange/phoneScreens";
 import { flowSteps, SNAP, SNAP_STEP, type FlowSteps } from "@/lib/eazychange/flowSteps";
 
 type Ctx = {
@@ -17,8 +17,6 @@ type Ctx = {
   cleanups: (() => void)[];
 };
 
-export const SCREENS = [1, 2, 3, 4, 5].map((i) => `/proto/eazychange/flow/step${i}.webp?v=3`);
-export const TOPS = ["#08082a", "#08082a", "#0e255d", "#0e255d", "#0e255d"];   // цвет верха экрана → статус-бар
 export const BLUE = "#0052fe";
 const GAP = 28;     // пилюля → пунктир и стрелка → телефон
 const SHIFT = 0;    // было 8: активная пилюля выезжала к линии, и у неактивных отступ до пунктира становился 36 вместо 28
@@ -36,11 +34,6 @@ const el = (tag: string, style: Partial<CSSStyleDeclaration> = {}, parent?: HTML
   parent?.appendChild(e);
   return e;
 };
-
-export const STATUS_ICONS = `<svg width="68" height="12" viewBox="0 0 68 12" fill="#fff" aria-hidden="true">
-<rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/>
-<path d="M30.5 2.2c2.3 0 4.4.9 6 2.4l1.1-1.1A10 10 0 0 0 30.5.6c-2.7 0-5.2 1.1-7.1 2.9l1.1 1.1a8.4 8.4 0 0 1 6-2.4Zm0 3.3c1.4 0 2.7.5 3.7 1.4l1.1-1.1a7 7 0 0 0-9.6 0l1.1 1.1c1-.9 2.3-1.4 3.7-1.4Zm0 3.3c.5 0 1 .2 1.4.5L30.5 11l-1.4-1.7c.4-.3.9-.5 1.4-.5Z"/>
-<rect x="43.5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="45.5" y="2.5" width="15" height="7" rx="1.6"/><rect x="65.5" y="4" width="1.6" height="4" rx=".8" fill-opacity=".45"/></svg>`;
 
 export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx): FlowSteps | undefined {
   const row = card.firstElementChild as HTMLElement | null;
@@ -80,16 +73,6 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const SW = 375, SH = 44 + 783, BZ = 11, PW = SW + BZ * 2, PH = SH + BZ * 2;
   const phone = el("div", { position: "absolute", width: `${PW}px`, height: `${PH}px`, transformOrigin: "100% 50%", borderRadius: "62px", background: "linear-gradient(145deg,#2b2f3a,#0b0c10 40%,#1b1d24)", boxShadow: "0 40px 80px -30px rgba(13,18,46,.45), 0 0 0 1.5px #3a3f4b inset" }, inner);
   const screen = el("div", { position: "absolute", left: `${BZ}px`, top: `${BZ}px`, width: `${SW}px`, height: `${SH}px`, borderRadius: "51px", overflow: "hidden", background: "#08082a", isolation: "isolate" }, phone);
-  const layers = SCREENS.slice(0, N).map((src, i) => {
-    const l = el("div", { position: "absolute", inset: "0", willChange: "transform", background: "#fff" }, screen);
-    const bar = el("div", { position: "relative", zIndex: "1", height: "44px", background: TOPS[i], display: "flex", alignItems: "center", justifyContent: "space-between", padding: "4px 28px 0 36px", boxSizing: "border-box", color: "#fff", fontFamily: "-apple-system, 'SF Pro Text', system-ui, sans-serif", fontSize: "15px", fontWeight: "600" }, l);
-    bar.innerHTML = `<span>9:41</span>${STATUS_ICONS}`;
-    // Иван, 12.12: экраны 1 и 2 подняты на 16 px — кнопка «Exchange now» уходила в скругление рамки
-    const img = el("img", { display: "block", width: `${SW}px`, height: "783px", marginTop: i < 2 ? "-16px" : "0" }, l) as HTMLImageElement;
-    img.src = src; img.alt = steps[i].act; img.decoding = "async";
-    const dim = el("div", { position: "absolute", inset: "0", background: "#000", opacity: "0", pointerEvents: "none" }, l);
-    return { l, dim };
-  });
   // Dynamic Island поверх экранов
   el("div", { position: "absolute", left: "50%", top: `${BZ + 11}px`, width: "120px", height: "34px", marginLeft: "-60px", borderRadius: "20px", background: "#000", zIndex: "2" }, phone);
   // боковые кнопки
@@ -186,9 +169,9 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
   const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
 
-  const tap = layers[1] && walletTap(layers[1].l, 1, SCREENS[0], SCREENS[1], ctx.cleanups);
+  const screens = phoneScreens(screen, steps.slice(0, N).map((s) => s.act), tr, ctx.cleanups);
   const draw = (u: number) => {
-    tap?.(u);
+    screens(u);
     let filled = 0;
     for (let i = 0; i < N - 1; i++) filled += tr(u, i);
     fill.style.clipPath = `inset(0 0 ${((1 - filled / (N - 1)) * 100).toFixed(2)}% 0)`;
@@ -196,14 +179,6 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       const enter = i === 0 ? 1 : tr(u, i - 1);
       const leave = i === N - 1 ? 0 : tr(u, i);
       const a = enter * (1 - leave);
-      const L = layers[i];
-      // экран не прячем visibility: перерисовка большой картинки в момент появления давала рывок.
-      // Ушедший за край экран просто обрезан рамкой телефона
-      // 1 → 2 — тот же экран, меняются только активные поля: без выезда, плавной сменой
-      if (i === 1) { L.l.style.transform = "none"; L.l.style.opacity = enter.toFixed(3); }
-      else if (i === 0) { L.l.style.transform = "none"; L.l.style.opacity = leave > 0.999 ? "0" : "1"; }  // под экраном 2 не выглядывает при переходе 2 → 3
-      else L.l.style.transform = `translate3d(${((1 - enter) * 100 - leave * 30).toFixed(3)}%,0,0)`;
-      L.dim.style.opacity = String((i === 0 ? 0 : leave * 0.3).toFixed(3));
       const x = rows[i];
       const glow = sub(a, 0, 0.7);
       x.on.style.opacity = glow.toFixed(3);
@@ -220,8 +195,6 @@ export function mountFlowStage(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const onResize = () => { layout(); player.refit(); };
   addEventListener("resize", onResize);
   ctx.cleanups.push(() => removeEventListener("resize", onResize));
-  // картинки декодируем заранее, чтобы первое появление экрана не дёргалось
-  screen.querySelectorAll("img").forEach((im) => (im as HTMLImageElement).decode?.().catch(() => {}));
 
   // чуть не доехали до сцены сверху — доводим до первого шага
   ctx.snaps.unshift((y, dir) => {
