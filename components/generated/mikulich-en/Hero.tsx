@@ -8,7 +8,7 @@ export default function Hero() {
       <link rel="preload" as="image" href="/proto/mikulich/hero-frame.webp" fetchPriority="high" />
       {/* Mobile */}
       <div className="figma-page md:hidden">
-      <div style={{ alignSelf: "stretch", height: "406px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
+      <div style={{ alignSelf: "stretch", height: "406px", flexShrink: 0, background: "#17252e", overflow: "hidden", position: "relative" }}>
         {/* Иван, 17.12: на телефоне и планшете фон — тот же первый кадр ролика, что на десктопе */}
         <div data-parallax="0.84" style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", overflow: "hidden", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }}>
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/proto/mikulich/hero-frame.webp)" }} />
@@ -29,7 +29,7 @@ export default function Hero() {
       </div>
       {/* Tablet */}
       <div className="figma-page hidden md:block xl:hidden">
-      <div style={{ alignSelf: "stretch", height: "clamp(453px, calc(453px + (100vw - 800px) * 0.36), 626px)", flexShrink: 0, overflow: "hidden", position: "relative" }}>
+      <div style={{ alignSelf: "stretch", height: "clamp(453px, calc(453px + (100vw - 800px) * 0.36), 626px)", flexShrink: 0, background: "#17252e", overflow: "hidden", position: "relative" }}>
         <div data-parallax="0.84" style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", overflow: "hidden", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }}>
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/proto/mikulich/hero-frame.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", background: "rgba(24, 41, 52, 0.8)" }} />
@@ -49,7 +49,7 @@ export default function Hero() {
       </div>
       {/* Desktop */}
       <div className="figma-page hidden xl:block">
-      <div style={{ alignSelf: "stretch", height: "824px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
+      <div style={{ alignSelf: "stretch", height: "824px", flexShrink: 0, background: "#17252e", overflow: "hidden", position: "relative" }}>
         <div data-parallax="0.84" style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", overflow: "hidden", transform: "translateY(var(--parallax, 0px))", willChange: "transform" }}>
           {/* Иван, 16.12: сразу первый кадр ролика, как его ставит сцена, — без рывка фона при загрузке */}
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", bottom: "0", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/proto/mikulich/hero-frame.webp)" }} />
