@@ -38,8 +38,11 @@ export default function MenuPage({
 
   return (
     <div lang={lang} className="min-h-svh bg-[#fafaf9]">
+      {/* the menu is pinned to the window and does not move at all, not even by the iPhone's rubber
+          band: the header always stands right under the browser's bar (Ivan, 2026-12-23). It scrolls
+          inside only if the window is lower than the menu itself */}
+      <div data-menu-screen="" className="fixed inset-0 z-10 touch-manipulation overflow-y-auto overscroll-none bg-[#fafaf9]">
       <HtmlLang lang={lang} />
-      {/* svh and sticky: the header is in sight however the page was opened (Ivan's iPhone, 2026-12-23) */}
       <header className="shadow-header sticky top-0 z-10 flex h-14 items-center justify-between bg-[#fafaf9] px-5 md:px-10">
         <Link href={homeHref(lang)} aria-label={s.toHome} className="max-xl:relative max-xl:after:absolute max-xl:after:-inset-3 max-xl:after:content-['']">
           <Logo className="w-8" />
@@ -94,6 +97,7 @@ export default function MenuPage({
             </Link>
           </>
         )}
+      </div>
       </div>
     </div>
   );

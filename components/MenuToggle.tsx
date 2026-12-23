@@ -40,7 +40,13 @@ export default function MenuToggle({
     const top = () => window.scrollTo({ top: 0, behavior: "instant" });
     top();
     const raf = requestAnimationFrame(top);
-    return () => cancelAnimationFrame(raf);
+    // the rubber band: a one-finger drag moves nothing, unless the menu is taller than the window
+    const onMove = (e: TouchEvent) => {
+      const m = document.querySelector<HTMLElement>("[data-menu-screen]");
+      if (e.touches.length === 1 && e.cancelable && m && m.scrollHeight <= m.clientHeight + 1) e.preventDefault();
+    };
+    document.addEventListener("touchmove", onMove, { passive: false });
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("touchmove", onMove); };
   }, [open]);
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
