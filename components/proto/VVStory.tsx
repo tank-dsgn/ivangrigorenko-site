@@ -75,6 +75,9 @@ const maskIn = (el: HTMLElement | null | undefined, k: number) => {
   el.style.translate = e >= 1 ? "" : `0 ${(28 * (1 - e)).toFixed(1)}px`;
 };
 
+/** where the reader left the page (phones, tablets): Back near the bottom needs it, see fingerScene */
+let leftY = 0;
+
 export default function VVStory() {
   // сценарий собран под разметку своего брейкпоинта; окно перешло через 800 или 1280 — собрать заново
   const [bp, setBp] = useState(-1);
@@ -91,6 +94,16 @@ export default function VVStory() {
     const cleanups: (() => void)[] = [];
     let dead = false;
     cleanups.push(() => { dead = true; });
+    // телефон, планшет, «Назад»: браузер уже поставил страницу на место. Пока сцены меняют её длину, он не должен
+    // сдвигать её следом; а если место было у самого низа и ещё не помещалось — fingerScene доводит до него сама
+    const html = document.documentElement, y0 = scrollY, short = y0 > 0 && y0 >= html.scrollHeight - innerHeight - 2;
+    if (TOUCH) {
+      html.style.overflowAnchor = "none";
+      let frames = 0, id = 0;
+      const settle = () => { if (++frames < 4) id = requestAnimationFrame(settle); else html.style.overflowAnchor = ""; };
+      id = requestAnimationFrame(settle);
+      cleanups.push(() => { cancelAnimationFrame(id); html.style.overflowAnchor = ""; });
+    }
     // скрипт пришёл позже 2.5 с, и надпись героя уже показалась сама (VVHeroPre): она остаётся на месте,
     // не гаснет и не загорается второй раз (22.12, так же в Pot и Autotor)
     const seen = [...document.querySelectorAll<HTMLElement>("main > .figma-page h1, main > .figma-page p")].find((e) => e.offsetParent);
@@ -493,6 +506,46 @@ export default function VVStory() {
         return false;
       });
     };
+    // ── Телефон, планшет: сцена за пальцем (Иван, 23.12, iPhone: пирамида играла по таймеру — на медленных
+    // коротких свайпах разлеталась со своей скоростью, на быстрых проскакивала, а текст оставался один) ──
+    // Секция встаёт на своём месте вместе со всем, что ниже (sticky, как в Mikulich), и ждёт `screens` экранов:
+    // сколько проехал палец — столько сыграла сцена, вверх так же назад. Прокрутка родная, её никто не держит,
+    // поэтому и лишнего свайпа в конце нет. На подъезде выходит начало: от seen (верх картинки показался снизу)
+    // до sc.lead (секция встала)
+    const fingerScene = (sc: Scene, screens: number, picTop: () => number, seen: number) => {
+      const sec = sc.sec, wrap = document.createElement("div"), body = document.createElement("div"), gap = document.createElement("div");
+      sc.lock = true;   // общий цикл сцен её не трогает
+      wrap.dataset.through = "1";                // KeepPlace смотрит на секции внутри, а не на обёртку
+      sec.before(wrap);
+      for (let n: Element | null = sec; n?.classList.contains("figma-page");) { const next: Element | null = n.nextElementSibling; body.appendChild(n); n = next; }
+      wrap.append(body, gap);
+      cleanups.push(() => { wrap.before(...body.childNodes); wrap.remove(); });
+      Object.assign(body.style, { position: "sticky", zIndex: sec.style.zIndex });
+      const extra = () => Math.round(vh() * screens);
+      const size = () => { body.style.top = `${scrubEnd(sec)}px`; gap.style.height = `${extra()}px`; kick(); };
+      size();
+      if (short && leftY > y0) { jumpTo(leftY); window.scrollTo({ top: leftY, behavior: "instant" }); }   // Lenis ещё не знает новой длины
+      dispatchEvent(new Event("sections-moved"));   // KeepPlace: смена языка — поставить на место ещё раз
+      const ro = new ResizeObserver(size); ro.observe(sec); addEventListener("resize", size);
+      cleanups.push(() => { ro.disconnect(); removeEventListener("resize", size); });
+      let last = 0;
+      onFrame.push((now) => {
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        if (wrap.isConnected) leftY = scrollY;
+        const wt = top(wrap), st = scrubEnd(sec), in0 = vh() - picTop();
+        const w = wt <= st ? sc.lead + (1 - sc.lead) * cl((st - wt) / extra())
+          : wt < in0 ? seen + (sc.lead - seen) * cl((in0 - wt) / Math.max(1, in0 - st))
+          : seen * cl((vh() - wt) / Math.max(1, vh() - in0));
+        sc.want = w;
+        const b = sec.getBoundingClientRect();
+        if (b.bottom < -50 || b.top > innerHeight + 50) { sc.cv = w; sc.dirty = true; return false; }   // за краем экрана не рисуем
+        // чуть сглажено: между двумя положениями пальца движение без ступенек
+        const cv = sc.dirty || Math.abs(w - sc.cv) < 0.0008 ? w : sc.cv + (w - sc.cv) * (1 - Math.exp(-dt / 0.06));
+        if (sc.dirty || cv !== sc.cv) { sc.dirty = false; sc.cv = cv; sc.redraw(); }
+        return sc.cv !== w;
+      });
+      kick();
+    };
     // чуть больше воздуха у трёх сцен: сверху, снизу и между текстом и картинкой (Иван, 22.12)
     const air = (sec: HTMLElement, textBlock: HTMLElement | null | undefined) => {
       const root = sec.firstElementChild as HTMLElement, col = textBlock?.parentElement, pad = PHONE ? "48px" : "64px";
@@ -612,13 +665,16 @@ export default function VVStory() {
         const room = addScene(arch, 2.4, (p) => {
           // Иван, 12.12 (видео 10.47): текст и пирамида — одна линия, пирамида идёт следом за текстом
           // ещё на подъезде, без пустой паузы между ними
-          maskIn(title, p / 0.1);
-          maskIn(desc, (p - 0.04) / 0.12);
+          // телефон, планшет: текст стоит с самого начала и уезжает вместе с секцией. Раньше маска и сдвиг
+          // шли за скроллом рывками, и на медленном свайпе подзаголовок дрожал (Иван, 23.12)
+          maskIn(title, TOUCH ? 1 : p / 0.1);
+          maskIn(desc, TOUCH ? 1 : (p - 0.04) / 0.12);
           const kb = cl((p - 0.08) / 0.3);
           glow.style.opacity = String(0.9 * Math.sin((Math.PI / 2) * kb));   // фон оживает и остаётся живым
           glow.style.transform = `translate(${(-30 + 60 * kb + 35 * p).toFixed(2)}%, ${(-15 + 10 * kb).toFixed(2)}%)`;
           if (!pyr) return;
-          const s = Math.pow(cl((p - 0.15) / 0.85), 1.4) * END;   // плиты и подписи растянуты на весь путь, камера доводится в конце
+          // за пальцем: плиты и подписи идут ровно по всему пути, камера доводится в самом конце
+          const s = TOUCH ? 1.75 * p + (END - 1.75) * Math.pow(p, 12) : Math.pow(cl((p - 0.15) / 0.85), 1.4) * END;   // плиты и подписи растянуты на весь путь, камера доводится в конце
           pyr.paint(s);
           parts.forEach((pt, i) => {
             const u = s - LAND[2 - i] - 0.02;
@@ -655,7 +711,7 @@ export default function VVStory() {
         // Секция стоит под шапкой (sticky), под ней страница честно едет ещё ~1,8 экрана; сколько из
         // них проехал — столько сыграла пирамида. Колесо никто не держит, назад отматывается само.
         // Внахлёст: следующая секция наезжает поверх собранной пирамиды, пока та ещё стоит
-        if (room) { if (TOUCH) lockScene(room, true); else pinScene(room, 3); }
+        if (room) { if (TOUCH) fingerScene(room, 1.3, () => textBlock.getBoundingClientRect().bottom - top(arch) + 12, 0.09); else pinScene(room, 3); }
         import("@/lib/vv/pyramid").then((m) => {
           if (dead) return;
           LAND = m.LAND; END = m.END;

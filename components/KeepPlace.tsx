@@ -29,7 +29,9 @@ type Place = { to: string; i: number; share: number; at: number };
 /** the page's sections, top to bottom: those of the body, then the footer */
 function sections(): HTMLElement[] {
   const main = document.querySelector("main");
-  const list = main ? ([...main.children] as HTMLElement[]) : [];
+  const inside = (el: HTMLElement): HTMLElement[] =>
+    el.dataset.through ? [...el.querySelectorAll<HTMLElement>(":scope > div > .figma-page")] : [el]; // sections a scene has put together (VV)
+  const list = main ? ([...main.children] as HTMLElement[]).flatMap(inside) : [];
   const footer = document.querySelector("footer");
   if (footer) list.push(footer);
   return list.filter((el) => el.getBoundingClientRect().height > 0);
@@ -62,13 +64,26 @@ export default function KeepPlace() {
     if (Date.now() - place.at > FRESH || place.share < 0) return;
 
     // after Next.js has put the page at the top
-    const frame = requestAnimationFrame(() => {
+    const put = () => {
       const el = sections()[place.i];
       if (!el) return;
       const box = el.getBoundingClientRect();
-      jumpTo(Math.round(box.top + window.scrollY + place.share * box.height));
-    });
-    return () => cancelAnimationFrame(frame);
+      // inside a scene that stands while the page goes on (VV), a section is counted from where it moves on again
+      const wrap = el.closest<HTMLElement>("[data-through]"), body = el.parentElement;
+      const held = wrap && body && (place.share > 0 || el !== body.firstElementChild)
+        ? wrap.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom : 0;
+      const y = Math.round(box.top + held + window.scrollY + place.share * box.height);
+      jumpTo(y);
+      if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: "instant" }); // Lenis may not know the new length yet
+    };
+    const frame = requestAnimationFrame(put);
+    // a scene that makes the page longer is built a moment later: put the page there once more,
+    // unless the reader has already touched it
+    const stop = () => removeEventListener("sections-moved", put);
+    addEventListener("sections-moved", put, { once: true });
+    addEventListener("touchstart", stop, { once: true, passive: true });
+    const timer = window.setTimeout(stop, 3000);
+    return () => { cancelAnimationFrame(frame); clearTimeout(timer); stop(); removeEventListener("touchstart", stop); };
   }, [pathname]);
 
   return null;
