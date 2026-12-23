@@ -477,6 +477,7 @@ export default function VVStory() {
         const carried = Math.abs(y - was) > vh() * 1.2 || Math.abs(scrollTarget() - y) > vh() * 0.8;
         const down = was < L && y >= L, up = was > L && y <= L;
         if ((down || up) && !carried) {
+          if (down && !auto) sc.go(sc.lead);   // влетели с разгона — начало сцены доигрывает само
           locked = true; sc.rate = 1; t0 = null; lastEvt = performance.now();
           holdPage(true); put();
           addEventListener("touchmove", onMove, { passive: false });
@@ -696,11 +697,12 @@ export default function VVStory() {
       }
     }
 
-    // Телефон (Иван, 23.12: «ни хера не видно»): выносок слева нет, форма крупная и стоит у левого края,
-    // секция почти во весь экран. Плашки справа своего размера, не уменьшаются вместе с формой, и
-    // заходят на её край. Возвращает подгонку: её зовут ещё раз, когда у секции поменялись отступы
+    // Телефон (Иван, 23.12): выносок слева нет, форма у левого поля страницы, токены справа рядом с ней.
+    // Длинные имена — в две строки по точке, поэтому плашки узкие и не лезут на форму; от элемента к плашке
+    // идёт пунктир. Вся группа стоит между боковыми полями (20). Возвращает подгонку под размер экрана
+    const NAME2: Record<string, string> = { "color.text.secondary": "color.text.\nsecondary", "border.input.default": "border.input.\ndefault", "color.button.bg.primary": "color.button.\nbg.primary", "corner.button.md": "corner.\nbutton.md" };
     const phoneUsage = (sec: HTMLElement, slot: HTMLElement, box: HTMLElement, card: HTMLElement) => {
-      const W = 382, H = 527, EDGE = 10;   // W — форма без пустых полей по бокам (в макете 450); EDGE — от формы и плашек до края экрана
+      const W = 366, H = 527, GAP = innerWidth < 375 ? 12 : 14;   // W — форма без пустых полей по бокам (в макете 450); GAP — между формой и плашками
       setStyle(slot, { aspectRatio: "auto", width: "100%", position: "relative", overflow: "visible" });
       [...slot.children].forEach((c) => setStyle(c as HTMLElement, { display: "none" }));
       const calls = ([...box.children] as HTMLElement[]).filter((c) => c !== card);
@@ -714,35 +716,35 @@ export default function VVStory() {
       // подписи и кнопки формы — того же размера, что текст в полях, иначе на телефоне мелкие
       card.querySelectorAll<HTMLElement>("p").forEach((e) => { if (e.style.fontSize === "11.76px") e.style.fontSize = "13.44px"; });
       slot.appendChild(added(box));
-      const at = right.map((c) => ({ c, y: c.offsetTop + c.offsetHeight / 2 }));   // места из макета 990 × 527
+      const text = [...card.querySelectorAll<HTMLElement>("p")].find((e) => e.textContent?.startsWith("Login to access"));
+      const at = right.map((c) => {   // места из макета 990 × 527
+        const name = c.textContent || "", y = c.offsetTop + c.offsetHeight / 2;
+        const line = c.firstElementChild as HTMLElement, chip = c.lastElementChild as HTMLElement, label = chip.firstElementChild as HTMLElement;
+        label.textContent = NAME2[name] ?? name;
+        Object.assign(chip.style, { padding: innerWidth < 340 ? "1px 7px" : "4px 8px", borderRadius: "6px", flexShrink: "0" });
+        Object.assign(label.style, { fontSize: innerWidth < 375 ? "10px" : "11px", lineHeight: "14px", letterSpacing: "0", whiteSpace: "pre" });
+        line.replaceChildren();
+        Object.assign(line.style, { height: "1px", background: "repeating-linear-gradient(90deg, #94a3b8 0 3px, transparent 3px 6px)" });
+        return { c, chip, y, from: name.startsWith("elevation") ? "card" : name === "color.text.secondary" ? "text" : "field" };
+      });
       Object.assign(box.style, { inset: "0", width: "auto", height: "auto" });
-      const line = [...card.querySelectorAll<HTMLElement>("p")].find((e) => e.textContent?.startsWith("Login to access"));
-      const note = right.find((c) => c.textContent?.includes("color.text.secondary"));
-      // где в форме кончается эта строка, в её собственных px (шрифт у разных телефонов свой)
-      const lineEnd = () => {
-        const rg = document.createRange(); rg.selectNodeContents(line!);
+      // где в форме кончается подзаголовок, в её собственных px (шрифт у разных телефонов свой)
+      const textEnd = () => {
+        if (!text) return W;
+        const rg = document.createRange(); rg.selectNodeContents(text);
         const cr = card.getBoundingClientRect();
         return ((rg.getBoundingClientRect().right - cr.left) / cr.width) * W;
       };
       return () => {
-        const small = innerWidth < 375, out = EDGE - slot.getBoundingClientRect().left;
-        Object.assign(box.style, { left: `${out}px`, right: `${out}px` });
-        at.forEach(({ c }) => {
-          Object.assign(c.style, { left: "auto", right: "0", bottom: "auto", width: "auto", gap: "0", transform: "translateY(-50%)" });
-          (c.firstElementChild as HTMLElement).style.display = "none";   // плашка лежит на самом элементе, пунктиру тянуться некуда
-          const chip = c.lastElementChild as HTMLElement, name = chip.firstElementChild as HTMLElement;
-          Object.assign(chip.style, { padding: "4px 8px", borderRadius: "6px", flexShrink: "0" });
-          Object.assign(name.style, { fontSize: small ? "10px" : "11px", lineHeight: "16px", letterSpacing: "0" });
+        const chips = Math.max(...at.map(({ chip }) => chip.offsetWidth)), left = box.clientWidth - chips;
+        const rest = sec.offsetHeight - slot.offsetHeight, byW = (left - GAP) / W;
+        const k = Math.min(byW, Math.max(0.58, (vh() - HEAD - rest) / H)), end = textEnd();
+        card.style.transform = `scale(${k})`;
+        slot.style.height = `${Math.round(H * k)}px`;
+        at.forEach(({ c, chip, y, from }) => {
+          const x = from === "card" ? W * k : from === "text" ? end * k + 4 : (W / 2 + 167.3) * k;
+          Object.assign(c.style, { left: `${x.toFixed(1)}px`, right: "auto", width: `${(left - x + chip.offsetWidth).toFixed(1)}px`, top: `${(y * k).toFixed(1)}px`, bottom: "auto", gap: "0", transform: "translateY(-50%)" });
         });
-        // по высоте секция с заголовком помещается под шапкой, по ширине плашка color.text.secondary
-        // не закрывает конец строки, на которую указывает
-        const rest = sec.offsetHeight - slot.offsetHeight;
-        const byLine = line && note ? (box.clientWidth - note.offsetWidth - 6) / lineEnd() : 1;
-        const k = Math.min((box.clientWidth * 0.86) / W, byLine, (vh() - HEAD - rest) / H);
-        const kk = Math.max(k, Math.min(0.66, Math.max(byLine, 0.58)));
-        card.style.transform = `scale(${kk})`;
-        slot.style.height = `${Math.round(H * kk)}px`;
-        at.forEach(({ c, y }) => { c.style.top = `${y * kk}px`; });
       };
     };
 
@@ -799,7 +801,11 @@ export default function VVStory() {
         // Иван, 12.12: та же логика, что у Архитектуры — на подъезде по скроллу выходят текст и
         // всплывает карточка; первый скролл докатывает секцию, сцена играет целиком, колесо ждёт;
         // вверх — назад целиком и секция уезжает
-        const uroom = addScene(usage, 2.0, (p) => {
+        // телефон (Иван, 23.12): форма готова, когда секция встала (p = PL); следующий свайп играет токены по
+        // очереди: пунктир от элемента, потом плашка, потом следующий
+        const PL = 0.3;
+        const uroom = addScene(usage, phoneFit ? 3.4 : 2.0, (p0) => {
+          const p = phoneFit ? (Math.min(p0, PL) / PL) * 0.46 : p0;
           maskIn(title, p / 0.2);
           maskIn(desc, (p - 0.06) / 0.2);
           const up = eOut(cl((p - 0.1) / 0.25)), ca = cl((p - 0.1) / 0.15);
@@ -809,7 +815,8 @@ export default function VVStory() {
           inner.forEach((e, j) => { const k = cl((p - 0.22 - j * 0.03) / 0.12); e.style.opacity = String(k); e.style.translate = k >= 1 ? "" : `0 ${(14 * (1 - eOut(k))).toFixed(1)}px`; });
           const n = parts.length;
           parts.forEach((pt, i) => {
-            const t1 = 0.42 + (i * 0.4) / n, kl = eOut(cl((p - t1) / 0.14)), kp = cl((p - t1 - 0.08) / 0.09), e = eOut(kp);
+            const t1 = 0.42 + (i * 0.4) / n, u = ((p0 - PL) / (1 - PL)) * n - i;   // u — ход одного токена на телефоне, 0…1
+            const kl = eOut(cl(phoneFit ? u / 0.5 : (p - t1) / 0.14)), kp = cl(phoneFit ? (u - 0.45) / 0.5 : (p - t1 - 0.08) / 0.09), e = eOut(kp);
             const hide = (100 * (1 - kl)).toFixed(1);
             pt.line.style.clipPath = kl >= 1 ? "" : pt.lineFirst ? `inset(-4px ${hide}% -4px 0)` : `inset(-4px 0 -4px ${hide}%)`;
             pt.chip.style.opacity = String(cl(kp * 1.6));
@@ -817,7 +824,7 @@ export default function VVStory() {
             pt.chip.style.translate = kp >= 1 ? "" : `${((1 - e) * 14 * (pt.lineFirst ? -1 : 1)).toFixed(1)}px 0`;
           });
         }, 0);
-        if (uroom) { uroom.lead = 0.35; if (TOUCH) lockScene(uroom, true); else pinScene(uroom, 3); }
+        if (uroom) { uroom.lead = phoneFit ? PL : 0.35; if (TOUCH) lockScene(uroom, !phoneFit); else pinScene(uroom, 3); }
       }
     }
 
