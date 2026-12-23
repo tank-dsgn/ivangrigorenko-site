@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { hideText, playText, showText } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 
 /**
@@ -49,9 +50,6 @@ const RAMP = 500;                     // ms to get up to speed: starts at once, 
 // as soft and wide as in the original picture (Ivan, 15.12); k — the hero's size against desktop
 const shadow = (k: number) => `drop-shadow(0 ${18 * k}px ${26 * k}px rgba(0,0,0,.5)) drop-shadow(0 0 ${34 * k}px rgba(0,0,0,.55))`;
 const DESK_S = 2186 / IMG_W;          // the scale of the picture in the desktop hero
-const TITLE_OUT = { clipPath: "inset(0 0 100% 0)", translate: "0 60%" };
-const TITLE_IN = { clipPath: "inset(0 0 -20% 0)", translate: "0 0" };
-const TITLE_MS = 900;
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const shown = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].find((e) => e.getClientRects().length > 0) ?? null;
@@ -63,25 +61,25 @@ export default function PotHero() {
     const flat = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
     if (flat) {
-      titles.forEach((t) => Object.assign(t.style, { animation: "none", clipPath: "none" }));
+      titles.forEach(showText);
       document.querySelectorAll<HTMLElement>("[data-pot-hero]").forEach((h) => h.style.setProperty("background-image", "url(/a/4ca6e7e6e19b69b8a354d5cc6ccd927909b14dd3.webp)", "important"));
       return;
     }
-    // the title waits under its mask until the flight has landed, then rises out of it
-    // (the same move as the headings of EazyChange); once per page
+    // the title waits unseen until the flight has landed, then dissolves in, as in Ostral, not out of
+    // a mask (Ivan, 23.12; lib/heroText); once per page
     let titleAnim: Animation | null = null;
     // the script came later than 4 s and the title has already shown up by itself: it stays, it
     // doesn't hide to rise again (22.12)
-    const late = titles.some((t) => t.getClientRects().length > 0 && getComputedStyle(t).clipPath === "none");
+    const late = titles.some((t) => t.getClientRects().length > 0 && Number(getComputedStyle(t).opacity) > 0);
     let titleDone = late;
-    titles.forEach((t) => { t.style.animation = "none"; Object.assign(t.style, late ? { clipPath: "none" } : TITLE_OUT); });
+    titles.forEach(late ? showText : hideText);
 
     // scrolled away before the title has risen: it stands in its place at once
     let titleStood = false;
     const unwatchTitle = onScrollAway(() => {
       titleStood = titleDone = true;
       titleAnim?.cancel();
-      titles.forEach((t) => Object.assign(t.style, { clipPath: "none", translate: "" }));
+      titles.forEach(showText);
     });
 
     // wait for the card → case flight to land (the html carries .card-dive meanwhile)
@@ -193,12 +191,8 @@ export default function PotHero() {
       await landed();
       if (gone || titleStood) return;
       const title = shown("[data-hero-title]");
-      titles.filter((t) => t !== title).forEach((t) => Object.assign(t.style, { clipPath: "none", translate: "" }));
-      if (title) {
-        const a = title.animate([TITLE_OUT, TITLE_IN], { duration: TITLE_MS, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both" });
-        titleAnim = a;
-        a.finished.then(() => { if (gone) return; Object.assign(title.style, { clipPath: "none", translate: "" }); a.cancel(); }).catch(() => {});
-      } else titles.forEach((t) => Object.assign(t.style, { clipPath: "none", translate: "" }));
+      titles.filter((t) => t !== title).forEach(showText);
+      if (title) titleAnim = playText(title, { delay: 350 });   // once the phones have faded in: together they stuttered
     });
 
     return () => {
@@ -233,7 +227,7 @@ export default function PotHero() {
       removeEventListener("resize", onResize);
       drop();
       titleAnim?.cancel();
-      if (!late) titles.forEach((t) => Object.assign(t.style, { animation: "", clipPath: "", translate: "" }));
+      if (!late) titles.forEach((t) => Object.assign(t.style, { animation: "", opacity: "", translate: "" }));
     };
   }, []);
 
@@ -241,11 +235,11 @@ export default function PotHero() {
   // comes, it shows up by itself after 4 s
   return (
     <style>{`@media (prefers-reduced-motion: no-preference) {
-  [data-hero-title] { clip-path: inset(0 0 100% 0); animation: pot-title-late 0s 4s forwards; }
+  [data-hero-title] { opacity: 0; animation: pot-title-late 0s 4s forwards; }
   /* the static picture has its own, different shadows: never show it, only the live phones (Ivan, 15.12) */
   [data-pot-hero] { background-image: none !important; }
 }
-@keyframes pot-title-late { to { clip-path: none; } }
+@keyframes pot-title-late { to { opacity: 1; } }
 /* phone and tablet: the rows of screens that swipe sideways stop on a screen, gently */
 @media (max-width: 1279.98px) {
   [data-pot-row] { scroll-snap-type: x proximity; scroll-padding-inline: 20px; }

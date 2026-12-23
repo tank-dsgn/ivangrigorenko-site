@@ -24,6 +24,7 @@
  * Типографика и «Использование в контексте» — без изменений (Иван, 12.12).
  */
 import { useEffect, useState } from "react";
+import { TEXT_IN, TEXT_OUT, textIn, textOut } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 import { LOGO, LOGO_W, SIL_L, SIL_R, WAIST } from "@/lib/mikulich/logo";
 
@@ -50,12 +51,10 @@ const NAMES: Record<string, string[]> = {
 };
 
 /** подпись героя: k 0 — нет, 1 — на месте. Иван, 22.12: выезд из-под маски читался как грань — теперь
- *  мягко растворяется с лёгким сдвигом */
-const fade = (el: HTMLElement | null | undefined, k: number) => {
+ *  мягко растворяется. 23.12: точно как в Ostral, одно правило на все кейсы (lib/heroText) */
+const fade = (el: HTMLElement | null | undefined, k: number, leaving = false) => {
   if (!el) return;
-  const e = smooth(cl(k));
-  el.style.opacity = e >= 1 ? "" : e.toFixed(3);
-  el.style.translate = e >= 1 ? "" : `0 ${(8 * (1 - e)).toFixed(1)}px`;
+  Object.assign(el.style, k >= 1 ? { opacity: "", translate: "" } : leaving ? textOut(1 - k) : textIn(k));
 };
 
 /** точки контура SVG-пути в единицах логотипа */
@@ -317,7 +316,7 @@ export default function MikulichStory() {
         // подпись (Иван, 22.12, все ширины): на входе она на месте; камера пошла в знак — подпись
         // растворяется; знак вернулся и встал — проявляется снова.
         // DIVE0 1.1 (было 0.55) — чтобы на входе её успели прочитать
-        const TOUT = DIVE0 - 0.25, ODUR = 0.5, TIN = BACK0 + ZB, TDUR = 0.7;
+        const TOUT = DIVE0 - 0.25, ODUR = TEXT_OUT / 1000, TIN = BACK0 + ZB, TDUR = TEXT_IN / 1000;
         const END = Math.max(BACK0 + ZB + FADE, TIN + TDUR);
         let t0 = 0, loop = 0, started = false, ended = false;
         new Image().src = STILL_END;
@@ -333,7 +332,7 @@ export default function MikulichStory() {
         };
         const frame = (now: number) => {
           const t = (now - t0) / 1000;
-          fade(title, t < TIN ? 1 - cl((t - TOUT) / ODUR) : (t - TIN) / TDUR);
+          fade(title, t < TIN ? 1 - cl((t - TOUT) / ODUR) : (t - TIN) / TDUR, t < TIN);
           if (t >= DIVE0 - 0.05 && video.paused && !video.ended && t < BACK0) { if (D || t - DIVE0 > 0.3) video.currentTime = Math.max(0, t - DIVE0); video.play().catch(() => {}); }
           if (t < DIVE0) { at(1); win.style.opacity = "0"; }
           else if (t < BACK0) {
