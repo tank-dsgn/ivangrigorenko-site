@@ -11,7 +11,7 @@
  *    «Авторизации», прокрутка ведёт экраны вбок, соседи видны по бокам.
  *
  * Телефон (<800) и планшет (800–1279), 18.12: те же три оживления, скролл всегда нативный.
- * Герой — по высоте Figma, растёт с шириной; повтор ролика — по тапу. Полосы те же; на телефоне
+ * Герой — по высоте Figma, растёт с шириной; ролик играет один раз (Иван, 23.12). Полосы те же; на телефоне
  * чертёж сдвинут так, чтобы круглая деталь была в кадре. Лента экранов — та же липкая сцена,
  * карточка шире (88 % на телефоне, 72 % на планшете), лента по центру по высоте;
  * по тапу экран открывается крупно (общий Lightbox: щипок, двойной тап).
@@ -32,6 +32,11 @@ const modeNow = (): Mode => (innerWidth >= 1280 ? "d" : innerWidth >= 800 ? "t" 
 const VIDEO = "/video/ostral-hero.mp4";
 const POSTER = "/video/ostral-hero-poster.webp";
 const FLASH = "rgb(255, 237, 209)";   // средний цвет последнего кадра ролика (пик вспышки)
+
+// Конец ролика на тач-экранах (Иван, 23.12: ни бежевого кадра, ни двух картинок сразу): закат гаснет
+// в темноту, и только из полной темноты выходит первый кадр. Засветка в ролике с 4.85, бежевый пик с 5.0
+const DUSK = 4.4, DARK = 4.75, DAWN = 0.6;   // начало и конец затемнения по времени ролика; выход из темноты, с
+const NIGHT = "rgb(10, 8, 6)";
 
 const POS_M = "50% 45%", POS_T = "50% 40%";   // какая часть кадра видна: телефон; планшет и десктоп
 
@@ -79,8 +84,9 @@ export function OstralHeroPre() {
 export default function OstralStory() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const heroPlayed = { current: false };   // ролик Hero уже играл за этот заход
     let mode = modeNow();
-    let stop = setup(mode), raf = 0;
+    let stop = setup(mode, heroPlayed), raf = 0;
     // смена брейкпоинта: видна другая вёрстка из Figma — разбираем и собираем заново
     const onResize = () => {
       const m = modeNow();
@@ -88,7 +94,7 @@ export default function OstralStory() {
     };
     const rebuild = (m: Mode) => {
       stop(); stop = () => {}; mode = m;
-      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { stop = setup(mode); });
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { stop = setup(mode, heroPlayed); });
     };
     // сменился главный указатель (подключили мышь, включили эмуляцию в DevTools)
     const mq = matchMedia(COARSE), onPointer = () => rebuild(modeNow());
@@ -99,7 +105,7 @@ export default function OstralStory() {
   return null;
 }
 
-function setup(mode: Mode): () => void {
+function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
     const HEAD = mode === "d" ? 80 : 56;   // шапка: h-14 до 1280, h-20 на десктопе
     const touch = mode !== "d";
     const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
@@ -163,14 +169,18 @@ function setup(mode: Mode): () => void {
       video.muted = true; video.playsInline = true; video.preload = "auto"; video.poster = POSTER;
       video.setAttribute("playsinline", ""); video.setAttribute("muted", "");
       // Save-Data на телефоне/планшете: только первый кадр, без ролика
-      const still = touch && saveData;
+      // Листают пальцем (Иван, 23.12, iPhone 13): ролик играет один раз за заход на страницу, без повтора
+      // по тапу и после поворота. На iPhone перемотка на начало после конца запускала его снова, по кругу,
+      // поэтому здесь ничего не перематываем: ролик уходит в темноту, под ним стоит первый кадр
+      const once = touch || matchMedia(COARSE).matches;
+      const still = (touch && saveData) || (once && heroPlayed.current);
       if (!still) video.src = VIDEO;
       video.setAttribute("aria-hidden", "true");
       const pos = mode === "m" ? POS_M : POS_T;
       Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, pointerEvents: "none" });
       bg.after(video);
       const flash = document.createElement("div");
-      Object.assign(flash.style, { position: "absolute", inset: "0", background: FLASH, opacity: "0", pointerEvents: "none" });
+      Object.assign(flash.style, { position: "absolute", inset: "0", background: once ? NIGHT : FLASH, opacity: "0", pointerEvents: "none" });
       video.after(flash);
 
       // подпись гаснет, когда она опускает взгляд, и возвращается из вспышки
@@ -185,7 +195,34 @@ function setup(mode: Mode): () => void {
       const reset = () => { flash.style.opacity = "0"; if (sub) { sub.style.opacity = ""; sub.style.translate = ""; } };
 
       let run = 0, loop = 0, playing = false;
+      const playOnce = () => {
+        if (playing || still) return;
+        const id = ++run;
+        playing = heroPlayed.current = true;
+        let darkAt = 0;   // когда стало совсем темно: ролик убран, дальше по часам
+        const hide = () => { video.style.opacity = "0"; video.pause(); };
+        const finish = () => { run++; cancelAnimationFrame(loop); hide(); reset(); };
+        const frame = (now: number) => {
+          if (id !== run) return;
+          if (!darkAt) {
+            const t = video.currentTime, k = seg(t, DUSK, DARK);
+            flash.style.opacity = String(k);
+            if (sub) sub.style.opacity = String(1 - seg(t, 2.1, 2.6));
+            if (k >= 1) { darkAt = now; hide(); }
+          } else {
+            const k = clamp((now - darkAt) / 1000 / DAWN);
+            if (k >= 1) return finish();
+            flash.style.opacity = String(1 - k);
+            if (sub) { sub.style.opacity = String(k); sub.style.translate = `0 ${(1 - out(k)) * 14}px`; }
+          }
+          loop = requestAnimationFrame(frame);
+        };
+        // конец ролика ловим и событием: кадры могут не идти, пока вкладка в фоне
+        video.addEventListener("ended", () => { if (id === run && !darkAt) finish(); }, { once: true });
+        video.play().then(() => { if (id === run) loop = requestAnimationFrame(frame); }).catch(() => { if (id === run) finish(); });
+      };
       const play = () => {
+        if (once) return playOnce();
         if (playing || still) return;
         const id = ++run;
         playing = true;
@@ -218,14 +255,13 @@ function setup(mode: Mode): () => void {
         mo.observe(root, { attributes: true, attributeFilter: ["class"] });
       } else kick();
 
-      // повтор — только по наведению на героя (на тач-экране — по тапу), и только когда ролик уже стоит
+      // повтор — только по наведению мыши на героя, и только когда ролик уже стоит
       const onEnter = () => play();
-      const evt = touch ? "click" : "mouseenter";
-      sec.addEventListener(evt, onEnter);
+      if (!once) sec.addEventListener("mouseenter", onEnter);
 
       return () => {
         run++; cancelAnimationFrame(loop); clearTimeout(startTimer); mo?.disconnect();
-        sec.removeEventListener(evt, onEnter);
+        sec.removeEventListener("mouseenter", onEnter);
         video.pause(); video.remove(); flash.remove(); reset();
         box.style.height = prev.h; box.style.paddingBottom = prev.pad; bg.style.visibility = ""; title.style.opacity = "";
       };
@@ -371,8 +407,11 @@ function setup(mode: Mode): () => void {
         avail = stableH() - HEAD;
         const capH = small ? 16 + 12 : 20 + 20;
         const introH = intro.offsetHeight;
-        // текст и лента вместе влезают в экран; карточка сужается, если места по высоте мало
-        const frameH = Math.max(140, Math.min((innerWidth * FRAC) * 1024 / 1440, avail - introH - capH - 48 - 16));
+        // планшет: текст и лента вместе влезают в экран; карточка сужается, если места по высоте мало.
+        // Телефон (Иван, 23.12): экран всегда крупный, соседей по бокам не видно, на RU и EN одинаково;
+        // длинный текст карточку не сужает, вместо этого под шапку уходит пустое поле над заголовком (lockY)
+        const room = small ? avail - capH - 32 : avail - introH - capH - 48 - 16;
+        const frameH = Math.max(140, Math.min((innerWidth * FRAC) * 1024 / 1440, room));
         itemW = Math.round(frameH * 1440 / 1024);
         gap = Math.round(Math.max(16, innerWidth * 0.04));
         blockH = introH + capH + frameH + 48;
@@ -386,7 +425,11 @@ function setup(mode: Mode): () => void {
       addEventListener("resize", onResize);
 
       // где страница стоит, пока листаются экраны: блок «текст + лента» посередине под шапкой
-      const lockY = () => Math.round(intro.getBoundingClientRect().top + scrollY - HEAD - Math.max(0, (avail - blockH) / 2));
+      // (на телефоне блок бывает выше экрана: тогда виден его низ, лента целиком, без 16 px нижнего поля)
+      const lockY = () => {
+        const over = blockH - avail;
+        return Math.round(intro.getBoundingClientRect().top + scrollY - HEAD + (over > 0 ? Math.max(0, over - 16) : over / 2));
+      };
 
       let locked = false, busyUntil = 0, prevY = scrollY, passUntil = 0;
       const html = document.documentElement;
