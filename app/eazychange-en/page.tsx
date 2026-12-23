@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import JsonLd from "@/components/JsonLd";
 import SitePage from "@/components/SitePage";
 import ScrollStory from "@/components/proto/ScrollStory";
+import ReadProgress from "@/components/ReadProgress";
 import Body, { shell } from "@/components/generated/eazychange-en";
 
 export const metadata = pageMetadata({ path: "/eazychange-en", title: "Eazychange" });
@@ -12,6 +13,7 @@ export default function Page() {
       <JsonLd path="/eazychange-en" />
       <Body />
       <ScrollStory />
+      <ReadProgress />
     </SitePage>
   );
 }

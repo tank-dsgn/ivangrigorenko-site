@@ -1,9 +1,10 @@
 "use client";
 
 /*
- * Полоса прогресса под шапкой — такая же, как в EazyChange (ScrollStory, .ss-bar):
+ * Полоса прогресса под шапкой, одна на все кейсы:
  * синяя линия 2px у нижнего края шапки, растёт слева направо по мере прокрутки страницы.
- * Только десктоп (≥1280). Скролл не трогает: в браузерах с scroll-timeline это чистый CSS,
+ * На всех размерах (Иван, 23.12.2026). На телефоне шапка прячется, а полоса остаётся у верхнего
+ * края экрана, под панелью браузера: сдвиг — в app/globals.css рядом с шапкой. Скролл не трогает: в браузерах с scroll-timeline это чистый CSS,
  * в остальных — пассивный слушатель scroll, который лишь читает позицию.
  */
 import { useEffect } from "react";
@@ -14,12 +15,11 @@ const STYLE = `
 @supports (animation-timeline: scroll()) {
   .rp-bar { animation: rp-progress linear both; animation-timeline: scroll(root); }
 }
-@media (max-width: 1279px) { .rp-bar { display: none; } }
+@media (max-width: 1279.98px) { .rp-bar { top: 56px; } }
 `;
 
 export default function ReadProgress() {
   useEffect(() => {
-    if (!matchMedia("(min-width: 1280px)").matches) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const style = document.createElement("style");
     style.textContent = STYLE;

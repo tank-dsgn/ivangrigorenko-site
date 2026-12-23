@@ -10,7 +10,7 @@
  *  1. Герой: при входе — импульсы по сети из начала трейлера (один раз);
  *     при прокрутке логотип и подпись уходят вверх быстрее страницы и гаснут.
  *  2. Вся страница: тексты поднимаются из маски, картинки мягко «доезжают» (CSS view()).
- *  3. Полоса прогресса под шапкой.
+ *  3. Полоса прогресса под шапкой — общая для всех кейсов, components/ReadProgress.tsx.
  *  4. Core user flow — шаги загораются по очереди, стрелки дорисовываются.
  *  5. Information Architecture — секция въезжает целиком, одним блоком.
  *  6. Logo design — сетки шрифтов и иконок едут в разные стороны.
@@ -34,16 +34,12 @@ const CSS = `
 @keyframes ss-mask { from { clip-path: inset(0 0 100% 0); translate: 0 60%; } to { clip-path: inset(0 0 -20% 0); translate: 0 0; } }
 @keyframes ss-zoom { from { scale: 1.06; opacity: .4; } to { scale: 1; opacity: 1; } }
 @keyframes ss-block { from { opacity: 0; translate: 0 80px; } to { opacity: 1; translate: 0 0; } }
-@keyframes ss-progress { from { scale: 0 1; } to { scale: 1 1; } }
 @supports (animation-timeline: view()) {
   .ss-text { animation: ss-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
   .ss-head { animation: ss-mask linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
   .ss-media { animation: ss-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
   .ss-block { animation: ss-block linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  .ss-bar { animation: ss-progress linear both; animation-timeline: scroll(root); }
 }
-.ss-bar { position: fixed; left: 0; right: 0; top: 80px; height: 2px; background: #0251FA; transform-origin: 0 50%; z-index: 49; pointer-events: none; }
-@media (max-width: 1279px) { .ss-bar { top: 56px; } }
 `;
 
 type Pt = [number, number];
@@ -67,9 +63,6 @@ export default function ScrollStory() {
     const style = document.createElement("style");
     style.textContent = CSS;
     document.head.appendChild(style);
-    const bar = document.createElement("div");
-    bar.className = "ss-bar";
-    document.body.appendChild(bar);
 
     const cleanups: (() => void)[] = [];
     let dead = false;
@@ -1278,7 +1271,7 @@ export default function ScrollStory() {
     sections.filter((x) => plain(x)).forEach((x) => x.querySelectorAll(".ss-text, .ss-head, .ss-media, .ss-block").forEach((e) => e.classList.remove("ss-text", "ss-head", "ss-media", "ss-block")));
 
     req();
-    return () => { cleanups.forEach((f) => f()); style.remove(); bar.remove(); };
+    return () => { cleanups.forEach((f) => f()); style.remove(); };
   }, [layout]);
   return null;
 }

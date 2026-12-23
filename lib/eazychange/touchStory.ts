@@ -5,9 +5,9 @@
  * обложка «Финальных экранов»: пока такая сцена стоит, один свайп — ровно один шаг. Анимируются только transform, opacity, clip-path и цвет текста.
  */
 
-import { walletTap } from "@/lib/eazychange/tap";
+import { phoneScreens, SCREENS } from "@/lib/eazychange/phoneScreens";
 import { flowSteps, pinScene, SNAP, SNAP_STEP, stableHeight, type FlowSteps } from "@/lib/eazychange/flowSteps";
-import { BLUE, SCREENS, STATUS_ICONS, TOPS } from "@/lib/eazychange/flowStage";
+import { BLUE } from "@/lib/eazychange/flowStage";
 
 type Ctx = {
   head: number;                       // высота шапки
@@ -78,15 +78,6 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const SW = 375, SH = 44 + 783, BZ = 11, PW = SW + BZ * 2, PH = SH + BZ * 2;
   const phone = el("div", { position: "absolute", left: "0", top: "0", width: `${PW}px`, height: `${PH}px`, transformOrigin: "0 0", borderRadius: "62px", background: "linear-gradient(145deg,#2b2f3a,#0b0c10 40%,#1b1d24)", boxShadow: "0 40px 80px -30px rgba(13,18,46,.45), 0 0 0 1.5px #3a3f4b inset" }, inner);
   const screen = el("div", { position: "absolute", left: `${BZ}px`, top: `${BZ}px`, width: `${SW}px`, height: `${SH}px`, borderRadius: "51px", overflow: "hidden", background: "#08082a", isolation: "isolate" }, phone);
-  const layers = SCREENS.slice(0, N).map((src, i) => {
-    const l = el("div", { position: "absolute", inset: "0", willChange: "transform", background: "#fff" }, screen);
-    const bar = el("div", { position: "relative", zIndex: "1", height: "44px", background: TOPS[i], display: "flex", alignItems: "center", justifyContent: "space-between", padding: "4px 28px 0 36px", boxSizing: "border-box", color: "#fff", fontFamily: "-apple-system, 'SF Pro Text', system-ui, sans-serif", fontSize: "15px", fontWeight: "600" }, l);
-    bar.innerHTML = `<span>9:41</span>${STATUS_ICONS}`;
-    const img = el("img", { display: "block", width: `${SW}px`, height: "783px", marginTop: i < 2 ? "-16px" : "0" }, l) as HTMLImageElement;
-    img.src = src; img.alt = steps[i].act; img.decoding = "async";
-    const dim = el("div", { position: "absolute", inset: "0", background: "#000", opacity: "0", pointerEvents: "none" }, l);
-    return { l, dim };
-  });
   el("div", { position: "absolute", left: "50%", top: `${BZ + 11}px`, width: "120px", height: "34px", marginLeft: "-60px", borderRadius: "20px", background: "#000", zIndex: "2" }, phone);
 
   // ── линия с номерами, пунктир и стрелка — те же, что на десктопе ──
@@ -185,8 +176,8 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       // место под текст — по самому высокому шагу, а не с запасом на две строки
       // Размер текста общий для всех шагов: 12 px (Иван, 20.12: меньше), 11 — если не хватает двух строк.
       // Высота плашки — по самому длинному названию, поэтому при смене шагов она не скачет
-      const GAPT = 20, MINLINE = 40, LH = 16;            // до телефона; место под пунктир со стрелкой
-      let TEXT = 0, scale = Math.min((IW - BW - MINLINE - GAP) / PW, 0.8);   // слева — колонка номеров BW
+      const GAPT = 20, MID = 50, LH = 16;                // от плашки до телефона; от номеров до телефона (Иван, 23.12: было до 77, сократить на треть)
+      let TEXT = 0, scale = Math.min((IW - BW - MID) / PW, 0.8);   // слева — колонка номеров BW
       const measure = () => {
         textBox!.style.width = `${PW * scale}px`;
         const tallest = () => Math.max(...texts.map((t) => t.act.offsetHeight));
@@ -209,7 +200,8 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       measure();
       const pw = PW * scale, ph = PH * scale;
       fit(TEXT + GAPT + ph);
-      const ptop = TEXT + GAPT, phoneLeft = IW - pw;
+      // номера и телефон — одна группа по центру карточки (Иван, 23.12)
+      const ptop = TEXT + GAPT, x0 = Math.max(0, (IW - BW - MID - pw) / 2), phoneLeft = x0 + BW + MID;
       // плашка с подписью — по центру всей карточки, а не телефона (Иван, 20.12, проба)
       Object.assign(textBox!.style, { left: `${(IW - pw) / 2}px`, top: "0" });
       phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
@@ -219,12 +211,12 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       const pitch = (y1 - y0) / (N - 1);
       rows.forEach((x, i) => {
         x.r.style.top = `${y0 + i * pitch}px`;
-        x.badge.style.left = "0";
-        const l = BW + 6, w = Math.max(0, phoneLeft - GAP - l);
+        x.badge.style.left = `${x0}px`;
+        const l = x0 + BW + 6, w = Math.max(0, phoneLeft - GAP - l);
         Object.assign(x.lineR.style, { left: `${l}px`, width: `${Math.max(0, w - 2)}px` });
         x.arrow.style.left = `${l + w - 7}px`;
       });
-      rail.style.left = `${BW / 2 - 1}px`; rail.style.top = `${y0}px`; rail.style.height = `${y1 - y0}px`;
+      rail.style.left = `${x0 + BW / 2 - 1}px`; rail.style.top = `${y0}px`; rail.style.height = `${y1 - y0}px`;
     }
   };
   layout();
@@ -234,9 +226,9 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const sine = (t: number) => (1 - Math.cos(Math.PI * clamp(t))) / 2;
   const tr = (u: number, i: number) => sine((u - i - 0.12) / 0.83);
   const sub = (t: number, a: number, b: number) => sine((t - a) / (b - a));
-  const tap = layers[1] && walletTap(layers[1].l, 1, SCREENS[0], SCREENS[1], ctx.cleanups);
+  const screens = phoneScreens(screen, steps.slice(0, N).map((s) => s.act), tr, ctx.cleanups);
   const draw = (u: number) => {
-    tap?.(u);
+    screens(u);
     let filled = 0;
     for (let i = 0; i < N - 1; i++) filled += tr(u, i);
     fill.style.clipPath = `inset(0 0 ${((1 - filled / (N - 1)) * 100).toFixed(2)}% 0)`;
@@ -244,11 +236,6 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       const enter = i === 0 ? 1 : tr(u, i - 1);
       const leave = i === N - 1 ? 0 : tr(u, i);
       const a = enter * (1 - leave);
-      const L = layers[i];
-      if (i === 1) { L.l.style.transform = "none"; L.l.style.opacity = enter.toFixed(3); }   // 1 → 2: тот же экран, меняются поля
-      else if (i === 0) { L.l.style.transform = "none"; L.l.style.opacity = leave > 0.999 ? "0" : "1"; }
-      else L.l.style.transform = `translate3d(${((1 - enter) * 100 - leave * 30).toFixed(3)}%,0,0)`;
-      L.dim.style.opacity = (i === 0 ? 0 : leave * 0.3).toFixed(3);
       const x = rows[i];
       if (x.on) {
         const glow = sub(a, 0, 0.7);
@@ -278,7 +265,6 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const ro = new ResizeObserver(() => { if (page.style.top !== `${pin()}px`) { place(); player.refit(); } });
   ro.observe(page);
   document.fonts?.ready.then(() => { if (track.isConnected) onResize(); });   // высота текста — по своему шрифту
-  screen.querySelectorAll("img").forEach((im) => (im as HTMLImageElement).decode?.().catch(() => {}));
   ctx.cleanups.push(() => {
     removeEventListener("resize", onResize);
     ro.disconnect(); mark.remove(); room.remove(); Object.assign(page.style, pageStyle);
