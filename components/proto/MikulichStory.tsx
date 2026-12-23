@@ -309,7 +309,8 @@ export default function MikulichStory() {
         // секунды от начала: подпись, наезд в просвет, ролик, отъезд обратно
         // ролик 4 с играет целиком, как в трейлере: лампа, доктор поворачивается и возвращается
         // к работе. Отъезд начинается под его конец, а фон героя к этому времени уже его последний кадр
-        const DIVE0 = 1.1, ZD = 1.3, SMAX = 24, BACK0 = DIVE0 + 3.2, ZB = 0.85, FADE = 0.25;   // Иван, 16.12: возврат чуть быстрее (было 1.2 и 0.3)
+        // телефон и планшет: 0.6 — пауза на входе не нужна (Иван, 23.12, iPhone), подпись вернётся в конце
+        const DIVE0 = D ? 1.1 : 0.6, ZD = 1.3, SMAX = 24, BACK0 = DIVE0 + 3.2, ZB = 0.85, FADE = 0.25;   // Иван, 16.12: возврат чуть быстрее (было 1.2 и 0.3)
         // подпись (Иван, 22.12, все ширины): на входе она на месте; камера пошла в знак — подпись
         // растворяется; знак вернулся и встал — проявляется снова.
         // DIVE0 1.1 (было 0.55) — чтобы на входе её успели прочитать
@@ -330,7 +331,7 @@ export default function MikulichStory() {
         const frame = (now: number) => {
           const t = (now - t0) / 1000;
           fade(title, t < TIN ? 1 - cl((t - TOUT) / ODUR) : (t - TIN) / TDUR);
-          if (t >= DIVE0 - 0.05 && video.paused && !video.ended && t < BACK0) { video.currentTime = Math.max(0, t - DIVE0); video.play().catch(() => {}); }
+          if (t >= DIVE0 - 0.05 && video.paused && !video.ended && t < BACK0) { if (D || t - DIVE0 > 0.3) video.currentTime = Math.max(0, t - DIVE0); video.play().catch(() => {}); }
           if (t < DIVE0) { at(1); win.style.opacity = "0"; }
           else if (t < BACK0) {
             const p = cl((t - DIVE0) / ZD), s = Math.pow(SMAX, smooth(p));   // наезд с одинаковой «скоростью приближения»
@@ -371,7 +372,11 @@ export default function MikulichStory() {
           mo.observe(r, { attributes: true, attributeFilter: ["class"] });
           cleanups.push(() => mo.disconnect());
         });
-        const ready = new Promise<void>((res) => {
+        // телефон и планшет: ролик не ждём — под ним его же первый кадр, камера уже идёт в знак, пока он
+        // догружается (iPhone сам заранее видео не грузит, и ожидание всегда длилось все 1,5 с).
+        // Загрузку начинаем пробным запуском: пошло — сразу на паузу, до наезда
+        if (!D) video.play().then(() => { if (!loop || performance.now() - t0 < (DIVE0 - 0.05) * 1000) video.pause(); }).catch(() => {});
+        const ready = !D ? Promise.resolve() : new Promise<void>((res) => {
           if (video.readyState >= 3) return res();
           video.addEventListener("canplaythrough", () => res(), { once: true });
           setTimeout(res, 1500);
