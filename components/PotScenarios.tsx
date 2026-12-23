@@ -150,8 +150,9 @@ export default function PotScenarios() {
     row = el("div", { position: "absolute", left: "50%", top: "0", width: `${PW}px`, height: `${PH}px`, marginLeft: `${-PW / 2}px`, transformOrigin: "50% 0" }, box);
     }
 
-    // the phone
-    const phone = el("div", { position: "absolute", left: `${rowW - PW}px`, top: "0", width: `${PW}px`, height: `${PH}px`, borderRadius: "52px", background: "#0b0c0e", boxShadow: "0 40px 80px -36px rgba(13,18,46,.45), 0 0 0 1.5px #2c3036 inset" }, row);
+    // the phone; its shadow is a layer of its own, so that it can end above the card's edge
+    const shadow = el("div", { position: "absolute", left: `${rowW - PW + 36}px`, top: "76px", width: `${PW - 72}px`, borderRadius: "52px" }, row);
+    const phone = el("div", { position: "absolute", left: `${rowW - PW}px`, top: "0", width: `${PW}px`, height: `${PH}px`, borderRadius: "52px", background: "#0b0c0e", boxShadow: "0 0 0 1.5px #2c3036 inset" }, row);
     const screen = el("div", { position: "absolute", left: `${BZ}px`, top: `${BZ}px`, width: `${SW}px`, height: `${SH}px`, borderRadius: "43px", overflow: "hidden", clipPath: "inset(0 round 43px)", background: "#f2f1ee", isolation: "isolate" }, phone);
     const layers = SCREENS.slice(0, N).map((src, i) => {
       // no will-change: as its own layer the screen took the rounded clip of the display with it
@@ -169,6 +170,15 @@ export default function PotScenarios() {
 
     // ── geometry ────────────────────────────────────────────────────────
     let STEP = 0, END = 0;
+    // the card cuts whatever passes its edge, and a cut shadow draws a line there (Ivan, 23.12):
+    // both shadows fade out within the white space under the phone. A blur of B is gone 1.5 B away
+    const castShadow = (space: number, s: number) => {
+      const room = Math.max(0, space / s);      // in the phone's own px, before the scale
+      const soft = 80, near = Math.min(40, room / 1.5);
+      shadow.style.height = `${Math.min(PH + 4, PH + room - soft * 1.5) - 76}px`;
+      shadow.style.boxShadow = `0 0 ${soft}px rgba(13,18,46,.45)`;
+      phone.style.boxShadow = `0 0 0 1.5px #2c3036 inset, 0 0 ${near.toFixed(1)}px rgba(13,18,46,.16)`;
+    };
     const layout = () => {
       const H = vh() - HEAD;
       STEP = touch ? SNAP_STEP : Math.round(vh() * 0.7);   // on touch the page itself stands still, no room needed
@@ -182,7 +192,9 @@ export default function PotScenarios() {
         const s = Math.min(wide, fit);
         box.style.height = `${boxH}px`;
         row.style.transform = `scale(${s})`;
-        row.style.top = `${top + Math.max(0, (boxH - top - M.bottom - PH * s) / 2)}px`;
+        const y = top + Math.max(0, (boxH - top - M.bottom - PH * s) / 2);
+        row.style.top = `${y}px`;
+        castShadow(boxH - y - PH * s, s);
         stage.style.height = `${CAP_H + CAP_GAP + boxH}px`;
         track.style.height = `${CAP_H + CAP_GAP + boxH + (N - 1) * STEP + END}px`;
         return;
@@ -193,6 +205,7 @@ export default function PotScenarios() {
       box.style.height = `${boxH}px`;
       row.style.transform = `scale(${s})`;
       row.style.top = `${(boxH - PH * s) / 2}px`;
+      castShadow((boxH - PH * s) / 2, s);
       stage.style.height = `${CAP_H + CAP_GAP + boxH}px`;
       track.style.height = `${CAP_H + CAP_GAP + boxH + (N - 1) * STEP + END}px`;
     };
