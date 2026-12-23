@@ -127,23 +127,6 @@ function scenes(): (() => void) | undefined {
       const head = () => document.querySelector("header")?.getBoundingClientRect().bottom ?? HEAD;
       const fullH = () => Math.round(Math.min(box.offsetWidth / VIDEO_ASPECT, vh() - Math.max(0, head()) - 2 * GAP));
 
-      // Touch screens (Ivan on his iPhone 13, 23.12: the playing video went off to the side and changed
-      // its scale while scrolling). iOS draws a video in a layer of its own, which does not keep up when
-      // the element's size changes. So there the video has its final size in pixels from the start: only
-      // the block around it grows. It is measured again only when the width changes (rotation), not when
-      // the address bar hides and shows
-      const touch = !desk || matchMedia("(hover: none)").matches;
-      const bs = innerWidth < 800 ? 56 : 72;
-      let H = 0, W0 = 0;
-      const openH = () => (touch ? H : fullH());
-      const fit = () => {
-        if (!touch || box.offsetWidth === W0) return false;
-        W0 = box.offsetWidth; H = fullH();
-        const w = Math.min(W0, Math.round(H * VIDEO_ASPECT));
-        Object.assign(video.style, { width: `${w}px`, height: `${H}px`, left: `${Math.round((W0 - w) / 2)}px`, translate: "none", aspectRatio: "auto", maxWidth: "none", objectFit: "cover" });
-        return true;
-      };
-
       const video = document.createElement("video");
       Object.assign(video, { muted: true, playsInline: true, preload: "none" });
       video.setAttribute("aria-label", ru ? "Трейлер Autotor.pl: покупка продвижения объявления" : "Autotor.pl trailer: buying a listing promotion");
@@ -157,8 +140,10 @@ function scenes(): (() => void) | undefined {
       btn.type = "button";
       btn.setAttribute("aria-label", ru ? "Смотреть трейлер" : "Play the trailer");
       btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.3 4.64A1 1 0 0 0 6.8 5.5z" fill="currentColor"/></svg>';
+      const bs = innerWidth < 800 ? 56 : 72;
       // phone, tablet and any touch screen have no hover: there the button wears the desktop
       // hover look at rest, indigo icon and indigo shadow (Ivan, 20.12)
+      const touch = !desk || matchMedia("(hover: none)").matches;
       const HOT = { color: "var(--color-accent, #4f46e5)", boxShadow: "0 16px 44px -8px rgba(79,70,229,.5)" };
       const REST = touch ? HOT : { color: "var(--color-muted, #64748b)", boxShadow: "0 14px 40px -10px rgba(13,18,46,.45)" };
       Object.assign(btn.style, {
@@ -175,19 +160,18 @@ function scenes(): (() => void) | undefined {
       // the block grows from the picture's height to the video's, smoothly
       box.style.transition = "height .6s cubic-bezier(.2,.7,.2,1)";
       if (panel) panel.style.transition = "height .6s cubic-bezier(.2,.7,.2,1)";
-      const grow = () => { box.style.height = `${openH()}px`; if (panel) panel.style.height = `${pH + openH() - still}px`; };
+      const grow = () => { box.style.height = `${fullH()}px`; if (panel) panel.style.height = `${pH + fullH() - still}px`; };
       let opened = false;
       const open = () => {
         if (opened) return; opened = true;
-        fit();
         still = box.offsetHeight;
         box.style.height = `${still}px`; if (panel) panel.style.height = `${pH}px`;
         requestAnimationFrame(grow);
-        btn.style.top = `${openH() / 2}px`;
+        btn.style.top = `${fullH() / 2}px`;
         kids.forEach((k) => { k.style.transition = "opacity .35s ease"; k.style.opacity = "0"; });
         video.style.opacity = "1"; video.style.pointerEvents = "auto";
         // bring the whole video into the window, just under the header
-        const top = box.getBoundingClientRect().top, h = openH(), hd = Math.max(0, head());
+        const top = box.getBoundingClientRect().top, h = fullH(), hd = Math.max(0, head());
         if (top < hd + GAP || top + h > vh() - GAP) glideTo(Math.round(scrollY + top - hd - GAP), 0.7);
       };
       const start = () => {
@@ -214,10 +198,7 @@ function scenes(): (() => void) | undefined {
       video.addEventListener("pause", () => { if (!video.ended) showBtn(true); });
       video.addEventListener("ended", () => { back = window.setTimeout(close, 400); });
       video.addEventListener("play", () => clearTimeout(back));
-      const onResize = () => {
-        if (touch && !fit()) return;
-        if (opened) { grow(); btn.style.top = `${openH() / 2}px`; }
-      };
+      const onResize = () => { if (opened) { grow(); btn.style.top = `${fullH() / 2}px`; } };
       addEventListener("resize", onResize);
 
       // the clip loads only once the page comes near the block
@@ -227,7 +208,6 @@ function scenes(): (() => void) | undefined {
       nearBy.observe(box);
 
       box.append(video, btn);
-      fit();
       cleanups.push(() => {
         nearBy.disconnect(); removeEventListener("resize", onResize); clearTimeout(back);
         video.pause(); video.remove(); btn.remove();
