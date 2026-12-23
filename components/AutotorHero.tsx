@@ -26,6 +26,10 @@ import { useEffect } from "react";
  *   dark side (.28 → .12 → 0);
  * - depth: the new theme comes in 6 % larger and 70 px off to its side and settles
  *   ((1 − u)^1.4).
+ * One moving layer carries it all (23.12): the light screen is cut by a leaning box that slides,
+ * and the line, the feather and the shadow are fixed to that box's edge. Transforms only, no
+ * animated clip-path: on iOS the clip ran on the page's thread and the line on the graphics one,
+ * so on a busy phone the line came off the edge of the light screen.
  * Trailer pixels are frame pixels (2192 wide, screen ≈ 2039): here they are scaled
  * to the laptop screen on the page.
  *
@@ -45,7 +49,7 @@ const FR = (SX1 - SX0) / (1280 * 2192 / 1376);
 const LEAN = (2 * 170) / 1600;   // horizontal run of the edge per unit of height
 const WIPE_MS = 1200;
 const ARRIVE_DELAY = 300;
-const BACK_DELAY = 150;
+const TITLE_WAIT = 2500;         // the light screen is still loading: the title comes without it
 
 /** the trailer's wipeProg: bursts in, nearly stops at the middle, speeds out */
 const wipeProg = (x: number) => {
@@ -56,8 +60,6 @@ const wipeProg = (x: number) => {
 const depth = (u: number) => (1 - u) ** 1.4;
 const TITLE_OUT = { clipPath: "inset(0 0 100% 0)", transform: "translateY(60%)" };
 const TITLE_IN = { clipPath: "inset(0 0 -20% 0)", transform: "translateY(0)" };
-
-type Side = "R" | "L";   // R: the light theme comes in from the right; L: from the left
 
 // Phone and tablet (17.12): their Figma hero is one wider picture (1384 × 798) with the
 // AUTOTOR word baked in; the laptop sits in it at x 114, y 27, 1150 px wide (found by
@@ -81,10 +83,14 @@ export default function AutotorHero() {
   // until the script takes over, the title waits hidden; if the script never comes,
   // it shows up by itself after 4 s
   return (
+    <>
+    {/* the wipe uncovers this picture: it loads with the page, not after the scripts */}
+    <link rel="preload" as="image" href={LIGHT} fetchPriority="high" />
     <style>{`@media (prefers-reduced-motion: no-preference) {
   [data-hero-title] { clip-path: inset(0 0 100% 0); animation: autotor-title-late 0s 4s forwards; }
 }
 @keyframes autotor-title-late { to { clip-path: none; } }`}</style>
+    </>
   );
 }
 
@@ -108,7 +114,7 @@ function init(arrival: boolean): (() => void) | undefined {
     const light = document.createElement("img");
     light.src = LIGHT; light.alt = ""; light.setAttribute("aria-hidden", "true"); light.decoding = "async";
     Object.assign(light.style, { position: "absolute", inset: "0", width: "100%", height: "100%", maxWidth: "none" });
-    const wrap = document.createElement("div");      // holds the light screen, cut along the edge
+    const wrap = document.createElement("div");      // holds the light screen in place while the edge moves
     wrap.append(light);
 
     if (still || !arrival) {
@@ -129,18 +135,18 @@ function init(arrival: boolean): (() => void) | undefined {
       title.style.animation = "none";
       Object.assign(title.style, TITLE_OUT);
     };
-    /** the title rises out of its mask (or, reversed, sinks back into it) with the wipe */
-    const titleMove = (delay: number, back: boolean) => {
-      if (!title || late) return;
-      titleAnim?.cancel();
+    /** the title rises out of its mask with the wipe, once */
+    let risen = false;
+    const titleMove = (delay: number) => {
+      if (!title || late || risen) return;
+      risen = true;
       const a = title.animate([TITLE_OUT, TITLE_IN], {
-        duration: WIPE_MS, delay, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both", direction: back ? "reverse" : "normal",
+        duration: WIPE_MS, delay, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both",
       });
       titleAnim = a;
       a.finished.then(() => {
         if (titleAnim !== a) return;
-        if (back) Object.assign(title.style, TITLE_OUT);
-        else { title.style.clipPath = "none"; title.style.transform = ""; }
+        title.style.clipPath = "none"; title.style.transform = "";
         a.cancel(); titleAnim = null;
       }).catch(() => {});
     };
@@ -153,51 +159,56 @@ function init(arrival: boolean): (() => void) | undefined {
       clipPath: `inset(${(SY0 / IH) * 100}% ${((IW - SX1) / IW) * 100}% ${((IH - SY1) / IH) * 100}% ${(SX0 / IW) * 100}% round 4.5px)`,
     });
     Object.assign(wrap.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%" });
-    const shade = document.createElement("div");   // soft shadow on the dark side of the edge
-    const glow = document.createElement("div");    // soft white feather on the light side
+    // the edge: a leaning box that slides across; its left side is the edge of the light theme
+    const edge = document.createElement("div");
+    const cut = document.createElement("div");      // cuts the light screen along the edge
+    const shade = document.createElement("div");    // soft shadow on the dark side of the edge
+    const glow = document.createElement("div");     // soft white feather on the light side
     const line = document.createElement("div");
-    screen.append(shade, wrap, glow, line);
+    cut.append(wrap);
+    edge.append(shade, cut, glow, line);
+    edge.style.visibility = "hidden";               // dark until the wipe
+    screen.append(edge);
     shot.append(screen);
-
-    const toDark = () => { wrap.style.clipPath = "inset(0 0 0 100%)"; };
-    toDark();
 
     let cancelled = false;
     let anims: Animation[] = [];
     const stop = () => { anims.forEach((a) => a.cancel()); anims = []; };
+    /** the light screen, whole */
+    const toLight = () => {
+      Object.assign(edge.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", visibility: "" });
+      Object.assign(cut.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", overflow: "" });
+      Object.assign(wrap.style, { width: "100%", height: "100%" });
+      [line, shade, glow].forEach((e) => (e.style.display = "none"));
+    };
 
-    /** run the wipe from `side`; it ends on the light screen. `back`: the same wipe
-     *  played backwards, ending on the dark screen */
-    const play = (side: Side, delay: number, back = false) => {
+    /** run the wipe right → left; it ends on the light screen */
+    const play = (delay: number) => {
       stop();
       const W = screen.clientWidth, H = screen.clientHeight;
-      if (!W || !H) return;
+      if (!W || !H) { toLight(); titleMove(0); return; }
       const s = W / IW;                                   // picture px → page px
       const x0 = SX0 * s, x1 = SX1 * s, yMid = ((SY0 + SY1) / 2) * s, sh = (SY1 - SY0) * s;
       const run = (LEAN * sh) / 2;                        // the edge's lean either side of the middle
       const pad = 20 * FR * s;
       const right = x1 + run + pad, left = x0 - run - pad;
-      const midX = (u: number) => (side === "R" ? right + (left - right) * u : left + (right - left) * u);
-      const at = (u: number, y: number) => midX(u) + LEAN * (yMid - y);
-      const skew = `skewX(${(-Math.atan(LEAN) * 180) / Math.PI}deg)`;
+      const deg = (Math.atan(LEAN) * 180) / Math.PI;
       const lineW = Math.max(1, 3 * FR * s), halo = 30 * FR * s, shadeW = 110 * FR * s, glowW = 0.06 * (x1 - x0);
-      const dir = side === "R" ? 1 : -1;                  // which way the light side lies from the edge
-      const tall = { top: `${-0.1 * H}px`, height: `${1.2 * H}px`, position: "absolute" };
-      const oy = `${yMid + 0.1 * H}px`;
+      const strip = { position: "absolute", top: "0", height: "100%" };
 
-      Object.assign(line.style, tall, {
-        left: "0", width: `${lineW}px`, marginLeft: `${-lineW / 2}px`, background: "rgba(255,255,255,.9)",
-        boxShadow: `0 0 ${halo}px rgba(0,0,0,.3)`, transformOrigin: `50% ${oy}`, display: "",
+      Object.assign(edge.style, { position: "absolute", left: "0", top: "0", width: `${2 * W}px`, height: `${H}px`, transformOrigin: `0 ${yMid}px`, visibility: "" });
+      Object.assign(cut.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", overflow: "hidden" });
+      Object.assign(wrap.style, { width: `${W}px`, height: `${H}px`, transformOrigin: `0 ${yMid}px` });
+      Object.assign(line.style, strip, {
+        left: `${-lineW / 2}px`, width: `${lineW}px`, background: "rgba(255,255,255,.9)", boxShadow: `0 0 ${halo}px rgba(0,0,0,.3)`,
       });
-      Object.assign(shade.style, tall, {
-        left: dir > 0 ? `${-shadeW}px` : "0", width: `${shadeW}px`,
-        background: `linear-gradient(to ${dir > 0 ? "left" : "right"}, rgba(0,0,0,.28), rgba(0,0,0,.12) 35%, rgba(0,0,0,0))`,
-        transformOrigin: `${dir > 0 ? "100%" : "0"} ${oy}`, display: "",
+      Object.assign(shade.style, strip, {
+        left: `${-shadeW}px`, width: `${shadeW}px`,
+        background: "linear-gradient(to left, rgba(0,0,0,.28), rgba(0,0,0,.12) 35%, rgba(0,0,0,0))",
       });
-      Object.assign(glow.style, tall, {
-        left: dir > 0 ? "0" : `${-glowW}px`, width: `${glowW}px`,
-        background: `linear-gradient(to ${dir > 0 ? "right" : "left"}, rgba(255,255,255,.95), rgba(255,255,255,.55) 35%, rgba(255,255,255,0))`,
-        transformOrigin: `${dir > 0 ? "0" : "100%"} ${oy}`, display: "",
+      Object.assign(glow.style, strip, {
+        left: "0", width: `${glowW}px`,
+        background: "linear-gradient(to right, rgba(255,255,255,.95), rgba(255,255,255,.55) 35%, rgba(255,255,255,0))",
       });
       light.style.transformOrigin = `${(x0 + x1) / 2}px ${yMid}px`;
 
@@ -205,27 +216,21 @@ function init(arrival: boolean): (() => void) | undefined {
       const N = 72;
       const F = Array.from({ length: N + 1 }, (_, i) => {
         const t = i / N, u = wipeProg(t);
-        return { t, u, d: depth(u), x: midX(u) };
+        return { t, d: depth(u), x: right + (left - right) * u };
       });
-      const clip = (u: number) =>
-        side === "R"
-          ? `polygon(${at(u, 0)}px 0px, ${W}px 0px, ${W}px ${H}px, ${at(u, H)}px ${H}px)`
-          : `polygon(0px 0px, ${at(u, 0)}px 0px, ${at(u, H)}px ${H}px, 0px ${H}px)`;
-      const opts: KeyframeAnimationOptions = { duration: WIPE_MS, delay, easing: "linear", fill: "both", direction: back ? "reverse" : "normal" };
-      const edge = (el: HTMLElement) =>
-        el.animate(F.map(({ t, x }) => ({ offset: t, transform: `translateX(${x}px) ${skew}` })), opts);
-      const wipe = wrap.animate(F.map(({ t, u }) => ({ offset: t, clipPath: clip(u) })), opts);
-      titleMove(delay, back);
+      const opts: KeyframeAnimationOptions = { duration: WIPE_MS, delay, easing: "linear", fill: "both" };
+      titleMove(delay);
+      const wipe = edge.animate(F.map(({ t, x }) => ({ offset: t, transform: `translateX(${x}px) skewX(${-deg}deg)` })), opts);
       anims = [
         wipe,
-        light.animate(F.map(({ t, d }) => ({ offset: t, transform: `translateX(${dir * 70 * FR * s * d}px) scale(${1 + 0.06 * d})` })), opts),
-        edge(line), edge(shade), edge(glow),
+        // the exact opposite of the edge's move: the light screen itself stands still
+        wrap.animate(F.map(({ t, x }) => ({ offset: t, transform: `skewX(${deg}deg) translateX(${-x}px)` })), opts),
+        light.animate(F.map(({ t, d }) => ({ offset: t, transform: `translateX(${70 * FR * s * d}px) scale(${1 + 0.06 * d})` })), opts),
       ];
       wipe.finished.then(() => {
         if (cancelled) return;
+        toLight();
         stop();
-        if (back) toDark(); else wrap.style.clipPath = "";
-        [line, shade, glow].forEach((e) => (e.style.display = "none"));
       }).catch(() => {});
     };
 
@@ -238,23 +243,30 @@ function init(arrival: boolean): (() => void) | undefined {
         mo.observe(root, { attributes: true, attributeFilter: ["class"] });
       });
     dark.loading = "eager";
-    const drawn = Promise.race([
-      Promise.all([dark.decode().catch(() => {}), light.decode().catch(() => {})]),
-      new Promise((ok) => setTimeout(ok, 1200)),
+    // the wipe waits for the light screen however long it loads: without it there is nothing to
+    // uncover, only the line would cross the dark screen (23.12)
+    const drawn = Promise.all([
+      Promise.race([dark.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 1200))]),
+      light.decode().catch(() => {}),
     ]);
+    const titleTimer = setTimeout(() => landed().then(() => { if (!cancelled) titleMove(0); }), TITLE_WAIT);
     // it plays once, on arrival; no replay on the scroll (Ivan, 12.12, 15:48)
     Promise.all([landed(), drawn]).then(() => {
+      clearTimeout(titleTimer);
       if (cancelled) return;
+      if (!light.naturalWidth) { titleMove(0); return; }        // no light screen came: the dark one stays
       if (scrollY > 40) {                                       // opened mid-page: the end state, no wipe
-        wrap.style.clipPath = "";
+        toLight();
+        titleAnim?.cancel(); titleAnim = null;
         if (title) Object.assign(title.style, { animation: "none", clipPath: "none", transform: "", translate: "" });
         return;
       }
-      play("R", ARRIVE_DELAY);
+      play(ARRIVE_DELAY);
     });
 
     return () => {
       cancelled = true;
+      clearTimeout(titleTimer);
       stop(); titleAnim?.cancel();
       screen.remove();
       if (title && !late) Object.assign(title.style, { animation: "", clipPath: "", transform: "", translate: "", opacity: "" });
