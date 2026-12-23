@@ -176,8 +176,8 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       // место под текст — по самому высокому шагу, а не с запасом на две строки
       // Размер текста общий для всех шагов: 12 px (Иван, 20.12: меньше), 11 — если не хватает двух строк.
       // Высота плашки — по самому длинному названию, поэтому при смене шагов она не скачет
-      const GAPT = 20, MINLINE = 40, LH = 16;            // до телефона; место под пунктир со стрелкой
-      let TEXT = 0, scale = Math.min((IW - BW - MINLINE - GAP) / PW, 0.8);   // слева — колонка номеров BW
+      const GAPT = 20, MID = 50, LH = 16;                // от плашки до телефона; от номеров до телефона (Иван, 23.12: было до 77, сократить на треть)
+      let TEXT = 0, scale = Math.min((IW - BW - MID) / PW, 0.8);   // слева — колонка номеров BW
       const measure = () => {
         textBox!.style.width = `${PW * scale}px`;
         const tallest = () => Math.max(...texts.map((t) => t.act.offsetHeight));
@@ -200,7 +200,8 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       measure();
       const pw = PW * scale, ph = PH * scale;
       fit(TEXT + GAPT + ph);
-      const ptop = TEXT + GAPT, phoneLeft = IW - pw;
+      // номера и телефон — одна группа по центру карточки (Иван, 23.12)
+      const ptop = TEXT + GAPT, x0 = Math.max(0, (IW - BW - MID - pw) / 2), phoneLeft = x0 + BW + MID;
       // плашка с подписью — по центру всей карточки, а не телефона (Иван, 20.12, проба)
       Object.assign(textBox!.style, { left: `${(IW - pw) / 2}px`, top: "0" });
       phone.style.transform = `translate(${phoneLeft}px, ${ptop}px) scale(${scale})`;
@@ -210,12 +211,12 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       const pitch = (y1 - y0) / (N - 1);
       rows.forEach((x, i) => {
         x.r.style.top = `${y0 + i * pitch}px`;
-        x.badge.style.left = "0";
-        const l = BW + 6, w = Math.max(0, phoneLeft - GAP - l);
+        x.badge.style.left = `${x0}px`;
+        const l = x0 + BW + 6, w = Math.max(0, phoneLeft - GAP - l);
         Object.assign(x.lineR.style, { left: `${l}px`, width: `${Math.max(0, w - 2)}px` });
         x.arrow.style.left = `${l + w - 7}px`;
       });
-      rail.style.left = `${BW / 2 - 1}px`; rail.style.top = `${y0}px`; rail.style.height = `${y1 - y0}px`;
+      rail.style.left = `${x0 + BW / 2 - 1}px`; rail.style.top = `${y0}px`; rail.style.height = `${y1 - y0}px`;
     }
   };
   layout();
