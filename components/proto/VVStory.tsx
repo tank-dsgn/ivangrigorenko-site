@@ -28,7 +28,7 @@
 import { useEffect, useState } from "react";
 import { glideTo, holdPage, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
 import { makeWhale, type Box } from "@/lib/vv/whale";
-import { onScrollAway } from "@/lib/heroWatch";
+import { onReturn, onScrollAway } from "@/lib/heroWatch";
 
 let HEAD = 80;   // высота шапки: 80 на десктопе, 56 на телефоне и планшете
 const cl = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -203,7 +203,6 @@ export default function VVStory() {
     }
     let t0 = performance.now() - (late ? 2200 : 0);   // надпись уже горит — вступление играет один кит, с конца
     // вернулись к герою — вступление играет заново, как в трейлере: кит вздрагивает, надпись загорается
-    let heroAway = false;
     // Иван, 23.12: начали скроллить вниз — вступление сразу прерывается: кит как до касания,
     // надпись и подпись на месте (дальше они гаснут вместе с уходящим героем, как и раньше)
     let unwatch = () => {};
@@ -215,13 +214,15 @@ export default function VVStory() {
         letters.forEach((l) => { l.style.opacity = "1"; l.style.textShadow = ""; });
         if (titleBox) { titleBox.style.translate = ""; titleBox.style.filter = ""; }
         if (subtitle) { subtitle.style.clipPath = ""; subtitle.style.translate = ""; }
+        back.arm();
       });
     };
     watchHero();
-    cleanups.push(() => unwatch());
+    // доехали до героя и остановились (Иван, 23.12: одно правило на все кейсы)
+    const back = onReturn(hero, () => replayHero());
+    cleanups.push(() => { unwatch(); back.off(); });
     const replayHero = () => {
-      if (!heroAway) return;
-      heroAway = false; heroStill = false; t0 = performance.now() + 250;
+      heroStill = false; t0 = performance.now();
       watchHero();
       letters.forEach((l) => { l.style.opacity = "0"; l.style.textShadow = ""; });
       if (subtitle) { subtitle.style.clipPath = "inset(0 0 100% 0)"; subtitle.style.translate = "0 24px"; }
@@ -231,8 +232,6 @@ export default function VVStory() {
     onFrame.push((now) => {
       const t = (now - t0) / 1000;
       const visible = hero.getBoundingClientRect().bottom > HEAD + 2;
-      if (scrollY > hero.offsetHeight * 0.6) heroAway = true;
-      else if (heroAway && scrollY < hero.offsetHeight * 0.45) replayHero();   // вернулись к герою любым путём (кнопка «наверх» тоже)
       // Иван, 12.12 (видео 14.52): кит играет только вступление и замирает — без постоянного «дыхания»
       // и волн света. Время после вступления плавно тормозит до остановки, без рывка
       const tw = t < 2.2 ? t : 2.2 + 1.2 * (1 - Math.exp(-(t - 2.2) / 1.2));
@@ -262,7 +261,6 @@ export default function VVStory() {
       }
       return visible && !heroStill && t < 9;   // кит играет вступление и замирает; дальше кадры не нужны
     });
-    const heroEnd = () => pageTop(overview) - HEAD;
 
     // ── 2. Полосы въезжают сбоку, на них рисуются линии кита ────────────
     const bands: HTMLElement[] = [];
@@ -950,9 +948,6 @@ export default function VVStory() {
         const sg = Math.sign(d.deltaY); if (!sg) return true;
         dir = sg;
         const y = scrollTarget();
-        // герой ⇄ обзор: один жест
-        const he = heroEnd();
-        if (sg < 0 && y > 2 && y <= he + 2) replayHero();   // к герою — заставка играет снова, скролл свой
         bucket = Math.min(CAP, bucket + gap * RATE);
         // сцена с удержанием (Архитектура): встала — пока играет, колесо почти стоит и дальше 60 px
         // от места не пускает; вверх — так же, сцена играет назад
