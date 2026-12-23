@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { hideText, playText, showText } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 
 /**
@@ -14,9 +15,9 @@ import { onReturn, onScrollAway } from "@/lib/heroWatch";
  * The AUTOTOR word behind the laptop is left as it is (Ivan, 12.12: no animation).
  *
  * The title under the laptop ("Paid features for Autotor.pl …", Ivan 12.12, as on
- * EazyChange): it rises out of a mask together with each wipe (EazyChange's ss-mask:
- * clipped from below, 60 % lower → in place); it is hidden again, unseen, with the
- * screen. It does not ride the scroll: that put it over the laptop (Ivan, 12.12).
+ * EazyChange): it dissolves in together with the wipe, as in Ostral, not out of a mask (Ivan, 23.12;
+ * lib/heroText); when the wipe plays again it first dissolves out. It does not ride the scroll: that
+ * put it over the laptop (Ivan, 12.12).
  *
  * The wipe is the trailer's own (Animation/autotor/dive/index.html: wipeProg,
  * wipeClip, wipeLine, wipeShadow, wipeDepth), carried over number for number:
@@ -63,8 +64,6 @@ const wipeProg = (x: number) => {
   return 0.88 * f + 0.12 * x;
 };
 const depth = (u: number) => (1 - u) ** 1.4;
-const TITLE_OUT = { clipPath: "inset(0 0 100% 0)", transform: "translateY(60%)" };
-const TITLE_IN = { clipPath: "inset(0 0 -20% 0)", transform: "translateY(0)" };
 
 // Phone and tablet (17.12): their Figma hero is one wider picture (1384 × 798) with the
 // AUTOTOR word baked in; the laptop sits in it at x 114, y 27, 1150 px wide (found by
@@ -92,9 +91,9 @@ export default function AutotorHero() {
     {/* the wipe uncovers this picture: it loads with the page, not after the scripts */}
     <link rel="preload" as="image" href={LIGHT} fetchPriority="high" />
     <style>{`@media (prefers-reduced-motion: no-preference) {
-  [data-hero-title] { clip-path: inset(0 0 100% 0); animation: autotor-title-late 0s 4s forwards; }
+  [data-hero-title] { opacity: 0; animation: autotor-title-late 0s 4s forwards; }
 }
-@keyframes autotor-title-late { to { clip-path: none; } }`}</style>
+@keyframes autotor-title-late { to { opacity: 1; } }`}</style>
     </>
   );
 }
@@ -125,37 +124,29 @@ function init(arrival: boolean): (() => void) | undefined {
     if (still) {
       Object.assign(wrap.style, box);
       shot.append(wrap);
-      if (title) Object.assign(title.style, { animation: "none", clipPath: "none" });
-      return () => { wrap.remove(); if (title) Object.assign(title.style, { animation: "", clipPath: "" }); };
+      if (title) showText(title);
+      return () => { wrap.remove(); if (title) Object.assign(title.style, { animation: "", opacity: "", translate: "" }); };
     }
 
-    // the title: out of sight until the wipe, then it rises out of its mask
+    // the title: out of sight until the wipe, then it dissolves in
     let titleAnim: Animation | null = null;
     // the script came later than 4 s and the title has already shown up by itself: it stays, it
     // doesn't hide to rise again (22.12, as in PotHero)
-    let late = !!title && getComputedStyle(title).clipPath === "none";
+    let late = !!title && Number(getComputedStyle(title).opacity) > 0;
     const titleOut = () => {
       if (!title) return;
       titleAnim?.cancel(); titleAnim = null;
-      title.style.animation = "none";
-      Object.assign(title.style, TITLE_OUT);
+      hideText(title);
     };
-    /** the title rises out of its mask with the wipe, once */
+    /** the title dissolves in with the wipe, once; `leave`: it stands there now and dissolves out first */
     let risen = false;
-    const titleMove = (delay: number) => {
+    const titleMove = (delay: number, leave = false) => {
       if (!title || late || risen) return;
       risen = true;
-      const a = title.animate([TITLE_OUT, TITLE_IN], {
-        duration: WIPE_MS, delay, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both",
-      });
-      titleAnim = a;
-      a.finished.then(() => {
-        if (titleAnim !== a) return;
-        title.style.clipPath = "none"; title.style.transform = "";
-        a.cancel(); titleAnim = null;
-      }).catch(() => {});
+      titleAnim?.cancel();
+      titleAnim = playText(title, { delay, leave });
     };
-    if (late || !arrival) Object.assign(title?.style ?? {}, { animation: "none", clipPath: "none" }); else titleOut();
+    if (late || !arrival) { if (title) showText(title); } else titleOut();
 
     // everything of the wipe stays inside the screen
     const screen = document.createElement("div");
@@ -183,7 +174,7 @@ function init(arrival: boolean): (() => void) | undefined {
     const titleStand = () => {
       risen = true;
       titleAnim?.cancel(); titleAnim = null;
-      if (title) Object.assign(title.style, { animation: "none", clipPath: "none", transform: "", translate: "" });
+      if (title) showText(title);
     };
     /** the light screen, whole */
     const toLight = () => {
@@ -194,10 +185,10 @@ function init(arrival: boolean): (() => void) | undefined {
     };
 
     /** run the wipe right → left; it ends on the light screen */
-    const play = (delay: number) => {
+    const play = (delay: number, again = false) => {
       stop();
       const W = screen.clientWidth, H = screen.clientHeight;
-      if (!W || !H) { toLight(); titleMove(0); return; }
+      if (!W || !H) { toLight(); titleMove(0, again); return; }
       const s = W / IW;                                   // picture px → page px
       const x0 = SX0 * s, x1 = SX1 * s, yMid = ((SY0 + SY1) / 2) * s, sh = (SY1 - SY0) * s;
       const run = (LEAN * sh) / 2;                        // the edge's lean either side of the middle
@@ -230,7 +221,7 @@ function init(arrival: boolean): (() => void) | undefined {
         return { t, d: depth(u), x: right + (left - right) * u };
       });
       const opts: KeyframeAnimationOptions = { duration: WIPE_MS, delay, easing: "linear", fill: "both" };
-      titleMove(delay);
+      titleMove(delay, again);
       const wipe = edge.animate(F.map(({ t, x }) => ({ offset: t, transform: `translateX(${x}px) skewX(${-deg}deg)` })), opts);
       anims = [
         wipe,
@@ -273,14 +264,14 @@ function init(arrival: boolean): (() => void) | undefined {
       titleStand();
       back.arm();
     }); };
-    // back at the Hero: the same wipe from the start, the title rises with it
+    // back at the Hero: the same wipe from the start, the title dissolves out and in with it
     const back = onReturn(shot.closest<HTMLElement>(".figma-page") ?? shot, () => {
       if (cancelled || !light.naturalWidth) return;
       left = true;                                             // the arrival is over, if it was still waiting
       clearTimeout(titleTimer);
       risen = late = false;
       watch();
-      play(ARRIVE_DELAY);
+      play(ARRIVE_DELAY, true);
     }, () => { stop(); edge.style.visibility = "hidden"; titleStand(); });
     if (arrival) watch();
     if (!arrival) { clearTimeout(titleTimer); toLight(); titleStand(); }   // set up again at another width: the end state
@@ -303,6 +294,6 @@ function init(arrival: boolean): (() => void) | undefined {
       clearTimeout(titleTimer);
       stop(); titleAnim?.cancel();
       screen.remove();
-      if (title && !late) Object.assign(title.style, { animation: "", clipPath: "", transform: "", translate: "", opacity: "" });
+      if (title && !late) Object.assign(title.style, { animation: "", translate: "", opacity: "" });
     };
 }

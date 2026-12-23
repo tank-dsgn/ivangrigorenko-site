@@ -28,6 +28,7 @@
 import { useEffect, useState } from "react";
 import { glideTo, holdPage, jumpTo, scrollTarget, setWheelFilter } from "@/components/SmoothScroll";
 import { makeWhale, type Box } from "@/lib/vv/whale";
+import { TEXT_IN, TEXT_OUT, textIn, textOut } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 
 let HEAD = 80;   // высота шапки: 80 на десктопе, 56 на телефоне и планшете
@@ -176,8 +177,8 @@ export default function VVStory() {
         cleanups.push(() => { p.innerHTML = orig; });
       });
     }
-    if (subtitle) setStyle(subtitle, late ? {} : { clipPath: "inset(0 0 100% 0)", translate: "0 24px" });
-    if (heroText) setStyle(heroText, {});
+    if (subtitle) setStyle(subtitle, late ? {} : { opacity: "0" });
+    if (heroText) setStyle(heroText, { overflow: "visible" });   // блок из макета режет по краю: подпись, пока поднимается на место, теряла низ букв
     let whale: ReturnType<typeof makeWhale> | null = null;
     let heroStill = false, stillAt = 0;   // вступление прервано прокруткой: кит и надпись стоят; stillAt — на каком кадре кит
     if (whaleSpan) {
@@ -206,6 +207,7 @@ export default function VVStory() {
     // Иван, 23.12: начали скроллить вниз — вступление сразу прерывается: кит как до касания,
     // надпись и подпись на месте (дальше они гаснут вместе с уходящим героем, как и раньше)
     let unwatch = () => {};
+    let again = false;   // повтор: подпись сейчас стоит и сначала растворяется
     let lastTw = 0;   // последний нарисованный кадр кита
     const watchHero = () => {
       unwatch();
@@ -218,7 +220,7 @@ export default function VVStory() {
         whale?.paint(stillAt);
         letters.forEach((l) => { l.style.opacity = "1"; l.style.textShadow = ""; });
         if (titleBox) { titleBox.style.translate = ""; titleBox.style.filter = ""; }
-        if (subtitle) { subtitle.style.clipPath = ""; subtitle.style.translate = ""; }
+        if (subtitle) { subtitle.style.opacity = ""; subtitle.style.translate = ""; }
         back.arm();
       });
     };
@@ -230,7 +232,7 @@ export default function VVStory() {
       heroStill = false; t0 = performance.now();
       watchHero();
       letters.forEach((l) => { l.style.opacity = "0"; l.style.textShadow = ""; });
-      if (subtitle) { subtitle.style.clipPath = "inset(0 0 100% 0)"; subtitle.style.translate = "0 24px"; }
+      again = true;
       kick();
     };
     const NEON: [number, number][] = [[0, 0], [0.06, 1], [0.1, 0.08], [0.17, 0.7], [0.21, 0.04], [0.3, 1], [0.36, 0.35], [0.42, 1], [0.55, 0.75], [0.6, 1]];
@@ -257,7 +259,8 @@ export default function VVStory() {
         titleBox.style.translate = jit ? `${jit.toFixed(1)}px 0` : "";
         titleBox.style.filter = ca ? "drop-shadow(2px 0 0 rgba(255,60,120,.55)) drop-shadow(-2px 0 0 rgba(60,180,255,.55))" : "";
       }
-      if (!heroStill && subtitle && t < 2.2) { const k = eOut(cl((t - 1.35) / 0.6)); subtitle.style.clipPath = `inset(0 0 ${(100 * (1 - k)).toFixed(1)}% 0)`; subtitle.style.translate = `0 ${(24 * (1 - k)).toFixed(1)}px`; }
+      // подпись — как в Ostral: растворяется и проявляется, без маски (Иван, 23.12; lib/heroText)
+      if (!heroStill && subtitle && t < 2.2) Object.assign(subtitle.style, again && t < 1.35 ? textOut((t * 1000) / TEXT_OUT) : textIn(((t - 1.35) * 1000) / TEXT_IN));
       // герой уезжает вверх, надпись и подпись плавно гаснут чуть быстрее него
       if (heroText) {
         const y = Math.max(0, scrollY), k = cl(y / (hero.offsetHeight * 0.55));
