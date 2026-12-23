@@ -696,24 +696,73 @@ export default function VVStory() {
       }
     }
 
+    // Телефон (Иван, 23.12: «ни хера не видно»): выносок слева нет, форма крупная и стоит у левого края,
+    // секция почти во весь экран. Плашки справа своего размера, не уменьшаются вместе с формой, и
+    // заходят на её край. Возвращает подгонку: её зовут ещё раз, когда у секции поменялись отступы
+    const phoneUsage = (sec: HTMLElement, slot: HTMLElement, box: HTMLElement, card: HTMLElement) => {
+      const W = 382, H = 527, EDGE = 10;   // W — форма без пустых полей по бокам (в макете 450); EDGE — от формы и плашек до края экрана
+      setStyle(slot, { aspectRatio: "auto", width: "100%", position: "relative", overflow: "visible" });
+      [...slot.children].forEach((c) => setStyle(c as HTMLElement, { display: "none" }));
+      const calls = ([...box.children] as HTMLElement[]).filter((c) => c !== card);
+      const right = calls.filter((c) => c.firstElementChild?.tagName === "SPAN");   // пунктир слева от плашки
+      calls.forEach((c) => { if (!right.includes(c)) c.remove(); });
+      // красные отметки отступов относились к space.gap слева
+      [...card.children].forEach((c) => { if (c.tagName === "IMG") c.remove(); });
+      box.style.position = "absolute";
+      Object.assign(card.style, { left: "0", top: "0", bottom: "auto", width: `${W}px`, height: `${H}px`, transformOrigin: "0 0" });
+      box.querySelectorAll("img").forEach((im) => { im.loading = "eager"; });
+      // подписи и кнопки формы — того же размера, что текст в полях, иначе на телефоне мелкие
+      card.querySelectorAll<HTMLElement>("p").forEach((e) => { if (e.style.fontSize === "11.76px") e.style.fontSize = "13.44px"; });
+      slot.appendChild(added(box));
+      const at = right.map((c) => ({ c, y: c.offsetTop + c.offsetHeight / 2 }));   // места из макета 990 × 527
+      Object.assign(box.style, { inset: "0", width: "auto", height: "auto" });
+      const line = [...card.querySelectorAll<HTMLElement>("p")].find((e) => e.textContent?.startsWith("Login to access"));
+      const note = right.find((c) => c.textContent?.includes("color.text.secondary"));
+      // где в форме кончается эта строка, в её собственных px (шрифт у разных телефонов свой)
+      const lineEnd = () => {
+        const rg = document.createRange(); rg.selectNodeContents(line!);
+        const cr = card.getBoundingClientRect();
+        return ((rg.getBoundingClientRect().right - cr.left) / cr.width) * W;
+      };
+      return () => {
+        const small = innerWidth < 375, out = EDGE - slot.getBoundingClientRect().left;
+        Object.assign(box.style, { left: `${out}px`, right: `${out}px` });
+        at.forEach(({ c }) => {
+          Object.assign(c.style, { left: "auto", right: "0", bottom: "auto", width: "auto", gap: "0", transform: "translateY(-50%)" });
+          (c.firstElementChild as HTMLElement).style.display = "none";   // плашка лежит на самом элементе, пунктиру тянуться некуда
+          const chip = c.lastElementChild as HTMLElement, name = chip.firstElementChild as HTMLElement;
+          Object.assign(chip.style, { padding: "4px 8px", borderRadius: "6px", flexShrink: "0" });
+          Object.assign(name.style, { fontSize: small ? "10px" : "11px", lineHeight: "16px", letterSpacing: "0" });
+        });
+        // по высоте секция с заголовком помещается под шапкой, по ширине плашка color.text.secondary
+        // не закрывает конец строки, на которую указывает
+        const rest = sec.offsetHeight - slot.offsetHeight;
+        const byLine = line && note ? (box.clientWidth - note.offsetWidth - 6) / lineEnd() : 1;
+        const k = Math.min((box.clientWidth * 0.86) / W, byLine, (vh() - HEAD - rest) / H);
+        const kk = Math.max(k, Math.min(0.66, Math.max(byLine, 0.58)));
+        card.style.transform = `scale(${kk})`;
+        slot.style.height = `${Math.round(H * kk)}px`;
+        at.forEach(({ c, y }) => { c.style.top = `${y * kk}px`; });
+      };
+    };
+
     // ── 3б. Применение токенов — как в конце сцены 3 трейлера: карточка всплывает (сначала тень,
     // потом сама), интерфейс внутри проступает по строкам, выноски каскадом: пунктир тянется
     // от элемента, плашку «выталкивает» к краю. Без лишних эффектов (Иван, 11.12) ──
     if (usage) {
       const cardOf = (s: HTMLElement | undefined) => s && [...s.querySelectorAll<HTMLElement>("div")].find((d) => d.style.width === "450px");
-      let card = TOUCH ? undefined : cardOf(usage);
+      let card = TOUCH ? undefined : cardOf(usage), phoneFit: (() => void) | undefined;
       let textBlock = card?.parentElement?.previousElementSibling as HTMLElement | undefined;
       if (TOUCH) {
         // телефон, планшет: форма с выносками — десктопный блок 990 × 527 на месте плоской картинки
         const bd = cardOf(deskOf(usage))?.parentElement as HTMLElement | undefined;
         const slot = [...usage.querySelectorAll<HTMLElement>("div")].find((d) => (d.style.aspectRatio && d.querySelector("img")) || (d.style.backgroundImage.includes("url(") && !d.children.length));
         textBlock = usage.querySelector<HTMLElement>("h1, h2, h3, p")?.parentElement as HTMLElement | undefined;
-        if (bd && slot) { const cl2 = bd.cloneNode(true) as HTMLElement; mount(slot, cl2, 990, 527, SMALL ? { l: 39, r: 961 } : {}); card = cardOf(cl2);
-          // телефон: плашки на 14 ближе к форме, и весь блок крупнее — ровно от поля до поля (Иван, 22.12)
-          if (SMALL) for (const c of [...cl2.children] as HTMLElement[]) if (c !== card) {
-            const x = c.offsetLeft, cw = c.offsetWidth, left = x + cw / 2 < 495;
-            Object.assign(c.style, { left: `${left ? x + 14 : x}px`, right: "auto", width: `${cw - 14}px` });
-          }
+        if (bd && slot) {
+          const cl2 = bd.cloneNode(true) as HTMLElement;
+          card = cardOf(cl2);
+          if (SMALL && card) phoneFit = phoneUsage(usage, slot, cl2, card);
+          else mount(slot, cl2, 990, 527);
         }
       }
       const box = card?.parentElement as HTMLElement | undefined;
@@ -721,6 +770,16 @@ export default function VVStory() {
         const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")] : [];
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (TOUCH) air(usage, textBlock);
+        if (phoneFit) {
+          setStyle(usage.firstElementChild as HTMLElement, { paddingTop: "32px", paddingBottom: "32px" });
+          if (vh() < 620 && textBlock?.parentElement) {   // низкий экран (iPhone SE): поля меньше, чтобы заголовок остался на экране
+            setStyle(usage.firstElementChild as HTMLElement, { paddingTop: "20px", paddingBottom: "20px" });
+            setStyle(textBlock.parentElement, { gap: "24px" });
+          }
+          const fit = phoneFit; fit();
+          addEventListener("resize", fit); cleanups.push(() => removeEventListener("resize", fit));
+          document.fonts?.ready.then(() => { if (!dead) fit(); });   // со своим шрифтом плашки шире
+        }
         const inner = [...card.children] as HTMLElement[];
         inner.forEach((e) => setStyle(e, {}));
         const calls = ([...box.children] as HTMLElement[]).filter((c) => c !== card).sort((a, b) => a.offsetTop - b.offsetTop);
