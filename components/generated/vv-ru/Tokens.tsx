@@ -1,5 +1,7 @@
 // Секция «Tokens» — сгенерировано из Figma.
 // Перегенерировать: node tools/figma/generate.mjs vv-ru --sections
+// Правлено руками (24.12.2026): на телефоне и планшете каждая картинка открывается на весь экран и листается
+// (data-lightbox, data-state="tokens"), фоновый слой не забирает нажатия. После перегенерации вернуть
 
 import VariantGroup from "@/components/VariantGroup";
 
@@ -36,14 +38,14 @@ export default function Tokens() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Дизайн-токены описывают все ключевые визуальные параметры интерфейса (типографика, цвет, размеры, отступы) через примитивные и семантические уровни, обеспечивая консистентность, переиспользуемость и прямую интеграцию с кодом. В качестве базы использованы проверенные шкалы Tailwind CSS — без избыточной кастомизации и усложнения`}</p>
           </div>
         </div>
-        <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start" }}>
+        <div data-state="tokens" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start", padding: "0 20px 0 20px" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`типографика`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f8f7fe", borderRadius: "12px" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/0635ddb06a6ff259985f6ea006040dc3d22b5585.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.83%", height: "100%", maxWidth: "none" }} />
               </div>
-              <div style={{ alignSelf: "stretch", aspectRatio: "482 / 502", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ alignSelf: "stretch", aspectRatio: "482 / 502", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/4203c57715dfdacfdedb5974735f4b5252ef433a.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.92%", height: "100%", maxWidth: "none" }} />
               </div>
             </div>
@@ -51,10 +53,10 @@ export default function Tokens() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start", padding: "0 20px 0 20px" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`цвета`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f8f7fe", borderRadius: "12px" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/e040bde831d03e7a8fbd0e8e5df3c23d41d91ae5.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "123%", height: "100%", maxWidth: "none" }} />
               </div>
-              <div style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/b64bc2c9fee59ad2d8ff0871759a9b2cc39d3b5b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.83%", height: "100%", maxWidth: "none" }} />
               </div>
             </div>
@@ -62,16 +64,16 @@ export default function Tokens() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start", padding: "0 20px 0 20px" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b", whiteSpace: "normal" }}>{`размеры`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f8f7fe", borderRadius: "12px" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/615559aad8e80b1a6683eddd43b9a621c8988408.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.98%", height: "100%", maxWidth: "none" }} />
               </div>
-              <div style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ alignSelf: "stretch", aspectRatio: "482 / 501", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/cceb50b2c400a7f9cfbde30e7b16f830f98ac9ff.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.68%", height: "100%", maxWidth: "none" }} />
               </div>
             </div>
           </div>
         </div>
-        <span style={{ position: "absolute", left: "-30.13%", right: "-167.2%", top: "-189.47px", height: "2767.99px", flexShrink: 0 }}>
+        <span style={{ position: "absolute", left: "-30.13%", right: "-167.2%", top: "-189.47px", height: "2767.99px", flexShrink: 0, pointerEvents: "none" }}>
           <img src="/a/58d68aace0837f7742a97db10ec5f36d768ff63b.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-30.79%", width: "149.04%", top: "-19.13%", height: "139.47%", maxWidth: "none" }} />
         </span>
       </div>
@@ -85,14 +87,14 @@ export default function Tokens() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Дизайн-токены описывают все ключевые визуальные параметры интерфейса (типографика, цвет, размеры, отступы) через примитивные и семантические уровни, обеспечивая консистентность, переиспользуемость и прямую интеграцию с кодом. В качестве базы использованы проверенные шкалы Tailwind CSS — без избыточной кастомизации и усложнения`}</p>
           </div>
         </div>
-        <div style={{ width: "720px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
+        <div data-state="tokens" style={{ width: "720px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`типографика`}</p>
             <div style={{ width: "720px", display: "flex", flexDirection: "row", gap: "12px", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f8f7fe", borderRadius: "16px" }}>
-              <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/0635ddb06a6ff259985f6ea006040dc3d22b5585.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.83%", height: "100%", maxWidth: "none" }} />
               </div>
-              <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 502", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 502", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/4203c57715dfdacfdedb5974735f4b5252ef433a.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.92%", height: "100%", maxWidth: "none" }} />
               </div>
             </div>
@@ -100,10 +102,10 @@ export default function Tokens() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`цвета`}</p>
             <div style={{ width: "720px", display: "flex", flexDirection: "row", gap: "12px", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f8f7fe", borderRadius: "16px" }}>
-              <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/e040bde831d03e7a8fbd0e8e5df3c23d41d91ae5.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "123%", height: "100%", maxWidth: "none" }} />
               </div>
-              <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/b64bc2c9fee59ad2d8ff0871759a9b2cc39d3b5b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.83%", height: "100%", maxWidth: "none" }} />
               </div>
             </div>
@@ -111,16 +113,16 @@ export default function Tokens() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b", whiteSpace: "normal" }}>{`размеры`}</p>
             <div style={{ width: "720px", display: "flex", flexDirection: "row", gap: "12px", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f8f7fe", borderRadius: "16px" }}>
-              <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/615559aad8e80b1a6683eddd43b9a621c8988408.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.98%", height: "100%", maxWidth: "none" }} />
               </div>
-              <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
+              <div data-lightbox="" role="button" tabIndex={0} style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "482 / 501", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden", cursor: "zoom-in" }}>
                 <img src="/a/cceb50b2c400a7f9cfbde30e7b16f830f98ac9ff.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "122.68%", height: "100%", maxWidth: "none" }} />
               </div>
             </div>
           </div>
         </div>
-        <span style={{ position: "absolute", left: "-14.12%", right: "-9.25%", top: "-189.47px", height: "1755px", flexShrink: 0 }}>
+        <span style={{ position: "absolute", left: "-14.12%", right: "-9.25%", top: "-189.47px", height: "1755px", flexShrink: 0, pointerEvents: "none" }}>
           <img src="/a/3e3763e0b951d0c4e4af8afc81a9347106757cf1.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-34.79%", width: "160.31%", top: "-28.99%", height: "159.19%", maxWidth: "none" }} />
         </span>
       </div>
