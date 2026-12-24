@@ -435,7 +435,7 @@ export default function MikulichStory() {
     const svh = () => probe.offsetHeight || vh();
     type Stop = { wrap: HTMLElement; extra: () => number; top: () => number; draw: (p: number) => void; cur: number };
     const stops: Stop[] = [];
-    const stop = (sec: HTMLElement, screens: number, atEnd: boolean, draw: (p: number) => void, full = false) => {
+    const stop = (sec: HTMLElement, screens: number, atEnd: boolean, draw: (p: number) => void) => {
       const wrap = document.createElement("div"), body = document.createElement("div"), gap = document.createElement("div");
       sec.before(wrap);
       // только секции кейса: «Наверх», полоса чтения и прочие React-узлы остаются на своих местах
@@ -443,10 +443,7 @@ export default function MikulichStory() {
       wrap.append(body, gap);
       cleanups.push(() => { wrap.before(...body.childNodes); wrap.remove(); });
       const extra = () => Math.round(svh() * screens);
-      // full (Иван, 24.12): на телефоне секция во весь экран и встаёт у самого верха окна; если содержимое
-      // с полями 72 px выше окна (телефон на боку) — встаёт по низу, чтобы знак не обрезало
-      const inner = sec.firstElementChild?.firstElementChild as HTMLElement | null;
-      const top = () => (full && inner && innerWidth < 600 ? Math.min(0, svh() - inner.offsetHeight - 144) : atEnd ? Math.min(HEAD, svh() - sec.offsetHeight) : HEAD);
+      const top = () => (atEnd ? Math.min(HEAD, svh() - sec.offsetHeight) : HEAD);
       // 23.12: на телефоне шапка уезжает вверх, и над стоящей секцией видна полоска 56 px — там
       // продолжается фон самой секции (тёмная «Финальная концепция»), а не белая пустота
       const inked = [sec, ...sec.querySelectorAll<HTMLElement>("div")].find((e) => e.offsetWidth >= innerWidth - 2 && !/^rgba\(.*, 0\)$/.test(getComputedStyle(e).backgroundColor));
@@ -455,7 +452,7 @@ export default function MikulichStory() {
       const size = () => { body.style.top = `${top()}px`; gap.style.height = `${extra()}px`; if (ink) wrap.style.backgroundSize = `100% ${extra() + HEAD}px`; };
       body.style.position = "sticky";
       size();
-      const ro = new ResizeObserver(size); ro.observe(sec); ro.observe(probe); if (full && inner) ro.observe(inner);
+      const ro = new ResizeObserver(size); ro.observe(sec); ro.observe(probe);
       cleanups.push(() => ro.disconnect());
       stops.push({ wrap, extra, top, draw, cur: -1 });
     };
@@ -579,6 +576,10 @@ export default function MikulichStory() {
       const ink = (h: number) => `rgb(${REST_C.map((v, i) => Math.round(v + (DARK_C[i] - v) * h)).join(", ")})`;
       const cur = cells.map(() => -1); let pick = -1, loop = 0, last = 0;
       const goal = cells.map(() => 0); let pickGoal = 0;
+      // Иван, 24.12: на телефоне один свайп проигрывает весь отбор, и рамка с увеличением вспыхивали. Там
+      // отбор идёт пружиной без отскока: мягко трогается и мягко встаёт, предельная скорость — как на десктопе
+      let vel = 0;
+      const soft = () => innerWidth < 600, W0 = 5.5;
       const paint = () => {
         cells.forEach((c, i) => {
           const k = cur[i], e = -12 + 112 * k;   // мягкий край 12 % ширины
@@ -586,15 +587,21 @@ export default function MikulichStory() {
           c.el.style.maskImage = m; c.el.style.webkitMaskImage = m;
           c.el.style.color = ink(c.chosen ? 0.55 + 0.45 * pick : 0.55 * (1 - pick));
         });
-        frame(cl((pick - 0.15) / 0.85));
+        frame(soft() ? pick : cl((pick - 0.15) / 0.85));
       };
       const step = (now: number) => {
-        const f = 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) / 0.16); last = now;
+        const dt = Math.min(0.1, (now - last) / 1000), f = 1 - Math.exp(-dt / 0.16); last = now;
         let rest = true;
         const go = (v: number, to: number) => { const n = v + (to - v) * f; if (Math.abs(to - n) < 0.002) return to; rest = false; return n; };
         cells.forEach((_, i) => { cur[i] = go(cur[i], goal[i]); });
         // рамка ждёт, пока проступят все: после резкого скролла порядок тот же
-        pick = go(pick, Math.min(...cur) > 0.9 ? pickGoal : Math.min(pickGoal, pick));
+        const to = Math.min(...cur) > 0.9 ? pickGoal : Math.min(pickGoal, pick);
+        if (soft()) {
+          const x = pick - to, t = vel + W0 * x, e = Math.exp(-W0 * dt);
+          pick = to + (x + t * dt) * e; vel = (vel - W0 * t * dt) * e;
+          if (pick <= 0 || pick >= 1) { pick = cl(pick); vel = 0; }
+          if (Math.abs(pick - to) < 0.002 && Math.abs(vel) < 0.02) { pick = to; vel = 0; } else rest = false;
+        } else pick = go(pick, to);
         if (pick !== pickGoal) rest = false;
         paint();
         loop = rest ? 0 : requestAnimationFrame(step);
@@ -803,7 +810,7 @@ export default function MikulichStory() {
       addEventListener("resize", fitStroke); cleanups.push(() => removeEventListener("resize", fitStroke));
       if (D) pin(fin, 2.6, draw);
       // Иван, 22.12: секция встаёт под шапкой, заголовок и текст остаются, под ними строится знак
-      else stop(fin, 2, true, draw, true);
+      else stop(fin, 2, true, draw);
     }
 
     // ── 2г. Использование в контексте: ролик визитки из трейлера по кнопке ──
