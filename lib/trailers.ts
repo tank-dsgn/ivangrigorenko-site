@@ -35,7 +35,7 @@ export type Trailer = {
 };
 
 /** a clip redrawn under the same name: browsers keep the files for days, the mark makes them take the new one */
-const again = (project: string) => (project === "autotor" ? "?v=42" : "");
+const again = (project: string) => (project === "autotor" ? "?v=43" : "");
 
 const cuts = (project: string): TrailerCut[] => [
   { video: `/video/cards/${project}.mp4${again(project)}`, av1: `/video/cards/${project}.av1.mp4${again(project)}`, hevc: `/video/cards/${project}.hevc.mp4${again(project)}`, poster: `/video/cards/${project}-poster.webp`, aspect: 1096 / 800 },
