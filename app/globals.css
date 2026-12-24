@@ -202,12 +202,12 @@ body {
   }
 }
 
-/* Phone and tablet: the close mark and the paging arrows are plain brand indigo, with no ground, ring or
-   shadow behind them (Ivan, 2026-12-24) */
+/* Phone and tablet: the close mark and the paging arrows are plain white on the dark ground, with nothing
+   behind them, and stay white after a tap; indigo on hover is for the desktop only (Ivan, 2026-12-24) */
 @media (max-width: 1279.98px), not ((hover: hover) and (pointer: fine)) {
   .lightbox-close, .lightbox-close:hover, .lightbox-close:focus-visible,
   .lightbox-arrow, .lightbox-arrow:hover, .lightbox-arrow:focus-visible {
-    color: var(--color-accent) !important;
+    color: #fff !important;
     opacity: 1;
   }
   .lightbox-arrow svg {
