@@ -94,7 +94,7 @@ export default function PotHero({ ru = false }: { ru?: boolean }) {
     const k = s / DESK_S;                                  // 1 on desktop, ~0.4 on a phone
     const speed = SPEED * Math.max(0.45, Math.min(1, k));
     const SHADOW = shadow(Math.max(0.4, Math.min(1, k)));
-    const ready = window.matchMedia("(max-width: 1279.98px)").matches;   // the shadow is a picture
+    const flatShadow = window.matchMedia("(max-width: 1279.98px)").matches;   // the shadow is a picture
     const L = K * P * s;                                   // one loop, css px
     const stage = document.createElement("div");
     stage.setAttribute("aria-hidden", "true");
@@ -124,9 +124,9 @@ export default function PotHero({ ru = false }: { ru?: boolean }) {
         Object.assign(img.style, {
           position: "absolute", left: "0", top: `${(PHASE[k] + P * j - CH / 2) * s}px`,
           width: `${CW * s}px`, height: `${CH * s}px`, maxWidth: "none",
-          filter: ready ? "" : SHADOW,
+          filter: flatShadow ? "" : SHADOW,
         });
-        if (ready) {
+        if (flatShadow) {
           // right before its phone: over the phones already placed, under this one, as the live shadow
           const sh = document.createElement("img");
           sh.src = shadowPic(); sh.alt = ""; sh.decoding = "async"; sh.draggable = false;
