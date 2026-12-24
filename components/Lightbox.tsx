@@ -118,12 +118,55 @@ const mirrorZoom = () => {
         if (fits(a)) hit = a;
         else if (hit) break;
       }
-      if (!hit || hit.hasAttribute("data-lightbox") || hit.closest("a, [data-lightbox]") || hit.querySelector("[data-lightbox]")) continue;
-      hit.setAttribute("data-lightbox", "");
-      hit.setAttribute("role", "button");
-      hit.tabIndex = 0;
-      hit.style.cursor = "zoom-in";
+      if (hit) mark(hit);
     }
+  }
+};
+
+const mark = (el: HTMLElement) => {
+  if (el.closest("a, button, [data-lightbox]") || el.querySelector("[data-lightbox]")) return;
+  el.setAttribute("data-lightbox", "");
+  el.setAttribute("role", "button");
+  el.tabIndex = 0;
+  el.style.cursor = "zoom-in";
+};
+
+const TEXT = "p, h1, h2, h3, h4";
+const MEDIA = "img, video, [style*='url(']";
+
+/**
+ * The same by place, for what the pictures do not tell: a narrow layout may hold another file (its own
+ * crop, another language) or lay one desktop block out as several pictures (the App Store row in Pot).
+ * The place is the text right before the block: in the narrow layout every picture between the same text
+ * and the next one opens, each by itself. Ivan, 2026-12-24.
+ */
+const mirrorByPlace = () => {
+  const norm = (el: Element) => (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const before = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const captions = new Set<string>();
+  for (const page of document.querySelectorAll<HTMLElement>(".figma-page.xl\\:block")) {
+    const texts = [...page.querySelectorAll(TEXT)].filter((t) => norm(t));
+    for (const block of page.querySelectorAll("[data-lightbox]")) {
+      const above = texts.filter((t) => !t.closest("[data-lightbox]") && before(t, block)).pop();
+      if (above) captions.add(norm(above));
+    }
+  }
+  if (!captions.size) return;
+  for (const page of document.querySelectorAll<HTMLElement>(".figma-page:not(.xl\\:block)")) {
+    const items = [...page.querySelectorAll<HTMLElement>(`${TEXT}, ${MEDIA}`)].filter((el) => !el.matches(TEXT) || norm(el));
+    items.forEach((cap, i) => {
+      if (!cap.matches(TEXT) || !captions.has(norm(cap))) return;
+      const end = items.findIndex((el, k) => k > i && el.matches(TEXT));
+      const media = items.slice(i + 1, end < 0 ? undefined : end);
+      if (media.some((m) => m.closest("[data-lightbox]"))) return; // already found by its picture
+      for (const m of media) {
+        // out to the card around the picture, as long as there is nothing else in it
+        let el = m;
+        while (el.parentElement && el.parentElement !== page && !el.parentElement.querySelector(TEXT)
+          && [...el.parentElement.querySelectorAll(MEDIA)].every((x) => m.contains(x))) el = el.parentElement;
+        mark(el);
+      }
+    });
   }
 };
 
@@ -214,6 +257,7 @@ export default function Lightbox() {
 
   useEffect(() => {
     mirrorZoom();
+    mirrorByPlace();
     // a zoomable block of pictures only has no name of its own for a screen reader
     const label = document.documentElement.lang === "ru" ? "Увеличить изображение" : "Enlarge image";
     document.querySelectorAll<HTMLElement>("[data-lightbox]").forEach((el) => {
