@@ -4,6 +4,8 @@
 // (data-lightbox, data-state="tokens"), фоновый слой не забирает нажатия. После перегенерации вернуть
 
 import VariantGroup from "@/components/VariantGroup";
+// Фоновое свечение на телефоне и планшете — готовая картинка (.webp) вместо .svg: размытие такого размера
+// останавливало Safari на 1,5–3 с, и картинки открывались с задержкой. После перегенерации вернуть
 
 export default function Tokens() {
   return (
@@ -74,7 +76,7 @@ export default function Tokens() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-30.13%", right: "-167.2%", top: "-189.47px", height: "2767.99px", flexShrink: 0, pointerEvents: "none" }}>
-          <img src="/a/58d68aace0837f7742a97db10ec5f36d768ff63b.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-30.79%", width: "149.04%", top: "-19.13%", height: "139.47%", maxWidth: "none" }} />
+          <img src="/a/58d68aace0837f7742a97db10ec5f36d768ff63b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-30.79%", width: "149.04%", top: "-19.13%", height: "139.47%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
@@ -123,7 +125,7 @@ export default function Tokens() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-14.12%", right: "-9.25%", top: "-189.47px", height: "1755px", flexShrink: 0, pointerEvents: "none" }}>
-          <img src="/a/3e3763e0b951d0c4e4af8afc81a9347106757cf1.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-34.79%", width: "160.31%", top: "-28.99%", height: "159.19%", maxWidth: "none" }} />
+          <img src="/a/3e3763e0b951d0c4e4af8afc81a9347106757cf1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-34.79%", width: "160.31%", top: "-28.99%", height: "159.19%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
