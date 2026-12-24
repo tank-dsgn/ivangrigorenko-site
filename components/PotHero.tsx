@@ -52,15 +52,17 @@ const TITLE_MS = 900;
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const shown = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].find((e) => e.getClientRects().length > 0) ?? null;
 
-export default function PotHero() {
+/** `ru` — the Russian page has its own pictures, the app's screens in Russian (Ivan, 24.12) */
+export default function PotHero({ ru = false }: { ru?: boolean }) {
   useEffect(() => {
     if (!document.querySelector("[data-pot-hero]")) return;
+    const pics = ru ? "/a/pot-ru" : "/a";
     const titles = [...document.querySelectorAll<HTMLElement>("[data-hero-title]")];
     const flat = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
     if (flat) {
       titles.forEach((t) => Object.assign(t.style, { animation: "none", clipPath: "none" }));
-      document.querySelectorAll<HTMLElement>("[data-pot-hero]").forEach((h) => h.style.setProperty("background-image", "url(/a/4ca6e7e6e19b69b8a354d5cc6ccd927909b14dd3.webp)", "important"));
+      document.querySelectorAll<HTMLElement>("[data-pot-hero]").forEach((h) => h.style.setProperty("background-image", `url(${pics}/4ca6e7e6e19b69b8a354d5cc6ccd927909b14dd3.webp)`, "important"));
       return;
     }
     // the title waits under its mask until the flight has landed, then rises out of it
@@ -112,7 +114,7 @@ export default function PotHero() {
         const slot = mod(j - j0, K);
         const name = slot < orig.length ? `c${k}_${j0 + slot}` : `pool${mod(k * 5 + slot * 3, POOL)}`;
         const img = document.createElement("img");
-        img.src = `/a/pot-hero/${name}.webp`; img.alt = ""; img.decoding = "async"; img.draggable = false;
+        img.src = `${pics}/pot-hero/${name}.webp`; img.alt = ""; img.decoding = "async"; img.draggable = false;
         Object.assign(img.style, {
           position: "absolute", left: "0", top: `${(PHASE[k] + P * j - CH / 2) * s}px`,
           width: `${CW * s}px`, height: `${CH * s}px`, maxWidth: "none",
@@ -200,7 +202,7 @@ export default function PotHero() {
       titleAnim?.cancel();
       if (!late) titles.forEach((t) => Object.assign(t.style, { animation: "", clipPath: "", translate: "" }));
     };
-  }, []);
+  }, [ru]);
 
   // until the script takes over, the title waits hidden; if the script never
   // comes, it shows up by itself after 4 s

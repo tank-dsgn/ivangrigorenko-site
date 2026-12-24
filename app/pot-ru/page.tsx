@@ -16,9 +16,9 @@ export default function Page() {
     <SitePage lang="ru" shell={shell}>
       <JsonLd path="/pot-ru" />
       <Body />
-      <PotHero />
+      <PotHero ru />
       <PotBands />
-      <PotScenarios />
+      <PotScenarios ru />
       <PotTouch />
       <BackToTop />
       <ReadProgress />

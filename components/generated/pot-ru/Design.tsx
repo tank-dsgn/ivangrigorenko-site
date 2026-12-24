@@ -140,10 +140,10 @@ export default function Design() {
             </span>
           </div>
           <span className="sn-14-4" style={{ width: "285px", height: "588.73px", flexShrink: 0, position: "relative" }}>
-            <img src="/a/2026ad0836de07458436b55ef841cd1db5e6b8cd.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+            <img src="/a/pot-ru/2026ad0836de07458436b55ef841cd1db5e6b8cd.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
           </span>
           <span className="sn-14-5" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-            <img src="/a/a25a8a34a6f5587c952d6a59b0c022a08a1ea081.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+            <img src="/a/pot-ru/a25a8a34a6f5587c952d6a59b0c022a08a1ea081.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
           </span>
         </div>
         <VariantGroup initial="673:1429182" style={{ alignSelf: "stretch", position: "relative" }}>
@@ -164,10 +164,10 @@ export default function Design() {
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/38b7df3976944339d73684dde72db224be9f8182.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/38b7df3976944339d73684dde72db224be9f8182.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/e0b4df34402aade0e3305b09de46fc0202e441f9.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/e0b4df34402aade0e3305b09de46fc0202e441f9.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
               <div style={{ width: "284.65px", height: "588px", flexShrink: 0, background: "#000000", borderRadius: "44.77px", boxShadow: "0 3.3px 13.2px 0 rgba(13, 18, 46, 0.2)", position: "relative" }}>
                 <div style={{ position: "absolute", left: "calc(50% + -130.29px)", top: "12.03px", width: "260.59px", height: "563.95px", borderRadius: "13.36px", overflow: "hidden" }}>
@@ -211,15 +211,15 @@ export default function Design() {
                         <div style={{ width: "198.12px", display: "flex", flexDirection: "column", gap: "4.13px", alignItems: "center" }}>
                           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "center" }}>
                             <div style={{ width: "162.74px", height: "162.74px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/a007d234ae94adf960030c5ebd6d07313ea00ef2.webp)" }} />
-                            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20.05px", lineHeight: "24.18px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Sign in with your email`}</p>
+                            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20.05px", lineHeight: "24.18px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Вход по почте`}</p>
                           </div>
                         </div>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "flex-start" }}>
                           <div style={{ width: "240.57px", height: "29.48px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.36px", alignItems: "center", padding: "4.13px 9.43px 4.13px 9.43px", background: "#ffffff", borderRadius: "7.08px" }}>
-                            <p style={{ flex: "1 0 0px", minWidth: "1px", height: "12.97px", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.25px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Email`}</p>
+                            <p style={{ flex: "1 0 0px", minWidth: "1px", height: "12.97px", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.25px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Почта`}</p>
                           </div>
                           <div style={{ width: "240.57px", height: "29.48px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.36px", alignItems: "center", padding: "4.13px 9.43px 4.13px 9.43px", background: "#ffffff", borderRadius: "7.08px" }}>
-                            <p style={{ flex: "1 0 0px", minWidth: "1px", height: "12.97px", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.25px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Password`}</p>
+                            <p style={{ flex: "1 0 0px", minWidth: "1px", height: "12.97px", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.25px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Пароль`}</p>
                             <div style={{ width: "14.15px", height: "14.15px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
                               <span style={{ position: "absolute", left: "2.88%", right: "2.88%", top: "15.62%", bottom: "15.63%" }}>
                                 <img src="/a/094e2216ad4d9825a9fe3f1df33ae4ee2d18951d.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
@@ -227,14 +227,14 @@ export default function Design() {
                             </div>
                           </div>
                           <div style={{ width: "240.57px", height: "29.48px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.36px", justifyContent: "center", alignItems: "center", padding: "4.13px 8.25px 4.13px 8.25px", backgroundImage: "linear-gradient(90deg, #07813c 0%, #029c45 100%)", borderRadius: "9.43px" }}>
-                            <p style={{ fontSize: "10.61px", lineHeight: "11.79px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Sign In`}</a></p>
+                            <p style={{ fontSize: "10.61px", lineHeight: "11.79px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Войти`}</a></p>
                           </div>
                         </div>
                       </div>
                       <div style={{ width: "198.12px", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#78716c" }}>{`Don’t have an account yet?`}</p>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Sign up`}</p>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Forgot your password?`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#78716c" }}>{`Ещё нет аккаунта?`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Зарегистрироваться`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Забыли пароль?`}</p>
                       </div>
                     </div>
                     <div style={{ position: "absolute", left: "0", top: "29.48px", width: "259.43px", height: "25.94px", display: "flex", flexDirection: "row", gap: "4.72px", alignItems: "center", padding: "0 9.43px 0 9.43px" }}>
@@ -279,13 +279,13 @@ export default function Design() {
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/ff583546da8ee0addf6b01f81093a3c3c1925caa.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/ff583546da8ee0addf6b01f81093a3c3c1925caa.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/982dc1aa5a7ae14fcc3df0f94c34c578cacd7d0f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/982dc1aa5a7ae14fcc3df0f94c34c578cacd7d0f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/39384503f8aca4149b5459fbbe0819ca793d6926.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/39384503f8aca4149b5459fbbe0819ca793d6926.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
             </div>
           </div>
@@ -299,22 +299,22 @@ export default function Design() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "center", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/43da59c133fe0aa597f951c42e1c4fe4e905ca1e.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/43da59c133fe0aa597f951c42e1c4fe4e905ca1e.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/ebe2d9dbdc22bf7a4b5a85dc47be1f9336baeac6.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/ebe2d9dbdc22bf7a4b5a85dc47be1f9336baeac6.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/e964003387da22690c7188693446100ead9c1b33.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/e964003387da22690c7188693446100ead9c1b33.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/ae2c4cbb9cbe75e6502bf6c992b1b473fd15e6a5.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/ae2c4cbb9cbe75e6502bf6c992b1b473fd15e6a5.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/58c094e2c8db8833f78f3486b43c7db058f09590.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/58c094e2c8db8833f78f3486b43c7db058f09590.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/0d11079dba34f59aa16a6c71f0df406b35e4e573.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/0d11079dba34f59aa16a6c71f0df406b35e4e573.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -325,10 +325,10 @@ export default function Design() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "center", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/1bba4bbbaddbaf5b85985c554686b229b4ed8ac3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/1bba4bbbaddbaf5b85985c554686b229b4ed8ac3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.12px", height: "588.98px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/02dfed51b9ecfd80fc6de30c5e4f78579e0586d2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/02dfed51b9ecfd80fc6de30c5e4f78579e0586d2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -352,22 +352,22 @@ export default function Design() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "center", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
             <span className="sn-15-4" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-light-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-light-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-5" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-dark-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-dark-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-6" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-light-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-light-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-7" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-dark-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-dark-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-8" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-light-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-light-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-15-9" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-dark-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-dark-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -378,13 +378,13 @@ export default function Design() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "center", padding: "0 20px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/07cf55609220f48a3d35eaaaa74e8d50169226ca.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/07cf55609220f48a3d35eaaaa74e8d50169226ca.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.12px", height: "588.97px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/063faa86b0babed44842e5f04a488a0d9c00c097.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/063faa86b0babed44842e5f04a488a0d9c00c097.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/a11b36d2451fc4952d8ac55b791c7ad4f4be57ff.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/a11b36d2451fc4952d8ac55b791c7ad4f4be57ff.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -438,7 +438,7 @@ export default function Design() {
           <div style={{ width: "530.75px", height: "630.18px", flexShrink: 0, position: "relative" }}>
             <div style={{ position: "absolute", left: "0", top: "26.89px", bottom: "-0.21px", width: "292.15px", background: "#000000", borderRadius: "45.95px", boxShadow: "0 3.39px 13.55px 0 rgba(13, 18, 46, 0.2)" }}>
               <div style={{ position: "absolute", left: "calc(50% + -133.73px)", top: "12.34px", width: "267.46px", height: "578.81px", borderRadius: "13.72px", overflow: "hidden" }}>
-                <div style={{ position: "absolute", left: "0.36px", right: "0.91px", top: "calc(50% + -0.14px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/dbe87c56ef6e87e6597604e1b7ced10adde81df9.webp)" }} />
+                <div style={{ position: "absolute", left: "0.36px", right: "0.91px", top: "calc(50% + -0.14px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/dbe87c56ef6e87e6597604e1b7ced10adde81df9.webp)" }} />
                 <div style={{ position: "absolute", left: "calc(50% + -43.21px)", top: "calc(50% + -285.29px)", width: "86.41px", height: "21.95px", background: "#000000", borderRadius: "32.3px" }} />
               </div>
               <img
@@ -452,7 +452,7 @@ export default function Design() {
             </div>
             <div style={{ position: "absolute", right: "0", top: "-0.21px", bottom: "26.89px", width: "292.15px", background: "#000000", borderRadius: "45.95px", boxShadow: "0 3.39px 13.55px 0 rgba(13, 18, 46, 0.2)" }}>
               <div style={{ position: "absolute", left: "calc(50% + -133.73px)", top: "12.34px", width: "267.46px", height: "578.81px", borderRadius: "13.72px", overflow: "hidden" }}>
-                <div style={{ position: "absolute", left: "0", right: "1.06px", top: "calc(50% + 0px)", transform: "translateY(-50%)", aspectRatio: "440 / 956", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/21f9cb5ba9d07d27f9c741411264be0e9269660e.webp)", borderRadius: "34.29px" }} />
+                <div style={{ position: "absolute", left: "0", right: "1.06px", top: "calc(50% + 0px)", transform: "translateY(-50%)", aspectRatio: "440 / 956", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/21f9cb5ba9d07d27f9c741411264be0e9269660e.webp)", borderRadius: "34.29px" }} />
                 <div style={{ position: "absolute", left: "calc(50% + -43.21px)", top: "calc(50% + -285.29px)", width: "86.41px", height: "21.95px", background: "#000000", borderRadius: "32.3px" }} />
               </div>
               <img
@@ -484,10 +484,10 @@ export default function Design() {
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 40px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/38b7df3976944339d73684dde72db224be9f8182.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/38b7df3976944339d73684dde72db224be9f8182.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/e0b4df34402aade0e3305b09de46fc0202e441f9.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/e0b4df34402aade0e3305b09de46fc0202e441f9.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
               <div style={{ width: "284.65px", height: "588px", flexShrink: 0, background: "#000000", borderRadius: "44.77px", boxShadow: "0 3.3px 13.2px 0 rgba(13, 18, 46, 0.2)", position: "relative" }}>
                 <div style={{ position: "absolute", left: "calc(50% + -130.29px)", top: "12.03px", width: "260.59px", height: "563.95px", borderRadius: "13.36px", overflow: "hidden" }}>
@@ -531,15 +531,15 @@ export default function Design() {
                         <div style={{ width: "198.12px", display: "flex", flexDirection: "column", gap: "4.13px", alignItems: "center" }}>
                           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "center" }}>
                             <div style={{ width: "162.74px", height: "162.74px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a007d234ae94adf960030c5ebd6d07313ea00ef2.webp)" }} />
-                            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20.05px", lineHeight: "24.18px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Sign in with your email`}</p>
+                            <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20.05px", lineHeight: "24.18px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Вход по почте`}</p>
                           </div>
                         </div>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "flex-start" }}>
                           <div style={{ width: "240.57px", height: "29.48px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.36px", alignItems: "center", padding: "4.13px 9.43px 4.13px 9.43px", background: "#ffffff", borderRadius: "7.08px" }}>
-                            <p style={{ flex: "1 0 0px", minWidth: "1px", height: "12.97px", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.25px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Email`}</p>
+                            <p style={{ flex: "1 0 0px", minWidth: "1px", height: "12.97px", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.25px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Почта`}</p>
                           </div>
                           <div style={{ width: "240.57px", height: "29.48px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.36px", alignItems: "center", padding: "4.13px 9.43px 4.13px 9.43px", background: "#ffffff", borderRadius: "7.08px" }}>
-                            <p style={{ flex: "1 0 0px", minWidth: "1px", height: "12.97px", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.25px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Password`}</p>
+                            <p style={{ flex: "1 0 0px", minWidth: "1px", height: "12.97px", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.25px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Пароль`}</p>
                             <div style={{ width: "14.15px", height: "14.15px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
                               <span style={{ position: "absolute", left: "2.88%", right: "2.88%", top: "15.62%", bottom: "15.63%" }}>
                                 <img src="/a/094e2216ad4d9825a9fe3f1df33ae4ee2d18951d.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
@@ -547,14 +547,14 @@ export default function Design() {
                             </div>
                           </div>
                           <div style={{ width: "240.57px", height: "29.48px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.36px", justifyContent: "center", alignItems: "center", padding: "4.13px 8.25px 4.13px 8.25px", backgroundImage: "linear-gradient(90deg, #07813c 0%, #029c45 100%)", borderRadius: "9.43px" }}>
-                            <p style={{ fontSize: "10.61px", lineHeight: "11.79px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Sign In`}</a></p>
+                            <p style={{ fontSize: "10.61px", lineHeight: "11.79px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Войти`}</a></p>
                           </div>
                         </div>
                       </div>
                       <div style={{ width: "198.12px", display: "flex", flexDirection: "column", gap: "7.08px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#78716c" }}>{`Don’t have an account yet?`}</p>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Sign up`}</p>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Forgot your password?`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#78716c" }}>{`Ещё нет аккаунта?`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Зарегистрироваться`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.02px", lineHeight: "12.97px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Забыли пароль?`}</p>
                       </div>
                     </div>
                     <div style={{ position: "absolute", left: "0", top: "29.48px", width: "259.43px", height: "25.94px", display: "flex", flexDirection: "row", gap: "4.72px", alignItems: "center", padding: "0 9.43px 0 9.43px" }}>
@@ -599,13 +599,13 @@ export default function Design() {
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 40px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/ff583546da8ee0addf6b01f81093a3c3c1925caa.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/ff583546da8ee0addf6b01f81093a3c3c1925caa.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/982dc1aa5a7ae14fcc3df0f94c34c578cacd7d0f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/982dc1aa5a7ae14fcc3df0f94c34c578cacd7d0f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
               <span style={{ width: "284.65px", height: "588px", flexShrink: 0, position: "relative" }}>
-                <img src="/a/39384503f8aca4149b5459fbbe0819ca793d6926.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/39384503f8aca4149b5459fbbe0819ca793d6926.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
               </span>
             </div>
           </div>
@@ -619,22 +619,22 @@ export default function Design() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 40px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/c73eb5cd6473dda2808ede4405d68bddbd896abe.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/c73eb5cd6473dda2808ede4405d68bddbd896abe.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/526096e0741473f0d6d524c88e8a233a00306f3f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/526096e0741473f0d6d524c88e8a233a00306f3f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/8d207b697680264fe0283cd30b3d221dfb821f0c.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/8d207b697680264fe0283cd30b3d221dfb821f0c.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/d29faa51fdb9a3e8c4f1ceef60fde232ecfc6f5b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/d29faa51fdb9a3e8c4f1ceef60fde232ecfc6f5b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/fcf955a1e54a44fc19ee82eb3d8d3da0a986f687.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/fcf955a1e54a44fc19ee82eb3d8d3da0a986f687.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/eecfbd2f8cbdf295492c7030d6c6a04e23cc6164.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/eecfbd2f8cbdf295492c7030d6c6a04e23cc6164.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "109.98%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -646,7 +646,7 @@ export default function Design() {
           <div style={{ width: "528px", height: "626.92px", flexShrink: 0, position: "relative" }}>
             <div style={{ position: "absolute", left: "0", top: "26.75px", bottom: "-0.21px", width: "290.64px", background: "#000000", borderRadius: "45.71px", boxShadow: "0 3.37px 13.48px 0 rgba(13, 18, 46, 0.2)" }}>
               <div style={{ position: "absolute", left: "calc(50% + -133.04px)", top: "12.28px", width: "266.08px", height: "575.82px", borderRadius: "34.54px", overflow: "hidden" }}>
-                <div style={{ position: "absolute", left: "0.5px", right: "1.05px", top: "calc(50% + -0.14px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8fdae8c8127e876d3b843f93a43f0045bf96726a.webp)" }} />
+                <div style={{ position: "absolute", left: "0.5px", right: "1.05px", top: "calc(50% + -0.14px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/8fdae8c8127e876d3b843f93a43f0045bf96726a.webp)" }} />
                 <div style={{ position: "absolute", left: "calc(50% + -42.99px)", top: "calc(50% + -283.81px)", width: "85.96px", height: "21.83px", background: "#000000", borderRadius: "32.14px" }} />
               </div>
               <img
@@ -660,7 +660,7 @@ export default function Design() {
             </div>
             <div style={{ position: "absolute", right: "0", top: "-0.21px", bottom: "26.75px", width: "290.64px", background: "#000000", borderRadius: "45.71px", boxShadow: "0 3.37px 13.48px 0 rgba(13, 18, 46, 0.2)" }}>
               <div style={{ position: "absolute", left: "12.28px", top: "12.28px", width: "266.08px", height: "575.82px", borderRadius: "34.54px", overflow: "hidden" }}>
-                <div style={{ position: "absolute", left: "0.5px", right: "1.05px", top: "calc(50% + -0.13px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a34f32c9261b788a776d2c9eb7889448617571ad.webp)" }} />
+                <div style={{ position: "absolute", left: "0.5px", right: "1.05px", top: "calc(50% + -0.13px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/a34f32c9261b788a776d2c9eb7889448617571ad.webp)" }} />
                 <div style={{ position: "absolute", left: "calc(50% + -42.98px)", top: "calc(50% + -283.82px)", width: "85.96px", height: "21.83px", background: "#000000", borderRadius: "32.14px" }} />
               </div>
               <img
@@ -694,22 +694,22 @@ export default function Design() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 40px 0 20px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
             <span className="sn-16-4" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-light-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-light-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-5" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-dark-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-dark-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-6" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-light-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-light-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-7" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-dark-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-dark-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-8" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-light-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-light-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
             <span className="sn-16-9" style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-dark-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-dark-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -720,13 +720,13 @@ export default function Design() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "16px", alignItems: "flex-start", padding: "0 40px 0 40px", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain" }}>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/07cf55609220f48a3d35eaaaa74e8d50169226ca.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/07cf55609220f48a3d35eaaaa74e8d50169226ca.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.12px", height: "588.97px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/063faa86b0babed44842e5f04a488a0d9c00c097.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/063faa86b0babed44842e5f04a488a0d9c00c097.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
             </span>
             <span style={{ width: "285.13px", height: "589px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/a11b36d2451fc4952d8ac55b791c7ad4f4be57ff.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/a11b36d2451fc4952d8ac55b791c7ad4f4be57ff.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.97%", width: "111.23%", top: "-1.91%", height: "105.1%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -739,7 +739,7 @@ export default function Design() {
             <div style={{ width: "531.07px", height: "630.57px", flexShrink: 0, position: "relative" }}>
               <div style={{ position: "absolute", left: "0", top: "26.91px", bottom: "-0.21px", width: "292.33px", background: "#000000", borderRadius: "45.98px", boxShadow: "0 3.39px 13.56px 0 rgba(13, 18, 46, 0.2)" }}>
                 <div style={{ position: "absolute", left: "calc(50% + -133.81px)", top: "12.35px", width: "267.62px", height: "579.17px", borderRadius: "34.74px", overflow: "hidden" }}>
-                  <div style={{ position: "absolute", left: "0.51px", right: "1.06px", top: "calc(50% + -0.14px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/cb41a82a9ff4a148ad8c82e7dd674e97707976ce.webp)" }} />
+                  <div style={{ position: "absolute", left: "0.51px", right: "1.06px", top: "calc(50% + -0.14px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/cb41a82a9ff4a148ad8c82e7dd674e97707976ce.webp)" }} />
                   <div style={{ position: "absolute", left: "calc(50% + -43.23px)", top: "calc(50% + -285.47px)", width: "86.46px", height: "21.96px", background: "#000000", borderRadius: "32.32px" }} />
                 </div>
                 <img
@@ -795,7 +795,7 @@ export default function Design() {
             <div style={{ width: "626.76px", height: "744.18px", flexShrink: 0, position: "relative" }}>
               <div style={{ position: "absolute", left: "0", top: "31.75px", bottom: "-0.25px", width: "345px", background: "#000000", borderRadius: "54.26px", boxShadow: "0 4px 16px 0 rgba(13, 18, 46, 0.2)" }}>
                 <div style={{ position: "absolute", left: "calc(50% + -157.92px)", top: "14.58px", width: "315.85px", height: "683.52px", borderRadius: "16.2px", overflow: "hidden" }}>
-                  <div style={{ position: "absolute", left: "0.42px", right: "1.07px", top: "calc(50% + -0.16px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/dbe87c56ef6e87e6597604e1b7ced10adde81df9.webp)" }} />
+                  <div style={{ position: "absolute", left: "0.42px", right: "1.07px", top: "calc(50% + -0.16px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/dbe87c56ef6e87e6597604e1b7ced10adde81df9.webp)" }} />
                   <div style={{ position: "absolute", left: "calc(50% + -51.02px)", top: "calc(50% + -336.9px)", width: "102.04px", height: "25.92px", background: "#000000", borderRadius: "38.15px" }} />
                 </div>
                 <img
@@ -809,7 +809,7 @@ export default function Design() {
               </div>
               <div style={{ position: "absolute", right: "0", top: "-0.25px", bottom: "31.75px", width: "345px", background: "#000000", borderRadius: "54.26px", boxShadow: "0 4px 16px 0 rgba(13, 18, 46, 0.2)" }}>
                 <div style={{ position: "absolute", left: "calc(50% + -157.92px)", top: "14.58px", width: "315.85px", height: "683.52px", borderRadius: "16.2px", overflow: "hidden" }}>
-                  <div style={{ position: "absolute", left: "0", right: "1.25px", top: "calc(50% + 0px)", transform: "translateY(-50%)", aspectRatio: "440 / 956", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/21f9cb5ba9d07d27f9c741411264be0e9269660e.webp)", borderRadius: "40.49px" }} />
+                  <div style={{ position: "absolute", left: "0", right: "1.25px", top: "calc(50% + 0px)", transform: "translateY(-50%)", aspectRatio: "440 / 956", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/21f9cb5ba9d07d27f9c741411264be0e9269660e.webp)", borderRadius: "40.49px" }} />
                   <div style={{ position: "absolute", left: "calc(50% + -51.02px)", top: "calc(50% + -336.9px)", width: "102.04px", height: "25.92px", background: "#000000", borderRadius: "38.15px" }} />
                 </div>
                 <img
@@ -828,23 +828,23 @@ export default function Design() {
           <div className="sn-17-1" style={{ position: "absolute", left: "calc(50% + -598px)", bottom: "108px", width: "1184px", height: "634px" }}>
             <div className="sn-17-2" style={{ position: "absolute", left: "-1518px", top: "1px", bottom: "4px", width: "2628px" }}>
               <span className="sn-17-3" style={{ position: "absolute", left: "1.5px", top: "-1px", width: "1024px", height: "630px" }}>
-                <img src="/a/617411b7252ec6782215ea1ba9ba9ac07a98e121.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/617411b7252ec6782215ea1ba9ba9ac07a98e121.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
               </span>
               <span className="sn-17-4" style={{ position: "absolute", left: "1.5px", top: "-1px", width: "1024px", height: "630px" }}>
-                <img src="/a/f5d3835a2d85772c19bb18c8fa0bfd9887ad80e1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/f5d3835a2d85772c19bb18c8fa0bfd9887ad80e1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
               </span>
               <div className="sn-17-5" style={{ position: "absolute", right: "0", top: "-1px", bottom: "0", width: "1024px", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
                 <span className="sn-17-6" style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/a5fbeea2b271058f3724c422a2dbae311831fb4f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/a5fbeea2b271058f3724c422a2dbae311831fb4f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
                 <span className="sn-17-7" style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/edca6b9b3705a488bc656beb677e3206ae4ee07a.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/edca6b9b3705a488bc656beb677e3206ae4ee07a.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
                 <span className="sn-17-8" style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/527198e66837807af3135d0704c16dc33106b4a2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/527198e66837807af3135d0704c16dc33106b4a2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
                 <span className="sn-17-9" style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/d9ffef6424111fc5d7901634ce4d9d4b110d664b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/d9ffef6424111fc5d7901634ce4d9d4b110d664b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
                 <div className="sn-17-10" style={{ width: "304px", height: "627.98px", flexShrink: 0, background: "#000000", borderRadius: "47.81px", boxShadow: "0 3.52px 14.1px 0 rgba(13, 18, 46, 0.2)", position: "relative" }}>
                   <div style={{ position: "absolute", left: "calc(50% + -139.15px)", top: "12.84px", width: "278.31px", height: "602.29px", borderRadius: "14.27px", overflow: "hidden" }}>
@@ -888,15 +888,15 @@ export default function Design() {
                           <div style={{ width: "211.59px", display: "flex", flexDirection: "column", gap: "4.41px", alignItems: "center" }}>
                             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "center" }}>
                               <div style={{ width: "173.8px", height: "173.8px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a007d234ae94adf960030c5ebd6d07313ea00ef2.webp)" }} />
-                              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "21.41px", lineHeight: "25.82px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Sign in with your email`}</p>
+                              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "21.41px", lineHeight: "25.82px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Вход по почте`}</p>
                             </div>
                           </div>
                           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "flex-start" }}>
                             <div style={{ width: "256.92px", height: "31.49px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.52px", alignItems: "center", padding: "4.41px 10.08px 4.41px 10.08px", background: "#ffffff", borderRadius: "7.56px" }}>
-                              <p style={{ flex: "1 0 0px", minWidth: "1px", height: "13.85px", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.27px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Email`}</p>
+                              <p style={{ flex: "1 0 0px", minWidth: "1px", height: "13.85px", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.27px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Почта`}</p>
                             </div>
                             <div style={{ width: "256.92px", height: "31.49px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.52px", alignItems: "center", padding: "4.41px 10.08px 4.41px 10.08px", background: "#ffffff", borderRadius: "7.56px" }}>
-                              <p style={{ flex: "1 0 0px", minWidth: "1px", height: "13.85px", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.27px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Password`}</p>
+                              <p style={{ flex: "1 0 0px", minWidth: "1px", height: "13.85px", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.27px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Пароль`}</p>
                               <div style={{ width: "15.11px", height: "15.11px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
                                 <span style={{ position: "absolute", left: "2.88%", right: "2.88%", top: "15.63%", bottom: "15.63%" }}>
                                   <img src="/a/4b4d6b10c9cee2d265236d29dd268e34d1b3dda8.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
@@ -904,14 +904,14 @@ export default function Design() {
                               </div>
                             </div>
                             <div style={{ width: "256.92px", height: "31.49px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.52px", justifyContent: "center", alignItems: "center", padding: "4.41px 8.82px 4.41px 8.82px", backgroundImage: "linear-gradient(90deg, #07813c 0%, #029c45 100%)", borderRadius: "10.08px" }}>
-                              <p style={{ fontSize: "11.33px", lineHeight: "12.59px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Sign In`}</a></p>
+                              <p style={{ fontSize: "11.33px", lineHeight: "12.59px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Войти`}</a></p>
                             </div>
                           </div>
                         </div>
                         <div style={{ width: "211.59px", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "flex-start" }}>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#78716c" }}>{`Don’t have an account yet?`}</p>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Sign up`}</p>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Forgot your password?`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#78716c" }}>{`Ещё нет аккаунта?`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Зарегистрироваться`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Забыли пароль?`}</p>
                         </div>
                       </div>
                       <div style={{ position: "absolute", left: "0", top: "31.49px", width: "277.07px", height: "27.71px", display: "flex", flexDirection: "row", gap: "5.04px", alignItems: "center", padding: "0 10.08px 0 10.08px" }}>
@@ -943,7 +943,7 @@ export default function Design() {
                   />
                 </div>
                 <span className="sn-17-11" style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/1ef5b2ba83d405756b147191572343fcaea24f7d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/1ef5b2ba83d405756b147191572343fcaea24f7d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
                 <div className="sn-17-12" style={{ width: "304px", height: "627.98px", flexShrink: 0, background: "#000000", borderRadius: "47.81px", boxShadow: "0 3.52px 14.1px 0 rgba(13, 18, 46, 0.2)", position: "relative" }}>
                   <div style={{ position: "absolute", left: "calc(50% + -139.15px)", top: "12.84px", width: "278.31px", height: "602.29px", borderRadius: "14.27px", overflow: "hidden" }}>
@@ -987,15 +987,15 @@ export default function Design() {
                           <div style={{ width: "211.59px", display: "flex", flexDirection: "column", gap: "4.41px", alignItems: "center" }}>
                             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "center" }}>
                               <div style={{ width: "173.8px", height: "173.8px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a007d234ae94adf960030c5ebd6d07313ea00ef2.webp)" }} />
-                              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "21.41px", lineHeight: "25.82px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Sign in with your email`}</p>
+                              <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "21.41px", lineHeight: "25.82px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#1c1917", whiteSpace: "nowrap" }}>{`Вход по почте`}</p>
                             </div>
                           </div>
                           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "flex-start" }}>
                             <div style={{ width: "256.92px", height: "31.49px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.52px", alignItems: "center", padding: "4.41px 10.08px 4.41px 10.08px", background: "#ffffff", borderRadius: "7.56px" }}>
-                              <p style={{ flex: "1 0 0px", minWidth: "1px", height: "13.85px", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.27px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Email`}</p>
+                              <p style={{ flex: "1 0 0px", minWidth: "1px", height: "13.85px", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.27px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Почта`}</p>
                             </div>
                             <div style={{ width: "256.92px", height: "31.49px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.52px", alignItems: "center", padding: "4.41px 10.08px 4.41px 10.08px", background: "#ffffff", borderRadius: "7.56px" }}>
-                              <p style={{ flex: "1 0 0px", minWidth: "1px", height: "13.85px", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.27px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Password`}</p>
+                              <p style={{ flex: "1 0 0px", minWidth: "1px", height: "13.85px", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.27px", color: "#78716c", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{`Пароль`}</p>
                               <div style={{ width: "15.11px", height: "15.11px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
                                 <span style={{ position: "absolute", left: "2.88%", right: "2.88%", top: "15.63%", bottom: "15.63%" }}>
                                   <img src="/a/f01f04cccfa1f6a11e3bb4d53ec8e856dd593d9b.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
@@ -1003,14 +1003,14 @@ export default function Design() {
                               </div>
                             </div>
                             <div style={{ width: "256.92px", height: "31.49px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.52px", justifyContent: "center", alignItems: "center", padding: "4.41px 8.82px 4.41px 8.82px", backgroundImage: "linear-gradient(90deg, #07813c 0%, #029c45 100%)", borderRadius: "10.08px" }}>
-                              <p style={{ fontSize: "11.33px", lineHeight: "12.59px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Sign In`}</a></p>
+                              <p style={{ fontSize: "11.33px", lineHeight: "12.59px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Войти`}</a></p>
                             </div>
                           </div>
                         </div>
                         <div style={{ width: "211.59px", display: "flex", flexDirection: "column", gap: "7.56px", alignItems: "flex-start" }}>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#78716c" }}>{`Don’t have an account yet?`}</p>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Sign up`}</p>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Forgot your password?`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 400, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#78716c" }}>{`Ещё нет аккаунта?`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Зарегистрироваться`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "10.71px", lineHeight: "13.85px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", textAlign: "center", color: "#15803d" }}>{`Забыли пароль?`}</p>
                         </div>
                       </div>
                       <div style={{ position: "absolute", left: "0", top: "31.49px", width: "277.07px", height: "27.71px", display: "flex", flexDirection: "row", gap: "5.04px", alignItems: "center", padding: "0 10.08px 0 10.08px" }}>
@@ -1150,23 +1150,23 @@ export default function Design() {
           <div style={{ position: "absolute", left: "calc(50% + -598px)", bottom: "108px", width: "1184px", height: "634px" }}>
             <div className="sn-18-1" style={{ position: "absolute", left: "-1518px", top: "1px", bottom: "4px", width: "2628px" }}>
               <span style={{ position: "absolute", left: "1.5px", top: "-1px", width: "1024px", height: "630px" }}>
-                <img src="/a/09b3feef2a56ad21cf8722d54b0f3946d5b39631.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
+                <img src="/a/pot-ru/09b3feef2a56ad21cf8722d54b0f3946d5b39631.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
               </span>
               <div style={{ position: "absolute", right: "0", top: "-1px", bottom: "0", width: "1024px", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/2dd9b9065313dbae2d4fb8b9411db245a37f22c5.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/2dd9b9065313dbae2d4fb8b9411db245a37f22c5.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
                 <span className="sn-18-2" style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/0051fb6812319fde09dab8da5dc252eb8b964825.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/0051fb6812319fde09dab8da5dc252eb8b964825.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
                 <span className="sn-18-3" style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/c45f37f978f29322b7880fe4ff41fd2e99ac2a0a.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/c45f37f978f29322b7880fe4ff41fd2e99ac2a0a.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
                 <span className="sn-18-4" style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/3b25164b07ea5c7a83c8ed130d8b54e38d7e2a7a.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/3b25164b07ea5c7a83c8ed130d8b54e38d7e2a7a.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
                 <span className="sn-18-5" style={{ width: "304px", height: "627.98px", flexShrink: 0, position: "relative" }}>
-                  <img src="/a/a7294e05808193a43ee40060ae9295d3ec9426c9.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
+                  <img src="/a/pot-ru/a7294e05808193a43ee40060ae9295d3ec9426c9.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-5.34%", width: "110.68%", top: "-1.68%", height: "104.49%", maxWidth: "none" }} />
                 </span>
               </div>
             </div>
@@ -1252,7 +1252,7 @@ export default function Design() {
             <div style={{ width: "626.76px", height: "744.18px", flexShrink: 0, position: "relative" }}>
               <div style={{ position: "absolute", left: "0", top: "31.75px", bottom: "-0.25px", width: "345px", background: "#000000", borderRadius: "54.26px", boxShadow: "0 4px 16px 0 rgba(13, 18, 46, 0.2)" }}>
                 <div style={{ position: "absolute", left: "calc(50% + -157.92px)", top: "14.58px", width: "315.85px", height: "683.52px", borderRadius: "41px", overflow: "hidden" }}>
-                  <div style={{ position: "absolute", left: "0.6px", right: "1.25px", top: "calc(50% + -0.16px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8fdae8c8127e876d3b843f93a43f0045bf96726a.webp)" }} />
+                  <div style={{ position: "absolute", left: "0.6px", right: "1.25px", top: "calc(50% + -0.16px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/8fdae8c8127e876d3b843f93a43f0045bf96726a.webp)" }} />
                   <div style={{ position: "absolute", left: "calc(50% + -51.02px)", top: "calc(50% + -336.9px)", width: "102.04px", height: "25.92px", background: "#000000", borderRadius: "38.15px" }} />
                 </div>
                 <img
@@ -1266,7 +1266,7 @@ export default function Design() {
               </div>
               <div style={{ position: "absolute", right: "0", top: "-0.25px", bottom: "31.75px", width: "345px", background: "#000000", borderRadius: "54.26px", boxShadow: "0 4px 16px 0 rgba(13, 18, 46, 0.2)" }}>
                 <div style={{ position: "absolute", left: "14.58px", top: "14.58px", width: "315.85px", height: "683.52px", borderRadius: "41px", overflow: "hidden" }}>
-                  <div style={{ position: "absolute", left: "0.6px", right: "1.25px", top: "calc(50% + -0.16px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a34f32c9261b788a776d2c9eb7889448617571ad.webp)" }} />
+                  <div style={{ position: "absolute", left: "0.6px", right: "1.25px", top: "calc(50% + -0.16px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/a34f32c9261b788a776d2c9eb7889448617571ad.webp)" }} />
                   <div style={{ position: "absolute", left: "calc(50% + -51.02px)", top: "calc(50% + -336.9px)", width: "102.04px", height: "25.92px", background: "#000000", borderRadius: "38.15px" }} />
                 </div>
                 <img
@@ -1320,10 +1320,10 @@ export default function Design() {
               </VariantGroup>
             </div>
             <span className="sn-19-4" style={{ width: "1024px", height: "630px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-light.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-light.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
             </span>
             <span className="sn-19-5" style={{ width: "1024px", height: "630px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/pot-garden-dark.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/pot-garden-dark.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.59%", width: "103.17%", top: "-1.52%", height: "104.15%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -1334,7 +1334,7 @@ export default function Design() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#64748b" }}>{`Пользователь фотографирует растение, и приложение точно определяет его`}</p>
             </div>
             <span style={{ width: "1024px", height: "630px", flexShrink: 0, position: "relative" }}>
-              <img src="/a/2b554031b9d428c69c347505b8414bac07e09b1d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.77%", width: "103.54%", top: "-1.74%", height: "104.76%", maxWidth: "none" }} />
+              <img src="/a/pot-ru/2b554031b9d428c69c347505b8414bac07e09b1d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-1.77%", width: "103.54%", top: "-1.74%", height: "104.76%", maxWidth: "none" }} />
             </span>
           </div>
         </div>
@@ -1347,7 +1347,7 @@ export default function Design() {
             <div style={{ width: "626.76px", height: "744.18px", flexShrink: 0, position: "relative" }}>
               <div style={{ position: "absolute", left: "0", top: "31.75px", bottom: "-0.25px", width: "345px", background: "#000000", borderRadius: "54.26px", boxShadow: "0 4px 16px 0 rgba(13, 18, 46, 0.2)" }}>
                 <div style={{ position: "absolute", left: "calc(50% + -157.92px)", top: "14.58px", width: "315.85px", height: "683.52px", borderRadius: "41px", overflow: "hidden" }}>
-                  <div style={{ position: "absolute", left: "0.6px", right: "1.25px", top: "calc(50% + -0.16px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/cb41a82a9ff4a148ad8c82e7dd674e97707976ce.webp)" }} />
+                  <div style={{ position: "absolute", left: "0.6px", right: "1.25px", top: "calc(50% + -0.16px)", transform: "translateY(-50%)", aspectRatio: "1760 / 3824", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/pot-ru/cb41a82a9ff4a148ad8c82e7dd674e97707976ce.webp)" }} />
                   <div style={{ position: "absolute", left: "calc(50% + -51.02px)", top: "calc(50% + -336.9px)", width: "102.04px", height: "25.92px", background: "#000000", borderRadius: "38.15px" }} />
                 </div>
                 <img
