@@ -147,6 +147,38 @@ body {
   opacity: 1;
 }
 
+/* The place of the lightbox close mark. The svg has its size written out: Safari on iPhone does not take it
+   from `inset` and drew the mark at the full size of the button, off its centre (Ivan, 2026-12-24).
+   Phone and tablet: the mark stands exactly over the burger (components/Header.tsx: h-14, px-5 / md:px-10,
+   a 24px icon), about its size, with the same 48px tap area; the burger gives way while the view is open */
+.lightbox-close-box {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  box-sizing: content-box;
+  width: max(10vh, 10vw);
+  max-width: 56px;
+  padding: min(2vw, 16px);
+}
+.lightbox-close svg {
+  position: absolute;
+  left: 28%;
+  top: 28%;
+  width: 44%;
+  height: 44%;
+}
+@media (max-width: 1279.98px) {
+  /* the button is round: a tap on a corner of its square goes through to the backdrop and closes too */
+  .lightbox-close-box { top: 4px; right: 8px; width: 48px; padding: 0; pointer-events: none; }
+  .lightbox-close { pointer-events: auto; }
+  .lightbox-close svg { left: 12px; top: 12px; width: 24px; height: 24px; }
+  html:has(.lightbox-close) [data-site-header] [data-burger] { opacity: 0; }
+}
+@media (min-width: 800px) and (max-width: 1279.98px) {
+  .lightbox-close-box { right: 28px; }
+}
+
 /* The lightbox close mark turns indigo on hover with a mouse (Ivan's request,
    2026-11-02). Lighter than the accent: on the dark ground #4f46e5 made the
    mark look like it was going out */
