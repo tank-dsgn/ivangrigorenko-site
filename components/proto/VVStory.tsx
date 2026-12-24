@@ -700,12 +700,15 @@ export default function VVStory() {
     // Телефон (Иван, 23.12): выносок слева нет, форма у левого поля страницы, токены справа рядом с ней.
     // Длинные имена — в две строки по точке, поэтому плашки узкие и не лезут на форму; от элемента к плашке
     // идёт пунктир. Вся группа стоит между боковыми полями (20). Возвращает подгонку под размер экрана
-    const NAME2: Record<string, string> = { "color.text.secondary": "color.text.\nsecondary", "border.input.default": "border.input.\ndefault", "color.button.bg.primary": "color.button.\nbg.primary", "corner.button.md": "corner.\nbutton.md" };
+    const NAME2: Record<string, string> = { "color.text.secondary": "color.text.\nsecondary", "border.input.default": "border.input.\ndefault", "color.text.placeholder": "color.text.\nplaceholder", "color.button.bg.primary": "color.button.\nbg.primary", "corner.button.md": "corner.\nbutton.md" };
     const phoneUsage = (sec: HTMLElement, slot: HTMLElement, box: HTMLElement, card: HTMLElement) => {
       const W = 366, H = 527, GAP = innerWidth < 375 ? 12 : 14;   // W — форма без пустых полей по бокам (в макете 450); GAP — между формой и плашками
       setStyle(slot, { aspectRatio: "auto", width: "100%", position: "relative", overflow: "visible" });
       [...slot.children].forEach((c) => setStyle(c as HTMLElement, { display: "none" }));
       const calls = ([...box.children] as HTMLElement[]).filter((c) => c !== card);
+      // color.text.placeholder в макете слева, от «Enter your password»; на телефоне он справа, в просвете (Иван, 24.12)
+      const ph = calls.find((c) => c.textContent === "color.text.placeholder");
+      if (ph?.lastElementChild?.tagName === "SPAN") ph.prepend(ph.lastElementChild);
       const right = calls.filter((c) => c.firstElementChild?.tagName === "SPAN");   // пунктир слева от плашки
       calls.forEach((c) => { if (!right.includes(c)) c.remove(); });
       // красные отметки отступов относились к space.gap слева
@@ -716,7 +719,8 @@ export default function VVStory() {
       // подписи и кнопки формы — того же размера, что текст в полях, иначе на телефоне мелкие
       card.querySelectorAll<HTMLElement>("p").forEach((e) => { if (e.style.fontSize === "11.76px") e.style.fontSize = "13.44px"; });
       slot.appendChild(added(box));
-      const text = [...card.querySelectorAll<HTMLElement>("p")].find((e) => e.textContent?.startsWith("Login to access"));
+      const says = (t: string) => [...card.querySelectorAll<HTMLElement>("p")].find((e) => e.textContent?.startsWith(t));
+      const from: Record<string, HTMLElement | undefined> = { "color.text.secondary": says("Login to access"), "color.text.placeholder": says("Enter your password") };
       const at = right.map((c) => {   // места из макета 990 × 527
         const name = c.textContent || "", y = c.offsetTop + c.offsetHeight / 2;
         const line = c.firstElementChild as HTMLElement, chip = c.lastElementChild as HTMLElement, label = chip.firstElementChild as HTMLElement;
@@ -725,12 +729,11 @@ export default function VVStory() {
         Object.assign(label.style, { fontSize: innerWidth < 375 ? "10px" : "11px", lineHeight: "14px", letterSpacing: "0", whiteSpace: "pre" });
         line.replaceChildren();
         Object.assign(line.style, { height: "1px", background: "repeating-linear-gradient(90deg, #94a3b8 0 3px, transparent 3px 6px)" });
-        return { c, chip, y, from: name.startsWith("elevation") ? "card" : name === "color.text.secondary" ? "text" : "field" };
+        return { c, chip, y, edge: name.startsWith("elevation"), text: from[name] };
       });
       Object.assign(box.style, { inset: "0", width: "auto", height: "auto" });
-      // где в форме кончается подзаголовок, в её собственных px (шрифт у разных телефонов свой)
-      const textEnd = () => {
-        if (!text) return W;
+      // где в форме кончается текст, от которого идёт пунктир, в её собственных px (шрифт у разных телефонов свой)
+      const textEnd = (text: HTMLElement) => {
         const rg = document.createRange(); rg.selectNodeContents(text);
         const cr = card.getBoundingClientRect();
         return ((rg.getBoundingClientRect().right - cr.left) / cr.width) * W;
@@ -738,11 +741,11 @@ export default function VVStory() {
       return () => {
         const chips = Math.max(...at.map(({ chip }) => chip.offsetWidth)), left = box.clientWidth - chips;
         const rest = sec.offsetHeight - slot.offsetHeight, byW = (left - GAP) / W;
-        const k = Math.min(byW, Math.max(0.58, (vh() - HEAD - rest) / H)), end = textEnd();
+        const k = Math.min(byW, Math.max(0.58, (vh() - HEAD - rest) / H));
         card.style.transform = `scale(${k})`;
         slot.style.height = `${Math.round(H * k)}px`;
-        at.forEach(({ c, chip, y, from }) => {
-          const x = from === "card" ? W * k : from === "text" ? end * k + 4 : (W / 2 + 167.3) * k;
+        at.forEach(({ c, chip, y, edge, text }) => {
+          const x = edge ? W * k : text ? textEnd(text) * k + 4 : (W / 2 + 167.3) * k;
           Object.assign(c.style, { left: `${x.toFixed(1)}px`, right: "auto", width: `${(left - x + chip.offsetWidth).toFixed(1)}px`, top: `${(y * k).toFixed(1)}px`, bottom: "auto", gap: "0", transform: "translateY(-50%)" });
         });
       };
