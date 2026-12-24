@@ -743,6 +743,7 @@ export default function VVStory() {
     // Длинные имена — в две строки по точке, поэтому плашки узкие и не лезут на форму; от элемента к плашке
     // идёт пунктир. Вся группа стоит между боковыми полями (20). Возвращает подгонку под размер экрана
     const NAME2: Record<string, string> = { "color.text.secondary": "color.text.\nsecondary", "border.input.default": "border.input.\ndefault", "color.text.placeholder": "color.text.\nplaceholder", "color.button.bg.primary": "color.button.\nbg.primary", "corner.button.md": "corner.\nbutton.md" };
+    let formDx = 0;   // насколько форма, стоящая по центру экрана, правее своего места рядом с токенами, px
     const phoneUsage = (sec: HTMLElement, slot: HTMLElement, box: HTMLElement, card: HTMLElement) => {
       const W = 366, H = 527, GAP = innerWidth < 375 ? 12 : 14;   // W — форма без пустых полей по бокам (в макете 450); GAP — между формой и плашками
       setStyle(slot, { aspectRatio: "auto", width: "100%", position: "relative", overflow: "visible" });
@@ -785,6 +786,7 @@ export default function VVStory() {
         const rest = slot.parentElement!.offsetHeight - slot.offsetHeight + 40, byW = (left - GAP) / W;
         const k = Math.min(byW, Math.max(0.58, (vh() - HEAD - rest) / H));
         card.style.transform = `scale(${k})`;
+        formDx = (box.clientWidth - W * k) / 2;
         slot.style.height = `${Math.round(H * k)}px`;
         at.forEach(({ c, chip, y, edge, text }) => {
           const x = edge ? W * k : text ? textEnd(text) * k + 4 : (W / 2 + 167.3) * k;
@@ -817,9 +819,11 @@ export default function VVStory() {
         const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")] : [];
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (TOUCH) air(usage, textBlock);
+        let redraw = () => {};
         if (phoneFit) {
           phoneFit = fullScreen(usage, textBlock?.parentElement as HTMLElement, phoneFit);
-          keepFull(phoneFit);
+          const fit = phoneFit;
+          keepFull(() => { fit(); redraw(); });   // повернули экран — сдвиг формы другой
         }
         const inner = [...card.children] as HTMLElement[];
         inner.forEach((e) => setStyle(e, {}));
@@ -842,19 +846,22 @@ export default function VVStory() {
         // вверх — назад целиком и секция уезжает
         // телефон (Иван, 23.12): форма готова, когда секция встала (p = PL); следующий свайп играет токены по
         // очереди: пунктир от элемента, потом плашка, потом следующий
-        const PL = 0.3;
-        const uroom = addScene(usage, phoneFit ? 3.4 : 2.0, (p0) => {
+        // Иван, 24.12: секция встаёт — форма по центру экрана; по свайпу она уезжает влево на своё место (0,5 с),
+        // и когда почти доехала (0,4 с), пошёл первый пунктир. Токены идут с прежней скоростью
+        const PLAY = 3.8, PL = 1.02 / PLAY, PT = PL + 0.4 / PLAY;   // PL — секция встала, PT — первый токен
+        const uroom = addScene(usage, phoneFit ? PLAY : 2.0, (p0) => {
           const p = phoneFit ? (Math.min(p0, PL) / PL) * 0.46 : p0;
           maskIn(title, p / 0.2);
           maskIn(desc, (p - 0.06) / 0.2);
           const up = eOut(cl((p - 0.1) / 0.25)), ca = cl((p - 0.1) / 0.15);
           card.style.opacity = String(ca);
-          card.style.translate = up >= 1 ? "" : `0 ${(46 * (1 - up)).toFixed(1)}px`;
+          const dx = phoneFit ? formDx * (1 - io(cl((p0 - PL) / (0.5 / PLAY)))) : 0;
+          card.style.translate = up >= 1 && !dx ? "" : `${dx.toFixed(1)}px ${(46 * (1 - up)).toFixed(1)}px`;
           card.style.boxShadow = up >= 1 ? shadow0 : `0 ${(30 - 16 * up).toFixed(1)}px 44px rgba(15,23,42,${(0.13 * ca).toFixed(3)})${shadow0 ? ", " + shadow0 : ""}`;
           inner.forEach((e, j) => { const k = cl((p - 0.22 - j * 0.03) / 0.12); e.style.opacity = String(k); e.style.translate = k >= 1 ? "" : `0 ${(14 * (1 - eOut(k))).toFixed(1)}px`; });
           const n = parts.length;
           parts.forEach((pt, i) => {
-            const t1 = 0.42 + (i * 0.4) / n, u = ((p0 - PL) / (1 - PL)) * n - i;   // u — ход одного токена на телефоне, 0…1
+            const t1 = 0.42 + (i * 0.4) / n, u = ((p0 - PT) / (1 - PT)) * n - i;   // u — ход одного токена на телефоне, 0…1
             const kl = eOut(cl(phoneFit ? u / 0.5 : (p - t1) / 0.14)), kp = cl(phoneFit ? (u - 0.45) / 0.5 : (p - t1 - 0.08) / 0.09), e = eOut(kp);
             const hide = (100 * (1 - kl)).toFixed(1);
             pt.line.style.clipPath = kl >= 1 ? "" : pt.lineFirst ? `inset(-4px ${hide}% -4px 0)` : `inset(-4px 0 -4px ${hide}%)`;
@@ -863,7 +870,7 @@ export default function VVStory() {
             pt.chip.style.translate = kp >= 1 ? "" : `${((1 - e) * 14 * (pt.lineFirst ? -1 : 1)).toFixed(1)}px 0`;
           });
         }, 0);
-        if (uroom) { uroom.lead = phoneFit ? PL : 0.35; if (TOUCH) lockScene(uroom, !phoneFit); else pinScene(uroom, 3); }
+        if (uroom) { redraw = uroom.redraw; uroom.lead = phoneFit ? PL : 0.35; if (TOUCH) lockScene(uroom, !phoneFit); else pinScene(uroom, 3); }
       }
     }
 
