@@ -24,7 +24,8 @@ export default function Hero() {
           decoding="async"
           style={{ position: "absolute", left: "calc(50% + -113.5px)", top: "calc(50% + -76px)", width: "227.7px", height: "103px" }}
         />
-        <h1 data-hero-title style={{ position: "absolute", left: "20px", right: "20px", top: "calc(50% + 83px)", transform: "translateY(-50%)", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Logo Development for Surgeon Dzmitry Mikulich — Identity, Branding`}</h1>
+        {/* Ivan, 24.12: phones only (under 600) — two lines, the size follows the width */}
+        <h1 data-hero-title className="max-[600px]:!text-[clamp(14px,calc((100vw-41px)/18.4),16px)] max-[600px]:!leading-[24px]" style={{ position: "absolute", left: "20px", right: "20px", top: "calc(50% + 83px)", transform: "translateY(-50%)", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}><span className="max-[600px]:block">Logo Development for Surgeon</span>{" "}<span className="max-[600px]:block">Dzmitry Mikulich — Identity, Branding</span></h1>
       </div>
       </div>
       {/* Tablet */}

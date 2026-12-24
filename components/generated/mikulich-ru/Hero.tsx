@@ -24,7 +24,8 @@ export default function Hero() {
           decoding="async"
           style={{ position: "absolute", left: "calc(50% + -113.5px)", top: "calc(50% + -76px)", width: "227.7px", height: "103px" }}
         />
-        <h1 data-hero-title style={{ position: "absolute", left: "20px", right: "20px", top: "calc(50% + 95px)", transform: "translateY(-50%)", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Разработка Логотипа для Хирурга Дмитрия Микулича — Айдентика, Брендинг`}</h1>
+        {/* Ivan, 24.12: phones only (under 600) — two lines, the size follows the width */}
+        <h1 data-hero-title className="max-[600px]:!top-[calc(50%+83px)] max-[600px]:!text-[clamp(14px,calc((100vw-42px)/22.5),16px)] max-[600px]:!leading-[24px] max-[355px]:!top-[calc(50%+95px)]" style={{ position: "absolute", left: "20px", right: "20px", top: "calc(50% + 95px)", transform: "translateY(-50%)", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}><span className="max-[600px]:block">Разработка Логотипа для Хирурга</span>{" "}<span className="max-[600px]:block">Дмитрия Микулича <span className="max-[355px]:hidden">— </span><span className="max-[355px]:block">Айдентика, Брендинг</span></span></h1>
       </div>
       </div>
       {/* Tablet */}
