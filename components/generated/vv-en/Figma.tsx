@@ -2,6 +2,8 @@
 // To regenerate: node tools/figma/generate.mjs vv-en --sections
 // Правлено руками (24.12.2026): на телефоне и планшете фоновый слой не забирает нажатия, иначе картинка
 // не открывается на весь экран (pointerEvents). После перегенерации вернуть
+// Фоновое свечение на телефоне — готовая картинка (.webp) вместо .svg: живое размытие останавливало Safari
+// на 0,3–0,5 с. После перегенерации вернуть
 
 export default function Figma() {
   return (
@@ -21,7 +23,7 @@ export default function Figma() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-19.47%", right: "-19.59%", top: "-28.19px", height: "528px", flexShrink: 0, pointerEvents: "none" }}>
-          <img src="/a/3c6ecd8606ad644b15170d2efadbdeb99cced23e.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-65.84%", width: "238.01%", top: "-65.03%", height: "242.73%", maxWidth: "none" }} />
+          <img src="/a/3c6ecd8606ad644b15170d2efadbdeb99cced23e.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-65.84%", width: "238.01%", top: "-65.03%", height: "242.73%", maxWidth: "none" }} />
         </span>
       </div>
       </div>

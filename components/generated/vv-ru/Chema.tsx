@@ -1,5 +1,7 @@
 // Секция «Chema» — сгенерировано из Figma.
 // Перегенерировать: node tools/figma/generate.mjs vv-ru --sections
+// Фоновое свечение на телефоне — готовая картинка (.webp) вместо .svg: живое размытие останавливало Safari
+// на 0,3–0,5 с. После перегенерации вернуть
 
 export default function Chema() {
   return (
@@ -17,7 +19,7 @@ export default function Chema() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-19.47%", right: "-41.6%", top: "-577.65px", height: "1006.97px", flexShrink: 0 }}>
-          <img src="/a/eea6c061c11b93d02a34ea92b0f7ea3cff547f28.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-56.84%", width: "209.44%", top: "-34.1%", height: "180.88%", maxWidth: "none" }} />
+          <img src="/a/eea6c061c11b93d02a34ea92b0f7ea3cff547f28.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-56.84%", width: "209.44%", top: "-34.1%", height: "180.88%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
