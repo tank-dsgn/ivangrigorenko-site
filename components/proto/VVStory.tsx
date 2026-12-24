@@ -946,8 +946,11 @@ export default function VVStory() {
           inner.forEach((e, j) => { const k = cl((p - 0.22 - j * 0.03) / 0.12); e.style.opacity = String(k); e.style.translate = k >= 1 ? "" : `0 ${(14 * (1 - eOut(k))).toFixed(1)}px`; });
           const n = parts.length;
           parts.forEach((pt, i) => {
-            const t1 = 0.42 + (i * 0.4) / n, u = ((p0 - PT) / (1 - PT)) * n - i;   // u — ход одного токена на телефоне, 0…1
-            const kl = eOut(cl(phoneFit ? u / 0.5 : (p - t1) / 0.14)), kp = cl(phoneFit ? (u - 0.45) / 0.5 : (p - t1 - 0.08) / 0.09), e = eOut(kp);
+            // Иван, 24.12: пунктир должен заметно прорисовываться. Раньше половина линии выходила за 2–3 кадра и
+            // казалась готовой. Теперь линия идёт ровно ~0,4 с, плашка выходит, когда линия до неё дошла; чтобы сцена
+            // не стала длиннее, следующая линия начинается, пока выходит плашка. На телефоне u — секунды токена
+            const t1 = 0.42 + (i * 0.31) / n, u = (p0 - PT) * PLAY - i * 0.35;
+            const kl = sine(cl(phoneFit ? u / 0.42 : (p - t1) / 0.21)), kp = cl(phoneFit ? (u - 0.38) / 0.24 : (p - t1 - 0.19) / 0.1), e = eOut(kp);
             const hide = (100 * (1 - kl)).toFixed(1);
             pt.line.style.clipPath = kl >= 1 ? "" : pt.lineFirst ? `inset(-4px ${hide}% -4px 0)` : `inset(-4px 0 -4px ${hide}%)`;
             pt.chip.style.opacity = String(cl(kp * 1.6));
