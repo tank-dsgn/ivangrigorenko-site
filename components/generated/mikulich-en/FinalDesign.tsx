@@ -6,8 +6,9 @@ export default function FinalDesign() {
     <>
       {/* Mobile */}
       <div className="figma-page md:hidden">
-      {/* Ivan, 24.12: phones only (under 600) get more air under the construction grid; 32 px from 600 */}
-      <div className="max-[599px]:!pb-12" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", padding: "32px 20px 32px 20px", background: "#06181e", overflow: "hidden" }}>
+      {/* Ivan, 24.12: phones only (under 600) get more air above and below; 32 px from 600. Less on top:
+          the hidden header leaves another 56 px of the same dark there */}
+      <div className="max-[600px]:!pt-12 max-[600px]:!pb-[72px]" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", padding: "32px 20px 32px 20px", background: "#06181e", overflow: "hidden" }}>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", justifyContent: "center", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#f1f5f9" }}>{`Final Concept`}</h2>
