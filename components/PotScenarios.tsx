@@ -26,7 +26,7 @@ import { flowSteps, SNAP, SNAP_STEP, stableHeight } from "@/lib/eazychange/flowS
  * the card (Ivan, 22.12). The label slides under the header there, to leave the phone more room.
  * Rebuilt when the window crosses a breakpoint.
  */
-const SCREENS = [1, 2, 3, 4].map((i) => `/a/pot-scenarios/step${i}.webp`);
+const screens = (ru: boolean) => [1, 2, 3, 4].map((i) => `/a/${ru ? "pot-ru/" : ""}pot-scenarios/step${i}.webp`);   // in Russian on the Russian page (Ivan, 24.12)
 const GREEN = "#07823d";
 const INK = "#0f172a";
 // Figma: card padding 32 / 149, scenarios 293 × 96 (radius 32), 58 apart, lines 40, phone 72 to the right
@@ -47,8 +47,9 @@ const el = (tag: string, style: Partial<CSSStyleDeclaration> = {}, parent?: HTML
   return e;
 };
 
-export default function PotScenarios() {
+export default function PotScenarios({ ru = false }: { ru?: boolean }) {
   useEffect(() => {
+    const SCREENS = screens(ru);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const find = () => [...document.querySelectorAll<HTMLElement>(".figma-page :is(p, h1, h2, h3)")]
       .find((p) => p.offsetParent && /^(основные сценарии|core scenarios)$/i.test((p.textContent || "").trim())) ?? null;
@@ -297,7 +298,7 @@ export default function PotScenarios() {
     };
     addEventListener("resize", onResize);
     return () => { clearTimeout(timer); removeEventListener("resize", onResize); teardown(); };
-  }, []);
+  }, [ru]);
 
   return null;
 }
