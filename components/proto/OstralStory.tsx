@@ -24,6 +24,7 @@
  * Отключается при prefers-reduced-motion: остаётся свёрстанная страница.
  */
 import { useEffect } from "react";
+import { TEXT_IN, TEXT_OUT, textIn, textOut } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 import { glideTo, holdPage, jumpTo, scrollTarget } from "@/components/SmoothScroll";
 
@@ -190,11 +191,8 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
 
       // подпись гаснет, когда она опускает взгляд, и возвращается из вспышки
       const paint = (t: number, dur: number) => {
-        const back = out(seg(t, dur + 0.45, dur + 1.15));
-        if (sub) {
-          sub.style.opacity = String(Math.max(1 - seg(t, 2.1, 2.6), t > dur ? back : 0));
-          sub.style.translate = t > dur ? `0 ${(1 - back) * 14}px` : "";
-        }
+        // эффект подписи один на все кейсы (lib/heroText)
+        if (sub) Object.assign(sub.style, t > dur ? textIn(((t - dur - 0.45) * 1000) / TEXT_IN) : textOut(((t - 2.1) * 1000) / TEXT_OUT));
         flash.style.opacity = t <= dur ? "0" : String(1 - out(seg(t, dur, dur + 1.1)));
       };
       const reset = () => { flash.style.opacity = "0"; if (sub) { sub.style.opacity = ""; sub.style.translate = ""; } };
@@ -223,13 +221,13 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
           if (!darkAt) {
             const t = video.currentTime, k = seg(t, DUSK, DARK);
             flash.style.opacity = String(k);
-            if (sub) sub.style.opacity = String(1 - seg(t, 2.1, 2.6));
+            if (sub) Object.assign(sub.style, textOut(((t - 2.1) * 1000) / TEXT_OUT));
             if (k >= 1) { darkAt = now; hide(); }
           } else {
             const k = clamp((now - darkAt) / 1000 / DAWN);
             if (k >= 1) return finish();
             flash.style.opacity = String(1 - k);
-            if (sub) { sub.style.opacity = String(k); sub.style.translate = `0 ${(1 - out(k)) * 14}px`; }
+            if (sub) Object.assign(sub.style, textIn((now - darkAt) / TEXT_IN));
           }
           loop = requestAnimationFrame(frame);
         };

@@ -24,6 +24,7 @@ import { pinScene, type FlowSteps } from "@/lib/eazychange/flowSteps";
 import { mountFlowStage } from "@/lib/eazychange/flowStage";
 import graph from "@/lib/eazychange/bandGraph.json";
 import scene from "@/lib/eazychange/heroScene.json";
+import { HERO_AGAIN } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 import { mountTouchCover, mountTouchFlow } from "@/lib/eazychange/touchStory";
 import { useEffect, useState } from "react";
@@ -1170,7 +1171,7 @@ export default function ScrollStory() {
       const first = () => { if (scrollY <= 40) go(); };   // пока фон грузился, уже ушли ниже — не начинаем
       if (!(img instanceof HTMLImageElement) || img.complete) first(); else img.addEventListener("load", first, { once: true });
       // вернулись к герою и остановились — сеть проигрывается заново
-      const back = onReturn(hero!, () => go());
+      const back = onReturn(hero!, () => { go(); dispatchEvent(new Event(HERO_AGAIN)); });
     }
 
     function bandNetwork(band: HTMLElement, graph: { nodes: number[][]; edges: number[][] }) {
