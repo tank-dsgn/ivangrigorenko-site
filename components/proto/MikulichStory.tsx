@@ -546,6 +546,10 @@ export default function MikulichStory() {
       const ink = (h: number) => `rgb(${REST_C.map((v, i) => Math.round(v + (DARK_C[i] - v) * h)).join(", ")})`;
       const cur = cells.map(() => -1); let pick = -1, loop = 0, last = 0;
       const goal = cells.map(() => 0); let pickGoal = 0;
+      // Иван, 24.12: на телефоне один свайп проигрывает весь отбор, и рамка с увеличением вспыхивали. Там
+      // отбор идёт пружиной без отскока: мягко трогается и мягко встаёт, предельная скорость — как на десктопе
+      let vel = 0;
+      const soft = () => innerWidth < 600, W0 = 5.5;
       const paint = () => {
         cells.forEach((c, i) => {
           const k = cur[i], e = -12 + 112 * k;   // мягкий край 12 % ширины
@@ -553,15 +557,21 @@ export default function MikulichStory() {
           c.el.style.maskImage = m; c.el.style.webkitMaskImage = m;
           c.el.style.color = ink(c.chosen ? 0.55 + 0.45 * pick : 0.55 * (1 - pick));
         });
-        frame(cl((pick - 0.15) / 0.85));
+        frame(soft() ? pick : cl((pick - 0.15) / 0.85));
       };
       const step = (now: number) => {
-        const f = 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) / 0.16); last = now;
+        const dt = Math.min(0.1, (now - last) / 1000), f = 1 - Math.exp(-dt / 0.16); last = now;
         let rest = true;
         const go = (v: number, to: number) => { const n = v + (to - v) * f; if (Math.abs(to - n) < 0.002) return to; rest = false; return n; };
         cells.forEach((_, i) => { cur[i] = go(cur[i], goal[i]); });
         // рамка ждёт, пока проступят все: после резкого скролла порядок тот же
-        pick = go(pick, Math.min(...cur) > 0.9 ? pickGoal : Math.min(pickGoal, pick));
+        const to = Math.min(...cur) > 0.9 ? pickGoal : Math.min(pickGoal, pick);
+        if (soft()) {
+          const x = pick - to, t = vel + W0 * x, e = Math.exp(-W0 * dt);
+          pick = to + (x + t * dt) * e; vel = (vel - W0 * t * dt) * e;
+          if (pick <= 0 || pick >= 1) { pick = cl(pick); vel = 0; }
+          if (Math.abs(pick - to) < 0.002 && Math.abs(vel) < 0.02) { pick = to; vel = 0; } else rest = false;
+        } else pick = go(pick, to);
         if (pick !== pickGoal) rest = false;
         paint();
         loop = rest ? 0 : requestAnimationFrame(step);
