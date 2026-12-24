@@ -173,7 +173,7 @@ function NavArrow({ dir, shown, narrow, onClick }: { dir: -1 | 1; shown: boolean
         className="lightbox-arrow"
         style={{ position: "relative", display: "block", width: "100%", aspectRatio: "1 / 1", borderRadius: "9999px", color: "#fff", cursor: "pointer" }}
       >
-        <svg viewBox="0 0 15 15" fill="none" aria-hidden="true" style={{ position: "absolute", inset: "20%" }}>
+        <svg viewBox="0 0 15 15" fill="none" aria-hidden="true" style={{ position: "absolute", left: "20%", top: "20%", width: "60%", height: "60%" }}>
           <path d={dir < 0 ? "M9.5 2L4 7.5L9.5 13" : "M5.5 2L11 7.5L5.5 13"} stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
@@ -404,7 +404,8 @@ export default function Lightbox() {
         onClick={onBackdrop}
         style={{ position: "absolute", inset: 0, background: "rgba(0, 0, 0, 0.75)", cursor: "pointer", opacity: shown ? 1 : 0, transition: "opacity 200ms ease-out" }}
       />
-      <div style={{ position: "absolute", top: 0, right: 0, zIndex: 1, boxSizing: "content-box", width: "max(10vh, 10vw)", maxWidth: 56, padding: "min(2vw, 16px)", opacity: shown ? 1 : 0, transition: "opacity 200ms ease-out" }}>
+      {/* its place and size: globals.css, .lightbox-close-box */}
+      <div className="lightbox-close-box" style={{ opacity: shown ? 1 : 0, transition: "opacity 200ms ease-out" }}>
         <button
           type="button"
           aria-label="Close"
@@ -413,7 +414,7 @@ export default function Lightbox() {
           className="lightbox-close"
           style={{ position: "relative", display: "block", width: "100%", aspectRatio: "1 / 1", borderRadius: "9999px", cursor: "pointer" }}
         >
-          <svg viewBox="0 0 15 15" fill="none" aria-hidden="true" style={{ position: "absolute", inset: "28%" }}>
+          <svg viewBox="0 0 15 15" fill="none" aria-hidden="true">
             <path d="M2 2L13 13M13 2L2 13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
           </svg>
         </button>
