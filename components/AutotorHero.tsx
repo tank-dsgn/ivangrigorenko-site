@@ -34,16 +34,17 @@ import { useEffect } from "react";
  * to the laptop screen on the page.
  *
  * The hero is generated from Figma (generated/autotor-*\/Hero.tsx); the laptop
- * carries the mark data-hero-shot, the title data-hero-title. The light screen is public/a/autotor-hero-light.webp:
+ * carries the mark data-hero-shot, the title data-hero-title. The light screen is public/a/autotor-hero-screen.webp:
  * the trailer's light "Przyspiesz sprzedaż" screen fitted onto the laptop picture
  * pixel for pixel, transparent around the screen.
  *
  * All sizes (phone and tablet since 17.12). Waits for the card → case flight to land. Reduced motion: the
  * light screen at once.
  */
-const LIGHT = "/a/autotor-hero-light.webp";
-// the laptop picture is 1760×1090; its screen is x 165–1606, y 26–942 (corners 9)
-const IW = 1760, IH = 1090, SX0 = 165, SX1 = 1606, SY0 = 26, SY1 = 942;
+const LIGHT = "/a/autotor-hero-screen.webp";
+// the laptop picture is 1760×1090; its screen is x 165–1606, y 26–942; the top
+// corners are rounded by 20, the bottom ones are square, as on a real laptop (Ivan, 24.12)
+const IW = 1760, IH = 1090, SX0 = 165, SX1 = 1606, SY0 = 26, SY1 = 942, SR = 20;
 // trailer frame px → laptop picture px (screen 1280 page px × 2192/1376 in the frame)
 const FR = (SX1 - SX0) / (1280 * 2192 / 1376);
 const LEAN = (2 * 170) / 1600;   // horizontal run of the edge per unit of height
@@ -153,10 +154,11 @@ function init(arrival: boolean): (() => void) | undefined {
     if (late) Object.assign(title!.style, { animation: "none", clipPath: "none" }); else titleOut();
 
     // everything of the wipe stays inside the screen
+    const RX = (SR / IW) * 100, RY = (SR / IH) * 100;
     const screen = document.createElement("div");
     Object.assign(screen.style, box, {
       overflow: "hidden",
-      clipPath: `inset(${(SY0 / IH) * 100}% ${((IW - SX1) / IW) * 100}% ${((IH - SY1) / IH) * 100}% ${(SX0 / IW) * 100}% round 4.5px)`,
+      clipPath: `inset(${(SY0 / IH) * 100}% ${((IW - SX1) / IW) * 100}% ${((IH - SY1) / IH) * 100}% ${(SX0 / IW) * 100}% round ${RX}% ${RX}% 0 0 / ${RY}% ${RY}% 0 0)`,
     });
     Object.assign(wrap.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%" });
     // the edge: a leaning box that slides across; its left side is the edge of the light theme
