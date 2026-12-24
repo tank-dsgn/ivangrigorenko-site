@@ -17,7 +17,7 @@ export default function Icons() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-12.27%", right: "-19.59%", top: "-99px", height: "739px", flexShrink: 0 }}>
-          <img src="/a/8d17ff026c7a7fcbae3765a043487b3afbe5a490.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
+          <img src="/a/8d17ff026c7a7fcbae3765a043487b3afbe5a490.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
@@ -34,7 +34,7 @@ export default function Icons() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-12.27%", right: "-4.13%", top: "-4px", height: "794.38px", flexShrink: 0 }}>
-          <img src="/a/ef026c7a3cabf3f660528ddee4d963d9d54afc2f.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-36.87%", width: "164.54%", top: "-43.22%", height: "171.71%", maxWidth: "none" }} />
+          <img src="/a/ef026c7a3cabf3f660528ddee4d963d9d54afc2f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-36.87%", width: "164.54%", top: "-43.22%", height: "171.71%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
@@ -42,7 +42,7 @@ export default function Icons() {
       <div className="figma-page hidden xl:block">
       <div style={{ alignSelf: "stretch", height: "994px", flexShrink: 0, background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <span style={{ position: "absolute", left: "0%", right: "-39.06%", top: "120px", height: "1554.79px" }}>
-          <img src="/a/1ded742774f3b9459b6e397799bd23b284bf43c3.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
+          <img src="/a/1ded742774f3b9459b6e397799bd23b284bf43c3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
         </span>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "120px", width: "1024px", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>

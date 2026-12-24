@@ -34,7 +34,7 @@ export default function Chema() {
           <div style={{ width: "736px", height: "424.5px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/493cdd0acf17f558f2d36baffe07eadb540ce9b2.webp)" }} />
         </div>
         <span style={{ position: "absolute", left: "-19.47%", right: "-5.5%", top: "-468.65px", height: "1208.77px", flexShrink: 0 }}>
-          <img src="/a/44935543ee41dc159d05b09f55e93ab107b0dc52.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-34.34%", width: "155.9%", top: "-28.4%", height: "147.19%", maxWidth: "none" }} />
+          <img src="/a/44935543ee41dc159d05b09f55e93ab107b0dc52.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-34.34%", width: "155.9%", top: "-28.4%", height: "147.19%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
@@ -42,7 +42,7 @@ export default function Chema() {
       <div className="figma-page hidden xl:block">
       <div style={{ alignSelf: "stretch", height: "927px", flexShrink: 0, background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <span style={{ position: "absolute", left: "0%", right: "-39.06%", top: "120px", height: "1554.79px" }}>
-          <img src="/a/4694ad2e820956c4f40bc5c19cd9a8bfcffd07fa.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
+          <img src="/a/4694ad2e820956c4f40bc5c19cd9a8bfcffd07fa.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
         </span>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "120px", width: "1024px", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>

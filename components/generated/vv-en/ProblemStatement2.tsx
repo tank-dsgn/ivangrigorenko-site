@@ -15,7 +15,7 @@ export default function ProblemStatement2() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "0%", right: "-59.73%", top: "-24.05px", height: "977px", flexShrink: 0 }}>
-          <img src="/a/43d825cdb139081027c16881c421840f28a24f88.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-59.52%", width: "210.38%", top: "-36.49%", height: "180.94%", maxWidth: "none" }} />
+          <img src="/a/43d825cdb139081027c16881c421840f28a24f88.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-59.52%", width: "210.38%", top: "-36.49%", height: "180.94%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
@@ -30,7 +30,7 @@ export default function ProblemStatement2() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-11.25%", right: "-14.75%", top: "-88.05px", height: "683.02px", flexShrink: 0 }}>
-          <img src="/a/cc1cb884c899ef980d3ca0ff2be793cc33d0a439.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-35.37%", width: "161.46%", top: "-52.19%", height: "180.88%", maxWidth: "none" }} />
+          <img src="/a/cc1cb884c899ef980d3ca0ff2be793cc33d0a439.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-35.37%", width: "161.46%", top: "-52.19%", height: "180.88%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
@@ -44,7 +44,7 @@ export default function ProblemStatement2() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-6.33%", right: "-32.73%", top: "-70px", height: "1554.79px", flexShrink: 0 }}>
-          <img src="/a/5d2bb8fcc739e96051e7dbe9f2c5b41ff9b89372.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
+          <img src="/a/5d2bb8fcc739e96051e7dbe9f2c5b41ff9b89372.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
