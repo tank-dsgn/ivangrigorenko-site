@@ -1,5 +1,7 @@
 // Секция «Problem Statement» — сгенерировано из Figma.
 // Перегенерировать: node tools/figma/generate.mjs vv-en --sections
+// Фоновое свечение на телефоне — готовая картинка (.webp) вместо .svg: живое размытие останавливало Safari
+// на 0,3–0,5 с. После перегенерации вернуть
 
 export default function ProblemStatement() {
   return (
@@ -20,7 +22,7 @@ export default function ProblemStatement() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-2.93%", right: "-19.2%", top: "-49px", height: "1420.12px", flexShrink: 0 }}>
-          <img src="/a/3dc3f371e6550647313b374ff9de227903b9c35d.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-72.06%", width: "217.15%", top: "-23.24%", height: "156.23%", maxWidth: "none" }} />
+          <img src="/a/3dc3f371e6550647313b374ff9de227903b9c35d.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-72.06%", width: "217.15%", top: "-23.24%", height: "156.23%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
