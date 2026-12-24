@@ -204,6 +204,40 @@ const navOf = (el: HTMLElement) => {
   return { prev: at > 0, next: at >= 0 && at < slides.length - 1 };
 };
 
+/**
+ * The press on the close mark and the arrows, phone and tablet: the mark sinks to 0.8 and dims a little, then
+ * springs back (Ivan, 2026-12-24). Run from here and not from :active, because a quick tap is over before
+ * :active shows anything: the mark always sinks the whole way first, and only then the action follows.
+ */
+const PRESS_MS = 100;
+const pressedAt = new WeakMap<Element, number>();
+const pressLeft = (btn: Element) => Math.max(0, PRESS_MS - (performance.now() - (pressedAt.get(btn) ?? -PRESS_MS)));
+const sunk = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? { opacity: 0.6 } : { scale: "0.8", opacity: 0.6 });
+const pressDown = (e: ReactPointerEvent<HTMLElement>) => {
+  const btn = e.currentTarget;
+  if (window.innerWidth >= 1280 && e.pointerType !== "touch") return;
+  pressedAt.set(btn, performance.now());
+  btn.querySelector("svg")?.animate([{}, sunk()], { duration: PRESS_MS, easing: "ease-out", fill: "forwards" });
+};
+const pressUp = (e: ReactPointerEvent<HTMLElement>) => {
+  const btn = e.currentTarget;
+  if (!pressedAt.has(btn)) return;
+  window.setTimeout(() => {
+    const svg = btn.querySelector("svg");
+    if (!svg) return;
+    pressedAt.delete(btn);
+    svg.getAnimations().forEach((a) => a.cancel());
+    svg.animate([sunk(), { opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.34, 1.8, 0.64, 1)" });
+  }, pressLeft(btn));
+};
+const press = { onPointerDown: pressDown, onPointerUp: pressUp, onPointerCancel: pressUp };
+/** The action of a pressed button: at once with a mouse or a key, after the mark has sunk with a finger */
+const afterPress = (act: () => void) => (e: ReactMouseEvent<HTMLElement>) => {
+  const wait = pressLeft(e.currentTarget);
+  if (wait) window.setTimeout(act, wait);
+  else act();
+};
+
 /** The back/forward arrow in the enlarged view, drawn like the close mark */
 function NavArrow({ dir, shown, narrow, onClick }: { dir: -1 | 1; shown: boolean; narrow: boolean; onClick: () => void }) {
   const place = narrow ? { bottom: 0 } : { top: "50%", transform: "translateY(-50%)" };
@@ -212,7 +246,8 @@ function NavArrow({ dir, shown, narrow, onClick }: { dir: -1 | 1; shown: boolean
       <button
         type="button"
         aria-label={dir < 0 ? "Previous" : "Next"}
-        onClick={onClick}
+        onClick={afterPress(onClick)}
+        {...press}
         className="lightbox-arrow"
         style={{ position: "relative", display: "block", width: "100%", aspectRatio: "1 / 1", borderRadius: "9999px", color: "#fff", cursor: "pointer" }}
       >
@@ -454,12 +489,13 @@ export default function Lightbox() {
         style={{ position: "absolute", inset: 0, background: "rgba(0, 0, 0, 0.75)", cursor: "pointer", opacity: shown ? 1 : 0, transition: "opacity 200ms ease-out" }}
       />
       {/* its place and size: globals.css, .lightbox-close-box */}
-      <div className="lightbox-close-box" style={{ opacity: shown ? 1 : 0, transition: "opacity 200ms ease-out" }}>
+      <div className="lightbox-close-box" data-shown={shown ? "" : undefined} style={{ opacity: shown ? 1 : 0 }}>
         <button
           type="button"
           aria-label="Close"
           autoFocus
-          onClick={close}
+          onClick={afterPress(close)}
+          {...press}
           className="lightbox-close"
           style={{ position: "relative", display: "block", width: "100%", aspectRatio: "1 / 1", borderRadius: "9999px", cursor: "pointer" }}
         >

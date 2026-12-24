@@ -160,6 +160,7 @@ body {
   width: max(10vh, 10vw);
   max-width: 56px;
   padding: min(2vw, 16px);
+  transition: opacity 200ms ease-out;
 }
 .lightbox-close svg {
   position: absolute;
@@ -173,6 +174,9 @@ body {
   .lightbox-close-box { top: 4px; right: 8px; width: 48px; padding: 0; pointer-events: none; }
   .lightbox-close { pointer-events: auto; }
   .lightbox-close svg { left: 12px; top: 12px; width: 24px; height: 24px; }
+  /* the press is drawn by Lightbox.tsx on the mark itself; on the way out the mark goes last, so that its spring shows */
+  .lightbox-close:active, .lightbox-arrow:active { scale: 1 !important; }
+  .lightbox-close-box:not([data-shown]) { transition: opacity 110ms ease-in 90ms; }
   html:has(.lightbox-close) [data-site-header] [data-burger] { opacity: 0; }
   /* "back to top" would show through the dark ground, under the right paging arrow */
   html:has(.lightbox-close) .back-to-top { opacity: 0 !important; pointer-events: none !important; }
