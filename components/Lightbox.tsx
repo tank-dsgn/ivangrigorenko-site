@@ -165,7 +165,7 @@ const navOf = (el: HTMLElement) => {
 function NavArrow({ dir, shown, narrow, onClick }: { dir: -1 | 1; shown: boolean; narrow: boolean; onClick: () => void }) {
   const place = narrow ? { bottom: 0 } : { top: "50%", transform: "translateY(-50%)" };
   return (
-    <div style={{ position: "absolute", ...place, [dir < 0 ? "left" : "right"]: 0, zIndex: 1, boxSizing: "content-box", width: narrow ? 40 : "max(10vh, 10vw)", maxWidth: 56, padding: narrow ? 16 : "min(2vw, 16px)", opacity: shown ? 1 : 0, transition: "opacity 200ms ease-out" }}>
+    <div style={{ position: "absolute", ...place, [dir < 0 ? "left" : "right"]: 0, zIndex: 1, boxSizing: "content-box", width: narrow ? 44 : "max(10vh, 10vw)", maxWidth: 56, padding: narrow ? 16 : "min(2vw, 16px)", opacity: shown ? 1 : 0, transition: "opacity 200ms ease-out" }}>
       <button
         type="button"
         aria-label={dir < 0 ? "Previous" : "Next"}
@@ -285,7 +285,12 @@ export default function Lightbox() {
       const tall = window.innerHeight - (arrows && thin ? 2 * 72 : 0);
       setNarrow(thin);
       // almost the whole screen: 3% margin on each side (the original used 80% of the window)
-      setScale(Math.min((room * FILL) / open.width, (tall * FILL) / open.height));
+      const full = Math.min((room * FILL) / open.width, (tall * FILL) / open.height);
+      // phone and tablet: the close mark is a white disc in the top right corner (44px, 6px from the top and 10px
+      // from the side, 30px on a tablet), and the picture keeps 4px clear of it, below it or beside it, whichever leaves it larger
+      const side = window.innerWidth < 800 ? 58 : 78;
+      const clear = Math.max((window.innerHeight - 2 * 54) / open.height, (window.innerWidth - 2 * side) / open.width);
+      setScale(window.innerWidth < 1280 ? Math.min(full, clear) : full);
     };
     fit();
     const raf = requestAnimationFrame(() => setShown(true));
