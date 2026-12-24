@@ -14,7 +14,7 @@ export default function Page() {
       <JsonLd path="/ostral-ru" />
       <OstralHeroPre />
       <Body />
-      <BackToTop />
+      <BackToTop label="Наверх" />
       <OstralStory />
       <ReadProgress />
     </SitePage>

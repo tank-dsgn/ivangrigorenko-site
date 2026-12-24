@@ -15,7 +15,7 @@ export default function Page() {
       <VVHeroPre />
       <Body />
       <VVStory />
-      <BackToTop />
+      <BackToTop label="Наверх" />
       <ReadProgress />
     </SitePage>
   );

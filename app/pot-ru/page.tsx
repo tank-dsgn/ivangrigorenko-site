@@ -20,7 +20,7 @@ export default function Page() {
       <PotBands />
       <PotScenarios ru />
       <PotTouch />
-      <BackToTop />
+      <BackToTop label="Наверх" />
       <ReadProgress />
     </SitePage>
   );

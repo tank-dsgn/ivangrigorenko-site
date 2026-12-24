@@ -430,7 +430,7 @@ export default function ScrollStory() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "back-to-top";   // отступы на телефоне и планшете — в app/globals.css
-      btn.setAttribute("aria-label", "Back to top");
+      btn.setAttribute("aria-label", document.documentElement.lang === "ru" ? "Наверх" : "Back to top");
       btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';
       Object.assign(btn.style, {
         position: "fixed", right: "32px", bottom: "32px", zIndex: "60", width: "48px", height: "48px", borderRadius: "50%",

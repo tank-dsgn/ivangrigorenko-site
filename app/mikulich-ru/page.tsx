@@ -13,7 +13,7 @@ export default function Page() {
     <SitePage lang="ru" shell={shell}>
       <JsonLd path="/mikulich-ru" />
       <Body />
-      <BackToTop />
+      <BackToTop label="Наверх" />
       <MikulichStory />
       <ReadProgress />
     </SitePage>
