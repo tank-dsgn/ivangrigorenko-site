@@ -227,7 +227,7 @@ export default function Design() {
                             </div>
                           </div>
                           <div style={{ width: "240.57px", height: "29.48px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.36px", justifyContent: "center", alignItems: "center", padding: "4.13px 8.25px 4.13px 8.25px", backgroundImage: "linear-gradient(90deg, #07813c 0%, #029c45 100%)", borderRadius: "9.43px" }}>
-                            <p style={{ fontSize: "10.61px", lineHeight: "11.79px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Sign In`}</a></p>
+                            <p style={{ fontSize: "10.61px", lineHeight: "11.79px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}>{`Sign In`}</p>
                           </div>
                         </div>
                       </div>
@@ -547,7 +547,7 @@ export default function Design() {
                             </div>
                           </div>
                           <div style={{ width: "240.57px", height: "29.48px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.36px", justifyContent: "center", alignItems: "center", padding: "4.13px 8.25px 4.13px 8.25px", backgroundImage: "linear-gradient(90deg, #07813c 0%, #029c45 100%)", borderRadius: "9.43px" }}>
-                            <p style={{ fontSize: "10.61px", lineHeight: "11.79px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Sign In`}</a></p>
+                            <p style={{ fontSize: "10.61px", lineHeight: "11.79px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}>{`Sign In`}</p>
                           </div>
                         </div>
                       </div>
@@ -904,7 +904,7 @@ export default function Design() {
                               </div>
                             </div>
                             <div style={{ width: "256.92px", height: "31.49px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.52px", justifyContent: "center", alignItems: "center", padding: "4.41px 8.82px 4.41px 8.82px", backgroundImage: "linear-gradient(90deg, #07813c 0%, #029c45 100%)", borderRadius: "10.08px" }}>
-                              <p style={{ fontSize: "11.33px", lineHeight: "12.59px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Sign In`}</a></p>
+                              <p style={{ fontSize: "11.33px", lineHeight: "12.59px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}>{`Sign In`}</p>
                             </div>
                           </div>
                         </div>
@@ -1003,7 +1003,7 @@ export default function Design() {
                               </div>
                             </div>
                             <div style={{ width: "256.92px", height: "31.49px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "2.52px", justifyContent: "center", alignItems: "center", padding: "4.41px 8.82px 4.41px 8.82px", backgroundImage: "linear-gradient(90deg, #07813c 0%, #029c45 100%)", borderRadius: "10.08px" }}>
-                              <p style={{ fontSize: "11.33px", lineHeight: "12.59px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}><a href="https://eazychange.com" target="_blank" rel="noopener noreferrer">{`Sign In`}</a></p>
+                              <p style={{ fontSize: "11.33px", lineHeight: "12.59px", fontWeight: 590, fontFamily: "\"SF Pro\", var(--font-open-sans), sans-serif", fontVariationSettings: "\"wdth\" 100, \"opsz\" 28", letterSpacing: "-0.14px", color: "#ffffff", whiteSpace: "nowrap" }}>{`Sign In`}</p>
                             </div>
                           </div>
                         </div>
