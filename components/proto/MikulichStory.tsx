@@ -405,7 +405,7 @@ export default function MikulichStory() {
     const svh = () => probe.offsetHeight || vh();
     type Stop = { wrap: HTMLElement; extra: () => number; top: () => number; draw: (p: number) => void; cur: number };
     const stops: Stop[] = [];
-    const stop = (sec: HTMLElement, screens: number, atEnd: boolean, draw: (p: number) => void) => {
+    const stop = (sec: HTMLElement, screens: number, atEnd: boolean, draw: (p: number) => void, full = false) => {
       const wrap = document.createElement("div"), body = document.createElement("div"), gap = document.createElement("div");
       sec.before(wrap);
       // только секции кейса: «Наверх», полоса чтения и прочие React-узлы остаются на своих местах
@@ -413,7 +413,10 @@ export default function MikulichStory() {
       wrap.append(body, gap);
       cleanups.push(() => { wrap.before(...body.childNodes); wrap.remove(); });
       const extra = () => Math.round(svh() * screens);
-      const top = () => (atEnd ? Math.min(HEAD, svh() - sec.offsetHeight) : HEAD);
+      // full (Иван, 24.12): на телефоне секция во весь экран и встаёт у самого верха окна; если содержимое
+      // с полями 72 px выше окна (телефон на боку) — встаёт по низу, чтобы знак не обрезало
+      const inner = sec.firstElementChild?.firstElementChild as HTMLElement | null;
+      const top = () => (full && inner && innerWidth < 600 ? Math.min(0, svh() - inner.offsetHeight - 144) : atEnd ? Math.min(HEAD, svh() - sec.offsetHeight) : HEAD);
       // 23.12: на телефоне шапка уезжает вверх, и над стоящей секцией видна полоска 56 px — там
       // продолжается фон самой секции (тёмная «Финальная концепция»), а не белая пустота
       const inked = [sec, ...sec.querySelectorAll<HTMLElement>("div")].find((e) => e.offsetWidth >= innerWidth - 2 && !/^rgba\(.*, 0\)$/.test(getComputedStyle(e).backgroundColor));
@@ -422,7 +425,7 @@ export default function MikulichStory() {
       const size = () => { body.style.top = `${top()}px`; gap.style.height = `${extra()}px`; if (ink) wrap.style.backgroundSize = `100% ${extra() + HEAD}px`; };
       body.style.position = "sticky";
       size();
-      const ro = new ResizeObserver(size); ro.observe(sec); ro.observe(probe);
+      const ro = new ResizeObserver(size); ro.observe(sec); ro.observe(probe); if (full && inner) ro.observe(inner);
       cleanups.push(() => ro.disconnect());
       stops.push({ wrap, extra, top, draw, cur: -1 });
     };
@@ -766,7 +769,7 @@ export default function MikulichStory() {
       addEventListener("resize", fitStroke); cleanups.push(() => removeEventListener("resize", fitStroke));
       if (D) pin(fin, 2.6, draw);
       // Иван, 22.12: секция встаёт под шапкой, заголовок и текст остаются, под ними строится знак
-      else stop(fin, 2, true, draw);
+      else stop(fin, 2, true, draw, true);
     }
 
     // ── 2г. Использование в контексте: ролик визитки из трейлера по кнопке ──
