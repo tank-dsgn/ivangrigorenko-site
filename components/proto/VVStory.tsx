@@ -398,7 +398,8 @@ export default function VVStory() {
     // сцена по скроллу доигрывает, когда секция встала (высокая — когда её низ дошёл до низа окна)
     // десктоп: доигрывает, когда секция встала; телефон, планшет: когда секция посередине экрана
     // под шапкой (высокая — когда её низ дошёл до низа окна)
-    const scrubEnd = (sec: HTMLElement) => TOUCH
+    const stopAt = new Map<HTMLElement, () => number>();   // секция во весь экран встаёт на своём месте
+    const scrubEnd = (sec: HTMLElement) => stopAt.has(sec) ? stopAt.get(sec)!() : TOUCH
       ? Math.round(sec.offsetHeight <= vh() - HEAD ? HEAD + (vh() - HEAD - sec.offsetHeight) / 2 : vh() - sec.offsetHeight)
       : Math.min(HEAD, vh() - sec.offsetHeight);
     // ── Телефон, планшет: сцена держит страницу (Иван, 22.12; так же устроены EazyChange и Ostral) ──
@@ -740,7 +741,7 @@ export default function VVStory() {
       };
       return () => {
         const chips = Math.max(...at.map(({ chip }) => chip.offsetWidth)), left = box.clientWidth - chips;
-        const rest = sec.offsetHeight - slot.offsetHeight, byW = (left - GAP) / W;
+        const rest = slot.parentElement!.offsetHeight - slot.offsetHeight + 40, byW = (left - GAP) / W;
         const k = Math.min(byW, Math.max(0.58, (vh() - HEAD - rest) / H));
         card.style.transform = `scale(${k})`;
         slot.style.height = `${Math.round(H * k)}px`;
@@ -776,11 +777,28 @@ export default function VVStory() {
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (TOUCH) air(usage, textBlock);
         if (phoneFit) {
-          setStyle(usage.firstElementChild as HTMLElement, { paddingTop: "32px", paddingBottom: "32px" });
-          if (vh() < 620 && textBlock?.parentElement) {   // низкий экран (iPhone SE): поля меньше, чтобы заголовок остался на экране
-            setStyle(usage.firstElementChild as HTMLElement, { paddingTop: "20px", paddingBottom: "20px" });
-            setStyle(textBlock.parentElement, { gap: "24px" });
-          }
+          // во весь экран (Иван, 24.12): пока сцена играет, соседних секций не видно. Высота — экран со
+          // спрятанными панелями браузера (lvh), она не прыгает; содержимое посередине, но целиком помещается
+          // и тогда, когда панели на месте (svh), и не заходит под шапку
+          const root = usage.firstElementChild as HTMLElement, col = textBlock?.parentElement as HTMLElement;
+          setStyle(root, { justifyContent: "flex-start" });
+          if (vh() < 620) setStyle(col, { gap: "24px" });   // низкий экран (iPhone SE)
+          const screenH = (unit: string) => {
+            const d = document.createElement("div");
+            Object.assign(d.style, { position: "fixed", top: "0", width: "0", height: `100${unit}`, visibility: "hidden" });
+            document.body.appendChild(d); const h = d.offsetHeight; d.remove();
+            return h || vh();
+          };
+          let fits = true;
+          const size = phoneFit;
+          phoneFit = () => {
+            size();
+            const big = Math.max(screenH("lvh"), vh()), low = Math.min(screenH("svh"), vh()), h = col.offsetHeight;
+            const pad = Math.max(HEAD + 8, Math.min((big - h) / 2, low - h - 16));
+            fits = pad + h + 8 <= low;
+            Object.assign(root.style, { minHeight: `${big}px`, paddingTop: `${Math.round(pad)}px`, paddingBottom: "32px" });
+          };
+          stopAt.set(usage, () => fits ? 0 : vh() - usage.offsetHeight);
           const fit = phoneFit; fit();
           addEventListener("resize", fit); cleanups.push(() => removeEventListener("resize", fit));
           document.fonts?.ready.then(() => { if (!dead) fit(); });   // со своим шрифтом плашки шире
