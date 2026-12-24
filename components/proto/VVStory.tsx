@@ -583,14 +583,14 @@ export default function VVStory() {
     // Телефон (Иван, 24.12): «Архитектура», «Применение токенов» и «Библиотека иконок» во весь экран — пока сцена
     // играет, соседних секций не видно. Высота — экран со спрятанными панелями браузера (lvh), она не прыгает;
     // содержимое посередине, но целиком помещается и тогда, когда панели на месте (svh), и не заходит под шапку.
-    // size — подгонка содержимого самой секции, идёт первой. Возвращает общую подгонку: её зовут на resize и после шрифтов
+    // high — содержимое не посередине, а сразу под местом шапки. size — подгонка содержимого самой секции, идёт первой. Возвращает общую подгонку: её зовут на resize и после шрифтов
     const screenH = (unit: string) => {
       const d = document.createElement("div");
       Object.assign(d.style, { position: "fixed", top: "0", width: "0", height: `100${unit}`, visibility: "hidden" });
       document.body.appendChild(d); const h = d.offsetHeight; d.remove();
       return h || vh();
     };
-    const fullScreen = (sec: HTMLElement, col: HTMLElement, size?: () => void) => {
+    const fullScreen = (sec: HTMLElement, col: HTMLElement, size?: () => void, high = false) => {
       const root = sec.firstElementChild as HTMLElement;
       setStyle(root, { justifyContent: "flex-start" });
       if (vh() < 620) {
@@ -610,7 +610,7 @@ export default function VVStory() {
       return () => {
         size?.();
         const big = Math.max(screenH("lvh"), vh()), low = Math.min(screenH("svh"), vh()), h = col.offsetHeight;
-        const pad = Math.max(HEAD + 8, Math.min((big - h) / 2, low - h - 16));
+        const pad = high ? HEAD + 8 : Math.max(HEAD + 8, Math.min((big - h) / 2, low - h - 16));
         fits = pad + h + 8 <= low;
         Object.assign(root.style, { minHeight: `${big}px`, paddingTop: `${Math.round(pad)}px`, paddingBottom: "32px" });
       };
@@ -965,7 +965,17 @@ export default function VVStory() {
         const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")] : [];
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (TOUCH) air(icons, textBlock);
-        if (SMALL && textBlock) keepFull(fullScreen(icons, textBlock.parentElement as HTMLElement));
+        if (SMALL && textBlock) {
+          // Иван, 24.12: сверху меньше воздуха. Место внизу отдано сетке: где помещается, она шире, до краёв экрана
+          const body = textBlock.parentElement as HTMLElement;
+          setStyle(frame, { alignSelf: "center", flexShrink: "0" });
+          keepFull(fullScreen(icons, body, () => {
+            frame.style.width = "100%";
+            const w = frame.offsetWidth, room = vh() - (HEAD + 8) - body.offsetHeight - 24;
+            const more = Math.min(icons.clientWidth - w, room * (w / frame.offsetHeight));
+            if (more > 0) frame.style.width = `${Math.floor(w + more)}px`;
+          }, true));
+        }
         if (vignette) setStyle(vignette, {});
         setStyle(pic, {});
         const cv = document.createElement("canvas");

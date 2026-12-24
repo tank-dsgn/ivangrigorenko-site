@@ -1,5 +1,7 @@
 // Section "Figma " — generated from Figma.
 // To regenerate: node tools/figma/generate.mjs vv-en --sections
+// Правлено руками (24.12.2026): на телефоне и планшете фоновый слой не забирает нажатия, иначе картинка
+// не открывается на весь экран (pointerEvents). После перегенерации вернуть
 
 export default function Figma() {
   return (
@@ -18,7 +20,7 @@ export default function Figma() {
             </div>
           </div>
         </div>
-        <span style={{ position: "absolute", left: "-19.47%", right: "-19.59%", top: "-28.19px", height: "528px", flexShrink: 0 }}>
+        <span style={{ position: "absolute", left: "-19.47%", right: "-19.59%", top: "-28.19px", height: "528px", flexShrink: 0, pointerEvents: "none" }}>
           <img src="/a/3c6ecd8606ad644b15170d2efadbdeb99cced23e.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-65.84%", width: "238.01%", top: "-65.03%", height: "242.73%", maxWidth: "none" }} />
         </span>
       </div>
@@ -37,7 +39,7 @@ export default function Figma() {
             </div>
           </div>
         </div>
-        <span style={{ position: "absolute", left: "-19.47%", right: "-7.25%", top: "-468.16px", height: "1208.77px", flexShrink: 0 }}>
+        <span style={{ position: "absolute", left: "-19.47%", right: "-7.25%", top: "-468.16px", height: "1208.77px", flexShrink: 0, pointerEvents: "none" }}>
           <img src="/a/9fb6fded1c0bf1640d89184c0a705cf25f77c10e.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-33.87%", width: "155.22%", top: "-28.4%", height: "147.12%", maxWidth: "none" }} />
         </span>
       </div>

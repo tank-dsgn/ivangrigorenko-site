@@ -1,5 +1,7 @@
 // Секция «Komponents» — сгенерировано из Figma.
 // Перегенерировать: node tools/figma/generate.mjs vv-en --sections
+// Правлено руками (24.12.2026): на телефоне и планшете фоновый слой не забирает нажатия, иначе картинка
+// не открывается на весь экран (pointerEvents). После перегенерации вернуть
 
 export default function Komponents() {
   return (
@@ -16,7 +18,7 @@ export default function Komponents() {
             <div style={{ alignSelf: "stretch", aspectRatio: "932 / 611.38", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)", borderRadius: "8px" }} />
           </div>
         </div>
-        <span style={{ position: "absolute", left: "-3.73%", right: "-16.8%", top: "32px", height: "501.91px", flexShrink: 0 }}>
+        <span style={{ position: "absolute", left: "-3.73%", right: "-16.8%", top: "32px", height: "501.91px", flexShrink: 0, pointerEvents: "none" }}>
           <img src="/a/f6b9e29bdb3865beef9cabde5e1bd07e644b7d1e.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-75.96%", width: "245.81%", top: "-93.05%", height: "287.31%", maxWidth: "none" }} />
         </span>
       </div>
@@ -33,7 +35,7 @@ export default function Komponents() {
             <div style={{ alignSelf: "stretch", aspectRatio: "932 / 611.38", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)", borderRadius: "12px" }} />
           </div>
         </div>
-        <span style={{ position: "absolute", left: "5.6%", right: "-35.62%", top: "32px", height: "1126.74px", flexShrink: 0 }}>
+        <span style={{ position: "absolute", left: "5.6%", right: "-35.62%", top: "32px", height: "1126.74px", flexShrink: 0, pointerEvents: "none" }}>
           <img src="/a/269b51bd262bc100e0b049ab850b5bb0064b7a19.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-33.01%", width: "155.3%", top: "-30.47%", height: "160.94%", maxWidth: "none" }} />
         </span>
       </div>
