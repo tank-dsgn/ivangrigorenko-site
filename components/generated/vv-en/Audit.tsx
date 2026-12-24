@@ -37,7 +37,7 @@ export default function Audit() {
       <div className="figma-page md:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "32px 0 32px 0", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <span style={{ position: "absolute", left: "-30.13%", right: "-104.53%", top: "-105px", height: "2075px", flexShrink: 0 }}>
-          <img src="/a/c368e2fa63894d50ffd6f0729e9d20bf9dfeaa18.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-39.02%", width: "169.39%", top: "-16.55%", height: "141.5%", maxWidth: "none" }} />
+          <img src="/a/c368e2fa63894d50ffd6f0729e9d20bf9dfeaa18.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-39.02%", width: "169.39%", top: "-16.55%", height: "141.5%", maxWidth: "none" }} />
         </span>
         <div style={{ position: "relative", alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "0 20px 0 20px" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
@@ -86,7 +86,7 @@ export default function Audit() {
       <div className="figma-page hidden md:block xl:hidden">
       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "40px 40px 40px 40px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <span style={{ position: "absolute", left: "-20.05%", right: "-23.5%", top: "264px", height: "1363px", flexShrink: 0 }}>
-          <img src="/a/6483e7163f19a70d1892c20020cd484a7366d4e1.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-24.82%", width: "144.91%", top: "-20.91%", height: "140.6%", maxWidth: "none" }} />
+          <img src="/a/6483e7163f19a70d1892c20020cd484a7366d4e1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-24.82%", width: "144.91%", top: "-20.91%", height: "140.6%", maxWidth: "none" }} />
         </span>
         <div style={{ position: "relative", alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
@@ -135,7 +135,7 @@ export default function Audit() {
       <div className="figma-page hidden xl:block">
       <div className="sg-8" data-state="491:3291" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "100px 160px 100px 160px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <span style={{ position: "absolute", left: "-8.83%", right: "-60%", top: "-105px", height: "1828.79px", flexShrink: 0 }}>
-          <img src="/a/3efd2dd90f2e7cc226c2240e822836307a330ae0.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-15.89%", width: "130.26%", top: "-18.77%", height: "135.75%", maxWidth: "none" }} />
+          <img src="/a/3efd2dd90f2e7cc226c2240e822836307a330ae0.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-15.89%", width: "130.26%", top: "-18.77%", height: "135.75%", maxWidth: "none" }} />
         </span>
         <div style={{ position: "relative", width: "1024px", height: "627px", flexShrink: 0 }}>
           <div style={{ position: "absolute", left: "0", top: "0", width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>

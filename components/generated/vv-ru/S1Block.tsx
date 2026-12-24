@@ -364,7 +364,7 @@ export default function S1Block() {
           </svg>
         </span>
         <span style={{ position: "absolute", left: "-6.33%", right: "-32.73%", top: "-70px", height: "1554.79px" }}>
-          <img src="/a/fe379d33542b74835e244e1e2ba7fdef0f3b25ec.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
+          <img src="/a/fe379d33542b74835e244e1e2ba7fdef0f3b25ec.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
         </span>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "120px", width: "1024px", display: "flex", flexDirection: "column", gap: "72px", alignItems: "center" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", alignItems: "flex-start" }}>

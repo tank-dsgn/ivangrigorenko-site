@@ -42,7 +42,7 @@ export default function ProblemStatement() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-10.13%", right: "-43.25%", top: "-70px", height: "1071.79px", flexShrink: 0 }}>
-          <img src="/a/affd7ea2117641707524f375743a665f36ebbe32.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
+          <img src="/a/affd7ea2117641707524f375743a665f36ebbe32.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
@@ -56,7 +56,7 @@ export default function ProblemStatement() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "-6.33%", right: "-32.73%", top: "-70px", height: "1554.79px", flexShrink: 0 }}>
-          <img src="/a/5d2bb8fcc739e96051e7dbe9f2c5b41ff9b89372.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
+          <img src="/a/5d2bb8fcc739e96051e7dbe9f2c5b41ff9b89372.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-19.29%", width: "136.73%", top: "-22.08%", height: "142.05%", maxWidth: "none" }} />
         </span>
       </div>
       </div>

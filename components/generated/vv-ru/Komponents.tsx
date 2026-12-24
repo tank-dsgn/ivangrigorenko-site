@@ -38,7 +38,7 @@ export default function Komponents() {
           </div>
         </div>
         <span style={{ position: "absolute", left: "5.6%", right: "-35.62%", top: "32px", height: "1126.74px", flexShrink: 0, pointerEvents: "none" }}>
-          <img src="/a/b7e18cbc4121de9d786216d8bd02b70b646faf85.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-33.01%", width: "155.3%", top: "-30.47%", height: "160.94%", maxWidth: "none" }} />
+          <img src="/a/b7e18cbc4121de9d786216d8bd02b70b646faf85.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-33.01%", width: "155.3%", top: "-30.47%", height: "160.94%", maxWidth: "none" }} />
         </span>
       </div>
       </div>
@@ -46,7 +46,7 @@ export default function Komponents() {
       <div className="figma-page hidden xl:block">
       <div style={{ alignSelf: "stretch", height: "1083px", flexShrink: 0, background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <span style={{ position: "absolute", left: "-8.83%", right: "-60%", top: "-188.5px", height: "1237.79px" }}>
-          <img src="/a/db3d41666086f9b5dedda7781ee795d179f14f4e.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-15.89%", width: "130.26%", top: "-27.74%", height: "152.82%", maxWidth: "none" }} />
+          <img src="/a/db3d41666086f9b5dedda7781ee795d179f14f4e.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-15.89%", width: "130.26%", top: "-27.74%", height: "152.82%", maxWidth: "none" }} />
         </span>
         <div style={{ position: "absolute", left: "calc(50% + -512px)", top: "120px", width: "1024px", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center" }}>

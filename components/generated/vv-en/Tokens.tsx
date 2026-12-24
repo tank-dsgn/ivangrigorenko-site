@@ -133,7 +133,7 @@ export default function Tokens() {
       <div className="figma-page hidden xl:block">
       <div className="sg-9" data-state="564:81269" style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", justifyContent: "center", alignItems: "center", padding: "120px 160px 120px 160px", background: "#ffffff", overflow: "hidden", position: "relative" }}>
         <span style={{ position: "absolute", left: "-8.83%", right: "-60%", top: "-189px", height: "1237.79px", flexShrink: 0 }}>
-          <img src="/a/da025241b9a731e65097a4ba61bad2470b6a0312.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-15.89%", width: "130.26%", top: "-27.74%", height: "152.82%", maxWidth: "none" }} />
+          <img src="/a/da025241b9a731e65097a4ba61bad2470b6a0312.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-15.89%", width: "130.26%", top: "-27.74%", height: "152.82%", maxWidth: "none" }} />
         </span>
         <div style={{ position: "relative", width: "1024px", height: "807px", flexShrink: 0 }}>
           <div style={{ position: "absolute", left: "0", top: "0.5px", width: "1024px", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
