@@ -498,6 +498,46 @@ export default function VVStory() {
       if (col && col !== root) setStyle(col, { gap: `${(parseFloat(getComputedStyle(col).rowGap) || 0) + 16}px` });
       else if (col) root.style.gap = `${(parseFloat(getComputedStyle(root).rowGap) || 0) + 16}px`;
     };
+    // Телефон (Иван, 24.12): «Архитектура», «Применение токенов» и «Библиотека иконок» во весь экран — пока сцена
+    // играет, соседних секций не видно. Высота — экран со спрятанными панелями браузера (lvh), она не прыгает;
+    // содержимое посередине, но целиком помещается и тогда, когда панели на месте (svh), и не заходит под шапку.
+    // size — подгонка содержимого самой секции, идёт первой. Возвращает общую подгонку: её зовут на resize и после шрифтов
+    const screenH = (unit: string) => {
+      const d = document.createElement("div");
+      Object.assign(d.style, { position: "fixed", top: "0", width: "0", height: `100${unit}`, visibility: "hidden" });
+      document.body.appendChild(d); const h = d.offsetHeight; d.remove();
+      return h || vh();
+    };
+    const fullScreen = (sec: HTMLElement, col: HTMLElement, size?: () => void) => {
+      const root = sec.firstElementChild as HTMLElement;
+      setStyle(root, { justifyContent: "flex-start" });
+      if (vh() < 620) {
+        // низкий экран (iPhone SE): содержимое до самого низа — плотнее, и кнопка «наверх» не ложится на подписи
+        setStyle(col, { gap: "24px" });
+        const up = document.querySelector<HTMLElement>(".back-to-top");
+        let off = false;
+        const hide = () => {
+          const r = sec.getBoundingClientRect(), on = r.top < vh() * 0.5 && r.bottom > vh() * 0.8;
+          if (up && on !== off) { off = on; up.style.visibility = on ? "hidden" : ""; }
+        };
+        addEventListener("scroll", hide, { passive: true });
+        cleanups.push(() => { removeEventListener("scroll", hide); if (up && off) up.style.visibility = ""; });
+      }
+      let fits = true;
+      stopAt.set(sec, () => fits ? 0 : vh() - sec.offsetHeight);
+      return () => {
+        size?.();
+        const big = Math.max(screenH("lvh"), vh()), low = Math.min(screenH("svh"), vh()), h = col.offsetHeight;
+        const pad = Math.max(HEAD + 8, Math.min((big - h) / 2, low - h - 16));
+        fits = pad + h + 8 <= low;
+        Object.assign(root.style, { minHeight: `${big}px`, paddingTop: `${Math.round(pad)}px`, paddingBottom: "32px" });
+      };
+    };
+    const keepFull = (fit: () => void) => {
+      fit();
+      addEventListener("resize", fit); cleanups.push(() => removeEventListener("resize", fit));
+      document.fonts?.ready.then(() => { if (!dead) fit(); });   // со своим шрифтом текст выше, плашки шире
+    };
     let prevY = scrollY, wheelDir = 1, exitBusy = 0;
     // вверх: сцена разобралась целиком (и текст, и фон) — секция сама уезжает вниз, к предыдущей
     let exitRaf = 0;
@@ -559,7 +599,7 @@ export default function VVStory() {
         // телефон, планшет: на месте плоской картинки пирамиды — десктопный блок, уменьшенный
         const bd = boxOf(deskOf(arch));
         const slot = [...arch.querySelectorAll<HTMLElement>("div")].find((d) => d.style.aspectRatio && d.querySelector("img"));
-        if (bd && slot) { box = bd.cloneNode(true) as HTMLElement; zk = mount(slot, box, 757, 366, SMALL ? { up: 40, under: 40 } : {}); }
+        if (bd && slot) { box = bd.cloneNode(true) as HTMLElement; zk = mount(slot, box, 757, 366, SMALL ? (vh() < 620 ? { up: 16, under: 30 } : { up: 40, under: 40 }) : {}); }
       }
       const root = arch.firstElementChild as HTMLElement;
       if (box) {
@@ -571,6 +611,7 @@ export default function VVStory() {
         const [title, desc] = [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")];
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (TOUCH) air(arch, textBlock);
+        if (SMALL) keepFull(fullScreen(arch, col));
         // линии кита на фоне — 62 отдельных контура; по ним проходит волна света
         // фон оживает одним мягким пятном света, которое проходит по линиям кита за сцену.
         // Раньше мигали сами 62 контура — каждый на всю секцию, видеокарта не успевала (Иван, 11.12: лаги)
@@ -583,7 +624,7 @@ export default function VVStory() {
         // телефон: пирамида крупнее и левее, подписи — под своими пунктирами, где слева уже пусто:
         // так между строками есть воздух и на пирамиду они не заходят (Иван, 22.12: «слипшее всё»)
         const small = TOUCH && zk() < 0.7;
-        setStyle(picSpan, { visibility: "hidden", ...(small ? { scale: "1.17 1.25", transformOrigin: "0 100%", translate: "-10px 0" } : {}) });
+        setStyle(picSpan, { visibility: "hidden", ...(small ? { scale: vh() >= 620 ? "1.17 1.25" : innerWidth < 360 ? "1.17 1.22" : "1.17 1.15", transformOrigin: "0 100%", translate: "-10px 0" } : {}) });
         setStyle(arrow, { visibility: "hidden" });
         const parts = groups.map((g) => {
           setStyle(g, {});
@@ -777,31 +818,8 @@ export default function VVStory() {
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (TOUCH) air(usage, textBlock);
         if (phoneFit) {
-          // во весь экран (Иван, 24.12): пока сцена играет, соседних секций не видно. Высота — экран со
-          // спрятанными панелями браузера (lvh), она не прыгает; содержимое посередине, но целиком помещается
-          // и тогда, когда панели на месте (svh), и не заходит под шапку
-          const root = usage.firstElementChild as HTMLElement, col = textBlock?.parentElement as HTMLElement;
-          setStyle(root, { justifyContent: "flex-start" });
-          if (vh() < 620) setStyle(col, { gap: "24px" });   // низкий экран (iPhone SE)
-          const screenH = (unit: string) => {
-            const d = document.createElement("div");
-            Object.assign(d.style, { position: "fixed", top: "0", width: "0", height: `100${unit}`, visibility: "hidden" });
-            document.body.appendChild(d); const h = d.offsetHeight; d.remove();
-            return h || vh();
-          };
-          let fits = true;
-          const size = phoneFit;
-          phoneFit = () => {
-            size();
-            const big = Math.max(screenH("lvh"), vh()), low = Math.min(screenH("svh"), vh()), h = col.offsetHeight;
-            const pad = Math.max(HEAD + 8, Math.min((big - h) / 2, low - h - 16));
-            fits = pad + h + 8 <= low;
-            Object.assign(root.style, { minHeight: `${big}px`, paddingTop: `${Math.round(pad)}px`, paddingBottom: "32px" });
-          };
-          stopAt.set(usage, () => fits ? 0 : vh() - usage.offsetHeight);
-          const fit = phoneFit; fit();
-          addEventListener("resize", fit); cleanups.push(() => removeEventListener("resize", fit));
-          document.fonts?.ready.then(() => { if (!dead) fit(); });   // со своим шрифтом плашки шире
+          phoneFit = fullScreen(usage, textBlock?.parentElement as HTMLElement, phoneFit);
+          keepFull(phoneFit);
         }
         const inner = [...card.children] as HTMLElement[];
         inner.forEach((e) => setStyle(e, {}));
@@ -862,12 +880,7 @@ export default function VVStory() {
         const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")] : [];
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (TOUCH) air(icons, textBlock);
-        if (SMALL) {
-          // телефон (Иван, 24.12): больше воздуха, особенно снизу — нижний ряд гаснет, поэтому снизу чуть больше,
-          // чем сверху. На низком экране (iPhone SE) низ прежний, иначе при остановке заголовок уходит за край
-          const root = icons.firstElementChild as HTMLElement, body = textBlock?.parentElement?.offsetHeight ?? 0;
-          setStyle(root, { paddingTop: "56px", paddingBottom: `${Math.round(cl(vh() - body - 12, 48, 72))}px` });
-        }
+        if (SMALL && textBlock) keepFull(fullScreen(icons, textBlock.parentElement as HTMLElement));
         if (vignette) setStyle(vignette, {});
         setStyle(pic, {});
         const cv = document.createElement("canvas");
