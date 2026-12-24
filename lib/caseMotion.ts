@@ -72,6 +72,10 @@ function dolly(r: DOMRect) {
   return { origin, at };
 }
 
+// the part of the flight after which the case is in sight, opaque and nearly sharp (see below): from here
+// html carries .card-in until the end, for a Hero that starts without waiting for the landing (Mikulich on
+// phone and tablet, Ivan 24.12). Not earlier: the page would be redrawn under the blur each frame
+const IN_SIGHT = 0.6;
 const FLY = "cubic-bezier(.65,0,.25,1)";   // a camera: gathers speed, then lands
 const DUR = 1000;
 const dur = () => (innerWidth < 1280 ? 800 : DUR);   // phone and tablet: a little quicker
@@ -82,7 +86,9 @@ export function openFromCard(card: HTMLElement, update: () => Promise<void>) {
   const root = document.documentElement;
   root.classList.add("card-dive");
   const vt = document.startViewTransition(update);
+  let inSight = 0;
   vt.ready.then(() => {
+    inSight = window.setTimeout(() => root.classList.add("card-in"), dur() * IN_SIGHT);
     const { origin, at } = dolly(r);
     // the home page flies at the viewer
     track(root.animate(
@@ -105,7 +111,7 @@ export function openFromCard(card: HTMLElement, update: () => Promise<void>) {
       { duration: dur(), easing: "cubic-bezier(.3,0,.2,1)", fill: "both", pseudoElement: "::view-transition-new(root)" },
     ));
   }).catch(report);
-  vt.finished.finally(() => done(root, "card-dive"));
+  vt.finished.finally(() => { clearTimeout(inSight); done(root, "card-dive", "card-in"); });
 }
 
 /** Fold a case back into its card on the home page. `update` swaps the page back;

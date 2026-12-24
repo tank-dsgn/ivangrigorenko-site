@@ -311,12 +311,13 @@ export default function MikulichStory() {
         // секунды от начала: подпись, наезд в просвет, ролик, отъезд обратно
         // ролик 4 с играет целиком, как в трейлере: лампа, доктор поворачивается и возвращается
         // к работе. Отъезд начинается под его конец, а фон героя к этому времени уже его последний кадр
-        // телефон и планшет: 0.6 — пауза на входе не нужна (Иван, 23.12, iPhone), подпись вернётся в конце
-        const DIVE0 = D ? 1.1 : 0.6, ZD = 1.3, SMAX = 24, BACK0 = DIVE0 + 3.2, ZB = 0.85, FADE = 0.25;   // Иван, 16.12: возврат чуть быстрее (было 1.2 и 0.3)
+        // телефон и планшет: 0 — камера идёт сразу, как герой показался: паузы на входе быть не должно
+        // (Иван, 24.12, iPhone; 0.6 от 23.12 ещё читалось как пауза). Подпись вернётся в конце
+        const DIVE0 = D ? 1.1 : 0, ZD = 1.3, SMAX = 24, BACK0 = DIVE0 + 3.2, ZB = 0.85, FADE = 0.25;   // Иван, 16.12: возврат чуть быстрее (было 1.2 и 0.3)
         // подпись (Иван, 22.12, все ширины): на входе она на месте; камера пошла в знак — подпись
         // растворяется; знак вернулся и встал — проявляется снова.
         // DIVE0 1.1 (было 0.55) — чтобы на входе её успели прочитать
-        const TOUT = DIVE0 - 0.25, ODUR = TEXT_OUT / 1000, TIN = BACK0 + ZB, TDUR = TEXT_IN / 1000;
+        const TOUT = Math.max(0, DIVE0 - 0.25), ODUR = TEXT_OUT / 1000, TIN = BACK0 + ZB, TDUR = TEXT_IN / 1000;
         const END = Math.max(BACK0 + ZB + FADE, TIN + TDUR);
         let t0 = 0, loop = 0, started = false, ended = false;
         new Image().src = STILL_END;
@@ -388,11 +389,13 @@ export default function MikulichStory() {
         }, () => { finish(); first(); });
         cleanups.push(() => { unwatch(); back.off(); });
 
-        // прибытие: полёт из карточки приземлился и ролик готов (или прошло 1,5 с)
+        // прибытие: полёт из карточки приземлился и ролик готов (или прошло 1,5 с). Телефон и планшет:
+        // посадку не ждём, начинаем, как только кейс проступил из полёта (card-in, lib/caseMotion)
         const landed = () => new Promise<void>((res) => {
           const r = document.documentElement;
-          if (!r.classList.contains("card-dive")) return res();
-          const mo = new MutationObserver(() => { if (!r.classList.contains("card-dive")) { mo.disconnect(); res(); } });
+          const here = () => !r.classList.contains("card-dive") || (!D && r.classList.contains("card-in"));
+          if (here()) return res();
+          const mo = new MutationObserver(() => { if (here()) { mo.disconnect(); res(); } });
           mo.observe(r, { attributes: true, attributeFilter: ["class"] });
           cleanups.push(() => mo.disconnect());
         });
