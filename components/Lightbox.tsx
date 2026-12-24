@@ -330,8 +330,8 @@ export default function Lightbox() {
       setNarrow(thin);
       // almost the whole screen: 3% margin on each side (the original used 80% of the window)
       const full = Math.min((room * FILL) / open.width, (tall * FILL) / open.height);
-      // phone and tablet: the close mark is a white disc in the top right corner (44px, 6px from the top and 10px
-      // from the side, 30px on a tablet), and the picture keeps 4px clear of it, below it or beside it, whichever leaves it larger
+      // phone and tablet: the close mark stands in the place of the burger in the top right corner, and the
+      // picture keeps clear of it, below it or beside it, whichever leaves it larger
       const side = window.innerWidth < 800 ? 58 : 78;
       const clear = Math.max((window.innerHeight - 2 * 54) / open.height, (window.innerWidth - 2 * side) / open.width);
       setScale(window.innerWidth < 1280 ? Math.min(full, clear) : full);

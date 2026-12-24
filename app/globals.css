@@ -202,25 +202,13 @@ body {
   }
 }
 
-/* Phone and tablet: the close mark and the paging arrows are white discs with the brand indigo, like the
-   "back to top" button. The brand indigo itself is lost on the dark ground, on white it stands out (Ivan, 2026-12-24) */
+/* Phone and tablet: the close mark and the paging arrows are plain brand indigo, with no ground, ring or
+   shadow behind them (Ivan, 2026-12-24) */
 @media (max-width: 1279.98px), not ((hover: hover) and (pointer: fine)) {
   .lightbox-close, .lightbox-close:hover, .lightbox-close:focus-visible,
   .lightbox-arrow, .lightbox-arrow:hover, .lightbox-arrow:focus-visible {
     color: var(--color-accent) !important;
     opacity: 1;
-  }
-  .lightbox-close::before, .lightbox-arrow::before {
-    content: "";
-    position: absolute;
-    left: calc(50% - 22px);
-    top: calc(50% - 22px);
-    width: 44px;
-    height: 44px;
-    box-sizing: border-box;
-    border: 2px solid currentColor;
-    border-radius: 50%;
-    background: #fff;
   }
   .lightbox-arrow svg {
     left: calc(50% - 12px) !important;
