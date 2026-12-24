@@ -503,15 +503,16 @@ export default function VVStory() {
     // браузера (svh) — меньше, но не меньше места под шапку. Высота блока — по содержимому, не во весь экран.
     // size — подгонка содержимого самой секции, идёт до отступов; done — после них
     const AIR = 96;
-    const roomy: { root: HTMLElement; col: HTMLElement; size?: () => void; done?: () => void }[] = [];
+    const roomy: { root: HTMLElement; col: HTMLElement; size?: () => void; done?: () => void; tail?: (px: number) => void }[] = [];
     let pad = AIR;
     const fitRoomy = () => {
       const d = document.createElement("div");
       Object.assign(d.style, { position: "fixed", top: "0", width: "0", height: "100svh", visibility: "hidden" });
-      document.body.appendChild(d); const low = Math.min(d.offsetHeight || vh(), vh()); d.remove();
+      document.body.appendChild(d); const low = Math.min(d.offsetHeight || vh(), vh());
+      d.style.height = "100lvh"; const high = Math.max(d.offsetHeight, vh()); d.remove();   // экран без панелей браузера
       roomy.forEach((r) => r.size?.());
       pad = Math.floor(cl((low - Math.max(...roomy.map((r) => r.col.offsetHeight))) / 2, HEAD + 8, AIR));
-      roomy.forEach((r) => { r.root.style.paddingTop = r.root.style.paddingBottom = `${pad}px`; r.done?.(); });
+      roomy.forEach((r) => { r.root.style.paddingTop = r.root.style.paddingBottom = `${pad}px`; r.tail?.(Math.max(0, high - r.col.offsetHeight - pad * 2)); r.done?.(); });
     };
     // pinned — страница под секцией едет, пока та стоит (sticky): над ней не должно открываться пустое место
     const makeRoomy = (sec: HTMLElement, col: HTMLElement, { size, done, pinned }: { size?: () => void; done?: () => void; pinned?: boolean } = {}) => {
@@ -529,6 +530,19 @@ export default function VVStory() {
         addEventListener("scroll", hide, { passive: true });
         cleanups.push(() => { removeEventListener("scroll", hide); if (up && off) up.style.visibility = ""; });
       }
+      // Секция стоит, а экран выше неё: снизу светлой полосой выглядывала следующая. Фон продлён под неё до низа
+      // экрана (он выступает за секцию, высота самой секции прежняя), а она ждёт за краем и, когда страница поехала,
+      // догоняет своё место
+      let tail = 0;
+      const next = pinned ? sections[sections.indexOf(sec) + 1] ?? null : null;
+      const catchUp = () => {
+        if (!next) return;
+        const gone = Math.max(0, stopAt.get(sec)!() - top(sec));
+        const y = tail * (1 - cl(gone / Math.max(1, tail * 3)));
+        next.style.translate = y > 0 ? `0 ${y.toFixed(1)}px` : "";
+      };
+      const setTail = next ? (px: number) => { tail = px; root.style.paddingBottom = `${pad + px}px`; sec.style.height = `${col.offsetHeight + pad * 2}px`; catchUp(); } : undefined;
+      if (next) { setStyle(sec, {}); setStyle(next, {}); onFrame.push(() => { catchUp(); return false; }); }
       // встаёт посередине экрана; выше экрана — так, чтобы было видно всё содержимое
       stopAt.set(sec, () => {
         const free = vh() - sec.offsetHeight;
@@ -538,7 +552,7 @@ export default function VVStory() {
         addEventListener("resize", fitRoomy); cleanups.push(() => removeEventListener("resize", fitRoomy));
         document.fonts?.ready.then(() => { if (!dead) fitRoomy(); });   // со своим шрифтом текст выше, плашки шире
       }
-      roomy.push({ root, col, size, done });
+      roomy.push({ root, col, size, done, tail: setTail });
       fitRoomy();
     };
     let prevY = scrollY, wheelDir = 1, exitBusy = 0;
