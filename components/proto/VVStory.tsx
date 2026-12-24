@@ -844,6 +844,12 @@ export default function VVStory() {
         const [title, desc] = textBlock ? [...textBlock.querySelectorAll<HTMLElement>("p, h1, h2, h3")] : [];
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (TOUCH) air(icons, textBlock);
+        if (SMALL) {
+          // телефон (Иван, 24.12): больше воздуха, особенно снизу — нижний ряд гаснет, поэтому снизу чуть больше,
+          // чем сверху. На низком экране (iPhone SE) низ прежний, иначе при остановке заголовок уходит за край
+          const root = icons.firstElementChild as HTMLElement, body = textBlock?.parentElement?.offsetHeight ?? 0;
+          setStyle(root, { paddingTop: "56px", paddingBottom: `${Math.round(cl(vh() - body - 12, 48, 72))}px` });
+        }
         if (vignette) setStyle(vignette, {});
         setStyle(pic, {});
         const cv = document.createElement("canvas");
