@@ -12,6 +12,8 @@ import { glideTo } from "@/components/SmoothScroll";
  *    Task description from the left, Conclusion from the right; 0 when the band's top is
  *    at the bottom of the window, in place when it has risen 60 % of the window. Eased
  *    in-out, smoothed over time (0.22 s), so a wheel step never jerks it.
+ *    The car wheel in each band turns with the scroll, back when scrolling back (Ivan,
+ *    24.12, "like the gear in Ostral"): rolls in with the band, then goes on more slowly.
  * 2. "Key interface screens", first block (Ivan, 12.12, 16:07): the original picture
  *    (laptop and phone) stays as it was, with a Play button over it. Press it, and the
  *    trailer takes the block's place across the full width of the screens grid below
@@ -26,7 +28,11 @@ import { glideTo } from "@/components/SmoothScroll";
  */
 const VIDEO = "/video/case/autotor-trailer.mp4";
 const VIDEO_ASPECT = 1600 / 1168;
-const WHEEL = "/a/autotor-wheel.webp";
+// the wheel in two layers: the still tyre, seen at an angle, and the flat face of the rim that turns
+const TYRE = "/a/autotor-wheel-tyre.webp";
+const DISC = "/a/autotor-wheel-disc.webp";
+const ROLL = 300;           // the wheel's turn while its band slides in, degrees (as the Ostral gear)
+const RIDE = 150;           // and per window of scroll after that, while the band travels up
 const HEAD = 80;            // the site header
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -80,19 +86,30 @@ function scenes(): (() => void) | undefined {
       if (!sec) continue;
       sec.style.willChange = "translate";
       let cur = -1, target = 0, last = 0, loop = 0;
-      // the wheel only rides with its band and never turns (Ivan, 16.12: the turning "looks awful")
-      const paint = () => { sec.style.translate = `${side * (1 - io(cur)) * 100}% 0`; };
+      // On 16.12 the whole picture was turned flat, though it is drawn at an angle: it wobbled,
+      // and Ivan had it removed. Now only the face of the rim turns, inside its own perspective
+      const disc = sec.querySelector<HTMLElement>("[data-wheel-disc]");
+      let ride = 0, rideTo = 0;   // windows of scroll since the band arrived
+      const paint = () => {
+        sec.style.translate = `${side * (1 - io(cur)) * 100}% 0`;
+        // the wheel is mirrored, so the turn is mirrored too
+        if (disc) disc.style.transform = `rotate(${(side * (ride * RIDE - (1 - io(cur)) * ROLL)).toFixed(2)}deg)`;
+      };
       const step = (now: number) => {
         const dt = Math.min(0.1, (now - last) / 1000); last = now;
         cur += (target - cur) * (1 - Math.exp(-dt / 0.22));
         if (Math.abs(target - cur) < 0.001) cur = target;
+        ride += (rideTo - ride) * (1 - Math.exp(-dt / 0.22));
+        if (Math.abs(rideTo - ride) < 0.0005) ride = rideTo;
         paint();
-        loop = cur === target ? 0 : requestAnimationFrame(step);
+        loop = cur === target && ride === rideTo ? 0 : requestAnimationFrame(step);
       };
       loops.push(() => {
-        target = clamp((vh() - sec.getBoundingClientRect().top) / (vh() * 0.6));
-        if (cur < 0) { cur = target; paint(); return; }
-        if (!loop) { last = performance.now(); loop = requestAnimationFrame(step); }
+        const { top, height } = sec.getBoundingClientRect(), up = (vh() - top) / vh();
+        target = clamp(up / 0.6);
+        rideTo = clamp(up - 0.6, 0, 0.4 + height / vh());   // no further than the band out of sight
+        if (cur < 0) { cur = target; ride = rideTo; paint(); return; }
+        if (!loop && (cur !== target || ride !== rideTo)) { last = performance.now(); loop = requestAnimationFrame(step); }
       });
       cleanups.push(() => { cancelAnimationFrame(loop); sec.style.translate = ""; sec.style.willChange = ""; });
     }
@@ -264,10 +281,27 @@ function wheels(): () => void {
       // phone and tablet (Ivan, 20–21.12): the wheel is as tall as the band, half of it past the
       // right edge; it follows the band's height as the window changes (375 → 768 → 1024 → 1279)
       if (innerWidth < 1280) Object.assign(wheel.style, { right: "0", top: "0", height: "100%", width: "auto", aspectRatio: "411 / 603", translate: "50% 0" });
-      const img = document.createElement("img");
-      img.src = WHEEL; img.alt = ""; img.decoding = "async";
-      Object.assign(img.style, { position: "absolute", left: "0", top: "-5.67%", width: "107.09%", height: "109.88%", maxWidth: "none" });
-      wheel.append(img);
+      // the picture's frame, 772 × 1162; in it the rim is an ellipse, centre 395.3 / 578.5,
+      // half-axes 277 × 416.5. The disc is a true circle that turns inside a box squeezed to
+      // that ellipse, so the hub stays put and the outline never moves
+      const pic = document.createElement("div");
+      Object.assign(pic.style, { position: "absolute", left: "0", top: "-5.67%", width: "107.09%", height: "109.88%" });
+      const layer = (src: string) => {
+        const img = document.createElement("img");
+        img.src = src; img.alt = ""; img.decoding = "async";
+        Object.assign(img.style, { position: "absolute", inset: "0", width: "100%", height: "100%", maxWidth: "none" });
+        return img;
+      };
+      const face = document.createElement("div");
+      Object.assign(face.style, {
+        position: "absolute", left: "51.204%", top: "49.786%", width: "119.79%", height: "79.58%",
+        transform: "translate(-50%, -50%) matrix(.66499, .0062, .0062, 1, 0, 0)",
+      });
+      const disc = layer(DISC);
+      disc.dataset.wheelDisc = ""; disc.style.willChange = "transform";
+      face.append(disc);
+      pic.append(layer(TYRE), face);
+      wheel.append(pic);
       band.prepend(wheel);
       // the text stays above the wheel
       [...band.children].forEach((c) => { if (c !== wheel && getComputedStyle(c as HTMLElement).position === "static") (c as HTMLElement).style.position = "relative"; });
