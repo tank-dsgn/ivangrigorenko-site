@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { setClip } from "@/lib/clip";
 import { holdPage } from "@/components/SmoothScroll";
 
 /**
@@ -60,7 +61,7 @@ const capture = (opener: HTMLElement): Shot => {
   });
   copy.querySelectorAll("img").forEach((img) => img.setAttribute("loading", "eager"));
   // a clip that starts by itself on the page (components/BgRelease.tsx) starts here too
-  copy.querySelectorAll<HTMLVideoElement>("video[data-near-src]").forEach((v) => { v.setAttribute("src", v.dataset.nearSrc!); v.setAttribute("autoplay", ""); v.setAttribute("muted", ""); });
+  copy.querySelectorAll<HTMLVideoElement>("video[data-near-src]").forEach((v) => { setClip(v, v.dataset.nearSrc!); v.setAttribute("autoplay", ""); v.setAttribute("muted", ""); });
   // phone blocks hold smaller pictures (/m/…, tools/phone-pictures.mjs): zoomed in, the full one
   // loads over the small one, which is already here
   copy.querySelectorAll<HTMLImageElement>("img[src^='/m/']").forEach((img) => {

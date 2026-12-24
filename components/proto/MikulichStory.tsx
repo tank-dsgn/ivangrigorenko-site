@@ -24,6 +24,7 @@
  * Типографика и «Использование в контексте» — без изменений (Иван, 12.12).
  */
 import { useEffect, useState } from "react";
+import { setClip } from "@/lib/clip";
 import { TEXT_IN, TEXT_OUT, textIn, textOut } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 import { LOGO, LOGO_W, SIL_L, SIL_R, WAIST } from "@/lib/mikulich/logo";
@@ -202,7 +203,7 @@ const mountPlayer = (ctx: HTMLElement, mode: Mode): (() => void) => {
   btn.addEventListener("pointerleave", () => Object.assign(btn.style, rest, { scale: "1" }));
   const showBtn = (on: boolean) => { btn.style.opacity = on ? "1" : "0"; btn.style.pointerEvents = on ? "auto" : "none"; btn.tabIndex = on ? 0 : -1; };
   const start = () => {
-    if (!video.src) video.src = "/video/case/mikulich-cards.mp4";
+    if (!video.src) setClip(video, "/video/case/mikulich-cards.mp4");
     if (video.ended) video.currentTime = 0;
     video.play().catch(() => showBtn(true));
     showBtn(false);
@@ -215,7 +216,7 @@ const mountPlayer = (ctx: HTMLElement, mode: Mode): (() => void) => {
   video.addEventListener("ended", () => { back = window.setTimeout(() => { video.load(); showBtn(true); }, 0); });
   video.addEventListener("play", () => clearTimeout(back));
   const nearBy = new IntersectionObserver((es) => {
-    if (es.some((e) => e.isIntersecting)) { video.preload = "auto"; if (!video.src) video.src = "/video/case/mikulich-cards.mp4"; nearBy.disconnect(); }
+    if (es.some((e) => e.isIntersecting)) { video.preload = "auto"; if (!video.src) setClip(video, "/video/case/mikulich-cards.mp4"); nearBy.disconnect(); }
   }, { rootMargin: "100% 0px" });
   nearBy.observe(box);
   // Иван, 16.12: светлый финал ролика сливался со страницей — тонкая рамка цвета проекта поверх видео
@@ -295,7 +296,7 @@ export default function MikulichStory() {
         Object.assign(video, { muted: true, playsInline: true, preload: "auto" });
         video.setAttribute("aria-hidden", "true");
         Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" });
-        video.src = VIDEO;
+        setClip(video, VIDEO);
         video.poster = STILL;
         const tone = document.createElement("div");
         Object.assign(tone.style, { position: "absolute", inset: "0", background: "rgb(24, 41, 52)", opacity: String(REST) });

@@ -24,6 +24,7 @@
  * Отключается при prefers-reduced-motion: остаётся свёрстанная страница.
  */
 import { useEffect } from "react";
+import { setClip } from "@/lib/clip";
 import { TEXT_IN, TEXT_OUT, textIn, textOut } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 import { glideTo, holdPage, jumpTo, scrollTarget } from "@/components/SmoothScroll";
@@ -180,7 +181,7 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       const still = touch && saveData;
       const seen = once && heroPlayed.current;   // уже играл до поворота: ждёт возврата к герою
       if (seen) { video.preload = "none"; video.style.opacity = "0"; }
-      if (!still) video.src = VIDEO;
+      if (!still) setClip(video, VIDEO);
       video.setAttribute("aria-hidden", "true");
       const pos = mode === "m" ? POS_M : POS_T;
       Object.assign(video.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, pointerEvents: "none" });

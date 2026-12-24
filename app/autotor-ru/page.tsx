@@ -16,7 +16,7 @@ export default function Page() {
       <Body />
       <AutotorHero />
       <AutotorScroll />
-      <BackToTop />
+      <BackToTop label="Наверх" />
       <ReadProgress />
     </SitePage>
   );

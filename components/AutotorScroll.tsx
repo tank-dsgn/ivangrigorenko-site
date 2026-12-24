@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { setClip } from "@/lib/clip";
 import { glideTo } from "@/components/SmoothScroll";
 
 /**
@@ -199,7 +200,7 @@ function scenes(): (() => void) | undefined {
         if (top < hd + GAP || top + h > vh() - GAP) glideTo(Math.round(scrollY + top - hd - GAP), 0.7);
       };
       const start = () => {
-        if (!video.src) video.src = VIDEO;
+        if (!video.src) setClip(video, VIDEO);
         open();
         if (video.ended || video.currentTime > video.duration - 0.1) video.currentTime = 0;
         video.play().catch(() => showBtn(true));
@@ -229,7 +230,7 @@ function scenes(): (() => void) | undefined {
 
       // the clip loads only once the page comes near the block
       const nearBy = new IntersectionObserver((es) => {
-        if (es.some((e) => e.isIntersecting)) { video.preload = "auto"; if (!video.src) video.src = VIDEO; nearBy.disconnect(); }
+        if (es.some((e) => e.isIntersecting)) { video.preload = "auto"; if (!video.src) setClip(video, VIDEO); nearBy.disconnect(); }
       }, { rootMargin: "100% 0px" });
       nearBy.observe(box);
 

@@ -15,8 +15,9 @@ const sm = (a: number, b: number, x: number) => { const t = cl((x - a) / (b - a)
 export const END = 1.4;
 
 /** cv covers the box w×h (css px); the picture is drawn at `pic` (its box inside, css px) */
-/** lite (phone, tablet): a coarser mesh, and the dark set is made in advance at the size it is drawn,
- *  not in the first frame of the move — on an iPhone the scene stuttered (Ivan, 23.12) */
+/** The dark set is made in advance, not in the first frame of the move, and drawn from a bitmap: the
+ *  scene stuttered on an iPhone (Ivan, 23.12) and in Safari on desktop (24.12: 85 ms a frame, 170 on retina).
+ *  lite (phone, tablet): also a coarser mesh, and the set at the size it is drawn */
 export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement, lite = false) {
   const c = cv.getContext("2d")!;
   const off = document.createElement("canvas");
@@ -26,7 +27,7 @@ export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement, lite
   function size(cw: number, ch: number, p: typeof pic, b?: typeof pic) {
     k = Math.min(devicePixelRatio || 1, 2); w = cw; h = ch; pic = p; box = b ?? p;
     cv.width = off.width = Math.round(cw * k); cv.height = off.height = Math.round(ch * k);
-    if (lite) warm();
+    warm();
   }
   /** dark: the same unfolding, in the dark theme — the set comes out of the dome in light lines on
    *  violet, the violet ground spreads with the same front out to `reach` px (CSS) from the centre */
@@ -109,7 +110,7 @@ export function makeIconSphere(cv: HTMLCanvasElement, im: HTMLImageElement, lite
   // the dark theme of the set, as in the trailer's last scene: light lines on the violet of the poster
   let dark: HTMLCanvasElement | ImageBitmap | null = null, warmW = 0;
   function warm() {
-    const need = Math.round(pic.w * k);
+    const need = lite ? Math.round(pic.w * k) : im.naturalWidth;   // desktop: the full picture, once
     if (!im.naturalWidth || need < 2 || need === warmW) return;
     warmW = need;
     const cnv = makeDark(); dark = cnv;

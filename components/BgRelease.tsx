@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { setClip } from "@/lib/clip";
 import { usePathname } from "next/navigation";
 
 /** How far ahead of the screen a section's pictures start loading */
@@ -43,7 +44,7 @@ export default function BgRelease() {
       if (!e.isIntersecting || v.getAttribute("src")) return;
       v.muted = true;
       v.preload = "auto";
-      v.src = v.dataset.nearSrc!;
+      setClip(v, v.dataset.nearSrc!);
     }), { rootMargin: "100% 0px" });
     const play = new IntersectionObserver((es) => es.forEach((e) => {
       const v = e.target as HTMLVideoElement;

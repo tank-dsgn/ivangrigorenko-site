@@ -32,9 +32,24 @@ const short: Record<string, string> = {
  */
 const CACHE = "no-cache"; // preview copy only, never publish: one fixed address, files must always be fresh
 
+/**
+ * Protection headers for every page (24.12): the browser does not guess file types, other sites get only
+ * the address of this one and not the page, camera/microphone/location are off, and nobody can show the
+ * site inside their own page. The exception is Yandex Metrica: Webvisor and the click map open the site
+ * in a frame, so X-Frame-Options, which knows no exceptions, is left out.
+ */
+const METRICA = "ru com by kz com.tr".split(" ").map((z) => `https://*.yandex.${z}`).join(" ") + " https://webvisor.com https://*.webvisor.com";
+const PROTECT = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Content-Security-Policy", value: `frame-ancestors 'self' ${METRICA}` },
+];
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
+      { source: "/:path*", headers: PROTECT },
       {
         source: "/:dir(a|m|images|icons|proto|video|cv|cursor|fonts|og)/:path*",
         headers: [{ key: "Cache-Control", value: CACHE }],
