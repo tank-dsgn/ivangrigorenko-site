@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { hideText, playText, showText } from "@/lib/heroText";
+import { HERO_TEXT_CSS, hideText, isLate, playText, showText } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 
 /**
@@ -91,10 +91,7 @@ export default function AutotorHero() {
     <>
     {/* the wipe uncovers this picture: it loads with the page, not after the scripts */}
     <link rel="preload" as="image" href={LIGHT} fetchPriority="high" />
-    <style>{`@media (prefers-reduced-motion: no-preference) {
-  [data-hero-title] { opacity: 0; animation: autotor-title-late 0s 4s forwards; }
-}
-@keyframes autotor-title-late { to { opacity: 1; } }`}</style>
+    <style>{HERO_TEXT_CSS}</style>
     </>
   );
 }
@@ -133,7 +130,7 @@ function init(arrival: boolean): (() => void) | undefined {
     let titleAnim: Animation | null = null;
     // the script came later than 4 s and the title has already shown up by itself: it stays, it
     // doesn't hide to rise again (22.12, as in PotHero)
-    let late = !!title && Number(getComputedStyle(title).opacity) > 0;
+    let late = !!title && isLate(title);
     const titleOut = () => {
       if (!title) return;
       titleAnim?.cancel(); titleAnim = null;

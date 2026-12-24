@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { hideText, playText, showText } from "@/lib/heroText";
+import { HERO_TEXT_CSS, heroLine, showText } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
 
 /**
@@ -65,22 +65,9 @@ export default function PotHero() {
       document.querySelectorAll<HTMLElement>("[data-pot-hero]").forEach((h) => h.style.setProperty("background-image", "url(/a/4ca6e7e6e19b69b8a354d5cc6ccd927909b14dd3.webp)", "important"));
       return;
     }
-    // the title waits unseen until the flight has landed, then dissolves in, as in Ostral, not out of
-    // a mask (Ivan, 23.12; lib/heroText); once per page
-    let titleAnim: Animation | null = null;
-    // the script came later than 4 s and the title has already shown up by itself: it stays, it
-    // doesn't hide to rise again (22.12)
-    const late = titles.some((t) => t.getClientRects().length > 0 && Number(getComputedStyle(t).opacity) > 0);
-    let titleDone = late;
-    titles.forEach(late ? showText : hideText);
-
-    // scrolled away before the title has risen: it stands in its place at once
-    let titleStood = false;
-    const unwatchTitle = onScrollAway(() => {
-      titleStood = titleDone = true;
-      titleAnim?.cancel();
-      titles.forEach(showText);
-    });
+    // the title waits unseen until the flight has landed, then dissolves in; each time the phones start
+    // again, it leaves and comes back (lib/heroText)
+    const line = heroLine(titles);
 
     // wait for the card → case flight to land (the html carries .card-dive meanwhile)
     const landed = () => new Promise<void>((res) => {
@@ -176,7 +163,7 @@ export default function PotHero() {
     };
 
     // back at the Hero: the phones drift again
-    const back = onReturn(host, () => { if (ready) startCols(); });
+    const back = onReturn(host, () => { if (ready) { startCols(); line.again(); } });
 
     Promise.all(first.map((i) => i.decode().catch(() => {}))).then(async () => {
       if (dead) return;
@@ -186,13 +173,9 @@ export default function PotHero() {
       // the phones move at once; only the title waits for the card flight to land
       ready = true;
       if (scrollY <= 40) startCols();
-      if (titleDone) return;
-      titleDone = true;
       await landed();
-      if (gone || titleStood) return;
-      const title = shown("[data-hero-title]");
-      titles.filter((t) => t !== title).forEach(showText);
-      if (title) titleAnim = playText(title, { delay: 350 });   // once the phones have faded in: together they stuttered
+      if (gone) return;
+      line.come(350);   // once the phones have faded in: together they stuttered
     });
 
     return () => {
@@ -222,24 +205,21 @@ export default function PotHero() {
 
     return () => {
       gone = true;
-      unwatchTitle();
       clearTimeout(timer);
       removeEventListener("resize", onResize);
       drop();
-      titleAnim?.cancel();
-      if (!late) titles.forEach((t) => Object.assign(t.style, { animation: "", opacity: "", translate: "" }));
+      line.off();
     };
   }, []);
 
   // until the script takes over, the title waits hidden; if the script never
   // comes, it shows up by itself after 4 s
   return (
-    <style>{`@media (prefers-reduced-motion: no-preference) {
-  [data-hero-title] { opacity: 0; animation: pot-title-late 0s 4s forwards; }
+    <style>{`${HERO_TEXT_CSS}
+@media (prefers-reduced-motion: no-preference) {
   /* the static picture has its own, different shadows: never show it, only the live phones (Ivan, 15.12) */
   [data-pot-hero] { background-image: none !important; }
 }
-@keyframes pot-title-late { to { opacity: 1; } }
 /* phone and tablet: the rows of screens that swipe sideways stop on a screen, gently */
 @media (max-width: 1279.98px) {
   [data-pot-row] { scroll-snap-type: x proximity; scroll-padding-inline: 20px; }

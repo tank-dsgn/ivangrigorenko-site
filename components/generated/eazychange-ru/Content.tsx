@@ -1,5 +1,6 @@
 // Section "content" — generated from Figma.
 // To regenerate: node tools/figma/generate.mjs eazychange-ru --sections
+// Hand edit (24.12): the text of the h1 is in a span data-hero-title, for EazyHeroText
 
 import Button from "@/components/Button";
 
@@ -13,7 +14,7 @@ export default function Content() {
           <div style={{ position: "absolute", left: "50%", top: "169px", width: "max(1106px, 100%)", aspectRatio: "2044 / 1022", translate: "-50% -50%", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", height: "426px", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.434) 100%)" }} />
           <div style={{ position: "absolute", left: "calc(50% + -88.5px)", top: "80px", width: "178px", height: "178px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7bee8320ba0026d396dc8b914449053405cea1f2.webp)" }} />
-          <h1 style={{ position: "absolute", left: "20px", right: "20px", top: "290px", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Платформа Криптообмена — UX/UI, Дизайн-Система и Развитие Бренда`}</h1>
+          <h1 style={{ position: "absolute", left: "20px", right: "20px", top: "290px", fontSize: "16px", lineHeight: "24px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}><span data-hero-title style={{ display: "block" }}>{`Платформа Криптообмена — UX/UI, Дизайн-Система и Развитие Бренда`}</span></h1>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", padding: "32px 20px 32px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start" }}>
@@ -428,7 +429,7 @@ export default function Content() {
           <div style={{ position: "absolute", left: "50%", top: "169px", width: "max(1106px, 100%)", aspectRatio: "2044 / 1022", translate: "-50% -50%", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/868e3fbaf5805477663739c4dd4b8be2817e3d3b.webp)" }} />
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", height: "426px", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.434) 100%)" }} />
           <div style={{ position: "absolute", left: "calc(50% + -89px)", top: "80px", width: "178px", height: "178px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7bee8320ba0026d396dc8b914449053405cea1f2.webp)" }} />
-          <h1 style={{ position: "absolute", left: "6.13%", right: "5.87%", top: "290px", fontSize: "18px", lineHeight: "28px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}>{`Платформа Криптообмена — UX/UI, Дизайн-Система и Развитие Бренда`}</h1>
+          <h1 style={{ position: "absolute", left: "6.13%", right: "5.87%", top: "290px", fontSize: "18px", lineHeight: "28px", fontWeight: 600, textAlign: "center", color: "#e2e8f0" }}><span data-hero-title style={{ display: "block" }}>{`Платформа Криптообмена — UX/UI, Дизайн-Система и Развитие Бренда`}</span></h1>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", padding: "40px 40px 40px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "32px", alignItems: "flex-start" }}>
@@ -892,7 +893,7 @@ export default function Content() {
         <div style={{ position: "relative", flex: "1 0 0px", minHeight: "1px", alignSelf: "stretch", height: "824px", flexShrink: 0, backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.434) 100%)" }} />
         <div style={{ position: "absolute", left: "calc(50% + 0px)", top: "calc(50% + 0.5px)", transform: "translateX(-50%) translateY(-50%)", display: "flex", flexDirection: "column", gap: "48px", alignItems: "center" }}>
           <div style={{ width: "329px", height: "329px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7bee8320ba0026d396dc8b914449053405cea1f2.webp)" }} />
-          <h1 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 600, color: "#e2e8f0", whiteSpace: "nowrap" }}>{`Платформа Криптообмена — UX/UI, Дизайн-Система и Развитие Бренда`}</h1>
+          <h1 style={{ fontSize: "24px", lineHeight: "32px", fontWeight: 600, color: "#e2e8f0", whiteSpace: "nowrap" }}><span data-hero-title style={{ display: "block" }}>{`Платформа Криптообмена — UX/UI, Дизайн-Система и Развитие Бренда`}</span></h1>
         </div>
       </div>
       </div>
