@@ -34,9 +34,12 @@ export type Trailer = {
   first: number;
 };
 
+/** a clip redrawn under the same name: browsers keep the files for days, the mark makes them take the new one */
+const again = (project: string) => (project === "autotor" ? "?v=42" : "");
+
 const cuts = (project: string): TrailerCut[] => [
-  { video: `/video/cards/${project}.mp4`, av1: `/video/cards/${project}.av1.mp4`, hevc: `/video/cards/${project}.hevc.mp4`, poster: `/video/cards/${project}-poster.webp`, aspect: 1096 / 800 },
-  { video: `/video/cards/${project}-sq.mp4`, av1: `/video/cards/${project}-sq.av1.mp4`, hevc: `/video/cards/${project}-sq.hevc.mp4`, poster: `/video/cards/${project}-sq-poster.webp`, aspect: 640 / 598 },
+  { video: `/video/cards/${project}.mp4${again(project)}`, av1: `/video/cards/${project}.av1.mp4${again(project)}`, hevc: `/video/cards/${project}.hevc.mp4${again(project)}`, poster: `/video/cards/${project}-poster.webp`, aspect: 1096 / 800 },
+  { video: `/video/cards/${project}-sq.mp4${again(project)}`, av1: `/video/cards/${project}-sq.av1.mp4${again(project)}`, hevc: `/video/cards/${project}-sq.hevc.mp4${again(project)}`, poster: `/video/cards/${project}-sq-poster.webp${again(project)}`, aspect: 640 / 598 },
 ];
 
 const projects = ["eazychange", "autotor", "pot", "ostral", "vv", "mikulich"];
