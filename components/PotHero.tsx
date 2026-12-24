@@ -49,6 +49,14 @@ const RAMP = 500;                     // ms to get up to speed: starts at once, 
 // them, and each phone casts the same soft shadow (Ivan: no backgrounds of their own)
 // as soft and wide as in the original picture (Ivan, 15.12); k — the hero's size against desktop
 const shadow = (k: number) => `drop-shadow(0 ${18 * k}px ${26 * k}px rgba(0,0,0,.5)) drop-shadow(0 0 ${34 * k}px rgba(0,0,0,.55))`;
+// Phone and tablet (24.12): the same shadow as a ready picture under each phone. Live, WebKit took
+// about a second to draw it on all the tiles, twice, and the page froze as the hero came up. All
+// tiles share one outline, so one picture (both shadows together) serves them all; it reaches
+// SHADOW_PAD past the tile on each side, in the picture's pixels. Desktop keeps the live one.
+// Safari (and every browser on the iPhone) draws the live shadow tighter than Chrome, so it has a
+// picture of its own and both keep the look they had.
+const shadowPic = () => `/a/pot-hero/shadow${navigator.vendor.startsWith("Apple") ? "-safari" : ""}.webp`;
+const SHADOW_PAD = 210;
 const DESK_S = 2186 / IMG_W;          // the scale of the picture in the desktop hero
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
@@ -86,6 +94,7 @@ export default function PotHero({ ru = false }: { ru?: boolean }) {
     const k = s / DESK_S;                                  // 1 on desktop, ~0.4 on a phone
     const speed = SPEED * Math.max(0.45, Math.min(1, k));
     const SHADOW = shadow(Math.max(0.4, Math.min(1, k)));
+    const ready = window.matchMedia("(max-width: 1279.98px)").matches;   // the shadow is a picture
     const L = K * P * s;                                   // one loop, css px
     const stage = document.createElement("div");
     stage.setAttribute("aria-hidden", "true");
@@ -115,8 +124,19 @@ export default function PotHero({ ru = false }: { ru?: boolean }) {
         Object.assign(img.style, {
           position: "absolute", left: "0", top: `${(PHASE[k] + P * j - CH / 2) * s}px`,
           width: `${CW * s}px`, height: `${CH * s}px`, maxWidth: "none",
-          filter: SHADOW,
+          filter: ready ? "" : SHADOW,
         });
+        if (ready) {
+          // right before its phone: over the phones already placed, under this one, as the live shadow
+          const sh = document.createElement("img");
+          sh.src = shadowPic(); sh.alt = ""; sh.decoding = "async"; sh.draggable = false;
+          Object.assign(sh.style, {
+            position: "absolute", left: `${-SHADOW_PAD * s}px`, top: `${(PHASE[k] + P * j - CH / 2 - SHADOW_PAD) * s}px`,
+            width: `${(CW + SHADOW_PAD * 2) * s}px`, height: `${(CH + SHADOW_PAD * 2) * s}px`, maxWidth: "none",
+          });
+          col.append(sh);
+          if (!first.length) { sh.fetchPriority = "high"; first.push(sh); }
+        }
         col.append(img);
         if (slot < orig.length && j === j0 + slot) { img.fetchPriority = "high"; first.push(img); }
       }
