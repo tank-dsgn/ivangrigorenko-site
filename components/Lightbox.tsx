@@ -205,37 +205,63 @@ const navOf = (el: HTMLElement) => {
 };
 
 /**
- * The press on the close mark and the arrows, phone and tablet: the mark sinks to 0.8 and dims a little, then
- * springs back (Ivan, 2026-12-24). Run from here and not from :active, because a quick tap is over before
- * :active shows anything: the mark always sinks the whole way first, and only then the action follows.
+ * The press on the close mark and the arrows, phone and tablet (Ivan, 2026-12-24): under the finger the mark
+ * turns indigo at once and sinks. An arrow, or a mark the finger slid off, springs back to white; a tapped
+ * close mark goes out by itself, in colour and after the picture (leave). Run from here and not from :active,
+ * because a quick tap is over before :active shows anything: the mark always sinks the whole way first, and
+ * only then the action follows. On the dark ground the indigo is the light one, #4f46e5 is lost there; as the
+ * ground lightens on the way out, the mark turns to #4f46e5.
  */
-const PRESS_MS = 100;
+const PRESS_MS = 90;
+const LEAVE_MS = 290;
+const LIT = "#8787ff";
+const ACCENT = "#4f46e5";
+const byFinger = () => window.innerWidth < 1280 || matchMedia("(hover: none)").matches;
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pressedAt = new WeakMap<Element, number>();
+const leaving = new WeakSet<Element>();
 const pressLeft = (btn: Element) => Math.max(0, PRESS_MS - (performance.now() - (pressedAt.get(btn) ?? -PRESS_MS)));
-const sunk = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? { opacity: 0.6 } : { scale: "0.8", opacity: 0.6 });
+const sunk = (): Keyframe => (still() ? { color: LIT } : { color: LIT, scale: "0.72" });
 const pressDown = (e: ReactPointerEvent<HTMLElement>) => {
   const btn = e.currentTarget;
-  if (window.innerWidth >= 1280 && e.pointerType !== "touch") return;
+  if (!byFinger() && e.pointerType !== "touch") return;
   pressedAt.set(btn, performance.now());
-  btn.querySelector("svg")?.animate([{}, sunk()], { duration: PRESS_MS, easing: "ease-out", fill: "forwards" });
+  btn.querySelector("svg")?.animate([{ color: LIT }, sunk()], { duration: PRESS_MS, easing: "ease-out", fill: "forwards" });
 };
 const pressUp = (e: ReactPointerEvent<HTMLElement>) => {
   const btn = e.currentTarget;
   if (!pressedAt.has(btn)) return;
   window.setTimeout(() => {
     const svg = btn.querySelector("svg");
-    if (!svg) return;
     pressedAt.delete(btn);
+    if (!svg || leaving.has(btn)) return;
     svg.getAnimations().forEach((a) => a.cancel());
-    svg.animate([sunk(), { opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.34, 1.8, 0.64, 1)" });
+    svg.animate([sunk(), { color: "#fff" }], { duration: 260, easing: "cubic-bezier(0.34, 1.8, 0.64, 1)" });
   }, pressLeft(btn));
 };
 const press = { onPointerDown: pressDown, onPointerUp: pressUp, onPointerCancel: pressUp };
 /** The action of a pressed button: at once with a mouse or a key, after the mark has sunk with a finger */
-const afterPress = (act: () => void) => (e: ReactMouseEvent<HTMLElement>) => {
-  const wait = pressLeft(e.currentTarget);
-  if (wait) window.setTimeout(act, wait);
-  else act();
+const afterPress = (act: (btn: HTMLElement, pressed: boolean) => void) => (e: ReactMouseEvent<HTMLElement>) => {
+  const btn = e.currentTarget, wait = pressLeft(btn), pressed = pressedAt.has(btn);
+  if (wait) window.setTimeout(() => act(btn, pressed), wait);
+  else act(btn, pressed);
+};
+/** The tapped close mark: springs up with a quarter turn, then shrinks away */
+const leave = (btn: HTMLElement) => {
+  const svg = btn.querySelector("svg");
+  if (!svg) return;
+  leaving.add(btn);
+  svg.getAnimations().forEach((a) => a.cancel());
+  svg.animate(
+    still()
+      ? [{ color: LIT, opacity: 1 }, { color: ACCENT, opacity: 1, offset: 0.4 }, { color: ACCENT, opacity: 0 }]
+      : [
+          { color: LIT, scale: "0.72", rotate: "0deg", opacity: 1, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)" },
+          { color: ACCENT, scale: "1.25", rotate: "60deg", opacity: 1, offset: 0.4, easing: "ease-in" },
+          { color: ACCENT, scale: "0.3", rotate: "90deg", opacity: 0 },
+        ],
+    { duration: LEAVE_MS, fill: "forwards" },
+  );
 };
 
 /** The back/forward arrow in the enlarged view, drawn like the close mark */
@@ -246,7 +272,7 @@ function NavArrow({ dir, shown, narrow, onClick }: { dir: -1 | 1; shown: boolean
       <button
         type="button"
         aria-label={dir < 0 ? "Previous" : "Next"}
-        onClick={afterPress(onClick)}
+        onClick={afterPress(() => onClick())}
         {...press}
         className="lightbox-arrow"
         style={{ position: "relative", display: "block", width: "100%", aspectRatio: "1 / 1", borderRadius: "9999px", color: "#fff", cursor: "pointer" }}
@@ -284,9 +310,13 @@ export default function Lightbox() {
   const lastTap = useRef({ t: 0, x: 0, y: 0 });
   const wasTouch = useRef(false);
 
-  const close = useCallback(() => {
+  // on the way out: on phone and tablet the picture only fades, it does not shrink; "mark" — the close mark goes last
+  const [out, setOut] = useState<"" | "fade" | "mark">("");
+
+  const close = useCallback((mark = false) => {
+    setOut(mark ? "mark" : byFinger() ? "fade" : "");
     setShown(false);
-    window.setTimeout(() => setOpen(null), 200);
+    window.setTimeout(() => setOpen(null), mark ? LEAVE_MS : 200);
     opener.current?.focus({ preventScroll: true });
   }, []);
 
@@ -302,6 +332,7 @@ export default function Lightbox() {
       const el = (target as HTMLElement | null)?.closest<HTMLElement>("[data-lightbox]");
       if (!el) return false;
       opener.current = el;
+      setOut("");
       setOpen(capture(el));
       setNav(navOf(el));
       setZoom({ z: 1, x: 0, y: 0 });
@@ -489,12 +520,16 @@ export default function Lightbox() {
         style={{ position: "absolute", inset: 0, background: "rgba(0, 0, 0, 0.75)", cursor: "pointer", opacity: shown ? 1 : 0, transition: "opacity 200ms ease-out" }}
       />
       {/* its place and size: globals.css, .lightbox-close-box */}
-      <div className="lightbox-close-box" data-shown={shown ? "" : undefined} style={{ opacity: shown ? 1 : 0 }}>
+      <div className="lightbox-close-box" style={{ opacity: shown || out === "mark" ? 1 : 0, transition: "opacity 200ms ease-out" }}>
         <button
           type="button"
           aria-label="Close"
           autoFocus
-          onClick={afterPress(close)}
+          onClick={afterPress((btn, pressed) => {
+            if (leaving.has(btn)) return;
+            if (pressed) leave(btn);
+            close(pressed);
+          })}
           {...press}
           className="lightbox-close"
           style={{ position: "relative", display: "block", width: "100%", aspectRatio: "1 / 1", borderRadius: "9999px", cursor: "pointer" }}
@@ -518,7 +553,7 @@ export default function Lightbox() {
       >
         <div
           className="figma-page"
-          style={{ position: "relative", width: open.width, height: open.height, transform: `scale(${shown ? scale : scale * 0.6})`, opacity: shown && !fading ? 1 : 0, transition: "transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease-out" }}
+          style={{ position: "relative", width: open.width, height: open.height, transform: `scale(${shown || out ? scale : scale * 0.6})`, opacity: shown && !fading ? 1 : 0, transition: "transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease-out" }}
           dangerouslySetInnerHTML={{ __html: open.html }}
         />
       </div>
