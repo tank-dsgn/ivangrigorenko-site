@@ -30,6 +30,7 @@ export function scrollToTop() {
 /** Glide to a spot with the page's own motion (the scroll proto rolls Final screens to the next group).
  *  lock: the wheel does nothing until the glide ends */
 export function glideTo(y: number, duration = 0.9, lock = false, easing?: (t: number) => number) {
+  if (holders.has("view")) return; // nothing drives the page under an open full-screen view
   // ease-out: picks the motion up at speed and settles, so it reads as the scroll carrying on
   if (instance) instance.scrollTo(y, { duration, lock, easing: easing ?? ((t) => 1 - Math.pow(1 - t, 3)) });
   else window.scrollTo({ top: y, behavior: "smooth" });
@@ -49,10 +50,14 @@ export function setWheelFilter(f: ((d: WheelData) => boolean) | null) {
 
 /** Hold the page still while something sits over it (the full-screen view, Lightbox):
  *  Lenis stops taking the wheel, and the page's own scroll is off, so the keys
- *  (space, Page Down, arrows) do not move it either. Ivan, 2026-12-11 */
-export function holdPage(on: boolean) {
+ *  (space, Page Down, arrows) do not move it either. Ivan, 2026-12-11.
+ *  The full-screen view and a section that stops the page (Ostral, VV) each hold it for themselves: a section
+ *  letting go must not set the page moving under an open view (Ivan, 2026-12-25) */
+const holders = new Set<"section" | "view">();
+export function holdPage(on: boolean, who: "section" | "view" = "section") {
   const html = document.documentElement;
-  if (on) { instance?.stop(); html.style.overflow = "hidden"; }
+  if (on) holders.add(who); else holders.delete(who);
+  if (holders.size) { instance?.stop(); html.style.overflow = "hidden"; }
   else { html.style.overflow = ""; instance?.start(); }
 }
 
