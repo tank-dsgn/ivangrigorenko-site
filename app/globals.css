@@ -312,7 +312,7 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
 /* Home heading on phone and tablet without a mouse: the drawn arrow from the design file
    points at the lower right corner of the accent word, as on desktop (Ivan, 25.12.2026).
    The heading is fluid there and wraps differently, so the arrow is drawn on the word
-   itself, in em and in the desktop proportions: the tip on the baseline, 0.22em in from the
+   itself, in em, twice the desktop proportions (Ivan, 25.12.2026): the tip on the baseline, 0.22em in from the
    word's right edge. The picture is the desktop arrow without its shadow: Safari blurs
    an svg that has a filter inside, so the shadow is here.
    The arrow takes no room and lets taps through */
@@ -322,12 +322,12 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
   .hover-words-word::after {
     content: "";
     position: absolute;
-    left: calc(100% - 0.465em);
-    top: 0.795em;
-    width: 0.983em;
-    height: 1.121em;
+    left: calc(100% - 0.716em);
+    top: 0.564em;
+    width: 1.966em;
+    height: 2.242em;
     background: url("/cursor/arrow.svg") no-repeat center / contain;
-    filter: drop-shadow(0 0.057em 0.171em rgb(79 70 229 / 0.4));
+    filter: drop-shadow(0 0.114em 0.342em rgb(79 70 229 / 0.4));
     pointer-events: none;
   }
 }
