@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import MenuToggle from "@/components/MenuToggle";
 import MenuLang from "@/components/MenuLang";
-import Logo from "@/components/Logo";
+import LogoLink from "@/components/LogoLink";
 import { aboutHref, asset, homeHref, t, type Lang } from "@/lib/site";
 
 const CHEVRON = asset("3da0fc8f089163f811ba928a9a57d20e869f8486.svg");
@@ -45,9 +45,7 @@ export default function MenuPage({
       <div data-menu-screen="" className="fixed inset-0 z-10 touch-manipulation overflow-y-auto overscroll-none bg-[#fafaf9]">
       <HtmlLang lang={lang} />
       <header className="shadow-header sticky top-0 z-10 flex h-14 items-center justify-between bg-[#fafaf9] px-5 md:px-10">
-        <Link href={homeHref(lang)} aria-label={s.toHome} className="max-xl:relative max-xl:after:absolute max-xl:after:-inset-3 max-xl:after:content-['']">
-          <Logo className="w-8" />
-        </Link>
+        <LogoLink href={homeHref(lang)} label={s.toHome} className="max-xl:relative max-xl:after:absolute max-xl:after:-inset-3 max-xl:after:content-['']" logoClassName="w-8" />
 
         <MenuToggle href={back} label={s.menuClose} open />
       </header>
