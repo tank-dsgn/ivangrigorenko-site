@@ -314,7 +314,7 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
 /* Home heading on phone and tablet without a mouse: the drawn arrow from the design file
    points at the lower right corner of the accent word, as on desktop (Ivan, 25.12.2026).
    The heading is fluid there and wraps differently, so the arrow is drawn on the word
-   itself, in em, twice the desktop proportions (Ivan, 25.12.2026): the tip on the baseline, 0.22em in from the
+   itself, in em; --k is its size against the desktop proportions: the tip on the baseline, 0.22em in from the
    word's right edge. The picture is the desktop arrow without its shadow: Safari blurs
    an svg that has a filter inside, so the shadow is here.
    The arrow takes no room and lets taps through */
@@ -324,14 +324,20 @@ html.card-dive::view-transition-new(site-header) { animation-duration: .3s; }
   .hover-words-word::after {
     content: "";
     position: absolute;
-    left: calc(100% - 0.716em);
-    top: 0.564em;
-    width: 1.966em;
-    height: 2.242em;
+    --k: 2;
+    left: calc(100% - 0.215em - 0.2505em * var(--k));
+    top: calc(1.026em - 0.231em * var(--k));
+    width: calc(0.983em * var(--k));
+    height: calc(1.121em * var(--k));
     background: url("/cursor/arrow.svg") no-repeat center / contain;
-    filter: drop-shadow(0 0.114em 0.342em rgb(79 70 229 / 0.4));
+    filter: drop-shadow(0 calc(0.057em * var(--k)) calc(0.171em * var(--k)) rgb(79 70 229 / 0.4));
     pointer-events: none;
   }
+}
+/* The heading grows from 20 to 35 px at 800: with the phone's proportions the arrow came out
+   too big there, so it keeps nearly the same pixels, 37 against 39 (Ivan, 25.12.2026) */
+@media (min-width: 800px) and (max-width: 1279.98px) {
+  .hover-words-word::after { --k: 1.07; }
 }
 /* with a mouse there is no drawn arrow at any width: the cursor itself is that arrow */
 @media (hover: hover) and (pointer: fine) {
