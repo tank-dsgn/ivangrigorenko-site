@@ -17,7 +17,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         {s.footer.subtitle}
       </p>
 
-      <ul className="mt-5 flex items-center gap-6 xl:mt-8 xl:gap-8">
+      <ul className="mt-5 flex items-center gap-6 max-[319px]:gap-4 xl:mt-8 xl:gap-8">
         {[
           ...socials,
           // Email: the address shown as text above the icons was dropped on
