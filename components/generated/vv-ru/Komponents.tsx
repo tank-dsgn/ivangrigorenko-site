@@ -17,7 +17,7 @@ export default function Komponents() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Компоненты построены на токенах и переменных и управляются параметрически. Это позволяет поддерживать консистентность интерфейса и масштабировать дизайн-систему без усложнения структуры`}</p>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f8f7fe", borderRadius: "12px" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "932 / 611.38", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)", borderRadius: "8px" }} />
+            <div role="img" aria-label="Компонент Button в Figma: типы, размеры, состояния и свойства" style={{ alignSelf: "stretch", aspectRatio: "932 / 611.38", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)", borderRadius: "8px" }} />
           </div>
         </div>
         <span style={{ position: "absolute", left: "-3.73%", right: "-16.8%", top: "32px", height: "501.91px", flexShrink: 0, pointerEvents: "none" }}>
@@ -34,7 +34,7 @@ export default function Komponents() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Компоненты построены на токенах и переменных и управляются параметрически. Это позволяет поддерживать консистентность интерфейса и масштабировать дизайн-систему без усложнения структуры`}</p>
           </div>
           <div style={{ width: "720px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f8f7fe", borderRadius: "16px" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "932 / 611.38", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)", borderRadius: "12px" }} />
+            <div role="img" aria-label="Компонент Button в Figma: типы, размеры, состояния и свойства" style={{ alignSelf: "stretch", aspectRatio: "932 / 611.38", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)", borderRadius: "12px" }} />
           </div>
         </div>
         <span style={{ position: "absolute", left: "5.6%", right: "-35.62%", top: "32px", height: "1126.74px", flexShrink: 0, pointerEvents: "none" }}>
@@ -54,7 +54,7 @@ export default function Komponents() {
             <p style={{ width: "834px", fontSize: "20px", lineHeight: "28px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Компоненты построены на токенах и переменных и управляются параметрически. Это позволяет поддерживать консистентность интерфейса и масштабировать дизайн-систему без усложнения структуры`}</p>
           </div>
           <div data-lightbox="" role="button" tabIndex={0} style={{ width: "980px", height: "655px", flexShrink: 0, display: "flex", flexDirection: "row", gap: "24px", alignItems: "flex-start", padding: "24px 24px 24px 24px", background: "#f8f7fe", borderRadius: "16px", cursor: "zoom-in" }}>
-            <div style={{ width: "932px", height: "611.38px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)" }} />
+            <div role="img" aria-label="Компонент Button в Figma: типы, размеры, состояния и свойства" style={{ width: "932px", height: "611.38px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/be9668b16755b9667f690c105d641f4ce39161e8.webp)" }} />
           </div>
         </div>
       </div>

@@ -21,7 +21,7 @@ export default function S1Block() {
             style={{ position: "absolute", left: "-707px", top: "-1067px", width: "1710px", height: "2066px", flexShrink: 0 }}
           />
           <div style={{ position: "relative", alignSelf: "stretch", aspectRatio: "335 / 176", overflow: "hidden" }}>
-            <img src="/a/vv-token-pyramid-mobile-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-4.27%", width: "100%", height: "104.4%", maxWidth: "none" }} />
+            <img src="/a/vv-token-pyramid-mobile-2.webp" alt="Token pyramid: raw value, primitive token, semantic token" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-4.27%", width: "100%", height: "104.4%", maxWidth: "none" }} />
           </div>
         </div>
       </div>
@@ -37,7 +37,7 @@ export default function S1Block() {
             </div>
           </div>
           <div style={{ alignSelf: "stretch", aspectRatio: "720 / 260", position: "relative", overflow: "hidden" }}>
-            <img src="/a/f004e79f4475a9e0fbb2f5fa25477ef7c53bbe02.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "17.14%", top: "0%", width: "65.73%", height: "99.81%", maxWidth: "none" }} />
+            <img src="/a/f004e79f4475a9e0fbb2f5fa25477ef7c53bbe02.webp" alt="Token pyramid: raw value, primitive token, semantic token" loading="lazy" decoding="async" style={{ position: "absolute", left: "17.14%", top: "0%", width: "65.73%", height: "99.81%", maxWidth: "none" }} />
           </div>
         </div>
         <img

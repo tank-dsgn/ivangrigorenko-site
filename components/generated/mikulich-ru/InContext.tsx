@@ -17,7 +17,7 @@ export default function InContext() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Визитные карточки`}</p>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden" }}>
                 <div style={{ alignSelf: "stretch", aspectRatio: "1920 / 1012", position: "relative", overflow: "hidden" }}>
-                  <img src="/images/mikulich-business-cards.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+                  <img src="/images/mikulich-business-cards.webp" alt="Визитки Dzmitry Mikulich, светлая и тёмная сторона" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -25,7 +25,7 @@ export default function InContext() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`медицинская форма`}</p>
               <div style={{ alignSelf: "stretch", aspectRatio: "335 / 180", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden" }}>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 180", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/ae9cde3cde0b240ebfef76aa376bac50e0a4e978.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-3.13%", top: "-0.14%", width: "106.27%", height: "123.61%", maxWidth: "none" }} />
+                  <img src="/a/ae9cde3cde0b240ebfef76aa376bac50e0a4e978.webp" alt="Хирург в халате с логотипом DM" loading="lazy" decoding="async" style={{ position: "absolute", left: "-3.13%", top: "-0.14%", width: "106.27%", height: "123.61%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -46,7 +46,7 @@ export default function InContext() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Визитные карточки`}</p>
               <div style={{ alignSelf: "stretch", aspectRatio: "720 / 380", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "16px", overflow: "hidden" }}>
                 <div style={{ alignSelf: "stretch", aspectRatio: "1920 / 1012", position: "relative", overflow: "hidden" }}>
-                  <img src="/images/mikulich-business-cards.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+                  <img src="/images/mikulich-business-cards.webp" alt="Визитки Dzmitry Mikulich, светлая и тёмная сторона" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -54,7 +54,7 @@ export default function InContext() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`медицинская форма`}</p>
               <div style={{ alignSelf: "stretch", aspectRatio: "720 / 380", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "16px", overflow: "hidden" }}>
                 <div style={{ alignSelf: "stretch", aspectRatio: "720 / 380", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/ae9cde3cde0b240ebfef76aa376bac50e0a4e978.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-3.13%", top: "-0.05%", width: "106.27%", height: "125.84%", maxWidth: "none" }} />
+                  <img src="/a/ae9cde3cde0b240ebfef76aa376bac50e0a4e978.webp" alt="Хирург в халате с логотипом DM" loading="lazy" decoding="async" style={{ position: "absolute", left: "-3.13%", top: "-0.05%", width: "106.27%", height: "125.84%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -75,7 +75,7 @@ export default function InContext() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Визитные карточки`}</p>
               <div data-lightbox="" role="button" tabIndex={0} style={{ alignSelf: "stretch", height: "541px", flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "24px", overflow: "hidden", cursor: "zoom-in" }}>
                 <div style={{ width: "1035.89px", height: "546px", flexShrink: 0, position: "relative", overflow: "hidden", aspectRatio: "1920 / 1012" }}>
-                  <img src="/images/mikulich-business-cards.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+                  <img src="/images/mikulich-business-cards.webp" alt="Визитки Dzmitry Mikulich, светлая и тёмная сторона" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
                 </div>
                 <div style={{ flex: "1 0 0px", minHeight: "1px", alignSelf: "stretch", height: "1px", flexShrink: 0, background: "#7893a8", borderRadius: "24px" }} />
               </div>
@@ -83,7 +83,7 @@ export default function InContext() {
             <div style={{ alignSelf: "stretch", height: "575px", flexShrink: 0, overflow: "hidden", position: "relative" }}>
               <p style={{ position: "absolute", left: "0", top: "0", width: "1024px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`медицинская форма`}</p>
               <div data-lightbox="" role="button" tabIndex={0} style={{ position: "absolute", left: "0", right: "0", top: "32px", bottom: "0", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "24px", overflow: "hidden", cursor: "zoom-in" }}>
-                <div style={{ alignSelf: "stretch", height: "640px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ae9cde3cde0b240ebfef76aa376bac50e0a4e978.webp)" }} />
+                <div role="img" aria-label="Хирург в халате с логотипом DM" style={{ alignSelf: "stretch", height: "640px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ae9cde3cde0b240ebfef76aa376bac50e0a4e978.webp)" }} />
               </div>
             </div>
           </div>

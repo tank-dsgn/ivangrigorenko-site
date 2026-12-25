@@ -16,13 +16,13 @@ export default function Logo1() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Typeface selection`}</p>
               <div style={{ alignSelf: "stretch", height: "414px", flexShrink: 0, background: "#f7f8fa", borderRadius: "24px", overflow: "hidden", position: "relative" }}>
-                <div style={{ position: "absolute", left: "calc(50% + 0px)", top: "0", bottom: "0.21px", transform: "translateX(-50%)", aspectRatio: "1160 / 500", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/6ed19047a6b4ca8eccc8455cf9cd2d35c8387bed.png)" }} />
+                <div role="img" aria-label="Bitblend logo options" style={{ position: "absolute", left: "calc(50% + 0px)", top: "0", bottom: "0.21px", transform: "translateX(-50%)", aspectRatio: "1160 / 500", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/6ed19047a6b4ca8eccc8455cf9cd2d35c8387bed.png)" }} />
               </div>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Icon development`}</p>
               <div style={{ alignSelf: "stretch", height: "418px", flexShrink: 0, background: "#f7f8fa", borderRadius: "24px", overflow: "hidden", position: "relative" }}>
-                <div style={{ position: "absolute", left: "0", right: "0", top: "-136px", aspectRatio: "1160 / 699", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/974c538b8e8d25b0d02a70eea1f340e1363fb8cb.webp)" }} />
+                <div role="img" aria-label="Bitblend symbol options" style={{ position: "absolute", left: "0", right: "0", top: "-136px", aspectRatio: "1160 / 699", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/974c538b8e8d25b0d02a70eea1f340e1363fb8cb.webp)" }} />
               </div>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>

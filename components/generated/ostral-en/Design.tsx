@@ -17,14 +17,14 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "16px 20px 16px 20px", background: "#fdfdff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Authorization`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/80c58814fe8da83aa98d71d7c0a5c81a171ca85f.webp)", borderRadius: "4px" }} />
+            <div role="img" aria-label="Ostral login screen" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/80c58814fe8da83aa98d71d7c0a5c81a171ca85f.webp)", borderRadius: "4px" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "16px 20px 16px 20px", background: "#fdfdff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Dashboard`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7b4902c8bb3d82ec05644920e15f3c4aa26fd799.webp)" }} />
+              <div role="img" aria-label="Ostral dashboard: facility map, inspection campaigns and summary" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7b4902c8bb3d82ec05644920e15f3c4aa26fd799.webp)" }} />
             </div>
           </div>
         </div>
@@ -32,7 +32,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Site Map`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/18d8be41a67a060d8524998b7b0a3a1485c715af.webp)" }} />
+              <div role="img" aria-label="Facility map with defects marked by risk priority" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/18d8be41a67a060d8524998b7b0a3a1485c715af.webp)" }} />
             </div>
           </div>
         </div>
@@ -40,7 +40,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Map — Area Filter`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8becd891fffd4bac71c0b60b8ebf1f6bc14dedc2.webp)" }} />
+              <div role="img" aria-label="Map filtered by area TF-01 with a defect card" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8becd891fffd4bac71c0b60b8ebf1f6bc14dedc2.webp)" }} />
             </div>
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Analytics — Risk by Area`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/87e9173d454fdddf44d50bc557fb6de948f2a6a9.webp)" }} />
+              <div role="img" aria-label="Analytics: table of risks by area" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/87e9173d454fdddf44d50bc557fb6de948f2a6a9.webp)" }} />
             </div>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b", whiteSpace: "nowrap" }}>{`Analytics — Risk by Material`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/44fb4147b9aa6858b00239786dbdb08312460038.webp)" }} />
+              <div role="img" aria-label="Analytics: chart and table of risks by material" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/44fb4147b9aa6858b00239786dbdb08312460038.webp)" }} />
             </div>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b", whiteSpace: "nowrap" }}>{`Analytics — Risk Projection`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/c7cb646e9e2d4861b8d725819c6cc2fb36be6d9c.webp)" }} />
+              <div role="img" aria-label="Analytics: risk projection from 2025 to 2035" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/c7cb646e9e2d4861b8d725819c6cc2fb36be6d9c.webp)" }} />
             </div>
           </div>
         </div>
@@ -72,7 +72,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Campaign Progress`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ca802e5fd7d3bb1bb467fea8c93b921c180d7f11.webp)" }} />
+              <div role="img" aria-label="Progress of inspection campaigns" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ca802e5fd7d3bb1bb467fea8c93b921c180d7f11.webp)" }} />
             </div>
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Inspection Deliverables`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d3a483807f711f351a21ae844767604878bfb5e6.webp)" }} />
+              <div role="img" aria-label="List of inspection documents" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d3a483807f711f351a21ae844767604878bfb5e6.webp)" }} />
             </div>
           </div>
         </div>
@@ -99,14 +99,14 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "16px 40px 16px 40px", background: "#fdfdff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Authorization`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/80c58814fe8da83aa98d71d7c0a5c81a171ca85f.webp)", borderRadius: "4px" }} />
+            <div role="img" aria-label="Ostral login screen" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/80c58814fe8da83aa98d71d7c0a5c81a171ca85f.webp)", borderRadius: "4px" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "16px 40px 16px 40px", background: "#fdfdff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Dashboard`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7b4902c8bb3d82ec05644920e15f3c4aa26fd799.webp)" }} />
+              <div role="img" aria-label="Ostral dashboard: facility map, inspection campaigns and summary" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7b4902c8bb3d82ec05644920e15f3c4aa26fd799.webp)" }} />
             </div>
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Site Map`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/18d8be41a67a060d8524998b7b0a3a1485c715af.webp)" }} />
+              <div role="img" aria-label="Facility map with defects marked by risk priority" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/18d8be41a67a060d8524998b7b0a3a1485c715af.webp)" }} />
             </div>
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Map — Area Filter`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8becd891fffd4bac71c0b60b8ebf1f6bc14dedc2.webp)" }} />
+              <div role="img" aria-label="Map filtered by area TF-01 with a defect card" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8becd891fffd4bac71c0b60b8ebf1f6bc14dedc2.webp)" }} />
             </div>
           </div>
         </div>
@@ -130,7 +130,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Analytics — Risk by Area`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/87e9173d454fdddf44d50bc557fb6de948f2a6a9.webp)" }} />
+              <div role="img" aria-label="Analytics: table of risks by area" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/87e9173d454fdddf44d50bc557fb6de948f2a6a9.webp)" }} />
             </div>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Analytics — Risk by Material`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/44fb4147b9aa6858b00239786dbdb08312460038.webp)" }} />
+              <div role="img" aria-label="Analytics: chart and table of risks by material" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/44fb4147b9aa6858b00239786dbdb08312460038.webp)" }} />
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Analytics — Risk Projection`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/c7cb646e9e2d4861b8d725819c6cc2fb36be6d9c.webp)" }} />
+              <div role="img" aria-label="Analytics: risk projection from 2025 to 2035" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/c7cb646e9e2d4861b8d725819c6cc2fb36be6d9c.webp)" }} />
             </div>
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Campaign Progress`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ca802e5fd7d3bb1bb467fea8c93b921c180d7f11.webp)" }} />
+              <div role="img" aria-label="Progress of inspection campaigns" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ca802e5fd7d3bb1bb467fea8c93b921c180d7f11.webp)" }} />
             </div>
           </div>
         </div>
@@ -162,7 +162,7 @@ export default function Design() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
             <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b", whiteSpace: "nowrap" }}>{`Inspection Deliverables`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "4px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d3a483807f711f351a21ae844767604878bfb5e6.webp)" }} />
+              <div role="img" aria-label="List of inspection documents" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d3a483807f711f351a21ae844767604878bfb5e6.webp)" }} />
             </div>
           </div>
         </div>
@@ -181,14 +181,14 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "0 56px 0 56px", background: "#fdfdff", overflow: "hidden" }}>
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center", borderRadius: "12px" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Authorization`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/80c58814fe8da83aa98d71d7c0a5c81a171ca85f.webp)", borderRadius: "8px" }} />
+            <div role="img" aria-label="Ostral login screen" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/80c58814fe8da83aa98d71d7c0a5c81a171ca85f.webp)", borderRadius: "8px" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "88px 56px 0 56px", background: "#fdfdff", overflow: "hidden" }}>
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <p style={{ fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b", whiteSpace: "nowrap" }}>{`Dashboard`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7b4902c8bb3d82ec05644920e15f3c4aa26fd799.webp)" }} />
+              <div role="img" aria-label="Ostral dashboard: facility map, inspection campaigns and summary" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7b4902c8bb3d82ec05644920e15f3c4aa26fd799.webp)" }} />
             </div>
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Site Map`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/18d8be41a67a060d8524998b7b0a3a1485c715af.webp)" }} />
+              <div role="img" aria-label="Facility map with defects marked by risk priority" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/18d8be41a67a060d8524998b7b0a3a1485c715af.webp)" }} />
             </div>
           </div>
         </div>
@@ -204,7 +204,7 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Map — Area Filter`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8becd891fffd4bac71c0b60b8ebf1f6bc14dedc2.webp)" }} />
+              <div role="img" aria-label="Map filtered by area TF-01 with a defect card" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8becd891fffd4bac71c0b60b8ebf1f6bc14dedc2.webp)" }} />
             </div>
           </div>
         </div>
@@ -212,7 +212,7 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Analytics — Risk by Area`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/87e9173d454fdddf44d50bc557fb6de948f2a6a9.webp)" }} />
+              <div role="img" aria-label="Analytics: table of risks by area" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/87e9173d454fdddf44d50bc557fb6de948f2a6a9.webp)" }} />
             </div>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Analytics — Risk by Material`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/44fb4147b9aa6858b00239786dbdb08312460038.webp)" }} />
+              <div role="img" aria-label="Analytics: chart and table of risks by material" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/44fb4147b9aa6858b00239786dbdb08312460038.webp)" }} />
             </div>
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Analytics — Risk Projection`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/c7cb646e9e2d4861b8d725819c6cc2fb36be6d9c.webp)" }} />
+              <div role="img" aria-label="Analytics: risk projection from 2025 to 2035" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/c7cb646e9e2d4861b8d725819c6cc2fb36be6d9c.webp)" }} />
             </div>
           </div>
         </div>
@@ -236,7 +236,7 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Campaign Progress`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ca802e5fd7d3bb1bb467fea8c93b921c180d7f11.webp)" }} />
+              <div role="img" aria-label="Progress of inspection campaigns" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ca802e5fd7d3bb1bb467fea8c93b921c180d7f11.webp)" }} />
             </div>
           </div>
         </div>
@@ -244,7 +244,7 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Inspection Deliverables`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", borderRadius: "12px", overflow: "hidden", boxShadow: "inset 0 0 0 1px #cdd0f6" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d3a483807f711f351a21ae844767604878bfb5e6.webp)" }} />
+              <div role="img" aria-label="List of inspection documents" style={{ alignSelf: "stretch", aspectRatio: "1440 / 1024", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d3a483807f711f351a21ae844767604878bfb5e6.webp)" }} />
             </div>
           </div>
         </div>

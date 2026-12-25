@@ -998,14 +998,15 @@ export default function VVStory() {
         Object.assign(cv.style, { zIndex: "2" });
         icons.firstElementChild!.appendChild(added(cv));   // на всю секцию: разлёт из сферы идёт по всей секции, не в рамке
         const im = new Image(); im.src = url;
-        // тёмная тема расходится кругом из центра набора на всю секцию
+        // тёмная тема расходится кругом из центра набора на всю секцию. Фон один, над светлым набором и под
+        // текстом: раньше второй такой же рисовал холст, и там, где они складывались, вокруг иконок темнела рамка (Иван, 25.12)
         const sroot = icons.firstElementChild as HTMLElement;
         const ground = document.createElement("div");
-        Object.assign(ground.style, { position: "absolute", inset: "0", background: "#1f0e3f", pointerEvents: "none", maskImage: "radial-gradient(circle, #000 0px, transparent 0px)", zIndex: "0" });
+        Object.assign(ground.style, { position: "absolute", inset: "0", background: "#1f0e3f", pointerEvents: "none", maskImage: "radial-gradient(circle, #000 0px, transparent 0px)", zIndex: "1" });
         setStyle(sroot, { position: "relative" });
         sroot.prepend(added(ground));
-        if (textBlock) setStyle(textBlock, { position: "relative", zIndex: TOUCH ? "2" : "1" });
-        setStyle(frame, { position: "relative", zIndex: TOUCH ? "0" : "1" });
+        if (textBlock) setStyle(textBlock, { position: "relative", zIndex: "2" });
+        setStyle(frame, { position: "relative", zIndex: "0" });
         // телефон, планшет (Иван, 23.12, iPhone: секция шла рывками): маски на всю секцию перерисовывались
         // каждый кадр. Здесь тёмный фон — один мягкий круг, который только увеличивается (это делает видеокарта);
         // он лежит над светлым набором и под текстом
@@ -1039,8 +1040,8 @@ export default function VVStory() {
           if (td > 0) pic.style.visibility = "";            // под тёмным фронтом остаётся светлый набор
           // светлая фаза — холст под рамкой: белая виньетка набора лежит поверх и в движении, и в покое,
           // поэтому в конце не «щёлкает» с резкого набора на смягчённый (Иван, 12.12: рывок в светлой);
-          // тёмная — холст над рамкой, тёмный фон закрывает светлый набор
-          cv.style.zIndex = td > 0 ? (TOUCH ? "3" : "2") : "0";
+          // тёмная — холст над всем, светлый набор закрывает тёмный фон секции
+          cv.style.zIndex = td > 0 ? "3" : "0";
           if (disc) {
             if (!geo) return;
             const { cx, cy, R, text } = geo, rv = (td <= 0.05 ? 0 : 1 - Math.pow(1 - Math.min(1, (td - 0.05) / 0.95), 3)) * R;
@@ -1062,7 +1063,7 @@ export default function VVStory() {
           const r0 = Math.max(0, rv - FE), gm = `radial-gradient(circle at ${cx.toFixed(1)}px ${cy.toFixed(1)}px, ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => { const u = i / 10, e = u * u * (3 - 2 * u); return `rgba(0,0,0,${(1 - e).toFixed(3)}) ${(r0 + (rv - r0) * u).toFixed(1)}px`; }).join(", ")})`;
           ground.style.maskImage = gm; ground.style.setProperty("-webkit-mask-image", gm);
           // светлая тема разлетается так же на всю секцию — холст теперь на всю секцию
-          if (td > 0) sphere.paint(td, { reach: R, feather: FE, dark: true });
+          if (td > 0) sphere.paint(td, { reach: R, feather: FE, dark: true, ground: false });
           else if (!flat) sphere.paint(Math.max(0, tl), { reach: R, feather: FE });
           else sphere.paint(0);   // пусто: видна сама картинка
           if (vignette) vignette.style.opacity = "0";   // белая виньетка выбеливала весь набор на стыке светлой и тёмной (Иван, 12.12: «выцветание») — набор чёткий, как в движении   // белые края набора проявляются к концу светлой — без белой рамки поверх свечения и без щелчка в конце   // белые края светлого набора уходят, когда волна до них дошла
