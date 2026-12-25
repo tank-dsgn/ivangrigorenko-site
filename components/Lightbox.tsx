@@ -362,8 +362,26 @@ export default function Lightbox() {
   const isOpen = !!open;
   useEffect(() => {
     if (!isOpen) return;
-    holdPage(true);
-    return () => holdPage(false);
+    holdPage(true, "view");
+    // sections with a scroll of their own (Ostral, VV, EazyChange) listen on the window: a finger, the wheel and
+    // the scroll keys stop here, so nothing pages or lets go behind the view. Its own gestures are pointer events
+    const still = (e: Event) => { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); };
+    const keys = (e: KeyboardEvent) => {
+      if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) return;
+      // the space bar still presses the close mark and the arrows
+      if (e.key === " " && (e.target as Element | null)?.closest?.("[role=dialog] button")) return;
+      still(e);
+    };
+    const hard = { capture: true, passive: false };
+    window.addEventListener("touchmove", still, hard);
+    window.addEventListener("wheel", still, hard);
+    window.addEventListener("keydown", keys, true);
+    return () => {
+      window.removeEventListener("touchmove", still, true);
+      window.removeEventListener("wheel", still, true);
+      window.removeEventListener("keydown", keys, true);
+      holdPage(false, "view");
+    };
   }, [isOpen]);
 
   useEffect(() => {
