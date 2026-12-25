@@ -51,6 +51,9 @@ const capture = (opener: HTMLElement): Shot => {
     });
   };
   prune(el, copy);
+  // the thin line and the shadow around a screen are for the light page; on the dark ground they are not wanted,
+  // nor is the white ground under the picture, which shows as a light hairline along its dark edges (Ivan, 2026-12-25)
+  if (el.hasAttribute("data-lightbox-bare")) Object.assign(copy.style, { boxShadow: "none", background: "none" });
   copy.removeAttribute("data-lightbox");
   copy.removeAttribute("role");
   copy.removeAttribute("tabindex");
