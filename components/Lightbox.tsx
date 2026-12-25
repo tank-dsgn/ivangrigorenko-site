@@ -324,10 +324,11 @@ export default function Lightbox() {
   useEffect(() => {
     mirrorZoom();
     mirrorByPlace();
-    // a zoomable block of pictures only has no name of its own for a screen reader
+    // a zoomable block of pictures without descriptions has no name of its own for a screen reader
     const label = document.documentElement.lang === "ru" ? "Увеличить изображение" : "Enlarge image";
     document.querySelectorAll<HTMLElement>("[data-lightbox]").forEach((el) => {
-      if (!el.hasAttribute("aria-label") && !el.innerText.trim()) el.setAttribute("aria-label", label);
+      const named = el.querySelector("img[alt]:not([alt='']), [role=img][aria-label]");
+      if (!el.hasAttribute("aria-label") && !el.innerText.trim() && !named) el.setAttribute("aria-label", label);
     });
     const activate = (target: EventTarget | null) => {
       const el = (target as HTMLElement | null)?.closest<HTMLElement>("[data-lightbox]");

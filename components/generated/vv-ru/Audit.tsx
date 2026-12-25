@@ -50,10 +50,10 @@ export default function Audit() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`повторяющиеся решения`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f8f7fe", borderRadius: "12px" }}>
               <div style={{ alignSelf: "stretch", aspectRatio: "476 / 335", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/fd3e6109c9bd319cf080803e744bdad314a50d7b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-0.58%", width: "100.08%", height: "101.13%", maxWidth: "none" }} />
+                <img src="/a/fd3e6109c9bd319cf080803e744bdad314a50d7b.webp" alt="Конструктор правил в интерфейсе ViewLuca" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-0.58%", width: "100.08%", height: "101.13%", maxWidth: "none" }} />
               </div>
               <div style={{ alignSelf: "stretch", aspectRatio: "476 / 335", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/206712a1f72a62ee771238c8883440b712650924.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-0.06%", top: "-0.58%", width: "100.06%", height: "100.54%", maxWidth: "none" }} />
+                <img src="/a/206712a1f72a62ee771238c8883440b712650924.webp" alt="Редактор схем бизнес-процессов" loading="lazy" decoding="async" style={{ position: "absolute", left: "-0.06%", top: "-0.58%", width: "100.06%", height: "100.54%", maxWidth: "none" }} />
               </div>
             </div>
           </div>
@@ -61,10 +61,10 @@ export default function Audit() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Несогласованные параметры`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f8f7fe", borderRadius: "12px" }}>
               <div style={{ alignSelf: "stretch", aspectRatio: "476 / 335", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/99143e4d72515bc4aa0a9ce07972591834802ba7.png" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "108.27%", height: "173.34%", maxWidth: "none" }} />
+                <img src="/a/99143e4d72515bc4aa0a9ce07972591834802ba7.png" alt="Переменные Figma: цвета темы на основе Tailwind" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "108.27%", height: "173.34%", maxWidth: "none" }} />
               </div>
               <div style={{ alignSelf: "stretch", aspectRatio: "476 / 335", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/3362fe5dfe4e086d0384889acab9adc72849fadf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "106.43%", height: "126.36%", maxWidth: "none" }} />
+                <img src="/a/3362fe5dfe4e086d0384889acab9adc72849fadf.webp" alt="Переменные Figma: цвета светлой и тёмной темы" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "106.43%", height: "126.36%", maxWidth: "none" }} />
               </div>
             </div>
           </div>
@@ -72,10 +72,10 @@ export default function Audit() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Фрагментация локальных компонентов`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f8f7fe", borderRadius: "12px" }}>
               <div style={{ alignSelf: "stretch", aspectRatio: "476 / 339", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/ced2e983616d4b07cbfce47c59c67b2901c69fbd.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0.09%", top: "0.05%", width: "129.41%", height: "176.11%", maxWidth: "none" }} />
+                <img src="/a/ced2e983616d4b07cbfce47c59c67b2901c69fbd.webp" alt="Компоненты навигации и поиска для iPhone и iPad в Figma" loading="lazy" decoding="async" style={{ position: "absolute", left: "0.09%", top: "0.05%", width: "129.41%", height: "176.11%", maxWidth: "none" }} />
               </div>
               <div style={{ alignSelf: "stretch", aspectRatio: "476 / 339", borderRadius: "8px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/158f0996ee48003493082ebf48d1e37822ee9c5b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-11.2%", top: "-6.44%", width: "111.29%", height: "167.66%", maxWidth: "none" }} />
+                <img src="/a/158f0996ee48003493082ebf48d1e37822ee9c5b.webp" alt="Набор компонентов мобильного приложения в Figma" loading="lazy" decoding="async" style={{ position: "absolute", left: "-11.2%", top: "-6.44%", width: "111.29%", height: "167.66%", maxWidth: "none" }} />
               </div>
             </div>
           </div>
@@ -99,10 +99,10 @@ export default function Audit() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`повторяющиеся решения`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "12px", justifyContent: "center", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f8f7fe", borderRadius: "16px" }}>
               <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "476 / 335", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/fd3e6109c9bd319cf080803e744bdad314a50d7b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-0.58%", width: "100.08%", height: "101.13%", maxWidth: "none" }} />
+                <img src="/a/fd3e6109c9bd319cf080803e744bdad314a50d7b.webp" alt="Конструктор правил в интерфейсе ViewLuca" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-0.58%", width: "100.08%", height: "101.13%", maxWidth: "none" }} />
               </div>
               <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "476 / 335", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/206712a1f72a62ee771238c8883440b712650924.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-0.06%", top: "-0.58%", width: "100.06%", height: "100.54%", maxWidth: "none" }} />
+                <img src="/a/206712a1f72a62ee771238c8883440b712650924.webp" alt="Редактор схем бизнес-процессов" loading="lazy" decoding="async" style={{ position: "absolute", left: "-0.06%", top: "-0.58%", width: "100.06%", height: "100.54%", maxWidth: "none" }} />
               </div>
             </div>
           </div>
@@ -110,10 +110,10 @@ export default function Audit() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Несогласованные параметры`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "12px", justifyContent: "center", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f8f7fe", borderRadius: "16px" }}>
               <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "476 / 335", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/99143e4d72515bc4aa0a9ce07972591834802ba7.png" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "108.27%", height: "173.34%", maxWidth: "none" }} />
+                <img src="/a/99143e4d72515bc4aa0a9ce07972591834802ba7.png" alt="Переменные Figma: цвета темы на основе Tailwind" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "108.27%", height: "173.34%", maxWidth: "none" }} />
               </div>
               <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "476 / 335", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/3362fe5dfe4e086d0384889acab9adc72849fadf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "106.43%", height: "126.36%", maxWidth: "none" }} />
+                <img src="/a/3362fe5dfe4e086d0384889acab9adc72849fadf.webp" alt="Переменные Figma: цвета светлой и тёмной темы" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "106.43%", height: "126.36%", maxWidth: "none" }} />
               </div>
             </div>
           </div>
@@ -121,10 +121,10 @@ export default function Audit() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Фрагментация локальных компонентов`}</p>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "12px", justifyContent: "center", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f8f7fe", borderRadius: "16px" }}>
               <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "476 / 339", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/ced2e983616d4b07cbfce47c59c67b2901c69fbd.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0.09%", top: "0.05%", width: "129.41%", height: "176.11%", maxWidth: "none" }} />
+                <img src="/a/ced2e983616d4b07cbfce47c59c67b2901c69fbd.webp" alt="Компоненты навигации и поиска для iPhone и iPad в Figma" loading="lazy" decoding="async" style={{ position: "absolute", left: "0.09%", top: "0.05%", width: "129.41%", height: "176.11%", maxWidth: "none" }} />
               </div>
               <div style={{ flex: "1 0 0px", minWidth: "1px", aspectRatio: "476 / 339", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                <img src="/a/158f0996ee48003493082ebf48d1e37822ee9c5b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-11.2%", top: "-6.44%", width: "111.29%", height: "167.66%", maxWidth: "none" }} />
+                <img src="/a/158f0996ee48003493082ebf48d1e37822ee9c5b.webp" alt="Набор компонентов мобильного приложения в Figma" loading="lazy" decoding="async" style={{ position: "absolute", left: "-11.2%", top: "-6.44%", width: "111.29%", height: "167.66%", maxWidth: "none" }} />
               </div>
             </div>
           </div>
@@ -149,10 +149,10 @@ export default function Audit() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`повторяющиеся решения`}</p>
               <div data-lightbox="" role="button" tabIndex={0} style={{ width: "1024px", display: "flex", flexDirection: "row", gap: "24px", alignItems: "center", padding: "24px 24px 24px 24px", background: "#f8f7fe", borderRadius: "16px", overflow: "hidden", cursor: "zoom-in" }}>
                 <div style={{ flex: "1 0 0px", minWidth: "1px", height: "335px", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/fd3e6109c9bd319cf080803e744bdad314a50d7b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-0.58%", width: "100.08%", height: "101.13%", maxWidth: "none" }} />
+                  <img src="/a/fd3e6109c9bd319cf080803e744bdad314a50d7b.webp" alt="Конструктор правил в интерфейсе ViewLuca" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-0.58%", width: "100.08%", height: "101.13%", maxWidth: "none" }} />
                 </div>
                 <div style={{ flex: "1 0 0px", minWidth: "1px", height: "335px", borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/206712a1f72a62ee771238c8883440b712650924.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-0.06%", top: "-0.58%", width: "100.06%", height: "100.54%", maxWidth: "none" }} />
+                  <img src="/a/206712a1f72a62ee771238c8883440b712650924.webp" alt="Редактор схем бизнес-процессов" loading="lazy" decoding="async" style={{ position: "absolute", left: "-0.06%", top: "-0.58%", width: "100.06%", height: "100.54%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -160,16 +160,16 @@ export default function Audit() {
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Несогласованные параметры`}</p>
               <div data-lightbox="" role="button" tabIndex={0} style={{ width: "1024px", display: "flex", flexDirection: "row", gap: "24px", alignItems: "flex-start", padding: "24px 24px 24px 24px", background: "#f8f7fe", borderRadius: "16px", overflow: "hidden", cursor: "zoom-in" }}>
                 <div className="sn-8-2" style={{ width: "476px", height: "335px", flexShrink: 0, borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/53e7894b5c6e66b7f2292cf5695a64e761a774b0.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "106.14%", height: "108.2%", maxWidth: "none" }} />
+                  <img src="/a/53e7894b5c6e66b7f2292cf5695a64e761a774b0.webp" alt="Переменные Figma: цвета светлой и тёмной темы" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "106.14%", height: "108.2%", maxWidth: "none" }} />
                 </div>
                 <div className="sn-8-3" style={{ width: "476px", height: "335px", flexShrink: 0, borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/99143e4d72515bc4aa0a9ce07972591834802ba7.png" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "108.27%", height: "173.34%", maxWidth: "none" }} />
+                  <img src="/a/99143e4d72515bc4aa0a9ce07972591834802ba7.png" alt="Переменные Figma: цвета темы на основе Tailwind" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "108.27%", height: "173.34%", maxWidth: "none" }} />
                 </div>
                 <div className="sn-8-4" style={{ width: "476px", height: "335px", flexShrink: 0, borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/8d7b3ed2383ed8c8edab40c8736de2fc2f63f540.png" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "100%", height: "132.27%", maxWidth: "none" }} />
+                  <img src="/a/8d7b3ed2383ed8c8edab40c8736de2fc2f63f540.png" alt="Переменные Figma: цвета темы на основе Tailwind" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "100%", height: "132.27%", maxWidth: "none" }} />
                 </div>
                 <div className="sn-8-5" style={{ width: "476px", height: "335px", flexShrink: 0, borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/3362fe5dfe4e086d0384889acab9adc72849fadf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "106.43%", height: "126.36%", maxWidth: "none" }} />
+                  <img src="/a/3362fe5dfe4e086d0384889acab9adc72849fadf.webp" alt="Переменные Figma: цвета светлой и тёмной темы" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "106.43%", height: "126.36%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -177,10 +177,10 @@ export default function Audit() {
               <p style={{ fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b", whiteSpace: "nowrap" }}>{`Фрагментация локальных компонентов`}</p>
               <div data-lightbox="" role="button" tabIndex={0} style={{ width: "1024px", display: "flex", flexDirection: "row", gap: "24px", alignItems: "center", padding: "24px 24px 24px 24px", background: "#f8f7fe", borderRadius: "16px", overflow: "hidden", cursor: "zoom-in" }}>
                 <div style={{ width: "476px", height: "339px", flexShrink: 0, borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/ced2e983616d4b07cbfce47c59c67b2901c69fbd.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0.09%", top: "0.05%", width: "129.41%", height: "176.11%", maxWidth: "none" }} />
+                  <img src="/a/ced2e983616d4b07cbfce47c59c67b2901c69fbd.webp" alt="Компоненты навигации и поиска для iPhone и iPad в Figma" loading="lazy" decoding="async" style={{ position: "absolute", left: "0.09%", top: "0.05%", width: "129.41%", height: "176.11%", maxWidth: "none" }} />
                 </div>
                 <div style={{ width: "476px", height: "339px", flexShrink: 0, borderRadius: "12px", boxShadow: "0 2px 6px 0 rgba(13, 18, 46, 0.15)", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/158f0996ee48003493082ebf48d1e37822ee9c5b.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-11.2%", top: "-6.44%", width: "111.29%", height: "167.66%", maxWidth: "none" }} />
+                  <img src="/a/158f0996ee48003493082ebf48d1e37822ee9c5b.webp" alt="Набор компонентов мобильного приложения в Figma" loading="lazy" decoding="async" style={{ position: "absolute", left: "-11.2%", top: "-6.44%", width: "111.29%", height: "167.66%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>

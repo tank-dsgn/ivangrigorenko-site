@@ -18,7 +18,7 @@ export default function Figma() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "12px 12px 12px 12px", background: "#f1f0f9", borderRadius: "12px" }}>
             <div style={{ alignSelf: "stretch", aspectRatio: "2000 / 1143", borderRadius: "8px", boxShadow: "0 2px 8px 0 rgba(14, 12, 46, 0.2)", position: "relative", overflow: "hidden" }}>
-              <img src="/images/vv-figma-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+              <img src="/images/vv-figma-3.webp" alt="Страница компонента Avatar в файле дизайн-системы Figma" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
             </div>
           </div>
         </div>
@@ -37,7 +37,7 @@ export default function Figma() {
           </div>
           <div style={{ width: "720px", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "16px 16px 16px 16px", background: "#f1f0f9", borderRadius: "16px" }}>
             <div style={{ alignSelf: "stretch", aspectRatio: "2000 / 1143", borderRadius: "12px", boxShadow: "0 2px 8px 0 rgba(14, 12, 46, 0.2)", position: "relative", overflow: "hidden" }}>
-              <img src="/images/vv-figma-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+              <img src="/images/vv-figma-3.webp" alt="Страница компонента Avatar в файле дизайн-системы Figma" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
             </div>
           </div>
         </div>
@@ -59,7 +59,7 @@ export default function Figma() {
           </div>
           <div data-lightbox="" role="button" tabIndex={0} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "24px 24px 24px 24px", background: "#f1f0f9", borderRadius: "16px", cursor: "zoom-in" }}>
             <div style={{ width: "899.05px", height: "514.26px", flexShrink: 0, borderRadius: "8px", boxShadow: "0 2px 8px 0 rgba(14, 12, 46, 0.2)", position: "relative", overflow: "hidden", aspectRatio: "2000 / 1143" }}>
-              <img src="/images/vv-figma-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
+              <img src="/images/vv-figma-3.webp" alt="Страница компонента Avatar в файле дизайн-системы Figma" loading="lazy" decoding="async" style={{ position: "absolute", left: "0", top: "0", width: "100%", height: "100%", maxWidth: "none" }} />
             </div>
           </div>
         </div>

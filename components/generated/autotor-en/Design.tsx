@@ -16,37 +16,37 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "32px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Promotion offer screen`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/0fc38ef16c9dcb40de28aa2e5006b81bcbf6ffe7.webp)" }} />
+            <div role="img" aria-label="Choosing a promotion package, Light, Maxi or Mega: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/0fc38ef16c9dcb40de28aa2e5006b81bcbf6ffe7.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Selected features modal`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1206 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d88735e6710701b3d95d08054ea7a29f38623219.webp)" }} />
+            <div role="img" aria-label="Choosing single promotion features for a listing: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1206 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d88735e6710701b3d95d08054ea7a29f38623219.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Selected features & payment details`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ab3e6399f59df1b112a4d09cd633b5f5bbf9aa0a.webp)" }} />
+            <div role="img" aria-label="Order summary and payment method: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ab3e6399f59df1b112a4d09cd633b5f5bbf9aa0a.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Bank transfer details`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/00aa3923fa2379fdb954fe67ecc952e2e3d370cb.webp)" }} />
+            <div role="img" aria-label="Bank transfer details: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/00aa3923fa2379fdb954fe67ecc952e2e3d370cb.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Account dashboard / My listings`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/815cedc2761f9617a46b085342db769a36f0b0e2.webp)" }} />
+            <div role="img" aria-label="My listings page: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/815cedc2761f9617a46b085342db769a36f0b0e2.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 40px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Transaction history`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d0c2b70ef7493882b5fa87153c80e652a86c9e1.webp)" }} />
+            <div role="img" aria-label="Payment history: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d0c2b70ef7493882b5fa87153c80e652a86c9e1.webp)" }} />
           </div>
         </div>
       </div>
@@ -63,37 +63,37 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "40px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Promotion offer screen`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/0fc38ef16c9dcb40de28aa2e5006b81bcbf6ffe7.webp)" }} />
+            <div role="img" aria-label="Choosing a promotion package, Light, Maxi or Mega: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/0fc38ef16c9dcb40de28aa2e5006b81bcbf6ffe7.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Selected features modal`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1206 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d88735e6710701b3d95d08054ea7a29f38623219.webp)" }} />
+            <div role="img" aria-label="Choosing single promotion features for a listing: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1206 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d88735e6710701b3d95d08054ea7a29f38623219.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Selected features & payment details`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ab3e6399f59df1b112a4d09cd633b5f5bbf9aa0a.webp)" }} />
+            <div role="img" aria-label="Order summary and payment method: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ab3e6399f59df1b112a4d09cd633b5f5bbf9aa0a.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Bank transfer details`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/00aa3923fa2379fdb954fe67ecc952e2e3d370cb.webp)" }} />
+            <div role="img" aria-label="Bank transfer details: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/00aa3923fa2379fdb954fe67ecc952e2e3d370cb.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Account dashboard / My listings`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/815cedc2761f9617a46b085342db769a36f0b0e2.webp)" }} />
+            <div role="img" aria-label="My listings page: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/815cedc2761f9617a46b085342db769a36f0b0e2.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 40px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b", whiteSpace: "nowrap" }}>{`Transaction history`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d0c2b70ef7493882b5fa87153c80e652a86c9e1.webp)" }} />
+            <div role="img" aria-label="Payment history: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d0c2b70ef7493882b5fa87153c80e652a86c9e1.webp)" }} />
           </div>
         </div>
       </div>
@@ -111,8 +111,8 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center", padding: "0 160px 0 160px" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Promotion offer screen`}</p>
             <div style={{ width: "1168px", height: "676.47px", flexShrink: 0, position: "relative" }}>
-              <div style={{ position: "absolute", right: "0", top: "0", bottom: "0", aspectRatio: "2256 / 1668", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/965fd0479393cb49eadcda04edbf3c077b6ab8d7.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
-              <div style={{ position: "absolute", left: "0", bottom: "0", width: "267.67px", height: "579.13px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d4396201ed91a2f49d8ba0c278829faf461d0754.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
+              <div role="img" aria-label="Choosing a promotion package, Light, Maxi or Mega, on desktop" style={{ position: "absolute", right: "0", top: "0", bottom: "0", aspectRatio: "2256 / 1668", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/965fd0479393cb49eadcda04edbf3c077b6ab8d7.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
+              <div role="img" aria-label="Choosing a promotion package on a phone" style={{ position: "absolute", left: "0", bottom: "0", width: "267.67px", height: "579.13px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d4396201ed91a2f49d8ba0c278829faf461d0754.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
               <div style={{ position: "absolute", left: "0", bottom: "0.23px", width: "267.67px", height: "26.53px" }}>
                 <span style={{ position: "absolute", left: "32.27%", right: "32%", top: "58.82%", bottom: "26.47%" }}>
                   <img src="/a/11910a10e7734d815ab93b8786137406e54ad0f2.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
@@ -125,8 +125,8 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center", padding: "0 160px 0 160px" }}>
             <p style={{ fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b", whiteSpace: "nowrap" }}>{`Selected features modal`}</p>
             <div style={{ width: "1166.54px", height: "675.62px", flexShrink: 0, position: "relative" }}>
-              <div style={{ position: "absolute", left: "0", top: "0", bottom: "0", aspectRatio: "3008 / 2224", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/f05739c341791ab6f1417e2787bad43fc6d8bef9.webp)", borderRadius: "9.91px", boxShadow: "0 4.95px 19.81px 0 rgba(13, 18, 46, 0.2)" }} />
-              <div style={{ position: "absolute", right: "0", top: "97.44px", bottom: "-0.23px", aspectRatio: "880 / 1904", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d16b0c11330f27666adbcaffac08cca8b949bb68.webp)", borderRadius: "9.72px", boxShadow: "0 4.86px 19.44px 0 rgba(13, 18, 46, 0.2)" }} />
+              <div role="img" aria-label="Choosing single promotion features for a listing on desktop" style={{ position: "absolute", left: "0", top: "0", bottom: "0", aspectRatio: "3008 / 2224", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/f05739c341791ab6f1417e2787bad43fc6d8bef9.webp)", borderRadius: "9.91px", boxShadow: "0 4.95px 19.81px 0 rgba(13, 18, 46, 0.2)" }} />
+              <div role="img" aria-label="Choosing single promotion features on a phone" style={{ position: "absolute", right: "0", top: "97.44px", bottom: "-0.23px", aspectRatio: "880 / 1904", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d16b0c11330f27666adbcaffac08cca8b949bb68.webp)", borderRadius: "9.72px", boxShadow: "0 4.86px 19.44px 0 rgba(13, 18, 46, 0.2)" }} />
             </div>
           </div>
         </div>
@@ -134,8 +134,8 @@ export default function Design() {
           <div style={{ width: "1168px", display: "flex", flexDirection: "column", gap: "24px", alignItems: "center", padding: "0 160px 0 160px" }}>
             <p style={{ width: "960px", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Selected features & payment details`}</p>
             <div style={{ width: "1168px", height: "676.47px", flexShrink: 0, position: "relative" }}>
-              <div style={{ position: "absolute", right: "0", top: "0", width: "914.93px", height: "676.47px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/eed3aad48b69455ed9479550e959342573c4cf32.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
-              <div style={{ position: "absolute", left: "0", bottom: "0", width: "267.67px", height: "586.43px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/fd9f54f0ded8bda2c9e08c206861fde95a06a6d2.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
+              <div role="img" aria-label="Order summary and payment method on desktop" style={{ position: "absolute", right: "0", top: "0", width: "914.93px", height: "676.47px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/eed3aad48b69455ed9479550e959342573c4cf32.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
+              <div role="img" aria-label="Order summary and payment method on a phone" style={{ position: "absolute", left: "0", bottom: "0", width: "267.67px", height: "586.43px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/fd9f54f0ded8bda2c9e08c206861fde95a06a6d2.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
               <div style={{ position: "absolute", left: "0", bottom: "0.23px", width: "267.67px", height: "26.53px" }}>
                 <span style={{ position: "absolute", left: "32.27%", right: "32%", top: "58.82%", bottom: "26.47%" }}>
                   <img src="/a/774ad6cf703acdd283f472e91b86e7a1e0dbdcdd.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
@@ -587,7 +587,7 @@ export default function Design() {
                   </div>
                 </div>
               </div>
-              <div style={{ position: "absolute", right: "0", top: "96.95px", bottom: "-0.84px", aspectRatio: "880 / 1906", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7cd7611a62cbe95fa4ba5bd9984321432d1a1533.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
+              <div role="img" aria-label="Bank transfer details on a phone" style={{ position: "absolute", right: "0", top: "96.95px", bottom: "-0.84px", aspectRatio: "880 / 1906", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/7cd7611a62cbe95fa4ba5bd9984321432d1a1533.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
             </div>
           </div>
         </div>
@@ -1012,7 +1012,7 @@ export default function Design() {
                   </div>
                 </div>
               </div>
-              <div style={{ position: "absolute", left: "0", bottom: "0", width: "267.67px", height: "579.13px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/23b29a04e3932fde7b2bca9aa74b1f7cb9ea4d5b.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
+              <div role="img" aria-label="My listings page on a phone" style={{ position: "absolute", left: "0", bottom: "0", width: "267.67px", height: "579.13px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/23b29a04e3932fde7b2bca9aa74b1f7cb9ea4d5b.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
               <div style={{ position: "absolute", left: "0", bottom: "0.23px", width: "267.67px", height: "26.53px" }}>
                 <span style={{ position: "absolute", left: "32.27%", right: "32%", top: "58.82%", bottom: "26.47%" }}>
                   <img src="/a/774ad6cf703acdd283f472e91b86e7a1e0dbdcdd.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
@@ -1440,7 +1440,7 @@ export default function Design() {
                   </div>
                 </div>
               </div>
-              <div style={{ position: "absolute", right: "0", top: "96.95px", bottom: "-0.84px", aspectRatio: "880 / 1904", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4f6486a3cb014d7db518e59e8decf90023d51dd6.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
+              <div role="img" aria-label="Payment history on a phone" style={{ position: "absolute", right: "0", top: "96.95px", bottom: "-0.84px", aspectRatio: "880 / 1904", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4f6486a3cb014d7db518e59e8decf90023d51dd6.webp)", borderRadius: "9.73px", boxShadow: "0 4.87px 19.47px 0 rgba(13, 18, 46, 0.2)" }} />
             </div>
           </div>
         </div>

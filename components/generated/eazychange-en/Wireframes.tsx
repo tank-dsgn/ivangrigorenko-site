@@ -15,7 +15,7 @@ export default function Wireframes() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Iteration 1.0`}</p>
             <div data-lightbox="" role="button" tabIndex={0} style={{ alignSelf: "stretch", height: "552px", flexShrink: 0, borderRadius: "24px", overflow: "hidden", cursor: "zoom-in", position: "relative" }}>
-              <div style={{ position: "absolute", left: "-42.25px", right: "-21.75px", top: "calc(50% + 0.17px)", transform: "translateY(-50%)", aspectRatio: "4096 / 2286", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/67bd9892e132372e22b9b12f20ef9b4c97ff9aa8.webp)" }} />
+              <div role="img" aria-label="Paper prototypes of the EazyChange screens" style={{ position: "absolute", left: "-42.25px", right: "-21.75px", top: "calc(50% + 0.17px)", transform: "translateY(-50%)", aspectRatio: "4096 / 2286", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/67bd9892e132372e22b9b12f20ef9b4c97ff9aa8.webp)" }} />
             </div>
           </div>
           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "20px", lineHeight: "28px", fontWeight: 400, color: "#475569" }}>{`Paper prototypes became the foundation of the entire application structure and helped define the exchange logic early on, based on real usage scenarios`}</p>

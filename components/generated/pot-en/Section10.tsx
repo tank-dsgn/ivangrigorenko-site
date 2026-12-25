@@ -28,10 +28,10 @@ export default function Section10() {
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "8px 8px 8px 8px", background: "#e4ebe3", borderRadius: "8px", overflow: "hidden" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "4000 / 2440", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/3862147c2b4db453cc083cd1e6d53799a88569e3.webp)", borderRadius: "4px" }} />
+            <div role="img" aria-label="Pot design system: colors, text and spacing" style={{ alignSelf: "stretch", aspectRatio: "4000 / 2440", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/3862147c2b4db453cc083cd1e6d53799a88569e3.webp)", borderRadius: "4px" }} />
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "8px 8px 8px 8px", background: "#e4ebe3", borderRadius: "8px", overflow: "hidden" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "3968 / 2472", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/cd2138f177b8811d98063fcbe01b59b1db233963.webp)", borderRadius: "4px" }} />
+            <div role="img" aria-label="Pot components: cards, lists and care needs" style={{ alignSelf: "stretch", aspectRatio: "3968 / 2472", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/cd2138f177b8811d98063fcbe01b59b1db233963.webp)", borderRadius: "4px" }} />
           </div>
         </div>
       </div>
@@ -45,10 +45,10 @@ export default function Section10() {
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "8px 8px 8px 8px", background: "#e4ebe3", borderRadius: "16px", overflow: "hidden" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "4000 / 2440", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/3862147c2b4db453cc083cd1e6d53799a88569e3.webp)", borderRadius: "12px" }} />
+            <div role="img" aria-label="Pot design system: colors, text and spacing" style={{ alignSelf: "stretch", aspectRatio: "4000 / 2440", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/3862147c2b4db453cc083cd1e6d53799a88569e3.webp)", borderRadius: "12px" }} />
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "8px 8px 8px 8px", background: "#e4ebe3", borderRadius: "16px", overflow: "hidden" }}>
-            <div style={{ alignSelf: "stretch", aspectRatio: "3968 / 2472", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/cd2138f177b8811d98063fcbe01b59b1db233963.webp)", borderRadius: "12px" }} />
+            <div role="img" aria-label="Pot components: cards, lists and care needs" style={{ alignSelf: "stretch", aspectRatio: "3968 / 2472", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/cd2138f177b8811d98063fcbe01b59b1db233963.webp)", borderRadius: "12px" }} />
           </div>
         </div>
       </div>
@@ -63,10 +63,10 @@ export default function Section10() {
         <div style={{ position: "absolute", left: "calc(50% + -592px)", top: "212px", width: "1184px", height: "634px" }}>
           <div className="sn-20-1" style={{ position: "absolute", left: "-1524px", top: "1px", bottom: "4px", width: "2628px" }}>
             <div data-lightbox="" role="button" tabIndex={0} style={{ position: "absolute", left: "1.5px", top: "-1px", width: "1024px", height: "634px", background: "#e4ebe3", borderRadius: "24px", overflow: "hidden", cursor: "zoom-in" }}>
-              <div style={{ position: "absolute", left: "16px", top: "16px", width: "992px", height: "618px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/cd2138f177b8811d98063fcbe01b59b1db233963.webp)" }} />
+              <div role="img" aria-label="Pot components: cards, lists and care needs" style={{ position: "absolute", left: "16px", top: "16px", width: "992px", height: "618px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/cd2138f177b8811d98063fcbe01b59b1db233963.webp)" }} />
             </div>
             <div data-lightbox="" role="button" tabIndex={0} style={{ position: "absolute", right: "0", top: "-3px", bottom: "-2px", width: "1024px", background: "#e4ebe3", borderRadius: "24px", overflow: "hidden", cursor: "zoom-in" }}>
-              <div style={{ position: "absolute", left: "16px", top: "16px", width: "992px", height: "605.12px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/3862147c2b4db453cc083cd1e6d53799a88569e3.webp)" }} />
+              <div role="img" aria-label="Pot design system: colors, text and spacing" style={{ position: "absolute", left: "16px", top: "16px", width: "992px", height: "605.12px", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/3862147c2b4db453cc083cd1e6d53799a88569e3.webp)" }} />
             </div>
           </div>
           <div style={{ position: "absolute", left: "calc(50% + -592px)", top: "calc(50% + -2px)", transform: "translateY(-50%)", width: "1184px", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>

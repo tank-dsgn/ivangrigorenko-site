@@ -75,9 +75,7 @@ export default function Content() {
                   style={{ width: "144px", height: "200.3px", flexShrink: 0 }}
                 />
                 <img
-                  src="/a/cac2f8515b83d74ffddf672233492af16bcccce1.png"
-                  alt=""
-                  aria-hidden="true"
+                  src="/a/cac2f8515b83d74ffddf672233492af16bcccce1.png" alt="Логотипы конкурентов: SimpleSwap, Changelly, Swapuz, MoonPay"
                   loading="lazy"
                   decoding="async"
                   style={{ width: "159px", height: "204.96px", flexShrink: 0 }}
@@ -249,7 +247,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", borderRadius: "24px" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`карта сайта`}</p>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", padding: "8px 8px 8px 8px", background: "#ffffff", borderRadius: "12px", overflow: "hidden" }}>
-                <div style={{ alignSelf: "stretch", aspectRatio: "3848 / 2144", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/8a094f3b11029365a0d7dc6c4bb1639c12564aa5.webp)" }} />
+                <div role="img" aria-label="Карта сайта EazyChange: обмен, справка, политики, служебные страницы" style={{ alignSelf: "stretch", aspectRatio: "3848 / 2144", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/8a094f3b11029365a0d7dc6c4bb1639c12564aa5.webp)" }} />
               </div>
             </div>
           </div>
@@ -263,7 +261,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Итерация 1.0`}</p>
               <div style={{ alignSelf: "stretch", aspectRatio: "335 / 179", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
-                <div style={{ position: "absolute", left: "-5.3px", right: "-0.14px", top: "calc(50% + 0.8px)", transform: "translateY(-50%)", aspectRatio: "4096 / 2286", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/67bd9892e132372e22b9b12f20ef9b4c97ff9aa8.webp)" }} />
+                <div role="img" aria-label="Бумажные прототипы экранов EazyChange" style={{ position: "absolute", left: "-5.3px", right: "-0.14px", top: "calc(50% + 0.8px)", transform: "translateY(-50%)", aspectRatio: "4096 / 2286", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/67bd9892e132372e22b9b12f20ef9b4c97ff9aa8.webp)" }} />
               </div>
             </div>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`Бумажные прототипы стали фундаментом всей структуры приложения и позволили с самого начала выстроить логику обмена, опираясь на реальные сценарии использования`}</p>
@@ -280,20 +278,20 @@ export default function Content() {
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Выбор шрифта`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 144", background: "#f7f8fa", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
                   <div style={{ position: "absolute", left: "1px", right: "0", top: "calc(50% + 14.5px)", transform: "translateY(-50%)", aspectRatio: "334 / 173", overflow: "hidden" }}>
-                    <img src="/a/6ed19047a6b4ca8eccc8455cf9cd2d35c8387bed.png" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "100%", height: "83.22%", maxWidth: "none" }} />
+                    <img src="/a/6ed19047a6b4ca8eccc8455cf9cd2d35c8387bed.png" alt="Варианты логотипа Bitblend" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "0%", width: "100%", height: "83.22%", maxWidth: "none" }} />
                   </div>
                 </div>
               </div>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Разработка иконки`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 202", background: "#f7f8fa", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
-                  <div style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1160 / 699", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/974c538b8e8d25b0d02a70eea1f340e1363fb8cb.webp)" }} />
+                  <div role="img" aria-label="Варианты знака Bitblend" style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1160 / 699", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/974c538b8e8d25b0d02a70eea1f340e1363fb8cb.webp)" }} />
                 </div>
               </div>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Финальный логотип`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 106", background: "#ffffff", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
-                  <div style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1340 / 424", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/fc5e01a1018d15ddb01be23c1834de1c91cbf4ba.png)" }} />
+                  <div role="img" aria-label="Логотип Bitblend на белом и тёмно-синем фоне" style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1340 / 424", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/fc5e01a1018d15ddb01be23c1834de1c91cbf4ba.png)" }} />
                 </div>
               </div>
             </div>
@@ -307,7 +305,7 @@ export default function Content() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`новый логотип`}</p>
             <div style={{ alignSelf: "stretch", aspectRatio: "335 / 106", background: "#0e1b37", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
-              <div style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1340 / 424", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a926c6a88ce091246c75a3d84de3ae8b617c5112.png)" }} />
+              <div role="img" aria-label="Логотип Bitblend и новый логотип EazyChange" style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1340 / 424", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a926c6a88ce091246c75a3d84de3ae8b617c5112.png)" }} />
             </div>
           </div>
         </div>
@@ -318,37 +316,37 @@ export default function Content() {
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Финальные экраны`}</p>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#334155" }}>{`После утверждения пользовательских сценариев перешли к разработке дизайна, визуальной части — созданию чистых, адаптивных интерфейсов`}</p>
               </div>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1399 / 836", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a9b82a37ab94a5fa65b16dce6942a807fc155158.webp)" }} />
+              <div role="img" aria-label="Форма обмена EazyChange на ноутбуке" style={{ alignSelf: "stretch", aspectRatio: "1399 / 836", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a9b82a37ab94a5fa65b16dce6942a807fc155158.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Основной экран обмена`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1212 / 577", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/73ed58e5de5e7d6eaf2d44260c6a7d3b9eaee64b.webp)" }} />
+              <div role="img" aria-label="Форма обмена EazyChange: десктоп, планшет и телефон" style={{ alignSelf: "stretch", aspectRatio: "1212 / 577", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/73ed58e5de5e7d6eaf2d44260c6a7d3b9eaee64b.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Выбор криптовалюты`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1208 / 681", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ba0dc07b3ad3c861e146a1fa9590a8804836bc41.webp)" }} />
+              <div role="img" aria-label="Выбор монеты в EazyChange: десктоп и телефон" style={{ alignSelf: "stretch", aspectRatio: "1208 / 681", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ba0dc07b3ad3c861e146a1fa9590a8804836bc41.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`QR-сканирование`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1208 / 682", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d938a791088a35355114316e478d5836bf90343.webp)" }} />
+              <div role="img" aria-label="Сканирование QR-кода кошелька: десктоп и телефон" style={{ alignSelf: "stretch", aspectRatio: "1208 / 682", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d938a791088a35355114316e478d5836bf90343.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Ожидание депозита`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 680", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/1304b1f78666d54abe69c628331e71a70d8141e6.webp)" }} />
+              <div role="img" aria-label="Шаг «Ожидание депозита»: десктоп и телефон" style={{ alignSelf: "stretch", aspectRatio: "1207 / 680", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/1304b1f78666d54abe69c628331e71a70d8141e6.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(48, 166, 74, 0.1) 100%)", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Получение подтверждения`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 695", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/66b38ca5dcf572cb5890ef7ef1d4b84c3a1aa009.webp)" }} />
+              <div role="img" aria-label="Обмен завершён: десктоп и телефон" style={{ alignSelf: "stretch", aspectRatio: "1207 / 695", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/66b38ca5dcf572cb5890ef7ef1d4b84c3a1aa009.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
@@ -356,7 +354,7 @@ export default function Content() {
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`правила пользования`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/cae8afda5b7cd60c2fc374a03e003546c12231de.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.82%", maxWidth: "none" }} />
+                  <img src="/a/cae8afda5b7cd60c2fc374a03e003546c12231de.webp" alt="Условия использования EazyChange: десктоп и телефон" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.82%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -364,7 +362,7 @@ export default function Content() {
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`контакты`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 194", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/723015d8df4dcb33001fb771d59532247e3694a6.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.06%", width: "100%", height: "102.28%", maxWidth: "none" }} />
+                  <img src="/a/723015d8df4dcb33001fb771d59532247e3694a6.webp" alt="Контакты EazyChange: десктоп и телефон" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.06%", width: "100%", height: "102.28%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -372,7 +370,7 @@ export default function Content() {
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`поддержка`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/656d687bb587b6b842cf68030fe97c5bbdef23e1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.91%", maxWidth: "none" }} />
+                  <img src="/a/656d687bb587b6b842cf68030fe97c5bbdef23e1.webp" alt="Поддержка EazyChange: десктоп и телефон" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.91%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -406,8 +404,8 @@ export default function Content() {
               </div>
             </div>
             <div style={{ alignSelf: "stretch", aspectRatio: "335 / 447.84", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1341 / 872", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/2d47deb959696e6c89b5f714974f38dad999e9a4.webp)" }} />
-              <div style={{ alignSelf: "stretch", aspectRatio: "1341 / 872", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/b40b8ed6aecc40b6477716a9609ad98a43be97a7.webp)" }} />
+              <div role="img" aria-label="Дизайн-система EazyChange: шрифт Montserrat, размеры текста и цвета" style={{ alignSelf: "stretch", aspectRatio: "1341 / 872", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/2d47deb959696e6c89b5f714974f38dad999e9a4.webp)" }} />
+              <div role="img" aria-label="Дизайн-система EazyChange: кнопки, вкладки, поля и иконки" style={{ alignSelf: "stretch", aspectRatio: "1341 / 872", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/b40b8ed6aecc40b6477716a9609ad98a43be97a7.webp)" }} />
             </div>
           </div>
         </div>
@@ -705,7 +703,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", borderRadius: "24px" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`карта сайта`}</p>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", padding: "8px 8px 8px 8px", background: "#ffffff", borderRadius: "16px", overflow: "hidden" }}>
-                <div style={{ alignSelf: "stretch", aspectRatio: "3848 / 2144", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8a094f3b11029365a0d7dc6c4bb1639c12564aa5.webp)" }} />
+                <div role="img" aria-label="Карта сайта EazyChange: обмен, справка, политики, служебные страницы" style={{ alignSelf: "stretch", aspectRatio: "3848 / 2144", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/8a094f3b11029365a0d7dc6c4bb1639c12564aa5.webp)" }} />
               </div>
             </div>
           </div>
@@ -719,7 +717,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Итерация 1.0`}</p>
               <div style={{ alignSelf: "stretch", aspectRatio: "335 / 179", borderRadius: "16px", overflow: "hidden", position: "relative" }}>
-                <div style={{ position: "absolute", left: "-20px", right: "-0.37px", top: "calc(50% + 0.44px)", transform: "translateY(-50%)", aspectRatio: "4096 / 2286", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/67bd9892e132372e22b9b12f20ef9b4c97ff9aa8.webp)" }} />
+                <div role="img" aria-label="Бумажные прототипы экранов EazyChange" style={{ position: "absolute", left: "-20px", right: "-0.37px", top: "calc(50% + 0.44px)", transform: "translateY(-50%)", aspectRatio: "4096 / 2286", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/67bd9892e132372e22b9b12f20ef9b4c97ff9aa8.webp)" }} />
               </div>
             </div>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`Бумажные прототипы стали фундаментом всей структуры приложения и позволили с самого начала выстроить логику обмена, опираясь на реальные сценарии использования`}</p>
@@ -736,20 +734,20 @@ export default function Content() {
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Выбор шрифта`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "720 / 309.49", background: "#f7f8fa", borderRadius: "16px", overflow: "hidden", position: "relative" }}>
                   <div style={{ position: "absolute", left: "1px", right: "0", top: "calc(50% + 1.23px)", transform: "translateY(-50%)", aspectRatio: "719 / 311", overflow: "hidden" }}>
-                    <img src="/a/6ed19047a6b4ca8eccc8455cf9cd2d35c8387bed.png" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-0.06%", width: "100%", height: "99.65%", maxWidth: "none" }} />
+                    <img src="/a/6ed19047a6b4ca8eccc8455cf9cd2d35c8387bed.png" alt="Варианты логотипа Bitblend" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-0.06%", width: "100%", height: "99.65%", maxWidth: "none" }} />
                   </div>
                 </div>
               </div>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Разработка иконки`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 202", background: "#f7f8fa", borderRadius: "16px", overflow: "hidden", position: "relative" }}>
-                  <div style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1160 / 699", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/974c538b8e8d25b0d02a70eea1f340e1363fb8cb.webp)" }} />
+                  <div role="img" aria-label="Варианты знака Bitblend" style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1160 / 699", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/974c538b8e8d25b0d02a70eea1f340e1363fb8cb.webp)" }} />
                 </div>
               </div>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Финальный логотип`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 106", background: "#ffffff", borderRadius: "16px", overflow: "hidden", position: "relative" }}>
-                  <div style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1340 / 424", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/fc5e01a1018d15ddb01be23c1834de1c91cbf4ba.png)" }} />
+                  <div role="img" aria-label="Логотип Bitblend на белом и тёмно-синем фоне" style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1340 / 424", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/fc5e01a1018d15ddb01be23c1834de1c91cbf4ba.png)" }} />
                 </div>
               </div>
             </div>
@@ -763,7 +761,7 @@ export default function Content() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`новый логотип`}</p>
             <div style={{ alignSelf: "stretch", aspectRatio: "760 / 240", background: "#0e1b37", borderRadius: "16px", overflow: "hidden", position: "relative" }}>
-              <div style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1340 / 424", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a926c6a88ce091246c75a3d84de3ae8b617c5112.png)" }} />
+              <div role="img" aria-label="Логотип Bitblend и новый логотип EazyChange" style={{ position: "absolute", left: "0", right: "0", top: "0", aspectRatio: "1340 / 424", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a926c6a88ce091246c75a3d84de3ae8b617c5112.png)" }} />
             </div>
           </div>
         </div>
@@ -774,37 +772,37 @@ export default function Content() {
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#0f172a" }}>{`Финальные экраны`}</p>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#334155" }}>{`После утверждения пользовательских сценариев перешли к разработке дизайна, визуальной части — созданию чистых, адаптивных интерфейсов`}</p>
               </div>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1399 / 836", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a9b82a37ab94a5fa65b16dce6942a807fc155158.webp)" }} />
+              <div role="img" aria-label="Форма обмена EazyChange на ноутбуке" style={{ alignSelf: "stretch", aspectRatio: "1399 / 836", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/a9b82a37ab94a5fa65b16dce6942a807fc155158.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Основной экран обмена`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1212 / 577", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/73ed58e5de5e7d6eaf2d44260c6a7d3b9eaee64b.webp)" }} />
+              <div role="img" aria-label="Форма обмена EazyChange: десктоп, планшет и телефон" style={{ alignSelf: "stretch", aspectRatio: "1212 / 577", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/73ed58e5de5e7d6eaf2d44260c6a7d3b9eaee64b.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Выбор криптовалюты`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1208 / 681", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ba0dc07b3ad3c861e146a1fa9590a8804836bc41.webp)" }} />
+              <div role="img" aria-label="Выбор монеты в EazyChange: десктоп и телефон" style={{ alignSelf: "stretch", aspectRatio: "1208 / 681", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ba0dc07b3ad3c861e146a1fa9590a8804836bc41.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`QR-сканирование`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1208 / 682", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d938a791088a35355114316e478d5836bf90343.webp)" }} />
+              <div role="img" aria-label="Сканирование QR-кода кошелька: десктоп и телефон" style={{ alignSelf: "stretch", aspectRatio: "1208 / 682", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d938a791088a35355114316e478d5836bf90343.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Ожидание депозита`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 680", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/1304b1f78666d54abe69c628331e71a70d8141e6.webp)" }} />
+              <div role="img" aria-label="Шаг «Ожидание депозита»: десктоп и телефон" style={{ alignSelf: "stretch", aspectRatio: "1207 / 680", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/1304b1f78666d54abe69c628331e71a70d8141e6.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(48, 166, 74, 0.1) 100%)", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Получение подтверждения`}</p>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 695", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/66b38ca5dcf572cb5890ef7ef1d4b84c3a1aa009.webp)" }} />
+              <div role="img" aria-label="Обмен завершён: десктоп и телефон" style={{ alignSelf: "stretch", aspectRatio: "1207 / 695", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/66b38ca5dcf572cb5890ef7ef1d4b84c3a1aa009.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
@@ -812,7 +810,7 @@ export default function Content() {
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`правила пользования`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/cae8afda5b7cd60c2fc374a03e003546c12231de.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.82%", maxWidth: "none" }} />
+                  <img src="/a/cae8afda5b7cd60c2fc374a03e003546c12231de.webp" alt="Условия использования EazyChange: десктоп и телефон" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.82%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -820,7 +818,7 @@ export default function Content() {
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`контакты`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 194", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/723015d8df4dcb33001fb771d59532247e3694a6.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.06%", width: "100%", height: "102.28%", maxWidth: "none" }} />
+                  <img src="/a/723015d8df4dcb33001fb771d59532247e3694a6.webp" alt="Контакты EazyChange: десктоп и телефон" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.06%", width: "100%", height: "102.28%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -828,7 +826,7 @@ export default function Content() {
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`поддержка`}</p>
                 <div style={{ alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
-                  <img src="/a/656d687bb587b6b842cf68030fe97c5bbdef23e1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.91%", maxWidth: "none" }} />
+                  <img src="/a/656d687bb587b6b842cf68030fe97c5bbdef23e1.webp" alt="Поддержка EazyChange: десктоп и телефон" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.91%", maxWidth: "none" }} />
                 </div>
               </div>
             </div>
@@ -862,8 +860,8 @@ export default function Content() {
               </div>
             </div>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center", borderRadius: "16px", overflow: "hidden" }}>
-              <div style={{ alignSelf: "stretch", aspectRatio: "1341 / 872", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/2d47deb959696e6c89b5f714974f38dad999e9a4.webp)" }} />
-              <div style={{ alignSelf: "stretch", aspectRatio: "1341 / 872", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/b40b8ed6aecc40b6477716a9609ad98a43be97a7.webp)" }} />
+              <div role="img" aria-label="Дизайн-система EazyChange: шрифт Montserrat, размеры текста и цвета" style={{ alignSelf: "stretch", aspectRatio: "1341 / 872", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/2d47deb959696e6c89b5f714974f38dad999e9a4.webp)" }} />
+              <div role="img" aria-label="Дизайн-система EazyChange: кнопки, вкладки, поля и иконки" style={{ alignSelf: "stretch", aspectRatio: "1341 / 872", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/b40b8ed6aecc40b6477716a9609ad98a43be97a7.webp)" }} />
             </div>
           </div>
         </div>

@@ -17,9 +17,7 @@ export default function Metafor() {
           <div style={{ alignSelf: "stretch", maxWidth: "480px", margin: "0 auto", width: "100%", display: "flex", flexDirection: "column", gap: "16px", alignItems: "center", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", aspectRatio: "1 / 1", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
               <img
-                src="/images/mikulich-silhouette-mobile.webp"
-                alt=""
-                aria-hidden="true"
+                src="/images/mikulich-silhouette-mobile.webp" alt="Метафора логотипа: контур женского силуэта"
                 loading="lazy"
                 decoding="async"
                 style={{ width: "100%", height: "100%", flexShrink: 0, objectFit: "cover" }}
@@ -35,7 +33,7 @@ export default function Metafor() {
             />
             <div style={{ alignSelf: "stretch", aspectRatio: "1 / 1", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "12px", overflow: "hidden", position: "relative" }}>
               <span style={{ alignSelf: "stretch", height: "100%", flexShrink: 0, position: "relative" }}>
-                <img src="/images/mikulich-initials-mobile.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
+                <img src="/images/mikulich-initials-mobile.webp" alt="Метафора логотипа: инициалы DM поверх портрета хирурга" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
               </span>
             </div>
           </div>
@@ -56,9 +54,7 @@ export default function Metafor() {
             <div style={{ flex: "1 1 0", minWidth: "0", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "16px", overflow: "hidden" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`силуэт`}</p>
               <img
-                src="/images/mikulich-silhouette-tablet.webp"
-                alt=""
-                aria-hidden="true"
+                src="/images/mikulich-silhouette-tablet.webp" alt="Метафора логотипа: контур женского силуэта"
                 loading="lazy"
                 decoding="async"
                 style={{ width: "100%", height: "auto", aspectRatio: "325 / 310", flexShrink: 0, objectFit: "cover", borderRadius: "16px" }}
@@ -75,7 +71,7 @@ export default function Metafor() {
             <div style={{ flex: "1 1 0", minWidth: "0", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center", borderRadius: "16px", overflow: "hidden" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`инициалы`}</p>
               <span style={{ alignSelf: "stretch", aspectRatio: "325 / 310", flexShrink: 0, position: "relative", borderRadius: "16px", overflow: "hidden" }}>
-                <img src="/images/mikulich-initials-tablet.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
+                <img src="/images/mikulich-initials-tablet.webp" alt="Метафора логотипа: инициалы DM поверх портрета хирурга" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
               </span>
             </div>
           </div>
@@ -96,9 +92,7 @@ export default function Metafor() {
             <div style={{ position: "absolute", left: "0", top: "0", width: "440px", height: "518px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center", overflow: "hidden" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`силуэт`}</p>
               <img
-                src="/images/mikulich-silhouette-desktop.webp"
-                alt=""
-                aria-hidden="true"
+                src="/images/mikulich-silhouette-desktop.webp" alt="Метафора логотипа: контур женского силуэта"
                 loading="lazy"
                 decoding="async"
                 style={{ width: "440px", height: "482px", flexShrink: 0 }}
@@ -115,7 +109,7 @@ export default function Metafor() {
             <div style={{ position: "absolute", left: "584px", top: "0", width: "440px", height: "518px", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center", overflow: "hidden" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`инициалы`}</p>
               <span style={{ alignSelf: "stretch", height: "482px", flexShrink: 0, position: "relative" }}>
-                <img src="/images/mikulich-initials-desktop.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
+                <img src="/images/mikulich-initials-desktop.webp" alt="Метафора логотипа: инициалы DM поверх портрета хирурга" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", width: "100%", top: "0%", height: "100%", maxWidth: "none" }} />
               </span>
             </div>
           </div>

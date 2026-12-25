@@ -15,7 +15,7 @@ export default function Chema() {
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Каждый элемент интерфейса связан с системой токенов: изменения в базе автоматически масштабируются на весь UI без ручной правки компонентов`}</p>
           </div>
           <div style={{ alignSelf: "stretch", aspectRatio: "357 / 186", position: "relative", overflow: "hidden" }}>
-            <img src="/a/f129e219daa9142e1b9350c0381f7ddc0d5ed771.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-0.04%", top: "-2.69%", width: "100.07%", height: "103.9%", maxWidth: "none" }} />
+            <img src="/a/f129e219daa9142e1b9350c0381f7ddc0d5ed771.webp" alt="Форма входа с подписанными токенами цвета, отступов и скруглений" loading="lazy" decoding="async" style={{ position: "absolute", left: "-0.04%", top: "-2.69%", width: "100.07%", height: "103.9%", maxWidth: "none" }} />
           </div>
         </div>
         <span style={{ position: "absolute", left: "-19.47%", right: "-41.6%", top: "-577.65px", height: "1006.97px", flexShrink: 0 }}>
@@ -31,7 +31,7 @@ export default function Chema() {
             <h2 style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "24px", lineHeight: "32px", fontWeight: 700, textAlign: "center", color: "#06181e" }}>{`Применение токенов`}</h2>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, textAlign: "center", color: "#475569" }}>{`Каждый элемент интерфейса связан с системой токенов: изменения в базе автоматически масштабируются на весь UI без ручной правки компонентов`}</p>
           </div>
-          <div style={{ width: "736px", height: "424.5px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/493cdd0acf17f558f2d36baffe07eadb540ce9b2.webp)" }} />
+          <div role="img" aria-label="Форма входа с подписанными токенами цвета, отступов и скруглений" style={{ width: "736px", height: "424.5px", flexShrink: 0, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/493cdd0acf17f558f2d36baffe07eadb540ce9b2.webp)" }} />
         </div>
         <span style={{ position: "absolute", left: "-19.47%", right: "-5.5%", top: "-468.65px", height: "1208.77px", flexShrink: 0 }}>
           <img src="/a/44935543ee41dc159d05b09f55e93ab107b0dc52.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ position: "absolute", left: "-34.34%", width: "155.9%", top: "-28.4%", height: "147.19%", maxWidth: "none" }} />
