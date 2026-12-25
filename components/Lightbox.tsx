@@ -205,41 +205,41 @@ const navOf = (el: HTMLElement) => {
 };
 
 /**
- * The press on the close mark and the arrows, phone and tablet (Ivan, 2026-12-25): the mark is white all along
- * and only sinks under the finger, with no colour and no turn. A tapped close mark stays sunk and fades with the
- * view; an arrow, or a mark the finger slid off, comes back up. Run from here and not from :active, because a
- * quick tap is over before :active shows anything: the mark always sinks the whole way and stays there for a
- * moment, and only then the action follows.
+ * The press on the close mark and the arrows, phone and tablet (Ivan, 2026-12-25): as with a system button, the
+ * white mark sinks softly under the finger and comes back smoothly to its full size as the finger lifts, with no
+ * bounce, colour or turn. Run from here and not from :active, because a quick tap is over before :active shows
+ * anything: the mark always goes all the way down first. The view starts to fade once the mark is nearly back.
  */
-const SINK_MS = 90;
-const PRESS_MS = 140;
+const SINK_MS = 120;
+const RISE_MS = 280;
+const CLOSE_AFTER_MS = 80;
 const byFinger = () => window.innerWidth < 1280 || matchMedia("(hover: none)").matches;
 const pressedAt = new WeakMap<Element, number>();
-const leaving = new WeakSet<Element>();
-const pressLeft = (btn: Element) => Math.max(0, PRESS_MS - (performance.now() - (pressedAt.get(btn) ?? -PRESS_MS)));
-const sunk = (): Keyframe => (matchMedia("(prefers-reduced-motion: reduce)").matches ? { opacity: 0.6 } : { scale: "0.65" });
+const pressLeft = (btn: Element) => Math.max(0, SINK_MS - (performance.now() - (pressedAt.get(btn) ?? -SINK_MS)));
+const sunk = (): Keyframe => (matchMedia("(prefers-reduced-motion: reduce)").matches ? { opacity: 0.7 } : { scale: "0.8", opacity: 0.7 });
 const pressDown = (e: ReactPointerEvent<HTMLElement>) => {
   const btn = e.currentTarget;
   if (!byFinger() && e.pointerType !== "touch") return;
   pressedAt.set(btn, performance.now());
-  btn.querySelector("svg")?.animate([{}, sunk()], { duration: SINK_MS, easing: "ease-out", fill: "forwards" });
+  const svg = btn.querySelector("svg");
+  svg?.getAnimations().forEach((a) => a.cancel());
+  svg?.animate([{}, sunk()], { duration: SINK_MS, easing: "cubic-bezier(0.3, 0, 0.3, 1)", fill: "forwards" });
 };
 const pressUp = (e: ReactPointerEvent<HTMLElement>) => {
   const btn = e.currentTarget, at = pressedAt.get(btn);
   if (at === undefined) return;
-  // a little after the action, so that a tapped close mark does not start back up
   window.setTimeout(() => {
     const svg = btn.querySelector("svg");
-    if (!svg || leaving.has(btn) || pressedAt.get(btn) !== at) return;
+    if (!svg || pressedAt.get(btn) !== at) return;
     pressedAt.delete(btn);
     svg.getAnimations().forEach((a) => a.cancel());
-    svg.animate([sunk(), {}], { duration: 160, easing: "ease-out" });
-  }, pressLeft(btn) + 60);
+    svg.animate([sunk(), {}], { duration: RISE_MS, easing: "cubic-bezier(0.25, 0.8, 0.3, 1)" });
+  }, pressLeft(btn));
 };
 const press = { onPointerDown: pressDown, onPointerUp: pressUp, onPointerCancel: pressUp };
-/** The action of a pressed button: at once with a mouse or a key, after the mark has sunk with a finger */
-const afterPress = (act: () => void) => (e: ReactMouseEvent<HTMLElement>) => {
-  const wait = pressLeft(e.currentTarget);
+/** The action of a pressed button: at once with a mouse or a key; with a finger, `after` ms into the way back up */
+const afterPress = (act: () => void, after = 0) => (e: ReactMouseEvent<HTMLElement>) => {
+  const wait = byFinger() && e.detail ? pressLeft(e.currentTarget) + after : 0;
   if (wait) window.setTimeout(act, wait);
   else act();
 };
@@ -505,11 +505,7 @@ export default function Lightbox() {
           type="button"
           aria-label="Close"
           autoFocus
-          onClick={(e) => {
-            if (leaving.has(e.currentTarget)) return;
-            leaving.add(e.currentTarget);
-            afterPress(close)(e);
-          }}
+          onClick={afterPress(close, CLOSE_AFTER_MS)}
           {...press}
           className="lightbox-close"
           style={{ position: "relative", display: "block", width: "100%", aspectRatio: "1 / 1", borderRadius: "9999px", cursor: "pointer" }}
