@@ -687,7 +687,11 @@ export function createEmitter({
     if (hoverWords.some((r) => chars.startsWith(r.startsWith))) {
       const words = [...chars.matchAll(/\S+\s*/g)].map((m) => {
         const accent = [...m[0]].some((_, i) => table[ids[m.index + i]] && styleLiteral(spanStyle(node, table[ids[m.index + i]], fonts)));
-        return `<span${accent ? ` className="hover-words-accent"` : ""}>${literal(m[0])}</span>`;
+        if (!accent) return `<span>${literal(m[0])}</span>`;
+        // the word apart from its space: on phone and tablet the arrow is drawn at the
+        // word's corner, and the space's width changes when the line breaks after it
+        const word = m[0].trimEnd(), space = m[0].slice(word.length);
+        return `<span className="hover-words-accent"><span className="hover-words-word">${literal(word)}</span>${space ? literal(space) : ""}</span>`;
       });
       return { body: `<span className="hover-words">${words.join("")}</span>`, list: false, multiline: false };
     }
