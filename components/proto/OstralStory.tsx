@@ -27,6 +27,7 @@ import { useEffect } from "react";
 import { setClip } from "@/lib/clip";
 import { TEXT_IN, TEXT_OUT, textIn, textOut } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
+import { LEFT_ON } from "@/components/Lightbox";
 import { glideTo, holdPage, jumpTo, scrollTarget } from "@/components/SmoothScroll";
 
 type Mode = "m" | "t" | "d";
@@ -391,6 +392,7 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       const track = document.createElement("div");
       Object.assign(stage.style, { position: "relative", background: "#fdfdff", overflow: "hidden", padding: "24px 0", boxSizing: "border-box" });
       Object.assign(track.style, { display: "flex", alignItems: "flex-start", willChange: "transform", transition: `transform ${DUR}ms ${EASE}` });
+      track.setAttribute("data-lightbox-strip", "");   // в просмотре на весь экран экраны листаются (Иван, 25.12)
       stage.appendChild(track);
       intro.after(stage);
 
@@ -402,7 +404,7 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
         cap.appendChild(document.createTextNode(it.label));
         const frame = document.createElement("div");
         Object.assign(frame.style, { position: "relative", width: "100%", borderRadius: small ? "6px" : "12px", overflow: "hidden", boxShadow: small ? "0 0 0 1px #cdd0f6, 0 16px 32px -18px rgba(13,18,46,.28)" : "0 0 0 1px #cdd0f6, 0 30px 60px -30px rgba(13,18,46,.28)", background: "#fff", cursor: "zoom-in" });
-        frame.setAttribute("data-lightbox", ""); frame.setAttribute("role", "button"); frame.setAttribute("aria-label", it.text);
+        frame.setAttribute("data-lightbox", ""); frame.setAttribute("data-lightbox-bare", ""); frame.setAttribute("role", "button"); frame.setAttribute("aria-label", it.text);
         const pic = document.createElement("div");
         Object.assign(pic.style, { position: "absolute", inset: "0", backgroundImage: it.url, backgroundSize: "100% 100%", backgroundRepeat: "no-repeat" });
         frame.appendChild(pic);
@@ -450,6 +452,16 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       layout();
       const onResize = () => layout();
       addEventListener("resize", onResize);
+      // просмотр закрывается: лента сразу, без движения, стоит на том экране, до которого долистали
+      track.addEventListener(LEFT_ON, (e) => {
+        const k = els.findIndex(({ frame }) => frame === e.target);
+        if (k < 0 || k === i) return;
+        i = k;
+        const parts = [track, ...els.map(({ fig }) => fig)], was = parts.map((p) => p.style.transition);
+        parts.forEach((p) => { p.style.transition = "none"; });
+        show(); void track.offsetWidth;
+        parts.forEach((p, n) => { p.style.transition = was[n]; });
+      });
 
       // где страница стоит, пока листаются экраны: блок «текст + лента» посередине под шапкой
       // (на телефоне блок бывает выше экрана: тогда виден его низ, лента целиком, без 16 px нижнего поля)
@@ -586,7 +598,7 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
         frame.appendChild(pic);
         // телефон и планшет: экран мелкий — по тапу открывается крупно в общем Lightbox
         if (!touch) { pic.setAttribute("role", "img"); pic.setAttribute("aria-label", it.text); }
-        if (touch) { frame.setAttribute("data-lightbox", ""); frame.setAttribute("role", "button"); frame.setAttribute("aria-label", it.text); frame.style.cursor = "zoom-in"; }
+        if (touch) { frame.setAttribute("data-lightbox", ""); frame.setAttribute("data-lightbox-bare", ""); frame.setAttribute("role", "button"); frame.setAttribute("aria-label", it.text); frame.style.cursor = "zoom-in"; }
         fig.append(cap, frame);
         track.appendChild(fig);
         return { fig, frame, cap };
