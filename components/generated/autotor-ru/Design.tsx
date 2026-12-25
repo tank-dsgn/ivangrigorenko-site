@@ -22,31 +22,31 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Всплывающее окно выбранных функций`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1206 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d88735e6710701b3d95d08054ea7a29f38623219.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1206 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d88735e6710701b3d95d08054ea7a29f38623219.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Детали выбранных функций и способы оплаты`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ab3e6399f59df1b112a4d09cd633b5f5bbf9aa0a.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ab3e6399f59df1b112a4d09cd633b5f5bbf9aa0a.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`реквизиты для банковского перевода`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/00aa3923fa2379fdb954fe67ecc952e2e3d370cb.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/00aa3923fa2379fdb954fe67ecc952e2e3d370cb.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`личный кабинет / мои объявления`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/815cedc2761f9617a46b085342db769a36f0b0e2.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/815cedc2761f9617a46b085342db769a36f0b0e2.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 40px 20px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`личный кабинет / история транзакций`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d0c2b70ef7493882b5fa87153c80e652a86c9e1.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d0c2b70ef7493882b5fa87153c80e652a86c9e1.webp)" }} />
           </div>
         </div>
       </div>
@@ -69,31 +69,31 @@ export default function Design() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Всплывающее окно выбранных функций`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1206 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d88735e6710701b3d95d08054ea7a29f38623219.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1206 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/d88735e6710701b3d95d08054ea7a29f38623219.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Детали выбранных функций и способы оплаты`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ab3e6399f59df1b112a4d09cd633b5f5bbf9aa0a.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ab3e6399f59df1b112a4d09cd633b5f5bbf9aa0a.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`реквизиты для банковского перевода`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/00aa3923fa2379fdb954fe67ecc952e2e3d370cb.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/00aa3923fa2379fdb954fe67ecc952e2e3d370cb.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`личный кабинет / мои объявления`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/815cedc2761f9617a46b085342db769a36f0b0e2.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 716", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/815cedc2761f9617a46b085342db769a36f0b0e2.webp)" }} />
           </div>
         </div>
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 40px 40px", background: "#ffffff", overflow: "hidden" }}>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`личный кабинет / история транзакций`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d0c2b70ef7493882b5fa87153c80e652a86c9e1.webp)" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 717", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d0c2b70ef7493882b5fa87153c80e652a86c9e1.webp)" }} />
           </div>
         </div>
       </div>
