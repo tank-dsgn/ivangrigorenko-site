@@ -249,6 +249,8 @@ body {
   .press-soft:active {
     scale: 0.985;
   }
+  /* the logo has a press of its own, deeper (components/LogoLink.tsx) */
+  a[data-logo]:active { scale: 1; }
 }
 
 /* Home page heading (overrides.json → hoverWords): the highlighted word from the design file */

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { holdPage } from "@/components/SmoothScroll";
+import { byFinger, makePress } from "@/components/press";
 
 /**
  * Click to enlarge a diagram or a screen, as on the original site.
@@ -204,45 +205,9 @@ const navOf = (el: HTMLElement) => {
   return { prev: at > 0, next: at >= 0 && at < slides.length - 1 };
 };
 
-/**
- * The press on the close mark and the arrows, phone and tablet (Ivan, 2026-12-25): as with a system button, the
- * white mark sinks softly under the finger and comes back smoothly to its full size as the finger lifts, with no
- * bounce, colour or turn. Run from here and not from :active, because a quick tap is over before :active shows
- * anything: the mark always goes all the way down first. The view starts to fade once the mark is nearly back.
- */
-const SINK_MS = 120;
-const RISE_MS = 280;
+/** The press of the close mark and the arrows (components/press.ts) */
 const CLOSE_AFTER_MS = 80;
-const byFinger = () => window.innerWidth < 1280 || matchMedia("(hover: none)").matches;
-const pressedAt = new WeakMap<Element, number>();
-const pressLeft = (btn: Element) => Math.max(0, SINK_MS - (performance.now() - (pressedAt.get(btn) ?? -SINK_MS)));
-const sunk = (): Keyframe => (matchMedia("(prefers-reduced-motion: reduce)").matches ? { opacity: 0.7 } : { scale: "0.8", opacity: 0.7 });
-const pressDown = (e: ReactPointerEvent<HTMLElement>) => {
-  const btn = e.currentTarget;
-  if (!byFinger() && e.pointerType !== "touch") return;
-  pressedAt.set(btn, performance.now());
-  const svg = btn.querySelector("svg");
-  svg?.getAnimations().forEach((a) => a.cancel());
-  svg?.animate([{}, sunk()], { duration: SINK_MS, easing: "cubic-bezier(0.3, 0, 0.3, 1)", fill: "forwards" });
-};
-const pressUp = (e: ReactPointerEvent<HTMLElement>) => {
-  const btn = e.currentTarget, at = pressedAt.get(btn);
-  if (at === undefined) return;
-  window.setTimeout(() => {
-    const svg = btn.querySelector("svg");
-    if (!svg || pressedAt.get(btn) !== at) return;
-    pressedAt.delete(btn);
-    svg.getAnimations().forEach((a) => a.cancel());
-    svg.animate([sunk(), {}], { duration: RISE_MS, easing: "cubic-bezier(0.25, 0.8, 0.3, 1)" });
-  }, pressLeft(btn));
-};
-const press = { onPointerDown: pressDown, onPointerUp: pressUp, onPointerCancel: pressUp };
-/** The action of a pressed button: at once with a mouse or a key; with a finger, `after` ms into the way back up */
-const afterPress = (act: () => void, after = 0) => (e: ReactMouseEvent<HTMLElement>) => {
-  const wait = byFinger() && e.detail ? pressLeft(e.currentTarget) + after : 0;
-  if (wait) window.setTimeout(act, wait);
-  else act();
-};
+const { press, afterPress } = makePress({ scale: 0.8, opacity: 0.7 });
 
 /** The back/forward arrow in the enlarged view, drawn like the close mark */
 function NavArrow({ dir, shown, narrow, onClick }: { dir: -1 | 1; shown: boolean; narrow: boolean; onClick: () => void }) {
