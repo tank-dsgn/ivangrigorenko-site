@@ -31,33 +31,33 @@ export default function UsersFlows() {
                     <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "48px", alignItems: "flex-start" }}>
                       <div style={{ width: "307px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "20px", alignItems: "flex-start" }}>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`локация`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`локация`}</p>
                           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`Киев`}</p>
                         </div>
                         <div style={{ width: "382px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Род занятий`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Род занятий`}</p>
                           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`опытный криптотрейдер`}</p>
                         </div>
                         <div style={{ width: "382px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Опыт`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Опыт`}</p>
                           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`более 7 лет в криптосфере`}</p>
                         </div>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Устройство`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Устройство`}</p>
                           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`настольный ПК, несколько кошельков и бирж`}</p>
                         </div>
                       </div>
                       <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "20px", alignItems: "flex-start" }}>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`МотивациЯ`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`МотивациЯ`}</p>
                           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`быстро реагировать на рыночные изменения без ограничений и лимитов`}</p>
                         </div>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Цели`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Цели`}</p>
                           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`использовать обменник как стабильный инструмент`}</p>
                         </div>
                         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Боли`}</p>
+                          <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Боли`}</p>
                           <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`длительные проверки и задержки вывода мешают оперативным сделкам`}</p>
                         </div>
                       </div>
@@ -83,33 +83,33 @@ export default function UsersFlows() {
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "56px", alignItems: "flex-start" }}>
                     <div style={{ alignSelf: "stretch", width: "292px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "20px", alignItems: "flex-start" }}>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`локация`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`локация`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`Минск`}</p>
                       </div>
                       <div style={{ width: "163px", height: "46px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Род занятий`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Род занятий`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`фриланс-маркетолог`}</p>
                       </div>
                       <div style={{ width: "250px", height: "46px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Опыт`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Опыт`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`5 лет в сфере digital-маркетинга`}</p>
                       </div>
                       <div style={{ width: "157px", height: "46px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Устройство`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Устройство`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`ноутбук и смартфон`}</p>
                       </div>
                     </div>
                     <div style={{ flex: "1 0 0px", minWidth: "1px", display: "flex", flexDirection: "column", gap: "20px", alignItems: "flex-start" }}>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`МотивациЯ`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`МотивациЯ`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`обменять небольшую сумму без сложных форм и страха «потерять деньги»`}</p>
                       </div>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Цели`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Цели`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`совершить безопасный обмен без регистрации`}</p>
                       </div>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Боли`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Боли`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#0f172a" }}>{`тревога при вводе кошельков и недоверие к малоизвестным обменникам`}</p>
                       </div>
                     </div>

@@ -113,31 +113,31 @@ export default function Content() {
                     </div>
                   </div>
                   <div style={{ width: "64px", height: "42px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Location`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Location`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`Kyiv`}</p>
                   </div>
                   <div style={{ width: "223px", maxWidth: "223px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Occupation`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Occupation`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`crypto trader`}</p>
                   </div>
                   <div style={{ width: "223px", maxWidth: "223px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Experience`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Experience`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`7+ years in the crypto space`}</p>
                   </div>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Devices`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Devices`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`desktop PC, multiple wallets and exchanges`}</p>
                   </div>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Motivation`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Motivation`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`react quickly to market changes without limitations or restrictions`}</p>
                   </div>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Goals`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Goals`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`use the exchange as a stable, reliable tool`}</p>
                   </div>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Pain points`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Pain points`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`lengthy verification processes and withdrawal delays slow down time-sensitive trades`}</p>
                   </div>
                 </div>
@@ -162,31 +162,31 @@ export default function Content() {
                     </div>
                   </div>
                   <div style={{ width: "64px", height: "42px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Location`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Location`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`Minsk`}</p>
                   </div>
                   <div style={{ width: "223px", maxWidth: "223px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Occupation`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Occupation`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`freelance marketer`}</p>
                   </div>
                   <div style={{ width: "223px", maxWidth: "223px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Experience`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Experience`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`5 years in digital marketing`}</p>
                   </div>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Devices`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Devices`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`laptop and smartphone`}</p>
                   </div>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Motivation`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Motivation`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`exchange a small amount without complex forms or fear of making a mistake`}</p>
                   </div>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Goals`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Goals`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`complete a secure exchange without registration`}</p>
                   </div>
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Pain points`}</p>
+                    <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Pain points`}</p>
                     <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "14px", lineHeight: "20px", fontWeight: 400, color: "#334155" }}>{`anxiety when entering wallet addresses and lack of trust in lesser-known exchange services`}</p>
                   </div>
                 </div>
@@ -577,33 +577,33 @@ export default function Content() {
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "24px", alignItems: "flex-start" }}>
                     <div style={{ width: "280px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
                       <div style={{ width: "64px", height: "42px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Location`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Location`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`Kyiv`}</p>
                       </div>
                       <div style={{ width: "223px", maxWidth: "223px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Occupation`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Occupation`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`crypto trader`}</p>
                       </div>
                       <div style={{ width: "223px", maxWidth: "223px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Experience`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Experience`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`7+ years in the crypto space`}</p>
                       </div>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Devices`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Devices`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`desktop PC, multiple wallets and exchanges`}</p>
                       </div>
                     </div>
                     <div style={{ flex: "1 0 0px", minWidth: "1px", alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "space-between", alignItems: "flex-start" }}>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Motivation`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Motivation`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`react quickly to market changes without limitations or restrictions`}</p>
                       </div>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Goals`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Goals`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`use the exchange as a stable, reliable tool`}</p>
                       </div>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Pain points`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Pain points`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`lengthy verification processes and withdrawal delays slow down time-sensitive trades`}</p>
                       </div>
                     </div>
@@ -630,33 +630,33 @@ export default function Content() {
                   <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "row", gap: "24px", alignItems: "flex-start" }}>
                     <div style={{ width: "280px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}>
                       <div style={{ width: "64px", height: "42px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Location`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Location`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`Minsk`}</p>
                       </div>
                       <div style={{ width: "223px", maxWidth: "223px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Occupation`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Occupation`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`freelance marketer`}</p>
                       </div>
                       <div style={{ width: "223px", maxWidth: "223px", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Experience`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Experience`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`5 years in digital marketing`}</p>
                       </div>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Devices`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Devices`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`laptop and smartphone`}</p>
                       </div>
                     </div>
                     <div style={{ flex: "1 0 0px", minWidth: "1px", alignSelf: "stretch", display: "flex", flexDirection: "column", justifyContent: "space-between", alignItems: "flex-start" }}>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Motivation`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Motivation`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`exchange a small amount without complex forms or fear of making a mistake`}</p>
                       </div>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Goals`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Goals`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`complete a secure exchange without registration`}</p>
                       </div>
                       <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-start" }}>
-                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8" }}>{`Pain points`}</p>
+                        <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Pain points`}</p>
                         <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "16px", lineHeight: "24px", fontWeight: 400, color: "#334155" }}>{`anxiety when entering wallet addresses and lack of trust in lesser-known exchange services`}</p>
                       </div>
                     </div>

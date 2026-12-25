@@ -112,7 +112,7 @@ export default function PotScenarios({ ru = false }: { ru?: boolean }) {
       const on = el("div", { position: "absolute", inset: "0", borderRadius: "32px", background: "rgba(2,153,68,.08)", boxShadow: `0 0 0 1px ${GREEN} inset, 0 18px 40px -24px rgba(7,130,61,.5)`, opacity: "0" }, p);
       // step number (Ivan, 12.12: the block felt empty) — grey, green once reached
       const num = String(i + 1).padStart(2, "0");
-      const badge = el("div", { position: "absolute", left: "20px", top: "50%", width: "36px", height: "36px", marginTop: "-18px", borderRadius: "18px", background: "#fff", boxShadow: "0 0 0 1px rgba(7,130,61,.18) inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "600", color: "#94a3b8" }, p, num);
+      const badge = el("div", { position: "absolute", left: "20px", top: "50%", width: "36px", height: "36px", marginTop: "-18px", borderRadius: "18px", background: "#fff", boxShadow: "0 0 0 1px rgba(7,130,61,.18) inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "600", color: "#64748b" }, p, num);
       const badgeOn = el("div", { position: "absolute", inset: "0", borderRadius: "18px", background: GREEN, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", opacity: "0" }, badge, num);
       const t = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 64px 0 72px", textAlign: "center", fontSize: "13px", lineHeight: "18px", fontWeight: "600", color: INK }, p, s);
       // dotted line with an arrow from the active scenario to the phone
@@ -142,7 +142,7 @@ export default function PotScenarios({ ru = false }: { ru?: boolean }) {
     const names = el("div", { position: "absolute", left: `${M.pad}px`, top: `${M.top + M.dot + M.gap1}px`, width: `${inner}px`, height: `${M.name}px` }, box);
     pills = steps.slice(0, N).map((s, i) => {
       const num = String(i + 1).padStart(2, "0");
-      const badge = el("div", { position: "absolute", left: `${xs[i]}px`, top: "0", width: `${M.dot}px`, height: `${M.dot}px`, borderRadius: "50%", background: "#fff", boxShadow: "0 0 0 1px rgba(7,130,61,.25) inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#94a3b8" }, bar, num);
+      const badge = el("div", { position: "absolute", left: `${xs[i]}px`, top: "0", width: `${M.dot}px`, height: `${M.dot}px`, borderRadius: "50%", background: "#fff", boxShadow: "0 0 0 1px rgba(7,130,61,.25) inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#64748b" }, bar, num);
       const badgeOn = el("div", { position: "absolute", inset: "0", borderRadius: "50%", background: GREEN, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", opacity: "0" }, badge, num);
       const t = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontSize: "15px", lineHeight: "18px", fontWeight: "600", color: GREEN, opacity: i === 0 ? "1" : "0" }, names, s);
       return { on: null, t, badgeOn, ray: null, arrow: null };
