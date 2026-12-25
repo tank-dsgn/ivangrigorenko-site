@@ -138,7 +138,7 @@ export default function Style() {
         <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "40px", justifyContent: "center", alignItems: "center", padding: "100px 122px 120px 122px", backgroundImage: "linear-gradient(220.81deg, #fafbfd 0.65%, #f5f6f7 100%)", overflow: "hidden" }}>
           <div style={{ width: "1024px", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
             <div style={{ width: "227px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start", overflow: "hidden" }}>
-              <p style={{ fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#94a3b8", whiteSpace: "nowrap" }}>{`типографика`}</p>
+              <p style={{ fontSize: "14px", lineHeight: "20px", fontWeight: 400, textTransform: "uppercase", color: "#64748b", whiteSpace: "nowrap" }}>{`типографика`}</p>
               <p style={{ fontSize: "62px", lineHeight: "51.4px", fontWeight: 400, fontFamily: "\"Cinzel\", var(--font-open-sans), sans-serif", letterSpacing: "1.24px", color: "#0f172a", whiteSpace: "pre" }}>{`Cinzel`}</p>
             </div>
             <div style={{ width: "187px", height: "100px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start", overflow: "hidden" }}>
