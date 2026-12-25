@@ -14,7 +14,7 @@ export default function Flow() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Диаграмма флоу`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "2347 / 2156", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/db4ce63c2e23f794d15da7c949131bc531f4a6c2.webp)", borderRadius: "8px" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "2347 / 2156", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/m/a/db4ce63c2e23f794d15da7c949131bc531f4a6c2.webp)", borderRadius: "8px" }} />
           </div>
         </div>
       </div>
@@ -29,7 +29,7 @@ export default function Flow() {
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
             <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", color: "#64748b" }}>{`Диаграмма флоу`}</p>
-            <div style={{ alignSelf: "stretch", aspectRatio: "2347 / 2156", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/db4ce63c2e23f794d15da7c949131bc531f4a6c2.webp)", borderRadius: "8px" }} />
+            <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "2347 / 2156", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/db4ce63c2e23f794d15da7c949131bc531f4a6c2.webp)", borderRadius: "8px" }} />
           </div>
         </div>
       </div>
