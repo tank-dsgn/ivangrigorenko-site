@@ -36,10 +36,13 @@ export type Trailer = {
 
 /** a clip redrawn under the same name: browsers keep the files for days, the mark makes them take the new one */
 const again = (project: string) => (project === "autotor" ? "?v=43" : "");
+/** the same for the square cut alone. VV: redrawn at the tablet window's own 1.2 with the wide cut's
+ *  framing, so the lettering takes the same share of the window as on a desktop (Ivan, 25.12.2026) */
+const againSq = (project: string) => (project === "vv" ? "?v=57" : again(project));
 
 const cuts = (project: string): TrailerCut[] => [
   { video: `/video/cards/${project}.mp4${again(project)}`, av1: `/video/cards/${project}.av1.mp4${again(project)}`, hevc: `/video/cards/${project}.hevc.mp4${again(project)}`, poster: `/video/cards/${project}-poster.webp`, aspect: 1096 / 800 },
-  { video: `/video/cards/${project}-sq.mp4${again(project)}`, av1: `/video/cards/${project}-sq.av1.mp4${again(project)}`, hevc: `/video/cards/${project}-sq.hevc.mp4${again(project)}`, poster: `/video/cards/${project}-sq-poster.webp${again(project)}`, aspect: 640 / 598 },
+  { video: `/video/cards/${project}-sq.mp4${againSq(project)}`, av1: `/video/cards/${project}-sq.av1.mp4${againSq(project)}`, hevc: `/video/cards/${project}-sq.hevc.mp4${againSq(project)}`, poster: `/video/cards/${project}-sq-poster.webp${againSq(project)}`, aspect: project === "vv" ? 960 / 800 : 640 / 598 },
 ];
 
 const projects = ["eazychange", "autotor", "pot", "ostral", "vv", "mikulich"];
