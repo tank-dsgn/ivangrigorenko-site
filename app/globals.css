@@ -175,6 +175,8 @@ body {
   .lightbox-close svg { left: 12px; top: 12px; width: 24px; height: 24px; }
   /* the press is drawn by Lightbox.tsx on the mark itself */
   .lightbox-close:active, .lightbox-arrow:active { scale: 1 !important; }
+  /* its own layer: the thin lines are not redrawn at every size on the way and do not flicker */
+  .lightbox-close svg, .lightbox-arrow svg { will-change: scale, opacity; }
   html:has(.lightbox-close) [data-site-header] [data-burger] { opacity: 0; }
   /* "back to top" would show through the dark ground, under the right paging arrow */
   html:has(.lightbox-close) .back-to-top { opacity: 0 !important; pointer-events: none !important; }
