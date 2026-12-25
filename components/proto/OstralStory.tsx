@@ -26,6 +26,7 @@
 import { useEffect } from "react";
 import { TEXT_IN, TEXT_OUT, textIn, textOut } from "@/lib/heroText";
 import { onReturn, onScrollAway } from "@/lib/heroWatch";
+import { LEFT_ON } from "@/components/Lightbox";
 import { glideTo, holdPage, jumpTo, scrollTarget } from "@/components/SmoothScroll";
 
 type Mode = "m" | "t" | "d";
@@ -390,6 +391,7 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       const track = document.createElement("div");
       Object.assign(stage.style, { position: "relative", background: "#fdfdff", overflow: "hidden", padding: "24px 0", boxSizing: "border-box" });
       Object.assign(track.style, { display: "flex", alignItems: "flex-start", willChange: "transform", transition: `transform ${DUR}ms ${EASE}` });
+      track.setAttribute("data-lightbox-strip", "");   // в просмотре на весь экран экраны листаются (Иван, 25.12)
       stage.appendChild(track);
       intro.after(stage);
 
@@ -449,6 +451,16 @@ function setup(mode: Mode, heroPlayed: { current: boolean }): () => void {
       layout();
       const onResize = () => layout();
       addEventListener("resize", onResize);
+      // просмотр закрывается: лента сразу, без движения, стоит на том экране, до которого долистали
+      track.addEventListener(LEFT_ON, (e) => {
+        const k = els.findIndex(({ frame }) => frame === e.target);
+        if (k < 0 || k === i) return;
+        i = k;
+        const parts = [track, ...els.map(({ fig }) => fig)], was = parts.map((p) => p.style.transition);
+        parts.forEach((p) => { p.style.transition = "none"; });
+        show(); void track.offsetWidth;
+        parts.forEach((p, n) => { p.style.transition = was[n]; });
+      });
 
       // где страница стоит, пока листаются экраны: блок «текст + лента» посередине под шапкой
       // (на телефоне блок бывает выше экрана: тогда виден его низ, лента целиком, без 16 px нижнего поля)

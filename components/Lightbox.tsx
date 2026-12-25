@@ -177,9 +177,16 @@ const isNarrow = () => window.innerWidth < 768;
 /** The furthest a gesture can zoom in */
 const MAX_ZOOM = 4;
 
+/**
+ * A row of screens that pages by a swipe and has no arrows of its own (the key screens of Ostral on phone and
+ * tablet; Ivan, 2026-12-25). It hears of the slide the view was left on by this event, sent as the view closes.
+ */
+const STRIP = "[data-lightbox-strip]";
+export const LEFT_ON = "lightbox:left-on";
+
 /** The zoomable slides of the same carousel, in order */
 const slidesOf = (el: HTMLElement) => {
-  const root = el.closest<HTMLElement>("[data-state]");
+  const root = el.closest<HTMLElement>(`[data-state], ${STRIP}`);
   if (!root) return [];
   return [...root.querySelectorAll<HTMLElement>("[data-lightbox]")].filter((n) => getComputedStyle(n).display !== "none");
 };
@@ -251,7 +258,7 @@ export default function Lightbox() {
   const prevTimer = useRef(0);
   const art = useRef<HTMLDivElement | null>(null);
   const touches = useRef(new Map<number, { x: number; y: number }>());
-  const gesture = useRef<{ x0: number; y0: number; t0: number; moved: boolean; pinch?: { d0: number; z0: number; mx: number; my: number; px: number; py: number } } | null>(null);
+  const gesture = useRef<{ x0: number; y0: number; t0: number; moved: boolean; pinched?: boolean; pinch?: { d0: number; z0: number; mx: number; my: number; px: number; py: number } } | null>(null);
   const lastTap = useRef({ t: 0, x: 0, y: 0 });
   const wasTouch = useRef(false);
 
@@ -260,6 +267,7 @@ export default function Lightbox() {
 
   const close = useCallback(() => {
     setFadeOut(byFinger());
+    opener.current?.dispatchEvent(new Event(LEFT_ON, { bubbles: true }));
     setShown(false);
     window.setTimeout(() => setOpen(null), 200);
     opener.current?.focus({ preventScroll: true });
@@ -350,15 +358,19 @@ export default function Lightbox() {
   useEffect(() => {
     if (!open) return;
     const fit = () => {
-      const thin = isNarrow();
       const arrows = nav.prev || nav.next;
       // room for the paging arrows so they do not sit on the image: at the sides, or below on a narrow screen
       const arrow = Math.min(Math.max(window.innerWidth, window.innerHeight) * 0.1, 56) + 2 * Math.min(window.innerWidth * 0.02, 16);
-      const room = window.innerWidth - (arrows && !thin ? 2 * arrow : 0);
-      const tall = window.innerHeight - (arrows && thin ? 2 * 72 : 0);
-      setNarrow(thin);
       // almost the whole screen: 3% margin on each side (the original used 80% of the window)
-      const full = Math.min((room * FILL) / open.width, (tall * FILL) / open.height);
+      const fitWith = (below: boolean) => {
+        const room = window.innerWidth - (arrows && !below ? 2 * arrow : 0);
+        const tall = window.innerHeight - (arrows && below ? 2 * 72 : 0);
+        return Math.min((room * FILL) / open.width, (tall * FILL) / open.height);
+      };
+      // a row of screens: the arrows go where they leave the screen larger, below it on an upright tablet too
+      const thin = opener.current?.closest(STRIP) ? fitWith(true) > fitWith(false) : isNarrow();
+      setNarrow(thin);
+      const full = fitWith(thin);
       // phone and tablet: the close mark stands in the place of the burger in the top right corner, and the
       // picture keeps clear of it, below it or beside it, whichever leaves it larger
       const side = window.innerWidth < 800 ? 58 : 78;
@@ -404,7 +416,7 @@ export default function Lightbox() {
       gesture.current = { x0: e.clientX, y0: e.clientY, t0: Date.now(), moved: false };
     } else if (pts.length === 2 && gesture.current) {
       const [a, b] = pts;
-      gesture.current.moved = true;
+      gesture.current.moved = gesture.current.pinched = true;
       gesture.current.pinch = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: zoom.z, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, px: zoom.x, py: zoom.y };
     }
     setDragging(true);
@@ -455,8 +467,9 @@ export default function Lightbox() {
       }
       return;
     }
-    // a swipe on an unzoomed block moves to the neighbouring slide
-    if (zoom.z === 1 && !g.pinch && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    // a swipe on an unzoomed block moves to the neighbouring slide; the end of a pinch or a touch the system
+    // took over is not a swipe
+    if (zoom.z === 1 && !g.pinched && e.type !== "pointercancel" && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
   };
 
   // on a phone a tap on the image itself does not close: it may be the start of a double tap
