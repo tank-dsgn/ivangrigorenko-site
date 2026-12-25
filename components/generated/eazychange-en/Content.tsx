@@ -323,38 +323,38 @@ export default function Content() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Main exchange screen`}</p>
-              <div role="img" aria-label="EazyChange exchange form: desktop, tablet and phone" style={{ alignSelf: "stretch", aspectRatio: "1212 / 577", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/73ed58e5de5e7d6eaf2d44260c6a7d3b9eaee64b.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="EazyChange exchange form: desktop, tablet and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1212 / 577", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/73ed58e5de5e7d6eaf2d44260c6a7d3b9eaee64b.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Cryptocurrency selection`}</p>
-              <div role="img" aria-label="Choosing a coin in EazyChange: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1208 / 681", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ba0dc07b3ad3c861e146a1fa9590a8804836bc41.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="Choosing a coin in EazyChange: desktop and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1208 / 681", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ba0dc07b3ad3c861e146a1fa9590a8804836bc41.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`QR code scanning`}</p>
-              <div role="img" aria-label="Scanning a wallet QR code: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1208 / 682", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d938a791088a35355114316e478d5836bf90343.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="Scanning a wallet QR code: desktop and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1208 / 682", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d938a791088a35355114316e478d5836bf90343.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Awaiting deposit`}</p>
-              <div role="img" aria-label="Awaiting Deposit step: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 680", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/1304b1f78666d54abe69c628331e71a70d8141e6.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="Awaiting Deposit step: desktop and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 680", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/1304b1f78666d54abe69c628331e71a70d8141e6.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(48, 166, 74, 0.1) 100%)", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Confirmation received`}</p>
-              <div role="img" aria-label="Completed exchange: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 695", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/66b38ca5dcf572cb5890ef7ef1d4b84c3a1aa009.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="Completed exchange: desktop and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 695", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/66b38ca5dcf572cb5890ef7ef1d4b84c3a1aa009.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Terms of Use`}</p>
-                <div style={{ alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
+                <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
                   <img src="/a/cae8afda5b7cd60c2fc374a03e003546c12231de.webp" alt="EazyChange Terms of Use: desktop and phone" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.82%", maxWidth: "none" }} />
                 </div>
               </div>
@@ -362,7 +362,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`contacts`}</p>
-                <div style={{ alignSelf: "stretch", aspectRatio: "335 / 194", position: "relative", overflow: "hidden" }}>
+                <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "335 / 194", position: "relative", overflow: "hidden" }}>
                   <img src="/a/723015d8df4dcb33001fb771d59532247e3694a6.webp" alt="EazyChange Contacts: desktop and phone" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.06%", width: "100%", height: "102.28%", maxWidth: "none" }} />
                 </div>
               </div>
@@ -370,7 +370,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "24px 20px 24px 20px", background: "#ffffff", overflow: "hidden" }}>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`support`}</p>
-                <div style={{ alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
+                <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
                   <img src="/a/656d687bb587b6b842cf68030fe97c5bbdef23e1.webp" alt="EazyChange Support: desktop and phone" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.91%", maxWidth: "none" }} />
                 </div>
               </div>
@@ -795,38 +795,38 @@ export default function Content() {
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "16px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Main exchange screen`}</p>
-              <div role="img" aria-label="EazyChange exchange form: desktop, tablet and phone" style={{ alignSelf: "stretch", aspectRatio: "1212 / 577", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/73ed58e5de5e7d6eaf2d44260c6a7d3b9eaee64b.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="EazyChange exchange form: desktop, tablet and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1212 / 577", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/73ed58e5de5e7d6eaf2d44260c6a7d3b9eaee64b.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "48px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Cryptocurrency selection`}</p>
-              <div role="img" aria-label="Choosing a coin in EazyChange: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1208 / 681", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ba0dc07b3ad3c861e146a1fa9590a8804836bc41.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="Choosing a coin in EazyChange: desktop and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1208 / 681", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/ba0dc07b3ad3c861e146a1fa9590a8804836bc41.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`QR code scanning`}</p>
-              <div role="img" aria-label="Scanning a wallet QR code: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1208 / 682", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d938a791088a35355114316e478d5836bf90343.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="Scanning a wallet QR code: desktop and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1208 / 682", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/4d938a791088a35355114316e478d5836bf90343.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Awaiting deposit`}</p>
-              <div role="img" aria-label="Awaiting Deposit step: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 680", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/1304b1f78666d54abe69c628331e71a70d8141e6.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="Awaiting Deposit step: desktop and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 680", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/1304b1f78666d54abe69c628331e71a70d8141e6.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "64px", justifyContent: "center", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", backgroundImage: "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(48, 166, 74, 0.1) 100%)", overflow: "hidden" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
               <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Confirmation received`}</p>
-              <div role="img" aria-label="Completed exchange: desktop and phone" style={{ alignSelf: "stretch", aspectRatio: "1207 / 695", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/66b38ca5dcf572cb5890ef7ef1d4b84c3a1aa009.webp)" }} />
+              <div data-lightbox="" role="button" aria-label="Completed exchange: desktop and phone" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "1207 / 695", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: "url(/a/66b38ca5dcf572cb5890ef7ef1d4b84c3a1aa009.webp)" }} />
             </div>
           </div>
           <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`Terms of Use`}</p>
-                <div style={{ alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
+                <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
                   <img src="/a/cae8afda5b7cd60c2fc374a03e003546c12231de.webp" alt="EazyChange Terms of Use: desktop and phone" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.82%", maxWidth: "none" }} />
                 </div>
               </div>
@@ -834,7 +834,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`contacts`}</p>
-                <div style={{ alignSelf: "stretch", aspectRatio: "335 / 194", position: "relative", overflow: "hidden" }}>
+                <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "335 / 194", position: "relative", overflow: "hidden" }}>
                   <img src="/a/723015d8df4dcb33001fb771d59532247e3694a6.webp" alt="EazyChange Contacts: desktop and phone" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.06%", width: "100%", height: "102.28%", maxWidth: "none" }} />
                 </div>
               </div>
@@ -842,7 +842,7 @@ export default function Content() {
             <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center", padding: "24px 40px 24px 40px", background: "#ffffff", overflow: "hidden" }}>
               <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
                 <p style={{ alignSelf: "stretch", width: "min-content", minWidth: "100%", fontSize: "12px", lineHeight: "16px", fontWeight: 400, textTransform: "uppercase", textAlign: "center", color: "#64748b" }}>{`support`}</p>
-                <div style={{ alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
+                <div data-lightbox="" role="button" tabIndex={0} style={{ cursor: "zoom-in", alignSelf: "stretch", aspectRatio: "335 / 195", position: "relative", overflow: "hidden" }}>
                   <img src="/a/656d687bb587b6b842cf68030fe97c5bbdef23e1.webp" alt="EazyChange Support: desktop and phone" loading="lazy" decoding="async" style={{ position: "absolute", left: "0%", top: "-2.05%", width: "100%", height: "101.91%", maxWidth: "none" }} />
                 </div>
               </div>
