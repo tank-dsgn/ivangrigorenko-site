@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { setClip } from "@/lib/clip";
 
 /**
  * Pot case, phone and tablet layouts (Ivan, 21.12).
@@ -80,8 +79,8 @@ export default function PotTouch() {
           const s = Math.min(1, (w - 40) / pw);
           if (s < 1) copy.style.zoom = String(s);
           copy.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
-          copy.querySelectorAll("video").forEach((v) => { v.muted = true; if (!v.getAttribute("src") && v.dataset.nearSrc) setClip(v, v.dataset.nearSrc); v.play?.().catch(() => {}); });
           anchor.after(copy);
+          window.dispatchEvent(new Event("clips-added")); // BgRelease starts and stops its clip like any other
           const hidden = kids.map((k) => { const prev = k.style.getPropertyValue("display"), pr = k.style.getPropertyPriority("display"); k.style.setProperty("display", "none", "important"); return () => k.style.setProperty("display", prev, pr); });
           undo.push(() => { copy.remove(); hidden.forEach((f) => f()); });
         }
