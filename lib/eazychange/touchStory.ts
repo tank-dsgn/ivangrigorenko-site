@@ -158,7 +158,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       // низкое окно (телефон на боку, небольшой планшет на Android): подпись шага ложилась на соседнюю
       // пилюлю. low — подпись и пилюля плотнее, строки во всю высоту телефона; flat — места на подписи
       // совсем нет, остаются пилюли в одну строку
-      const low = (ph - 74 - 46) / (N - 1) < 84, flat = low && ph / N < 68;
+      const low = (ph - 74 - 46) / (N - 1) < 80, flat = low && ph / N < 68;
       const capH = low ? 16 : 20, capGap = low ? 4 : 8, over = flat ? 0 : capH + capGap;
       const CW = Math.round(Math.min(316, flat ? room - 60 : Math.max(room * 0.55, Math.min(236, room - 40))));
       const half = Math.max(16, (phoneLeft - CW - BW - GAP * 2) / 2);
