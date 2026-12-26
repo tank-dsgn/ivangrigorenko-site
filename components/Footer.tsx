@@ -54,9 +54,9 @@ export default function Footer({ lang }: { lang: Lang }) {
         ))}
       </ul>
 
-      {/* the colour is a touch lighter than muted, at Ivan's request */}
+      {/* darker than the icons: at weight 300 a lighter grey looks faded */}
       <p
-        className="mt-6 text-[12px] leading-4 text-[#708096] md:text-[14px] md:leading-5 xl:mt-8 xl:text-[16px] xl:leading-6"
+        className="mt-6 text-[12px] leading-4 text-body md:text-[14px] md:leading-5 xl:mt-8 xl:text-[16px] xl:leading-6"
         style={{ fontFamily: "var(--font-open-sans-light), var(--font-open-sans)", fontWeight: 300 }}
       >
         © <Year built={new Date().getFullYear()} /> {s.footer.copyright}
