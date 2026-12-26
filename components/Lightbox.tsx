@@ -373,8 +373,20 @@ export default function Lightbox() {
     prevTimer.current = window.setTimeout(() => setPrev(null), 600);
   }, []);
 
-  // the page behind stays still while the view is open (Ivan, 2026-12-11)
+  // Android: the Back button or gesture closes the view and leaves the reader on the page; without this it
+  // took them off the page. The browser's own means for it, nothing is added to the history. Browsers that
+  // have none (Safari) go on as before; on a computer Esc comes through here too, close() is safe to call twice
   const isOpen = !!open;
+  useEffect(() => {
+    if (!isOpen || !byFinger()) return;
+    const Watcher = (window as unknown as { CloseWatcher?: new () => { onclose: (() => void) | null; destroy(): void } }).CloseWatcher;
+    if (!Watcher) return;
+    const watcher = new Watcher();
+    watcher.onclose = close;
+    return () => watcher.destroy();
+  }, [isOpen, close]);
+
+  // the page behind stays still while the view is open (Ivan, 2026-12-11)
   useEffect(() => {
     if (!isOpen) return;
     holdPage(true, "view");

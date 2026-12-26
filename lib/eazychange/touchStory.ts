@@ -91,14 +91,14 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   const rows = steps.slice(0, N).map((s, i) => {
     const r = el("div", { position: "absolute", left: "0", width: "0", height: "0" }, inner);
     // широкая: подпись над пилюлей, пилюля и пунктир до номера
-    let cardBox: HTMLElement | null = null, pill: HTMLElement | null = null, base: HTMLElement | null = null, on: HTMLElement | null = null, lineL: HTMLElement | null = null, lineLOn: HTMLElement | null = null;
+    let cardBox: HTMLElement | null = null, title: HTMLElement | null = null, act: HTMLElement | null = null, pill: HTMLElement | null = null, base: HTMLElement | null = null, on: HTMLElement | null = null, lineL: HTMLElement | null = null, lineLOn: HTMLElement | null = null;
     if (wide) {
       cardBox = el("div", { position: "absolute", left: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }, r);
-      el("p", { margin: "0", fontSize: "14px", lineHeight: "20px", color: "#64748b", whiteSpace: "nowrap" }, cardBox, s.title);
+      title = el("p", { margin: "0", fontSize: "14px", lineHeight: "20px", color: "#64748b", whiteSpace: "nowrap" }, cardBox, s.title);
       pill = el("div", { position: "relative", width: "100%" }, cardBox);
       base = el("div", { position: "absolute", inset: "0", background: "#f8fafc", boxShadow: "0 0 0 1px #e2e8f0 inset" }, pill);
       on = el("div", { position: "absolute", inset: "0", background: "rgba(72,174,255,.09)", boxShadow: `0 0 0 1.5px ${BLUE} inset, 0 18px 40px -22px rgba(0,82,254,.45)`, opacity: "0" }, pill);
-      el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 12px", textAlign: "center", fontSize: "15px", lineHeight: "20px", fontWeight: "600", color: "#0f172a" }, pill, s.act);
+      act = el("p", { position: "absolute", inset: "0", margin: "0", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 12px", textAlign: "center", fontSize: "15px", lineHeight: "20px", fontWeight: "600", color: "#0f172a" }, pill, s.act);
       lineL = el("div", { position: "absolute", top: "-1px", height: "2px", color: "#cbd5e1", backgroundImage: dots }, r);
       lineLOn = el("div", { position: "absolute", inset: "0", color: BLUE, backgroundImage: dots, transformOrigin: "0 50%", transform: "scaleX(0)" }, lineL);
     }
@@ -108,7 +108,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
     const num = String(i + 1).padStart(2, "0");
     const badge = el("div", { position: "absolute", top: `${-BH / 2}px`, width: `${BW}px`, height: `${BH}px`, borderRadius: wide ? "9px" : "8px", background: "#fff", boxShadow: "0 0 0 1px #e2e8f0 inset", display: "flex", alignItems: "center", justifyContent: "center", fontSize: wide ? "13px" : "12px", fontWeight: "600", color: "#94a3b8" }, r, num);
     const badgeOn = el("div", { position: "absolute", inset: "0", borderRadius: "inherit", background: BLUE, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", opacity: "0" }, badge, num);
-    return { r, cardBox, pill, base, on, lineL, lineLOn, lineR, arrow, badge, badgeOn };
+    return { r, cardBox, title, act, pill, base, on, lineL, lineLOn, lineR, arrow, badge, badgeOn };
   });
 
   // узкая: над телефоном подпись и плашка шириной с него, как активная пилюля на планшете и десктопе
@@ -155,15 +155,25 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       // Около 768 места меньше: отступы 16 вместо 28, зато пилюля шире и длинный шаг — в две строки, а не в три
       GAP = IW < 760 ? 16 : 28;
       const room = phoneLeft - BW - GAP * 2;
-      const CW = Math.round(Math.min(316, Math.max(room * 0.55, Math.min(236, room - 40))));
+      // низкое окно (телефон на боку, небольшой планшет на Android): подпись шага ложилась на соседнюю
+      // пилюлю. low — подпись и пилюля плотнее, строки во всю высоту телефона; flat — места на подписи
+      // совсем нет, остаются пилюли в одну строку
+      const low = (ph - 74 - 46) / (N - 1) < 80, flat = low && ph / N < 68;
+      const capH = low ? 16 : 20, capGap = low ? 4 : 8, over = flat ? 0 : capH + capGap;
+      const CW = Math.round(Math.min(316, flat ? room - 60 : Math.max(room * 0.55, Math.min(236, room - 40))));
       const half = Math.max(16, (phoneLeft - CW - BW - GAP * 2) / 2);
       const AX = CW + GAP + half + BW / 2;
-      const top = ptop + 74, bottom = ptop + ph - 46;
+      const lowPill = Math.round(Math.min(flat ? 40 : 52, ph / N - over - (flat ? 5 : 4)));
+      const top = ptop + (low ? over + lowPill / 2 : 74), bottom = ptop + ph - (low ? lowPill / 2 : 46);
       const pitch = (bottom - top) / (N - 1);
-      const pillH = Math.round(Math.max(52, Math.min(76, pitch - 44)));
+      const pillH = low ? lowPill : Math.round(Math.max(52, Math.min(76, pitch - 44)));
+      const badgeH = flat ? 24 : BH;
       rows.forEach((x, i) => {
         x.r.style.top = `${top + i * pitch}px`;
-        Object.assign(x.cardBox!.style, { width: `${CW}px`, top: `${-(28 + pillH / 2)}px` });
+        Object.assign(x.cardBox!.style, { width: `${CW}px`, top: `${-(over + pillH / 2)}px`, gap: `${capGap}px` });
+        Object.assign(x.title!.style, { display: flat ? "none" : "", fontSize: low ? "12px" : "14px", lineHeight: `${capH}px` });
+        Object.assign(x.act!.style, { fontSize: flat ? "13px" : low ? "14px" : "15px", lineHeight: low ? "18px" : "20px", whiteSpace: flat ? "nowrap" : "" });
+        Object.assign(x.badge.style, { height: `${badgeH}px`, top: `${-badgeH / 2}px` });
         for (const e of [x.pill!, x.base!, x.on!]) { e.style.height = `${pillH}px`; e.style.borderRadius = `${pillH / 2}px`; }
         Object.assign(x.lineL!.style, { left: `${CW + GAP}px`, width: `${Math.max(0, AX - BW / 2 - 6 - (CW + GAP))}px` });
         x.badge.style.left = `${AX - BW / 2}px`;

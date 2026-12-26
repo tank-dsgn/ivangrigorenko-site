@@ -52,13 +52,21 @@ export function setWheelFilter(f: ((d: WheelData) => boolean) | null) {
  *  Lenis stops taking the wheel, and the page's own scroll is off, so the keys
  *  (space, Page Down, arrows) do not move it either. Ivan, 2026-12-11.
  *  The full-screen view and a section that stops the page (Ostral, VV) each hold it for themselves: a section
- *  letting go must not set the page moving under an open view (Ivan, 2026-12-25) */
+ *  letting go must not set the page moving under an open view (Ivan, 2026-12-25)
+ *  Windows, or a Mac with a mouse: the scrollbar takes 15 px of the window, and the page jumped sideways
+ *  as it went. Its room is kept; under the full-screen view it is as dark as the ground of the view.
+ *  Scrollbars that lie over the page (phones, a trackpad) have no room to keep, nothing changes there */
 const holders = new Set<"section" | "view">();
 export function holdPage(on: boolean, who: "section" | "view" = "section") {
   const html = document.documentElement;
   if (on) holders.add(who); else holders.delete(who);
-  if (holders.size) { instance?.stop(); html.style.overflow = "hidden"; }
-  else { html.style.overflow = ""; instance?.start(); }
+  if (holders.size) {
+    const bar = window.innerWidth - html.clientWidth; // with the page already held, the kept room counts too
+    if (bar > 0 && bar < 40) html.style.scrollbarGutter = "stable";
+    instance?.stop();
+    html.style.overflow = "hidden";
+  } else { html.style.overflow = html.style.scrollbarGutter = ""; instance?.start(); }
+  html.style.backgroundColor = holders.has("view") && html.style.scrollbarGutter ? "#404040" : "";
 }
 
 /** Jump to a spot at once, telling Lenis too, so the next wheel step starts from there (KeepPlace) */
