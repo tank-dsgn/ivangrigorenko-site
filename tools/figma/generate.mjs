@@ -314,7 +314,8 @@ async function main() {
     frameStyles: (overrides.frameStyles || []).filter((r) => r.pages.includes(slug)),
     imageSwaps: (overrides.imageSwaps || []).filter((r) => r.pages.includes(slug)),
     nodeSwaps: (overrides.nodeSwaps || []).filter((r) => r.pages.includes(slug)),
-    videos: overrides.videos || {},
+    // a clip can have its own file on one page: the Pot plant card is Russian on pot-ru
+    videos: Object.fromEntries(Object.entries(overrides.videos || {}).map(([h, v]) => [h, { ...v, ...(v.byPage || {})[slug] }])),
     hrefs: overrides.hrefs || {},
     assets,
     fonts,
