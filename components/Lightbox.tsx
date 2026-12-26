@@ -14,9 +14,9 @@ import { byFinger, makePress } from "@/components/press";
  * the backdrop, on the close mark, or on Esc.
  *
  * If the block is a carousel slide (inside `data-state`), arrows sit on either
- * side, with ← and → on the keyboard. They page the carousel on the page as
- * well, by pressing its own arrow, so the carousel is left on the same slide
- * once the lightbox closes.
+ * side, with ← and → on the keyboard. The carousel on the page stands still
+ * meanwhile (Ivan, 2026-12-25: it was seen moving under the dark ground); as the
+ * lightbox closes, it is put on the same slide at once, by its own arrow.
  *
  * Phone and tablet (2026-10-22). The design file defines the zoom on desktop
  * only; for narrow widths the matching blocks are found by their images
@@ -216,6 +216,22 @@ const navOf = (el: HTMLElement) => {
   return { prev: at > 0, next: at >= 0 && at < slides.length - 1 };
 };
 
+/**
+ * Run something with a carousel in another state and with its transitions off. Unless `keep`, the state is put back
+ * before the browser draws, so nothing of it is seen
+ */
+const inState = <T,>(root: HTMLElement | null, state: string | undefined, run: () => T, keep = false): T => {
+  if (!root) return run();
+  const was = root.dataset.state, instant = root.hasAttribute("data-instant");
+  root.setAttribute("data-instant", "");
+  if (state !== undefined) root.dataset.state = state;
+  const out = run();
+  if (!keep) root.dataset.state = was;
+  void root.offsetWidth; // the styles settle while the transitions are off
+  if (!instant) root.removeAttribute("data-instant");
+  return out;
+};
+
 /** The press of the close mark and the arrows (components/press.ts) */
 const CLOSE_AFTER_MS = 80;
 const { press, afterPress } = makePress({ scale: 0.8, opacity: 0.7 });
@@ -269,7 +285,18 @@ export default function Lightbox() {
   // on the way out on phone and tablet the picture only fades, it does not shrink
   const [fadeOut, setFadeOut] = useState(false);
 
+  // paging inside the view: the state the carousel on the page would be in, and how many presses of its arrow away
+  const ahead = useRef<{ state?: string; steps: number; shut: boolean }>({ steps: 0, shut: false });
+
   const close = useCallback(() => {
+    // the carousel on the page goes to the slide the view was left on, at once and with nothing moving
+    const { steps } = ahead.current, last = opener.current;
+    ahead.current = { steps: 0, shut: true };
+    if (last && steps) {
+      inState(last.closest<HTMLElement>("[data-state]"), undefined, () => {
+        for (let k = Math.abs(steps); k > 0; k--) arrowOf(last, Math.sign(steps))?.click();
+      }, true);
+    }
     setFadeOut(byFinger());
     opener.current?.dispatchEvent(new Event(LEFT_ON, { bubbles: true }));
     setShown(false);
@@ -290,6 +317,7 @@ export default function Lightbox() {
       const el = (target as HTMLElement | null)?.closest<HTMLElement>("[data-lightbox]");
       if (!el) return false;
       opener.current = el;
+      ahead.current = { steps: 0, shut: false };
       setFadeOut(false);
       setOpen(capture(el));
       setNav(navOf(el));
@@ -314,19 +342,30 @@ export default function Lightbox() {
 
   const go = useCallback((dir: -1 | 1) => {
     const el = opener.current;
-    if (!el) return;
-    const slides = slidesOf(el);
-    const at = slides.indexOf(el);
-    if (at < 0 || !slides[at + dir]) return;
-    // page the carousel on the page: the state changes at once and the layers follow it
-    arrowOf(el, dir)?.click();
-    const to = slidesOf(el)[at + dir] ?? slides[at + dir];
-    opener.current = to;
+    if (!el || ahead.current.shut) return;
+    // the next slide is taken as it looks in its own state of the carousel; the page itself is not paged
+    const root = el.closest<HTMLElement>("[data-state]");
+    const next = inState(root, ahead.current.state, () => {
+      const slides = slidesOf(el);
+      const at = slides.indexOf(el);
+      if (at < 0 || !slides[at + dir]) return null;
+      // one strip (Pot, design system) stands the other way round: there its opposite arrow leads to this slide
+      const way = arrowOf(el, dir) ? dir : -dir;
+      const arrow = root && arrowOf(el, way);
+      if (arrow) {
+        root.dataset.state = JSON.parse(arrow.dataset.swapMap!)[root.dataset.state!];
+        ahead.current = { state: root.dataset.state, steps: ahead.current.steps + way, shut: false };
+      }
+      const to = slidesOf(el)[at + dir] ?? slides[at + dir];
+      return { to, shot: capture(to), nav: navOf(to) };
+    });
+    if (!next) return;
+    opener.current = next.to;
     const old = curShot.current;
     const D = (old ? old.width * curScale.current : window.innerWidth * 0.6) + Math.max(64, window.innerWidth * 0.06);
     setZoom({ z: 1, x: 0, y: 0 });
-    setOpen(capture(to));
-    setNav(navOf(to));
+    setOpen(next.shot);
+    setNav(next.nav);
     if (old) setPrev({ shot: old, off: -dir * D });
     setSlide({ x: dir * D, anim: false });
     requestAnimationFrame(() => requestAnimationFrame(() => setSlide({ x: 0, anim: true })));
