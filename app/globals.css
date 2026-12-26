@@ -94,6 +94,14 @@ body {
 [data-swap-off] {
   cursor: default !important;
 }
+/* The row that holds the two arrows lies across the whole slide: between them the
+   mouse goes through to the slide, so a click there opens it full screen as well */
+div:has(> [data-swap-map]:not([data-toggle]) + [data-swap-map]:not([data-toggle])) {
+  pointer-events: none;
+}
+div:has(> [data-swap-map]:not([data-toggle]) + [data-swap-map]:not([data-toggle])) > * {
+  pointer-events: auto;
+}
 
 /* Theme switch inside the cases; the generator sets data-toggle. The switch
    itself owns the background: light by default, dark when the carousel state
