@@ -53,14 +53,8 @@ export default function Footer({ lang }: { lang: Lang }) {
         ))}
       </ul>
 
-      {/* the colour is a quarter of the way from muted to faint, picked by Ivan */}
-      <p
-        className={`mt-6 text-[#708096] text-[12px] leading-4 md:text-[14px] md:leading-5 xl:mt-8 ${
-          // on desktop the line should not stick out past the row of icons
-          // (352px); the Russian text is longer, so it is set smaller
-          lang === "ru" ? "xl:text-[15px] xl:leading-6" : "xl:text-[18px] xl:leading-7"
-        }`}
-      >
+      {/* the colour is a touch lighter than muted, at Ivan's request */}
+      <p className="mt-6 text-[12px] leading-4 text-[#708096] md:text-[14px] md:leading-5 xl:mt-8 xl:text-[16px] xl:leading-6">
         {s.footer.copyright}
       </p>
     </footer>
