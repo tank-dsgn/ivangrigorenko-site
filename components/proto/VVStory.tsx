@@ -991,8 +991,12 @@ export default function VVStory() {
         [title, desc].forEach((e) => e && setStyle(e, {}));
         if (TOUCH) air(icons, textBlock);
         if (SMALL && textBlock) makeRoomy(icons, textBlock.parentElement as HTMLElement);
-        if (vignette) setStyle(vignette, {});
-        setStyle(pic, {});
+        // Компьютер: светлый набор плавно уходит в фон к краям рамки, как тёмный (Иван, 25.12: «очень резкий переход»).
+        // Белая виньетка из макета с 12.12 спрятана — от неё бледнел весь набор («выцветание»), а без неё края
+        // обрезались. Теперь край растворяет маска самой картинки: середина чёткая, белого поверх нет
+        if (vignette) setStyle(vignette, { opacity: "0" });
+        const melt = `radial-gradient(441px 283px at 50% 296.3px, ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => { const u = i / 10; return `rgba(0,0,0,${(1 - u * u * (3 - 2 * u)).toFixed(3)}) ${(42 + 58 * u).toFixed(1)}%`; }).join(", ")})`;
+        setStyle(pic, vignette ? { maskImage: melt, webkitMaskImage: melt } : {});
         const cv = document.createElement("canvas");
         Object.assign(cv.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", pointerEvents: "none" });
         Object.assign(cv.style, { zIndex: "2" });
@@ -1048,7 +1052,6 @@ export default function VVStory() {
             disc.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) scale(${((2 * rv) / DISC).toFixed(4)})`;
             ground.style.background = rv >= R ? "#1f0e3f" : "transparent";
             sphere.paint(td, { reach: R, feather: 560, dark: true, ground: false });
-            if (vignette) vignette.style.opacity = "0";
             const kt = cl((rv - text) / 160 + 0.5);
             toLight(title, tc[0], [255, 255, 255], kt);
             toLight(desc, tc[1], [203, 213, 225], kt);
@@ -1066,7 +1069,6 @@ export default function VVStory() {
           if (td > 0) sphere.paint(td, { reach: R, feather: FE, dark: true, ground: false });
           else if (!flat) sphere.paint(Math.max(0, tl), { reach: R, feather: FE });
           else sphere.paint(0);   // пусто: видна сама картинка
-          if (vignette) vignette.style.opacity = "0";   // белая виньетка выбеливала весь набор на стыке светлой и тёмной (Иван, 12.12: «выцветание») — набор чёткий, как в движении   // белые края набора проявляются к концу светлой — без белой рамки поверх свечения и без щелчка в конце   // белые края светлого набора уходят, когда волна до них дошла
           // надпись светлеет, когда до неё доходит волна
           const tr = textBlock ? textBlock.getBoundingClientRect() : null;
           const kt = tr ? cl((rv - Math.hypot(cx - (tr.left + tr.width / 2 - sr.left), cy - (tr.bottom - sr.top))) / 160 + 0.5) : 0;
