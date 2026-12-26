@@ -52,6 +52,8 @@ export default function Footer({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ul>
+
+      <p className="text-muted mt-6 text-[12px] leading-4 md:text-[14px] md:leading-5 xl:mt-8">{s.footer.copyright}</p>
     </footer>
   );
 }
