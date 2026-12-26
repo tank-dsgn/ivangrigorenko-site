@@ -43,7 +43,7 @@ export const t = {
     footer: {
       title: "Свяжитесь со мной",
       subtitle: "Открыт к новым проектам и сотрудничеству",
-      copyright: "© 2026 Иван Григоренко. Все права защищены",
+      copyright: "Иван Григоренко. Все права защищены",
     },
     menuOpen: "Открыть меню",
     menuClose: "Закрыть меню",
@@ -54,7 +54,7 @@ export const t = {
     footer: {
       title: "Let’s connect",
       subtitle: "Open to new projects and collaborations",
-      copyright: "© 2026 Ivan Grigorenko. All rights reserved",
+      copyright: "Ivan Grigorenko. All rights reserved",
     },
     menuOpen: "Open menu",
     menuClose: "Close menu",

@@ -74,6 +74,12 @@ export default function RootLayout({
       </head>
       <body className={`${openSans.className} antialiased`}>
         {children}
+        {/* the year in the footer by the visitor's clock, before the page paints (components/Year.tsx) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var y=String(new Date().getFullYear());document.querySelectorAll("[data-year]").forEach(function(e){if(e.textContent!==y)e.textContent=y})})()`,
+          }}
+        />
         <BgRelease />
         <Analytics />
       </body>

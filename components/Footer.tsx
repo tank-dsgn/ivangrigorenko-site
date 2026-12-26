@@ -1,3 +1,4 @@
+import Year from "@/components/Year";
 import { mailtoHref, socials, t, type Lang } from "@/lib/site";
 
 export default function Footer({ lang }: { lang: Lang }) {
@@ -55,7 +56,7 @@ export default function Footer({ lang }: { lang: Lang }) {
 
       {/* the colour is a touch lighter than muted, at Ivan's request */}
       <p className="mt-6 text-[12px] leading-4 text-[#708096] md:text-[14px] md:leading-5 xl:mt-8 xl:text-[16px] xl:leading-6">
-        {s.footer.copyright}
+        © <Year built={new Date().getFullYear()} /> {s.footer.copyright}
       </p>
     </footer>
   );
