@@ -312,15 +312,15 @@ export default function MikulichStory() {
         // секунды от начала: подпись, наезд в просвет, ролик, отъезд обратно
         // ролик 4 с играет целиком, как в трейлере: лампа, доктор поворачивается и возвращается
         // к работе. Отъезд начинается под его конец, а фон героя к этому времени уже его последний кадр
-        // телефон и планшет: PAUSE — маленькая пауза, логотип и подпись спокойно видны, потом камера пошла
-        // (Иван, 24.12, iPhone: 0.6 после посадки было долго, совсем без паузы — резко). Та же при возврате
+        // PAUSE — маленькая пауза, логотип и подпись спокойно видны, потом камера пошла (Иван, 24.12, iPhone:
+        // 0.6 после посадки было долго, совсем без паузы — резко). Та же при возврате. Иван, 25.12: и на
+        // десктопе — там было 1.1 плюс ожидание ролика, до первого движения выходило почти 2 с
         const PAUSE = 0.4;
-        const DIVE0 = D ? 1.1 : PAUSE, ZD = 1.3, SMAX = 24, BACK0 = DIVE0 + 3.2, ZB = 0.85, FADE = 0.25;   // Иван, 16.12: возврат чуть быстрее (было 1.2 и 0.3)
+        const DIVE0 = PAUSE, ZD = 1.3, SMAX = 24, BACK0 = DIVE0 + 3.2, ZB = 0.85, FADE = 0.25;   // Иван, 16.12: возврат чуть быстрее (было 1.2 и 0.3)
         // подпись (Иван, 22.12, все ширины): на входе она на месте; камера пошла в знак — подпись
         // растворяется; знак вернулся и встал — проявляется снова.
-        // DIVE0 1.1 (было 0.55) — чтобы на входе её успели прочитать. Телефон и планшет: гаснет вместе с
-        // началом движения, не раньше
-        const TOUT = D ? DIVE0 - 0.25 : DIVE0, ODUR = TEXT_OUT / 1000, TIN = BACK0 + ZB, TDUR = TEXT_IN / 1000;
+        // Гаснет вместе с началом движения, не раньше
+        const TOUT = DIVE0, ODUR = TEXT_OUT / 1000, TIN = BACK0 + ZB, TDUR = TEXT_IN / 1000;
         const END = Math.max(BACK0 + ZB + FADE, TIN + TDUR);
         let t0 = 0, loop = 0, started = false, ended = false;
         new Image().src = STILL_END;
@@ -337,7 +337,7 @@ export default function MikulichStory() {
         const frame = (now: number) => {
           const t = (now - t0) / 1000;
           fade(title, t < TIN ? 1 - cl((t - TOUT) / ODUR) : (t - TIN) / TDUR, t < TIN);
-          if (t >= DIVE0 - 0.05 && video.paused && !video.ended && t < BACK0) { if (D || t - DIVE0 > 0.3) video.currentTime = Math.max(0, t - DIVE0); video.play().catch(() => {}); }
+          if (t >= DIVE0 - 0.05 && video.paused && !video.ended && t < BACK0) { if (t - DIVE0 > 0.3) video.currentTime = Math.max(0, t - DIVE0); video.play().catch(() => {}); }
           if (t < DIVE0) { at(1); win.style.opacity = "0"; }
           else if (t < BACK0) {
             const p = cl((t - DIVE0) / ZD), s = Math.pow(SMAX, smooth(p));   // наезд с одинаковой «скоростью приближения»
@@ -392,27 +392,21 @@ export default function MikulichStory() {
         }, () => { finish(); first(); });
         cleanups.push(() => { unwatch(); back.off(); });
 
-        // прибытие: полёт из карточки приземлился и ролик готов (или прошло 1,5 с). Телефон и планшет:
-        // посадку не ждём, начинаем, как только кейс проступил из полёта (card-in, lib/caseMotion)
+        // прибытие: посадку карточки не ждём, начинаем, как только кейс проступил из полёта (card-in, lib/caseMotion)
         const landed = () => new Promise<void>((res) => {
           const r = document.documentElement;
-          const here = () => !r.classList.contains("card-dive") || (!D && r.classList.contains("card-in"));
+          const here = () => !r.classList.contains("card-dive") || r.classList.contains("card-in");
           if (here()) return res();
           const mo = new MutationObserver(() => { if (here()) { mo.disconnect(); res(); } });
           mo.observe(r, { attributes: true, attributeFilter: ["class"] });
           cleanups.push(() => mo.disconnect());
         });
-        // телефон и планшет: ролик не ждём — под ним его же первый кадр, камера уже идёт в знак, пока он
+        // ролик не ждём — под ним его же первый кадр, камера уже идёт в знак, пока он
         // догружается (iPhone сам заранее видео не грузит, и ожидание всегда длилось все 1,5 с).
         // Загрузку начинаем пробным запуском: пошло — сразу на паузу, до наезда
-        const prime = () => { if (!D) video.play().then(() => { if (left || !loop || performance.now() - t0 < (DIVE0 - 0.05) * 1000) video.pause(); }).catch(() => {}); };
+        const prime = () => { video.play().then(() => { if (left || !loop || performance.now() - t0 < (DIVE0 - 0.05) * 1000) video.pause(); }).catch(() => {}); };
         prime();
-        const ready = !D ? Promise.resolve() : new Promise<void>((res) => {
-          if (video.readyState >= 3) return res();
-          video.addEventListener("canplaythrough", () => res(), { once: true });
-          setTimeout(res, 1500);
-        });
-        Promise.all([landed(), ready]).then(() => {
+        landed().then(() => {
           if (dead || started) return;
           started = true;
           if (scrollY > 40) { unwatch(); fade(title, 1); return; }   // открыли ниже героя — сразу исходный вид
