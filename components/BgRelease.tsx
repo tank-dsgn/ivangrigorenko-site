@@ -38,21 +38,45 @@ export default function BgRelease() {
     }), { rootMargin: AHEAD });
     far.forEach((s) => near.observe(s));
 
-    const clips = [...document.querySelectorAll<HTMLVideoElement>("video[data-near-src]")];
-    const load = new IntersectionObserver((es) => es.forEach((e) => {
-      const v = e.target as HTMLVideoElement;
-      if (!e.isIntersecting || v.getAttribute("src")) return;
+    const clips = new Set<HTMLVideoElement>();
+    const seen = new Set<HTMLVideoElement>();
+    // Giving a clip its file stops a play() asked for before it. After a jump (a language switch, Back, a link)
+    // both observers fire together, in either order, and the clip stood still: so it is asked again
+    // each time something could have stopped it (no. 65).
+    const run = (v: HTMLVideoElement) => {
+      if (!seen.has(v) || document.hidden || !v.paused || !v.getAttribute("src")) return;
+      v.muted = true;
+      v.play().catch(() => {});
+    };
+    const give = (v: HTMLVideoElement) => {
+      if (v.getAttribute("src")) return;
       v.muted = true;
       v.preload = "auto";
       setClip(v, v.dataset.nearSrc!);
+    };
+    const load = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) { give(v); run(v); }
     }), { rootMargin: "100% 0px" });
+    // several entries for one clip can come at once: the last one is how things stand
     const play = new IntersectionObserver((es) => es.forEach((e) => {
       const v = e.target as HTMLVideoElement;
-      if (e.isIntersecting) { v.muted = true; v.play().catch(() => {}); } else v.pause();
+      if (e.isIntersecting) { seen.add(v); give(v); run(v); } else { seen.delete(v); v.pause(); }
     }));
-    clips.forEach((v) => { load.observe(v); play.observe(v); });
+    const ready = (e: Event) => run(e.currentTarget as HTMLVideoElement);
+    // also the ones a component puts on the page later (PotTouch, on "clips-added")
+    const add = () => document.querySelectorAll<HTMLVideoElement>("video[data-near-src]").forEach((v) => {
+      if (clips.has(v)) return;
+      clips.add(v); load.observe(v); play.observe(v); v.addEventListener("canplay", ready);
+    });
+    add();
+    window.addEventListener("clips-added", add);
+    // back to the tab, Back from the browser's memory; the first touch starts it where the phone forbids autoplay (Low Power Mode)
+    const all = () => clips.forEach(run);
+    const wakes: [EventTarget, string][] = [[document, "visibilitychange"], [window, "pageshow"], [window, "focus"], [window, "touchend"], [window, "click"]];
+    wakes.forEach(([t, n]) => t.addEventListener(n, all, { passive: true }));
 
-    return () => { near.disconnect(); load.disconnect(); play.disconnect(); far.forEach((s) => s.removeAttribute("data-bg-far")); };
+    return () => { near.disconnect(); load.disconnect(); play.disconnect(); window.removeEventListener("clips-added", add); clips.forEach((v) => v.removeEventListener("canplay", ready)); wakes.forEach(([t, n]) => t.removeEventListener(n, all)); far.forEach((s) => s.removeAttribute("data-bg-far")); };
   }, [path]);
   return null;
 }
