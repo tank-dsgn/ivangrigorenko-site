@@ -27,6 +27,17 @@ const openSansItalic = localFont({
   variable: "--font-open-sans-italic",
 });
 
+// The upright light is only for the copyright line in the footer, so it has its own name: any other
+// text asking for weight 300 keeps the look it has now. Cut to digits, Latin and Russian letters
+// (tools/ttf-subset.mjs) and not preloaded, the line is at the very bottom
+const openSansLight = localFont({
+  src: [{ path: "./fonts/OpenSans-Light-footer.woff2", weight: "300", style: "normal" }],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  variable: "--font-open-sans-light",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(DEPLOY_URL),
   title: "IvanGrigorenko",
@@ -53,7 +64,7 @@ export default function RootLayout({
   return (
     // lang: Russian by default; English pages (the root and every *-en path) switch it
     // before the first paint, and HtmlLang keeps it in step afterwards
-    <html lang="ru" className={`${openSans.variable} ${openSansItalic.variable}`} suppressHydrationWarning>
+    <html lang="ru" className={`${openSans.variable} ${openSansItalic.variable} ${openSansLight.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
