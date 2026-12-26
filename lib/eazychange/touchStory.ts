@@ -68,7 +68,9 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   page.before(mark); page.after(room);
   card.style.display = "none"; label.style.display = "none";
   card.after(track);
-  const wide = track.offsetWidth >= 700;
+  // телефон на боку (Иван, 26.12, iPhone: 730 × 328): узкой раскладке, где всё друг под другом, не хватает
+  // высоты и телефон обрезан снизу — там тоже раскладка в ряд. Поворот меняет ширину, сцена строится заново
+  const wide = track.offsetWidth >= 700 || (track.offsetWidth >= 500 && stableHeight() < 480);
 
   const cap = el("p", { position: "absolute", left: "0", top: "16px", margin: "0", fontSize: capStyle.fontSize, lineHeight: capStyle.lineHeight, textTransform: "uppercase", color: capStyle.color, whiteSpace: "nowrap" }, stage, label.textContent ?? "");
   const box = el("div", { position: "absolute", left: "0", right: "0", background: "#fff", borderRadius: cardRadius, overflow: "hidden" }, stage);
@@ -128,7 +130,7 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
   let GAP = wide ? 28 : 12;                            // пилюля → пунктир, стрелка → телефон
   const layout = () => {
     const VH = stableHeight(), H = VH - ctx.head, W = track.offsetWidth;
-    const PAD = wide ? 32 : 16, CAP = 16 + 16 + 8, BOTTOM = 16;
+    const PAD = wide && VH >= 480 ? 32 : 16, CAP = 16 + 16 + 8, BOTTOM = 16;
     STEP = SNAP() ? SNAP_STEP : Math.round(VH * 0.6);           // тач-экран: шаги держат точки остановки (flowSteps)
     const maxH = H - CAP - BOTTOM;
     // Иван, 19.12: карточка — по содержимому, а не на весь экран (сверху и снизу оставалась пустота).
@@ -167,12 +169,12 @@ export function mountTouchFlow(label: HTMLElement, card: HTMLElement, ctx: Ctx):
       const top = ptop + (low ? over + lowPill / 2 : 74), bottom = ptop + ph - (low ? lowPill / 2 : 46);
       const pitch = (bottom - top) / (N - 1);
       const pillH = low ? lowPill : Math.round(Math.max(52, Math.min(76, pitch - 44)));
-      const badgeH = flat ? 24 : BH;
+      const badgeH = flat ? Math.min(24, Math.floor(pitch) - 4) : BH, tiny = flat && lowPill < 22;
       rows.forEach((x, i) => {
         x.r.style.top = `${top + i * pitch}px`;
         Object.assign(x.cardBox!.style, { width: `${CW}px`, top: `${-(over + pillH / 2)}px`, gap: `${capGap}px` });
         Object.assign(x.title!.style, { display: flat ? "none" : "", fontSize: low ? "12px" : "14px", lineHeight: `${capH}px` });
-        Object.assign(x.act!.style, { fontSize: flat ? "13px" : low ? "14px" : "15px", lineHeight: low ? "18px" : "20px", whiteSpace: flat ? "nowrap" : "" });
+        Object.assign(x.act!.style, { fontSize: tiny ? "11px" : flat ? "13px" : low ? "14px" : "15px", lineHeight: tiny ? "13px" : low ? "18px" : "20px", whiteSpace: flat ? "nowrap" : "" });
         Object.assign(x.badge.style, { height: `${badgeH}px`, top: `${-badgeH / 2}px` });
         for (const e of [x.pill!, x.base!, x.on!]) { e.style.height = `${pillH}px`; e.style.borderRadius = `${pillH / 2}px`; }
         Object.assign(x.lineL!.style, { left: `${CW + GAP}px`, width: `${Math.max(0, AX - BW / 2 - 6 - (CW + GAP))}px` });
